@@ -88,16 +88,23 @@ td:first-child,th:first-child{text-align:left}
     <div class="stat glass"><b>২৪/৭</b><span>ফ্রি হোস্টিং</span></div>
     <div class="stat glass"><b>৭টি</b><span>পেমেন্ট মাধ্যম</span></div>
   </div>
+  <div class="sec-title">🎛️ আমার ওয়ার্কস্পেস</div>
+  <div class="grid">
+    <div class="card glass" data-act="bot" data-payload="mybots"><div class="ic">🎛️</div><h3>Bot Control Center</h3><p>আমার বট: লগ, রিস্টার্ট, সংস্করণ</p></div>
+    <div class="card glass" data-act="bot" data-payload="myusage"><div class="ic">🎫</div><h3>আমার ব্যবহার</h3><p>প্ল্যান ও লিমিট দেখুন</p></div>
+    <div class="card glass" data-act="bot" data-payload="create"><div class="ic">🚀</div><h3>Quick Create</h3><p>বর্ণনা দিলেই বট তৈরি</p></div>
+    <div class="card glass" data-act="bot" data-payload="myapps"><div class="ic">📱</div><h3>আমার মিনি অ্যাপ</h3><p>তৈরি করা অ্যাপগুলো</p></div>
+  </div>
   <div class="banner">
     <h3>🆓 আজকের ফ্রি সেটআপ</h3>
     <p>বর্ণনা লিখলেই AI আপনার বট বানিয়ে দেবে — দোকান, গেম টপ-আপ, সাপোর্ট, কোর্স, সবই। কোনো কোডিং লাগবে না!</p>
-    <button class="btn" type="button" data-act="bot">🚀 এখনই বট বানান</button>
+    <button class="btn" type="button" data-act="bot" data-payload="guided">🧭 ধাপে ধাপে বট বানান</button>
   </div>
   <div class="sec-title">✨ ফিচারসমূহ</div>
   <div class="grid">
     <div class="card glass" data-go="templates"><div class="ic">🎮</div><h3>ব্যবসার টেমপ্লেট</h3><p>টপ-আপ, দোকান, কোর্সসহ রেডি বট</p></div>
-    <div class="card glass" data-act="bot"><div class="ic">📤</div><h3>বট হোস্টিং</h3><p>নিজের বট আপলোড করলেই ২৪/৭ লাইভ</p></div>
-    <div class="card glass" data-act="bot"><div class="ic">🌐</div><h3>মিনি অ্যাপ</h3><p>টেলিগ্রামের ভিতরে চলা অ্যাপ বানান</p></div>
+    <div class="card glass" data-act="bot" data-payload="host"><div class="ic">📤</div><h3>বট হোস্টিং</h3><p>নিজের বট আপলোড করলেই ২৪/৭ লাইভ</p></div>
+    <div class="card glass" data-act="bot" data-payload="miniapp"><div class="ic">🌐</div><h3>মিনি অ্যাপ</h3><p>টেলিগ্রামের ভিতরে চলা অ্যাপ বানান</p></div>
     <div class="card glass" data-go="premium"><div class="ic">💎</div><h3>প্রিমিয়াম</h3><p>বেশি বট, বেশি ক্ষমতা</p></div>
   </div>
   <div class="heart-row"><button id="heartBtn" type="button">❤️ ভালো লাগলো · <span id="likes">0</span></button></div>
@@ -106,13 +113,13 @@ td:first-child,th:first-child{text-align:left}
 
 <section id="scr-templates" class="screen">
   <div class="sec-title">🎮 Premium Templates</div>
-  <div class="tpl glass"><div class="ic">🎮</div><div><h3>গেম টপ-আপ বট</h3><p>Free Fire ডায়মন্ড অর্ডার — UID, বিকাশ পেমেন্ট, অটো অর্ডার ম্যানেজমেন্ট</p></div><button class="go" type="button" data-act="bot">বানান</button></div>
-  <div class="tpl glass"><div class="ic">🔍</div><div><h3>UID চেক বট</h3><p>UID দিলেই প্লেয়ারের নাম, লেভেল, রিজিয়ন দেখাবে</p></div><button class="go" type="button" data-act="bot">বানান</button></div>
-  <div class="tpl glass"><div class="ic">🛒</div><div><h3>দোকান বট</h3><p>পণ্যের লিস্ট, অর্ডার, পেমেন্ট যাচাই — পুরো দোকান টেলিগ্রামে</p></div><button class="go" type="button" data-act="bot">বানান</button></div>
-  <div class="tpl glass"><div class="ic">💬</div><div><h3>সাপোর্ট বট</h3><p>কাস্টমারের মেসেজ আপনার কাছে, আপনার উত্তর কাস্টমারের কাছে</p></div><button class="go" type="button" data-act="bot">বানান</button></div>
-  <div class="tpl glass"><div class="ic">🎓</div><div><h3>কোর্স বট</h3><p>কোর্স বিক্রি, পেমেন্টের পর অটো অ্যাক্সেস</p></div><button class="go" type="button" data-act="bot">বানান</button></div>
-  <div class="tpl glass"><div class="ic">📢</div><div><h3>গ্রুপ বট</h3><p>স্বাগতম মেসেজ, স্প্যাম ফিল্টার, অটো-মিউট</p></div><button class="go" type="button" data-act="bot">বানান</button></div>
-  <button class="btn dark" type="button" data-act="bot">🤖 বটে গিয়ে টেমপ্লেট বেছে নিন</button>
+  <div class="tpl glass"><div class="ic">🎮</div><div><h3>গেম টপ-আপ বট</h3><p>Free Fire ডায়মন্ড অর্ডার — UID, বিকাশ পেমেন্ট, অটো অর্ডার ম্যানেজমেন্ট</p></div><button class="go" type="button" data-act="bot" data-payload="templates">বানান</button></div>
+  <div class="tpl glass"><div class="ic">🔍</div><div><h3>UID চেক বট</h3><p>UID দিলেই প্লেয়ারের নাম, লেভেল, রিজিয়ন দেখাবে</p></div><button class="go" type="button" data-act="bot" data-payload="templates">বানান</button></div>
+  <div class="tpl glass"><div class="ic">🛒</div><div><h3>দোকান বট</h3><p>পণ্যের লিস্ট, অর্ডার, পেমেন্ট যাচাই — পুরো দোকান টেলিগ্রামে</p></div><button class="go" type="button" data-act="bot" data-payload="templates">বানান</button></div>
+  <div class="tpl glass"><div class="ic">💬</div><div><h3>সাপোর্ট বট</h3><p>কাস্টমারের মেসেজ আপনার কাছে, আপনার উত্তর কাস্টমারের কাছে</p></div><button class="go" type="button" data-act="bot" data-payload="templates">বানান</button></div>
+  <div class="tpl glass"><div class="ic">🎓</div><div><h3>কোর্স বট</h3><p>কোর্স বিক্রি, পেমেন্টের পর অটো অ্যাক্সেস</p></div><button class="go" type="button" data-act="bot" data-payload="templates">বানান</button></div>
+  <div class="tpl glass"><div class="ic">📢</div><div><h3>গ্রুপ বট</h3><p>স্বাগতম মেসেজ, স্প্যাম ফিল্টার, অটো-মিউট</p></div><button class="go" type="button" data-act="bot" data-payload="templates">বানান</button></div>
+  <button class="btn dark" type="button" data-act="bot" data-payload="templates">🤖 বটে গিয়ে টেমপ্লেট বেছে নিন</button>
 </section>
 
 <section id="scr-premium" class="screen">
@@ -132,7 +139,7 @@ td:first-child,th:first-child{text-align:left}
     <span class="chip">📱 বিকাশ</span><span class="chip">📱 নগদ</span><span class="chip">📱 রকেট</span>
     <span class="chip">📱 উপায়</span><span class="chip">🟡 Binance</span><span class="chip">💵 USDT (BEP20)</span><span class="chip">💵 USDC (BEP20)</span>
   </div>
-  <button class="btn dark" type="button" data-act="bot">💎 প্রিমিয়াম নিন</button>
+  <button class="btn dark" type="button" data-act="bot" data-payload="premium">💎 প্রিমিয়াম নিন</button>
   <button class="btn ghost" type="button" data-go="help">❓ প্রশ্ন আছে?</button>
 </section>
 
@@ -171,9 +178,9 @@ td:first-child,th:first-child{text-align:left}
     window.scrollTo(0,0);
     haptic('light');
   }
-  function openBot(){
+  function openBot(payload){
     haptic('medium');
-    var url = 'https://t.me/The_Next_Gen_AI_Bot';
+    var url = 'https://t.me/The_Next_Gen_AI_Bot' + (payload ? '?start=' + payload : '');
     try{
       if(tg && tg.openTelegramLink){ tg.openTelegramLink(url); return; }
     }catch(e){}
@@ -222,7 +229,7 @@ td:first-child,th:first-child{text-align:left}
           var go = t.getAttribute('data-go');
           var act = t.getAttribute('data-act');
           if(go){ show(go); return; }
-          if(act === 'bot'){ openBot(); return; }
+          if(act === 'bot'){ openBot(t.getAttribute('data-payload') || ''); return; }
           if(t.classList && t.classList.contains('faq-btn')){ t.parentElement.classList.toggle('open'); haptic('light'); return; }
           if(t.id === 'heartBtn'){
             var n = 0;
