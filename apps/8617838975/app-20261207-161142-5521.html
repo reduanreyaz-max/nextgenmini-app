@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Next Gen AI Bot — ডেমো অ্যাপ</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+body{margin:0;font-family:sans-serif;background:#05081e;color:#fff;text-align:center;padding:24px}
+.card{background:linear-gradient(145deg,#0b1030,#141a45);border:1px solid #2b3a8f;border-radius:20px;padding:24px;max-width:420px;margin:20px auto}
+h1{font-size:22px} .btn{background:linear-gradient(90deg,#2f7bff,#8b5cf6);border:0;color:#fff;padding:14px 22px;border-radius:14px;font-size:17px;margin-top:14px}
+#count{font-size:40px;margin:10px 0}
+</style></head><body>
+<div class="card">
+<div style="font-size:44px">🤖</div>
+<h1>আসসালামু আলাইকুম! 🌸</h1>
+<p>এটা <b>The Next Gen AI Bot</b> প্ল্যাটফর্ম থেকে তৈরি প্রথম ডেমো মিনি অ্যাপ 🎉</p>
+<div id="count">0</div>
+<button class="btn" onclick="tap()">👆 ট্যাপ করুন</button>
+<p id="msg">বাটনে চাপ দিলে সংখ্যা বাড়বে 😊</p>
+</div>
+<script>
+Telegram.WebApp.ready(); Telegram.WebApp.expand();
+let n = parseInt(localStorage.getItem('n')||'0');
+document.getElementById('count').textContent = n;
+function tap(){ n++; localStorage.setItem('n', n); document.getElementById('count').textContent = n;
+  document.getElementById('msg').textContent = 'মাশাআল্লাহ! ' + n + ' বার ট্যাপ হয়েছে 🎉'; }
+</script></body></html>
