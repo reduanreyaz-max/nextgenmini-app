@@ -1,26 +1,213 @@
 <!DOCTYPE html>
-<html lang="bn"><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Next Gen AI Bot — ডেমো অ্যাপ</title>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>The Next Gen AI Bot</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-body{margin:0;font-family:sans-serif;background:#05081e;color:#fff;text-align:center;padding:24px}
-.card{background:linear-gradient(145deg,#0b1030,#141a45);border:1px solid #2b3a8f;border-radius:20px;padding:24px;max-width:420px;margin:20px auto}
-h1{font-size:22px} .btn{background:linear-gradient(90deg,#2f7bff,#8b5cf6);border:0;color:#fff;padding:14px 22px;border-radius:14px;font-size:17px;margin-top:14px}
-#count{font-size:40px;margin:10px 0}
-</style></head><body>
-<div class="card">
-<div style="font-size:44px">🤖</div>
-<h1>আসসালামু আলাইকুম! 🌸</h1>
-<p>এটা <b>The Next Gen AI Bot</b> প্ল্যাটফর্ম থেকে তৈরি প্রথম ডেমো মিনি অ্যাপ 🎉</p>
-<div id="count">0</div>
-<button class="btn" onclick="tap()">👆 ট্যাপ করুন</button>
-<p id="msg">বাটনে চাপ দিলে সংখ্যা বাড়বে 😊</p>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:'Segoe UI',system-ui,sans-serif;background:#05081e;color:#eef2ff;padding-bottom:86px;overflow-x:hidden}
+.bg-glow{position:fixed;inset:0;background:radial-gradient(600px 300px at 50% -50px,rgba(59,130,246,.35),transparent 60%),radial-gradient(500px 260px at 90% 30%,rgba(139,92,246,.25),transparent 60%);pointer-events:none;z-index:0}
+.wrap{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:18px 16px 8px}
+.hero{text-align:center;padding:10px 0 4px}
+.logo-box{width:132px;height:132px;margin:6px auto 4px;position:relative}
+.logo-box svg{width:100%;height:100%;animation:spin 16s linear infinite;filter:drop-shadow(0 0 14px rgba(99,102,241,.65))}
+@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+h1{font-size:23px;margin:8px 0 2px;letter-spacing:.4px}
+h1 .grad{background:linear-gradient(90deg,#38bdf8,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:#a5b4fc;font-size:14px;margin:2px 0 10px}
+.greet{display:inline-block;background:rgba(59,130,246,.14);border:1px solid rgba(96,165,250,.35);color:#bfdbfe;border-radius:999px;padding:6px 14px;font-size:13px}
+.stats{display:flex;gap:8px;margin:16px 0 6px}
+.stat{flex:1;background:rgba(255,255,255,.05);border:1px solid rgba(148,163,255,.18);border-radius:14px;padding:10px 6px;text-align:center}
+.stat b{display:block;font-size:17px;color:#7dd3fc}
+.stat span{font-size:11px;color:#94a3b8}
+.sec-title{font-size:16px;margin:20px 2px 10px;display:flex;align-items:center;gap:8px}
+.sec-title::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(96,165,250,.5),transparent)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{background:linear-gradient(150deg,rgba(255,255,255,.07),rgba(255,255,255,.03));border:1px solid rgba(148,163,255,.2);border-radius:16px;padding:14px;cursor:pointer;transition:transform .15s}
+.card:active{transform:scale(.97)}
+.card .ic{font-size:26px}
+.card h3{margin:8px 0 4px;font-size:15px}
+.card p{margin:0;font-size:12px;color:#a5b4fc;line-height:1.5}
+.banner{margin-top:14px;background:linear-gradient(120deg,#1d4ed8,#7c3aed);border-radius:16px;padding:16px;position:relative;overflow:hidden}
+.banner h3{margin:0 0 4px;font-size:16px}
+.banner p{margin:0;font-size:12.5px;color:#dbeafe;line-height:1.5}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:14px;font-size:15px;font-weight:700;color:#fff;background:linear-gradient(90deg,#2f7bff,#8b5cf6);cursor:pointer;margin-top:12px}
+.btn:active{opacity:.85}
+.btn.ghost{background:rgba(255,255,255,.07);border:1px solid rgba(148,163,255,.3)}
+.tpl{background:rgba(255,255,255,.05);border:1px solid rgba(148,163,255,.18);border-radius:16px;padding:14px;margin-bottom:10px;display:flex;gap:12px;align-items:flex-start}
+.tpl .ic{font-size:28px;background:rgba(59,130,246,.15);border-radius:12px;padding:8px}
+.tpl h3{margin:2px 0 4px;font-size:15px}
+.tpl p{margin:0;font-size:12.5px;color:#a5b4fc;line-height:1.55}
+.tpl .go{margin-left:auto;align-self:center;background:linear-gradient(90deg,#2f7bff,#8b5cf6);border:0;color:#fff;border-radius:10px;padding:8px 12px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
+table{width:100%;border-collapse:collapse;background:rgba(255,255,255,.04);border:1px solid rgba(148,163,255,.18);border-radius:14px;overflow:hidden;font-size:13px}
+th,td{padding:10px;border-bottom:1px solid rgba(148,163,255,.12);text-align:center}
+th{background:rgba(59,130,246,.16)}
+td:first-child,th:first-child{text-align:left}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{background:rgba(255,255,255,.06);border:1px solid rgba(148,163,255,.25);border-radius:999px;padding:7px 12px;font-size:12.5px}
+.faq{background:rgba(255,255,255,.05);border:1px solid rgba(148,163,255,.18);border-radius:14px;margin-bottom:8px;overflow:hidden}
+.faq button{width:100%;background:none;border:0;color:#eef2ff;text-align:left;padding:13px 14px;font-size:14px;font-weight:600;cursor:pointer;display:flex;justify-content:space-between}
+.faq .ans{display:none;padding:0 14px 13px;font-size:13px;color:#a5b4fc;line-height:1.6}
+.faq.open .ans{display:block}
+.screen{display:none;animation:fade .25s ease}
+.screen.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:5;background:rgba(8,11,32,.92);backdrop-filter:blur(10px);border-top:1px solid rgba(96,165,250,.25);display:flex;max-width:480px;margin:0 auto}
+.nav button{flex:1;background:none;border:0;color:#94a3b8;padding:10px 0 12px;font-size:11px;cursor:pointer}
+.nav button .nic{display:block;font-size:20px;margin-bottom:2px}
+.nav button.on{color:#7dd3fc}
+.heart-row{text-align:center;margin:16px 0 4px}
+#heartBtn{background:rgba(244,114,182,.14);border:1px solid rgba(244,114,182,.4);color:#fbcfe8;border-radius:999px;padding:9px 18px;font-size:14px;cursor:pointer}
+.foot{text-align:center;color:#64748b;font-size:11.5px;margin:18px 0 6px;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="bg-glow"></div>
+<div class="wrap">
+
+<!-- HOME -->
+<section id="scr-home" class="screen active">
+  <div class="hero">
+    <div class="logo-box"><svg id="logoSvg" viewBox="0 0 200 200"></svg></div>
+    <h1>THE NEXT GEN <span class="grad">AI BOT</span></h1>
+    <div class="sub">কোড ছাড়াই টেলিগ্রাম বট বানান 🤖</div>
+    <div class="greet" id="greet">আসসালামু আলাইকুম! 🌸</div>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>৩টা/দিন</b><span>ফ্রি বট তৈরি</span></div>
+    <div class="stat"><b>২৪/৭</b><span>ফ্রি হোস্টিং</span></div>
+    <div class="stat"><b>৭টি</b><span>পেমেন্ট মাধ্যম</span></div>
+  </div>
+  <div class="banner">
+    <h3>🆓 আজকের ফ্রি সেটআপ</h3>
+    <p>বর্ণনা লিখলেই AI আপনার বট বানিয়ে দেবে — দোকান, গেম টপ-আপ, সাপোর্ট, কোর্স, সবই। কোনো কোডিং লাগবে না!</p>
+    <button class="btn" onclick="openBot()">🚀 এখনই বট বানান</button>
+  </div>
+  <div class="sec-title">✨ ফিচারসমূহ</div>
+  <div class="grid">
+    <div class="card" onclick="show('templates')"><div class="ic">🎮</div><h3>ব্যবসার টেমপ্লেট</h3><p>টপ-আপ, দোকান, কোর্সসহ রেডি বট</p></div>
+    <div class="card" onclick="openBot()"><div class="ic">📤</div><h3>বট হোস্টিং</h3><p>নিজের বট আপলোড করলেই ২৪/৭ লাইভ</p></div>
+    <div class="card" onclick="openBot()"><div class="ic">🌐</div><h3>মিনি অ্যাপ</h3><p>টেলিগ্রামের ভিতরে চলা অ্যাপ বানান</p></div>
+    <div class="card" onclick="show('premium')"><div class="ic">💎</div><h3>প্রিমিয়াম</h3><p>বেশি বট, বেশি ক্ষমতা</p></div>
+  </div>
+  <div class="heart-row"><button id="heartBtn" onclick="like()">❤️ ভালো লাগলো · <span id="likes">0</span></button></div>
+  <div class="foot">THE NEXT GEN AI BOT প্ল্যাটফর্ম<br>আলহামদুলিল্লাহ, আপনার সেবায় আমরা আছি 🌸</div>
+</section>
+
+<!-- TEMPLATES -->
+<section id="scr-templates" class="screen">
+  <div class="sec-title">🎮 Premium Templates</div>
+  <div class="tpl"><div class="ic">🎮</div><div><h3>গেম টপ-আপ বট</h3><p>Free Fire ডায়মন্ড অর্ডার — UID, বিকাশ পেমেন্ট, অটো অর্ডার ম্যানেজমেন্ট</p></div><button class="go" onclick="openBot()">বানান</button></div>
+  <div class="tpl"><div class="ic">🔍</div><div><h3>UID চেক বট</h3><p>UID দিলেই প্লেয়ারের নাম, লেভেল, রিজিয়ন দেখাবে</p></div><button class="go" onclick="openBot()">বানান</button></div>
+  <div class="tpl"><div class="ic">🛒</div><div><h3>দোকান বট</h3><p>পণ্যের লিস্ট, অর্ডার, পেমেন্ট যাচাই — পুরো দোকান টেলিগ্রামে</p></div><button class="go" onclick="openBot()">বানান</button></div>
+  <div class="tpl"><div class="ic">💬</div><div><h3>সাপোর্ট বট</h3><p>কাস্টমারের মেসেজ আপনার কাছে, আপনার উত্তর কাস্টমারের কাছে</p></div><button class="go" onclick="openBot()">বানান</button></div>
+  <div class="tpl"><div class="ic">🎓</div><div><h3>কোর্স বট</h3><p>কোর্স বিক্রি, পেমেন্টের পর অটো অ্যাক্সেস</p></div><button class="go" onclick="openBot()">বানান</button></div>
+  <div class="tpl"><div class="ic">📢</div><div><h3>গ্রুপ বট</h3><p>স্বাগতম মেসেজ, স্প্যাম ফিল্টার, অটো-মিউট</p></div><button class="go" onclick="openBot()">বানান</button></div>
+  <button class="btn" onclick="openBot()">🤖 বটে গিয়ে টেমপ্লেট বেছে নিন</button>
+</section>
+
+<!-- PREMIUM -->
+<section id="scr-premium" class="screen">
+  <div class="sec-title">💎 Premium Plan</div>
+  <table>
+    <tr><th>সুবিধা</th><th>🆓 Free</th><th>💎 Premium</th></tr>
+    <tr><td>বট তৈরি / দিন</td><td>৩টা</td><td><b>২০টা</b></td></tr>
+    <tr><td>লাইভ বট</td><td>১টা</td><td><b>৫টা</b></td></tr>
+    <tr><td>মিনি অ্যাপ</td><td>৩টা</td><td><b>২০টা</b></td></tr>
+    <tr><td>AI মডেল</td><td>স্ট্যান্ডার্ড</td><td><b>শক্তিশালী AI</b></td></tr>
+    <tr><td>হোস্টিং</td><td>২৪/৭</td><td>২৪/৭</td></tr>
+  </table>
+  <div class="sec-title">💳 পেমেন্ট মাধ্যম</div>
+  <div class="chips">
+    <span class="chip">📱 বিকাশ</span><span class="chip">📱 নগদ</span><span class="chip">📱 রকেট</span>
+    <span class="chip">📱 উপায়</span><span class="chip">🟡 Binance</span><span class="chip">💵 USDT (BEP20)</span><span class="chip">💵 USDC (BEP20)</span>
+  </div>
+  <button class="btn" onclick="openBot()">💎 প্রিমিয়াম নিন</button>
+  <button class="btn ghost" onclick="show('help')">❓ প্রশ্ন আছে?</button>
+</section>
+
+<!-- HELP -->
+<section id="scr-help" class="screen">
+  <div class="sec-title">❓ সাহায্য ও প্রশ্নোত্তর</div>
+  <div class="faq"><button onclick="toggleFaq(this)">কীভাবে বট বানাবো? <span>▾</span></button><div class="ans">বটে Start চেপে "Create Bot" বেছে নিন, বর্ণনা লিখুন — AI কোড বানিয়ে দেবে। তারপর "Launch Now" চেপে BotFather থেকে টোকেন বসালেই বট লাইভ!</div></div>
+  <div class="faq"><button onclick="toggleFaq(this)">হোস্টিং কি ফ্রি? <span>▾</span></button><div class="ans">জি! বট আমাদের সার্ভারে ২৪/৭ চলবে — আপনার ফোন বন্ধ থাকলেও। ফ্রি প্ল্যানে ১টা, প্রিমিয়ামে ৫টা বট একসাথে লাইভ রাখা যায়।</div></div>
+  <div class="faq"><button onclick="toggleFaq(this)">নিজের বট হোস্ট করা যাবে? <span>▾</span></button><div class="ans">অবশ্যই। "Host My Bot" থেকে আপনার Python ফাইল আপলোড করলেই নিরাপত্তা যাচাই শেষে বট লাইভ হয়ে যাবে।</div></div>
+  <div class="faq"><button onclick="toggleFaq(this)">পেমেন্ট কীভাবে করবো? <span>▾</span></button><div class="ans">বিকাশ, নগদ, রকেট, উপায়, Binance, USDT/USDC (BEP20) — যেকোনো মাধ্যমে পেমেন্ট করে প্রমাণ (TrxID) পাঠালেই মালিক যাচাই করে প্রিমিয়াম চালু করে দেবেন।</div></div>
+  <div class="faq"><button onclick="toggleFaq(this)">মিনি অ্যাপ কী? <span>▾</span></button><div class="ans">টেলিগ্রামের ভিতরেই চলা ছোট অ্যাপ — যেমন এই অ্যাপটা! বর্ণনা দিলেই AI বানিয়ে দেবে, নিজের HTML কোড থাকলে আপলোডও করা যায়।</div></div>
+  <button class="btn" onclick="openBot()">💬 বটে গিয়ে কথা বলুন</button>
+</section>
+
 </div>
+
+<nav class="nav">
+  <button class="on" id="nav-home" onclick="show('home')"><span class="nic">🏠</span>হোম</button>
+  <button id="nav-templates" onclick="show('templates')"><span class="nic">🎮</span>টেমপ্লেট</button>
+  <button id="nav-premium" onclick="show('premium')"><span class="nic">💎</span>প্রিমিয়াম</button>
+  <button id="nav-help" onclick="show('help')"><span class="nic">❓</span>সাহায্য</button>
+</nav>
+
 <script>
-Telegram.WebApp.ready(); Telegram.WebApp.expand();
-let n = parseInt(localStorage.getItem('n')||'0');
-document.getElementById('count').textContent = n;
-function tap(){ n++; localStorage.setItem('n', n); document.getElementById('count').textContent = n;
-  document.getElementById('msg').textContent = 'মাশাআল্লাহ! ' + n + ' বার ট্যাপ হয়েছে 🎉'; }
-</script></body></html>
+const tg = window.Telegram.WebApp;
+tg.ready(); tg.expand();
+try{ tg.setHeaderColor('#05081e'); tg.setBackgroundColor('#05081e'); }catch(e){}
+
+// rotating eye logo (SVG bars)
+(function(){
+  const svg = document.getElementById('logoSvg');
+  const NS = 'http://www.w3.org/2000/svg';
+  const defs = document.createElementNS(NS,'defs');
+  defs.innerHTML = '<linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#a78bfa"/></linearGradient>';
+  svg.appendChild(defs);
+  const cx=100, cy=100, N=28;
+  for(let i=0;i<N;i++){
+    const a = (i/N)*Math.PI*2;
+    const eye = Math.abs(Math.cos(a)); // longer bars horizontally (eye shape)
+    const len = 22 + eye*46;
+    const r0 = 30, r1 = r0+len;
+    const x1 = cx + Math.cos(a)*r0, y1 = cy + Math.sin(a)*r0*0.72;
+    const x2 = cx + Math.cos(a)*r1, y2 = cy + Math.sin(a)*r1*0.72;
+    const line = document.createElementNS(NS,'line');
+    line.setAttribute('x1',x1); line.setAttribute('y1',y1);
+    line.setAttribute('x2',x2); line.setAttribute('y2',y2);
+    line.setAttribute('stroke','url(#lg)'); line.setAttribute('stroke-width','7');
+    line.setAttribute('stroke-linecap','round');
+    svg.appendChild(line);
+  }
+  const dot = document.createElementNS(NS,'circle');
+  dot.setAttribute('cx',cx); dot.setAttribute('cy',cy); dot.setAttribute('r','13');
+  dot.setAttribute('fill','#38bdf8');
+  svg.appendChild(dot);
+})();
+
+// greeting with user name
+(function(){
+  try{
+    const u = tg.initDataUnsafe && tg.initDataUnsafe.user;
+    if(u && u.first_name){
+      document.getElementById('greet').textContent = 'আসসালামু আলাইকুম, ' + u.first_name + '! 🌸';
+    }
+  }catch(e){}
+})();
+
+function show(name){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('scr-'+name).classList.add('active');
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('on'));
+  document.getElementById('nav-'+name).classList.add('on');
+  window.scrollTo(0,0);
+  try{ tg.HapticFeedback.impactOccurred('light'); }catch(e){}
+}
+function toggleFaq(btn){ btn.parentElement.classList.toggle('open'); }
+function openBot(){ try{ tg.HapticFeedback.impactOccurred('medium'); }catch(e){} tg.openTelegramLink('https://t.me/The_Next_Gen_AI_Bot'); }
+function like(){
+  let n = parseInt(localStorage.getItem('likes')||'0')+1;
+  localStorage.setItem('likes', n);
+  document.getElementById('likes').textContent = n;
+  try{ tg.HapticFeedback.notificationOccurred('success'); }catch(e){}
+}
+document.getElementById('likes').textContent = localStorage.getItem('likes')||'0';
+</script>
+</body>
+</html>
