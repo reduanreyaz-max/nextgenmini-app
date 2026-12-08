@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>NextGen Editor</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { margin:0; font-family: -apple-system, "Noto Sans Bengali", Roboto, sans-serif;
+         background:#070b16; color:#f2f5ff; padding:14px 14px 96px; }
+  h1 { font-size:20px; margin:4px 0 2px; }
+  .sub { color:#93a3c7; font-size:13px; margin-bottom:14px; }
+  .card { background:#101830; border:1px solid #1e2a4d; border-radius:16px; padding:14px; margin-bottom:12px; }
+  .card h2 { font-size:15px; margin:0 0 10px; }
+  .clip { background:#0b1226; border:1px solid #22315c; border-radius:12px; padding:10px 12px; margin-bottom:10px; }
+  .clip-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; }
+  .clip-title { font-weight:700; font-size:14px; }
+  .clip-dur { color:#93a3c7; font-size:12px; }
+  .icon-btn { background:#1a2650; color:#fff; border:none; border-radius:8px; width:32px; height:32px;
+              font-size:15px; margin-left:6px; cursor:pointer; }
+  .icon-btn:active { background:#2a3a75; }
+  label.lbl { display:block; font-size:12px; color:#aebadd; margin:8px 0 2px; }
+  input[type=range] { width:100%; accent-color:#5b8cff; }
+  .row { display:flex; gap:8px; align-items:center; }
+  .row > div { flex:1; }
+  .val { font-size:12px; color:#cfe0ff; text-align:right; min-width:44px; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; }
+  .chip { background:#16224a; color:#dbe6ff; border:1px solid #2a3a75; border-radius:999px;
+          padding:7px 13px; font-size:13px; cursor:pointer; }
+  .chip.on { background:#5b8cff; border-color:#5b8cff; color:#fff; font-weight:700; }
+  .seg { display:flex; gap:6px; }
+  .seg button { flex:1; background:#16224a; color:#dbe6ff; border:1px solid #2a3a75; border-radius:10px;
+                padding:7px 0; font-size:13px; cursor:pointer; }
+  .seg button.on { background:#5b8cff; color:#fff; font-weight:700; border-color:#5b8cff; }
+  .switch-row { display:flex; justify-content:space-between; align-items:center; padding:8px 0; }
+  .switch { position:relative; width:48px; height:27px; flex:none; }
+  .switch input { opacity:0; width:0; height:0; }
+  .track { position:absolute; inset:0; background:#26335f; border-radius:999px; transition:.2s; }
+  .track:before { content:""; position:absolute; width:21px; height:21px; border-radius:50%;
+                  background:#fff; top:3px; left:3px; transition:.2s; }
+  .switch input:checked + .track { background:#5b8cff; }
+  .switch input:checked + .track:before { transform:translateX(21px); }
+  input[type=text], input[type=number] { width:100%; background:#0b1226; color:#fff; border:1px solid #2a3a75;
+          border-radius:10px; padding:10px; font-size:15px; }
+  .total { text-align:center; color:#cfe0ff; font-size:14px; margin:6px 0 2px; }
+  .hint { color:#7e8fb8; font-size:12px; text-align:center; margin-top:8px; }
+  .timeline { display:flex; gap:4px; margin:10px 0 4px; height:34px; }
+  .tl-block { background:linear-gradient(135deg,#3f6fe0,#7aa2ff); border-radius:7px; min-width:14px;
+              display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:700; color:#fff;
+              overflow:hidden; white-space:nowrap; }
+</style>
+</head>
+<body>
+<h1>🎬 NextGen Editor</h1>
+<div class="sub" id="subtitle">টাইমলাইনে ক্লিপ সাজান, তারপর Export করুন</div>
+
+<div class="card" id="clipsCard">
+  <h2>🎞️ টাইমলাইন</h2>
+  <div class="timeline" id="timeline"></div>
+  <div id="clips"></div>
+  <div class="total" id="totalDur"></div>
+</div>
+
+<div class="card">
+  <h2>🎨 ফিল্টার</h2>
+  <div class="chips" id="filters"></div>
+</div>
+
+<div class="card">
+  <h2>📐 সাইজ (Aspect)</h2>
+  <div class="chips" id="aspects"></div>
+  <div class="switch-row"><span>✨ এনহ্যান্স (পরিষ্কার + শার্প)</span>
+    <label class="switch"><input type="checkbox" id="enhance" checked><span class="track"></span></label></div>
+  <div class="switch-row" id="muteRow"><span>🔇 শব্দ বন্ধ (Mute)</span>
+    <label class="switch"><input type="checkbox" id="mute"><span class="track"></span></label></div>
+  <label class="lbl">কোয়ালিটি</label>
+  <div class="seg" id="quality">
+    <button data-q="720">720p</button>
+    <button data-q="1080" class="on">1080p</button>
+  </div>
+</div>
+
+<div class="card">
+  <h2>✍️ লেখা বসান (ঐচ্ছিক)</h2>
+  <input type="text" id="txt" maxlength="80" placeholder="যেমন: আলহামদুলিল্লাহ">
+  <label class="lbl">জায়গা</label>
+  <div class="seg" id="txtpos">
+    <button data-p="top">উপরে</button>
+    <button data-p="center">মাঝে</button>
+    <button data-p="bottom" class="on">নিচে</button>
+  </div>
+  <div class="row" id="txtTimeRow">
+    <div><label class="lbl">শুরু (সেকেন্ড)</label><input type="number" id="txtStart" value="0" min="0" step="0.5"></div>
+    <div><label class="lbl">শেষ (সেকেন্ড, 0 = শেষ পর্যন্ত)</label><input type="number" id="txtEnd" value="0" min="0" step="0.5"></div>
+  </div>
+</div>
+
+<div class="hint">Export চাপলে সার্ভার রেন্ডার করে বটে ভিডিও পাঠিয়ে দেবে 😊</div>
+
+<script>
+const tg = window.Telegram.WebApp;
+tg.ready(); tg.expand();
+const params = new URLSearchParams(location.search);
+const kind = params.get('k') || 'video';
+const rawClips = (params.get('c') || '').split(',').filter(Boolean).map(s => {
+  const [i, dur, wh] = s.split(':');
+  const [w, h] = (wh || '0x0').split('x').map(Number);
+  return { i: Number(i), dur: Number(dur) || 0, w: w || 0, h: h || 0, s: 0, e: Number(dur) || 0, sp: 1 };
+});
+let clips = rawClips.slice();
+const state = { filter: 'none', asp: 'orig', q: 1080, pos: 'bottom' };
+
+if (kind === 'photo') {
+  document.getElementById('subtitle').textContent = 'ছবি সাজান, তারপর Export করুন';
+  document.getElementById('muteRow').style.display = 'none';
+  document.getElementById('txtTimeRow').style.display = 'none';
+}
+
+const FILTERS = [['none','কোনোটা নয়'],['vivid','রঙিন'],['bw','সাদা-কালো'],['sepia','সেপিয়া'],
+                 ['vintage','ভিনটেজ'],['bright','উজ্জ্বল'],['warm','উষ্ণ'],['cool','শীতল']];
+const ASPECTS = [['orig','আসল সাইজ'],['916','9:16 Reels'],['11','1:1 স্কয়ার'],['169','16:9'],['45','4:5']];
+const SPEEDS = [0.5, 1, 1.5, 2];
+
+function fmt(t) { t = Math.max(0, t); const m = Math.floor(t/60), s = Math.round(t%60);
+  return m ? m + ':' + String(s).padStart(2,'0') : s + 's'; }
+
+function renderTimeline() {
+  const tl = document.getElementById('timeline');
+  tl.innerHTML = '';
+  const total = clips.reduce((a,c) => a + Math.max(0.1,(c.e-c.s)/c.sp), 0) || 1;
+  clips.forEach((c, idx) => {
+    const d = document.createElement('div');
+    d.className = 'tl-block';
+    d.style.flex = String(Math.max(0.1,(c.e-c.s)/c.sp));
+    d.textContent = (idx+1);
+    tl.appendChild(d);
+  });
+  document.getElementById('totalDur').textContent =
+    kind === 'video' ? 'মোট দৈর্ঘ্য: প্রায় ' + fmt(total) : '';
+}
+
+function renderClips() {
+  const wrap = document.getElementById('clips');
+  wrap.innerHTML = '';
+  clips.forEach((c, idx) => {
+    const div = document.createElement('div');
+    div.className = 'clip';
+    if (kind === 'photo') {
+      div.innerHTML = '<div class="clip-head"><span class="clip-title">📸 ছবি</span>' +
+        '<span class="clip-dur">' + (c.w ? c.w + '×' + c.h : '') + '</span></div>';
+      wrap.appendChild(div);
+      return;
+    }
+    div.innerHTML =
+      '<div class="clip-head"><span class="clip-title">🎞️ ক্লিপ ' + (idx+1) + '</span>' +
+      '<span><span class="clip-dur">' + fmt(c.dur) + '</span>' +
+      '<button class="icon-btn" data-act="up">⬆️</button>' +
+      '<button class="icon-btn" data-act="down">⬇️</button>' +
+      '<button class="icon-btn" data-act="del">🗑️</button></span></div>' +
+      '<label class="lbl">শুরু</label><div class="row"><input type="range" min="0" max="' + c.dur +
+      '" step="0.1" value="' + c.s + '" data-f="s"><span class="val">' + fmt(c.s) + '</span></div>' +
+      '<label class="lbl">শেষ</label><div class="row"><input type="range" min="0" max="' + c.dur +
+      '" step="0.1" value="' + c.e + '" data-f="e"><span class="val">' + fmt(c.e) + '</span></div>' +
+      '<label class="lbl">স্পিড</label><div class="seg">' +
+      SPEEDS.map(sp => '<button data-sp="' + sp + '"' + (c.sp === sp ? ' class="on"' : '') + '>' + sp + 'x</button>').join('') +
+      '</div>';
+    div.querySelectorAll('input[type=range]').forEach(inp => {
+      inp.addEventListener('input', () => {
+        const f = inp.dataset.f;
+        c[f] = Number(inp.value);
+        if (c.e < c.s + 0.3) { if (f === 's') c.e = Math.min(c.dur, c.s + 0.3); else c.s = Math.max(0, c.e - 0.3); }
+        inp.nextElementSibling.textContent = fmt(c[f]);
+        renderTimeline();
+      });
+    });
+    div.querySelectorAll('[data-sp]').forEach(b => b.addEventListener('click', () => {
+      c.sp = Number(b.dataset.sp); renderClips(); renderTimeline();
+    }));
+    div.querySelectorAll('[data-act]').forEach(b => b.addEventListener('click', () => {
+      const act = b.dataset.act;
+      if (act === 'del' && clips.length > 1) clips.splice(idx, 1);
+      if (act === 'up' && idx > 0) [clips[idx-1], clips[idx]] = [clips[idx], clips[idx-1]];
+      if (act === 'down' && idx < clips.length - 1) [clips[idx+1], clips[idx]] = [clips[idx], clips[idx+1]];
+      renderClips(); renderTimeline();
+    }));
+    wrap.appendChild(div);
+  });
+  renderTimeline();
+}
+
+function chips(elId, items, key) {
+  const el = document.getElementById(elId);
+  items.forEach(([v, label]) => {
+    const b = document.createElement('button');
+    b.className = 'chip' + (state[key] === v ? ' on' : '');
+    b.textContent = label;
+    b.addEventListener('click', () => {
+      state[key] = v;
+      el.querySelectorAll('.chip').forEach(x => x.classList.remove('on'));
+      b.classList.add('on');
+    });
+    el.appendChild(b);
+  });
+}
+chips('filters', FILTERS, 'filter');
+chips('aspects', ASPECTS, 'asp');
+
+document.querySelectorAll('#quality button').forEach(b => b.addEventListener('click', () => {
+  state.q = Number(b.dataset.q);
+  document.querySelectorAll('#quality button').forEach(x => x.classList.remove('on'));
+  b.classList.add('on');
+}));
+document.querySelectorAll('#txtpos button').forEach(b => b.addEventListener('click', () => {
+  state.pos = b.dataset.p;
+  document.querySelectorAll('#txtpos button').forEach(x => x.classList.remove('on'));
+  b.classList.add('on');
+}));
+
+renderClips();
+
+tg.MainButton.setText('✅ Export করুন');
+tg.MainButton.show();
+tg.MainButton.onClick(() => {
+  const txt = document.getElementById('txt').value.trim();
+  const payload = {
+    v: 1,
+    clips: clips.map(c => ({ i: c.i, s: +c.s.toFixed(1), e: +c.e.toFixed(1), sp: c.sp })),
+    filter: state.filter,
+    enh: document.getElementById('enhance').checked ? 1 : 0,
+    asp: state.asp,
+    mute: document.getElementById('mute').checked ? 1 : 0,
+    q: state.q,
+    txt: txt ? { text: txt, pos: state.pos,
+                 start: Number(document.getElementById('txtStart').value) || 0,
+                 end: Number(document.getElementById('txtEnd').value) || 0 } : {}
+  };
+  tg.sendData(JSON.stringify(payload));
+});
+</script>
+</body>
+</html>
