@@ -89,7 +89,7 @@ let clips = [];
 let texts = [], stickers = [], selClip = 0, selOvl = null, playT = 0, playing = false, playTimer = null;
 let S = { filter: 'none', grade: 'none', adj: { brightness: 0, contrast: 0, saturation: 0, sharpness: 0 },
   trans: 'none', vol: 100, fin: false, fout: false, blurbg: false, enh: false, mute: false,
-  asp: '916', q: 1080, tpl: 'none', tpltext: '' };
+  asp: '916', q: 1080, tpl: 'none', tpltext: '', cap: false };
 const FILTER_CSS = { none: '', bw: 'grayscale(1)', sepia: 'sepia(.7)', vintage: 'sepia(.4) contrast(1.1) brightness(.95)', vivid: 'saturate(1.6) contrast(1.1)', bright: 'brightness(1.2)' };
 const GRADE_CSS = { none: '', warm: 'sepia(.25) saturate(1.2)', cool: 'hue-rotate(15deg) saturate(1.1)', cinema: 'contrast(1.2) saturate(.85)', neon: 'saturate(1.8) hue-rotate(-10deg)', mono: 'grayscale(1) contrast(1.15)', golden: 'sepia(.45) brightness(1.05)' };
 const $ = id => document.getElementById(id);
@@ -286,8 +286,10 @@ function renderPanel() {
     p.innerHTML = `<div class="prow"><span class="plbl">টিউটোরিয়াল ফ্রেম (স্ক্রিন রেকর্ডিংয়ের জন্য)</span></div>
       <div class="prow"><select id="tplSel">` + [['none','ফ্রেম নেই'],['mg_neon','🎞️ মোশন: নিয়ন গ্রিড'],['mg_gradient','🎞️ মোশন: গ্রেডিয়েন্ট'],['mg_particles','🎞️ মোশন: পার্টিকল'],['mg_shapes','🎞️ মোশন: শেপ'],['dark','Dark Pro'],['neon','Neon'],['sunset','Sunset'],['ocean','Ocean'],['royal','Royal'],['mint','Mint'],['rose','Rose']].map(([v,l]) => `<option value="${v}" ${S.tpl===v?'selected':''}>${l}</option>`).join('') + `</select></div>
       <div class="prow"><input type="text" id="tplTxt" placeholder="শিরোনাম|লাইন১|লাইন২" value="${(S.tpltext||'').replace(/"/g,'&quot;')}"></div>
+      <div class="prow"><button class="chip ${S.cap?'on':''}" id="capBtn">🎙️ ভয়েস অটো ক্যাপশন (শব্দে শব্দে)</button></div>
       <p class="hint">🎞️ মোশন টেমপ্লেটে অ্যানিমেটেড ব্যাকগ্রাউন্ড + টাইটেল + ইনট্রো/আউট্রোসহ অটো-এডিট হবে। লেখা: শিরোনাম|সাবটাইটেল</p>`;
     $('tplSel').onchange = e => { snapshot(); S.tpl = e.target.value; renderAll(); };
+    $('capBtn').onclick = () => { snapshot(); S.cap = !S.cap; renderAll(); };
     $('tplTxt').oninput = e => { S.tpltext = e.target.value; };
   } else {
     p.innerHTML = chipRow('অ্যাসপেক্ট রেশিও', [['916','9:16 Reels'],['11','1:1'],['169','16:9'],['45','4:5'],['orig','আসল']], S.asp) +
@@ -307,7 +309,7 @@ $('exportBtn').onclick = () => {
     texts: texts.map(t => ({ text: t.text, x: Math.round(t.x), y: Math.round(t.y), color: t.color, style: t.style, size: t.size, start: t.st, end: t.en, fade: t.fade ? 1 : 0 })),
     stickers: stickers.map(s2 => ({ emoji: s2.emoji, x: Math.round(s2.x), y: Math.round(s2.y), size: s2.size, start: s2.st, end: s2.en })),
     filter: S.filter, grade: S.grade, adjust: S.adj, trans: S.trans, vol: S.vol, fin: S.fin ? 1 : 0, fout: S.fout ? 1 : 0,
-    blurbg: S.blurbg ? 1 : 0, enh: S.enh ? 1 : 0, mute: S.mute ? 1 : 0, asp: S.asp, q: S.q, tpl: S.tpl, tpltext: S.tpltext,
+    blurbg: S.blurbg ? 1 : 0, enh: S.enh ? 1 : 0, mute: S.mute ? 1 : 0, asp: S.asp, q: S.q, tpl: S.tpl, tpltext: S.tpltext, cap: S.cap ? 1 : 0,
     txt: texts.length ? { text: texts[0].text, pos: texts[0].y < 33 ? 'top' : texts[0].y > 66 ? 'bottom' : 'center', start: texts[0].st, end: texts[0].en } : {} };
   if (tg && tg.sendData) tg.sendData(JSON.stringify(payload));
   else alert('Export payload:\n' + JSON.stringify(payload));
