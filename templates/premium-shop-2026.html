@@ -69,19 +69,19 @@
   .lookdetail{grid-template-columns:1fr;gap:16px}
   .stage{height:340px}
   .orbitwrap{grid-template-columns:1fr;gap:18px}
-  .orbit{height:320px;touch-action:none}
+  .orbit{height:320px;touch-action:pan-y}
   .orb{width:104px;height:78px;margin:-39px 0 0 -52px}
   .sizes{grid-template-columns:repeat(4,1fr)}
   .sizes button{padding:13px 6px;font-size:15px}
   .cta{padding:17px;font-size:16px}
   .garments{overflow-x:auto;padding-bottom:8px;-webkit-overflow-scrolling:touch}
   .g{height:210px}
-  .g.edge{flex:0 0 30px}
+  .g.edge{flex:0 0 44px}
   .g.front{flex:0 0 150px}
   .railfoot{flex-direction:column;align-items:flex-start;gap:12px}
   .railfoot>div:last-child{text-align:left!important}
   .shufflebtn{padding:14px 26px;font-size:15px}
-  .add{width:38px;height:38px;font-size:18px}
+  .add{width:44px;height:44px;font-size:20px}
   .dot{width:28px;height:28px}
   .arrows button{width:46px;height:46px;font-size:19px}
   footer{flex-direction:column;gap:8px}
@@ -160,7 +160,7 @@ function drawRail(){
   looks.forEach((L,i)=>{
     const off=i-cur, d=document.createElement('div');
     d.className='look'+(off!==0?' dim':'');
-    const step=Math.min(W/5.2,190), x=Math.max(4,Math.min(W-174,W/2+off*step-85)), y=Math.abs(off)*26, s=1-Math.abs(off)*0.14;
+    const cw=W<760?128:170, step=cw*0.72, x=Math.max(2,Math.min(W-cw-2,W/2+off*step-cw/2)), y=Math.abs(off)*26, s=1-Math.abs(off)*0.14;
     d.style.left=x+'px'; d.style.bottom=(40+y)+'px';
     d.style.transform=`scale(${s})`; d.style.zIndex=10-Math.abs(off);
     d.innerHTML=`<div class="fig" style="background-image:url(${L.img});background-size:cover;background-position:center">${off===0?'<span class="badge">VIEW</span>':''}</div>${off===0?`<div class="nm">${L.n}</div><div class="pr">$${L.p}.00</div>`:''}`;
@@ -204,7 +204,7 @@ function drawOrbit(){
 }
 let drag=null;
 ob.addEventListener('pointerdown',e=>drag=e.clientX);
-window.addEventListener('pointermove',e=>{if(drag===null)return;ang+=(e.clientX-drag)*0.008;drag=e.clientX;drawOrbit()});
+window.addEventListener('pointermove',e=>{if(drag===null)return;const dx=e.clientX-drag;if(Math.abs(dx)>2){ang+=dx*0.008;drag=e.clientX;drawOrbit()}});
 window.addEventListener('pointerup',()=>{drag=null;orbIdx=((Math.round(-ang/(Math.PI*2/5))%5)+5)%5;ang=-orbIdx*(Math.PI*2/5);drawOrbit()});
 const sz=document.getElementById('sizes');
 [40,41,42,43,44,45,46,47].forEach(n=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>{sizeSel=n;[...sz.children].forEach(x=>x.classList.remove('sel'));b.classList.add('sel');document.getElementById('orbCta').textContent='Add to cart — size '+n};sz.appendChild(b)});
