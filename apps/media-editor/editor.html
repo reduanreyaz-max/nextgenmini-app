@@ -284,9 +284,9 @@ function renderPanel() {
     $('foutBtn').onclick = () => { snapshot(); S.fout = !S.fout; renderAll(); };
   } else if (tab === 'frame') {
     p.innerHTML = `<div class="prow"><span class="plbl">টিউটোরিয়াল ফ্রেম (স্ক্রিন রেকর্ডিংয়ের জন্য)</span></div>
-      <div class="prow"><select id="tplSel">` + [['none','ফ্রেম নেই'],['dark','Dark Pro'],['neon','Neon'],['sunset','Sunset'],['ocean','Ocean'],['royal','Royal'],['mint','Mint'],['rose','Rose']].map(([v,l]) => `<option value="${v}" ${S.tpl===v?'selected':''}>${l}</option>`).join('') + `</select></div>
+      <div class="prow"><select id="tplSel">` + [['none','ফ্রেম নেই'],['mg_neon','🎞️ মোশন: নিয়ন গ্রিড'],['mg_gradient','🎞️ মোশন: গ্রেডিয়েন্ট'],['mg_particles','🎞️ মোশন: পার্টিকল'],['mg_shapes','🎞️ মোশন: শেপ'],['dark','Dark Pro'],['neon','Neon'],['sunset','Sunset'],['ocean','Ocean'],['royal','Royal'],['mint','Mint'],['rose','Rose']].map(([v,l]) => `<option value="${v}" ${S.tpl===v?'selected':''}>${l}</option>`).join('') + `</select></div>
       <div class="prow"><input type="text" id="tplTxt" placeholder="শিরোনাম|লাইন১|লাইন২" value="${(S.tpltext||'').replace(/"/g,'&quot;')}"></div>
-      <p class="hint">ফ্রেম চালু করলে ভিডিও সুন্দর ব্যাকগ্রাউন্ডে বড় বাংলা লেখাসহ বসবে।</p>`;
+      <p class="hint">🎞️ মোশন টেমপ্লেটে অ্যানিমেটেড ব্যাকগ্রাউন্ড + টাইটেল + ইনট্রো/আউট্রোসহ অটো-এডিট হবে। লেখা: শিরোনাম|সাবটাইটেল</p>`;
     $('tplSel').onchange = e => { snapshot(); S.tpl = e.target.value; renderAll(); };
     $('tplTxt').oninput = e => { S.tpltext = e.target.value; };
   } else {
