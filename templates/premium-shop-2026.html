@@ -40,7 +40,7 @@
   /* orbit */
   .orbitwrap{display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}
   .orbit{position:relative;height:380px}
-  .orb{position:absolute;left:50%;top:50%;width:150px;height:110px;margin:-55px 0 0 -75px;border-radius:16px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:14px;box-shadow:0 16px 30px rgba(0,0,0,.2);cursor:grab;user-select:none}
+  .orb{position:absolute;left:50%;top:50%;width:130px;height:96px;margin:-48px 0 0 -65px;border-radius:16px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:14px;box-shadow:0 16px 30px rgba(0,0,0,.2);cursor:grab;user-select:none}
   .sizes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
   .sizes button{padding:10px;border:1px solid var(--line);background:#fff;border-radius:8px;cursor:pointer}
   .sizes button.sel{background:var(--ink);color:#fff}
@@ -53,8 +53,8 @@
   .garments{display:flex;gap:6px;align-items:flex-start;padding-top:2px;overflow:hidden}
   .g{height:250px;border-radius:0 0 10px 10px;transition:all .4s ease;cursor:pointer;position:relative}
   .g:before{content:"";position:absolute;top:-2px;left:50%;width:2px;height:14px;background:var(--ink)}
-  .g.edge{width:34px;opacity:.75}
-  .g.front{width:170px;opacity:1;display:flex;align-items:flex-end;justify-content:center;padding-bottom:12px;color:#fff;font-weight:700;font-size:12px}
+  .g.edge{flex:1;opacity:.75}
+  .g.front{flex:0 0 180px;opacity:1;display:flex;align-items:flex-end;justify-content:center;padding-bottom:12px;color:#fff;font-weight:700;font-size:12px}
   .railfoot{display:flex;justify-content:space-between;margin-top:16px;align-items:flex-end}
   .shufflebtn{background:var(--ink);color:#fff;border:none;padding:11px 22px;border-radius:99px;cursor:pointer;font-weight:700}
   footer{padding:30px 5vw;border-top:1px solid var(--line);display:flex;justify-content:space-between}
@@ -65,7 +65,7 @@
 <nav>
   <div class="logo">STORE<span style="color:#c0392b">.</span></div>
   <div class="links micro"><a href="#looks">Looks</a><a href="#orbit">Orbit</a><a href="#rail">Collection</a></div>
-  <div class="icons"><span>⌕</span><span>◯</span><span>▣</span></div>
+  <div class="icons"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2"><path d="M5 8h14l-1.5 12h-11z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg></div>
 </nav>
 
 <section id="looks">
@@ -117,12 +117,13 @@
 <footer><span class="micro">© 2026 Premium Store</span><span class="micro">Shop the Collection →</span></footer>
 
 <script>
+const IMG=(p,s)=>`https://image.pollinations.ai/prompt/${encodeURIComponent(p)}?width=600&height=800&seed=${s}&nologo=true`;
 const looks=[
- {n:"Studio Day",c:"linear-gradient(160deg,#3b3b3b,#141414)",p:312,pieces:[["Black Hoodie",129,"#222"],["Sneaker",119,"#888"],["Black Tee",64,"#333"]]},
- {n:"Olive Mood",c:"linear-gradient(160deg,#6b7c4f,#3e4a2c)",p:268,pieces:[["Olive Sweatshirt",98,"#6b7c4f"],["Wide Pants",110,"#7a5c3e"],["Tan Shoes",60,"#c9a876"]]},
- {n:"Clean White",c:"linear-gradient(160deg,#e8e2d5,#b9ae97)",p:214,pieces:[["White Tee",45,"#eee"],["Baggy Jeans",99,"#7d9bbd"],["Sneakers",70,"#ddd"]]},
- {n:"Rust Walk",c:"linear-gradient(160deg,#a05c3a,#6e3c22)",p:240,pieces:[["Rust Sweater",105,"#a05c3a"],["Grey Pants",85,"#777"],["Boots",50,"#5b4632"]]},
- {n:"Soft Grey",c:"linear-gradient(160deg,#aeb6bd,#6f7a83)",p:198,pieces:[["Grey Top",58,"#aeb6bd"],["Blue Jeans",90,"#5f7fa6"],["Cap",50,"#444"]]}
+ {n:"Studio Day",img:IMG("male fashion model black oversized tshirt baggy jeans sunglasses full body studio cream background",11),p:312,pieces:[["Black Hoodie",129,"#222"],["Sneaker",119,"#888"],["Black Tee",64,"#333"]]},
+ {n:"Olive Mood",img:IMG("male fashion model olive green sweatshirt brown wide pants full body studio cream background",12),p:268,pieces:[["Olive Sweatshirt",98,"#6b7c4f"],["Wide Pants",110,"#7a5c3e"],["Tan Shoes",60,"#c9a876"]]},
+ {n:"Clean White",img:IMG("male fashion model white tshirt baggy faded jeans full body studio cream background",13),p:214,pieces:[["White Tee",45,"#eee"],["Baggy Jeans",99,"#7d9bbd"],["Sneakers",70,"#ddd"]]},
+ {n:"Rust Walk",img:IMG("male fashion model rust brown sweater grey baggy pants full body studio cream background",14),p:240,pieces:[["Rust Sweater",105,"#a05c3a"],["Grey Pants",85,"#777"],["Boots",50,"#5b4632"]]},
+ {n:"Soft Grey",img:IMG("male fashion model pale grey top blue jeans full body studio cream background",15),p:198,pieces:[["Grey Top",58,"#aeb6bd"],["Blue Jeans",90,"#5f7fa6"],["Cap",50,"#444"]]}
 ];
 let cur=2;
 const rail=document.getElementById('rail');
@@ -132,12 +133,12 @@ function drawRail(){
   looks.forEach((L,i)=>{
     const off=i-cur, d=document.createElement('div');
     d.className='look'+(off!==0?' dim':'');
-    const x=W/2+off*(W/5.2)-85, y=Math.abs(off)*26, s=1-Math.abs(off)*0.14;
+    const step=Math.min(W/5.2,190), x=Math.max(4,Math.min(W-174,W/2+off*step-85)), y=Math.abs(off)*26, s=1-Math.abs(off)*0.14;
     d.style.left=x+'px'; d.style.bottom=(40+y)+'px';
     d.style.transform=`scale(${s})`; d.style.zIndex=10-Math.abs(off);
-    d.innerHTML=`<div class="fig" style="background:${L.c}">${off===0?'<span class="badge">VIEW</span>':''}${L.n}</div><div class="nm">${L.n}</div><div class="pr">$${L.p}.00</div>`;
+    d.innerHTML=`<div class="fig" style="background-image:url(${L.img});background-size:cover;background-position:center">${off===0?'<span class="badge">VIEW</span>':''}</div>${off===0?`<div class="nm">${L.n}</div><div class="pr">$${L.p}.00</div>`:''}`;
     d.onclick=()=>{cur=i;drawRail();openDetail()};
-    d.onmouseenter=()=>{if(cur!==i){cur=i;drawRail()}};
+    d.onmouseenter=()=>{if(cur!==i){cur=i;drawRail();openDetail()}};
     rail.appendChild(d);
   });
   document.getElementById('counter').textContent=String(cur+1).padStart(2,'0')+' / 05';
@@ -147,20 +148,20 @@ function openDetail(){
   const L=looks[cur], det=document.getElementById('detail');
   det.classList.add('open');
   const st=document.getElementById('stage');
-  st.style.background=L.c; st.textContent=L.n;
+  st.style.backgroundImage=`url(${L.img})`; st.style.backgroundSize='cover'; st.style.backgroundPosition='center'; st.textContent=L.n;
   [[30,25],[55,55],[40,82]].forEach(([x,y])=>{const d=document.createElement('div');d.className='dot';d.style.left=x+'%';d.style.top=y+'%';st.appendChild(d)});
   document.getElementById('pieces').innerHTML=L.pieces.map(p=>`<div class="prow"><span style="display:flex;gap:10px;align-items:center"><span class="th" style="background:${p[2]}"></span>${p[0]}<br><small style="color:#8a8a8a">$${p[1]}.00</small></span><button class="add" onclick="this.textContent='✓'">+</button></div>`).join('');
   document.getElementById('total').textContent='$'+L.p+'.00';
 }
 drawRail();
 
-const shoes=[["AIR RUNNER 12 RETRO",149,"linear-gradient(140deg,#f2f2f2,#9aa0a6)"],["COURT FLIGHT 4",129,"linear-gradient(140deg,#d94f3d,#8f2a1d)"],["STREET LOW 88",99,"linear-gradient(140deg,#3f5f8a,#22385a)"],["TRAIL X2",159,"linear-gradient(140deg,#5d7a4a,#33482a)"],["RETRO WAVE",119,"linear-gradient(140deg,#c9a876,#8a6c44)"]];
+const shoes=[["AIR RUNNER 12 RETRO",149,IMG("single white sneaker red sole product photo cream background floating",21)],["COURT FLIGHT 4",129,IMG("single red basketball sneaker product photo cream background floating",22)],["STREET LOW 88",99,IMG("single blue sneaker product photo cream background floating",23)],["TRAIL X2",159,IMG("single green trail sneaker product photo cream background floating",24)],["RETRO WAVE",119,IMG("single beige retro sneaker product photo cream background floating",25)]];
 let ang=0, orbIdx=0, sizeSel=null;
 const ob=document.getElementById('orbitBox');
-shoes.forEach((s,i)=>{const d=document.createElement('div');d.className='orb';d.style.background=s[2];d.textContent='👟 '+s[0].split(' ')[0];d.onclick=()=>{orbIdx=i;ang=-i*(Math.PI*2/5);drawOrbit()};ob.appendChild(d)});
+shoes.forEach((s,i)=>{const d=document.createElement('div');d.className='orb';d.style.backgroundImage=`url(${s[2]})`;d.style.backgroundSize='cover';d.style.backgroundPosition='center';d.onclick=()=>{orbIdx=i;ang=-i*(Math.PI*2/5);drawOrbit()};ob.appendChild(d)});
 function drawOrbit(){
   [...ob.children].forEach((el,i)=>{
-    const a=ang+i*(Math.PI*2/5), x=Math.sin(a)*170, y=Math.cos(a)*46, sc=0.62+ (Math.cos(a)+1)/2*0.55;
+    const a=ang+i*(Math.PI*2/5), x=Math.sin(a)*200, y=Math.cos(a)*40, sc=0.5+ (Math.cos(a)+1)/2*0.6;
     el.style.transform=`translate(${x}px,${y}px) scale(${sc})`;
     el.style.zIndex=Math.round(sc*10); el.style.opacity=0.55+(Math.cos(a)+1)/4;
   });
@@ -169,7 +170,7 @@ function drawOrbit(){
   document.getElementById('orbTitle').textContent=s[0];
   document.getElementById('orbPrice').textContent='$'+s[1]+'.00';
   document.getElementById('orbCount').textContent=String(orbIdx+1).padStart(2,'0')+' / 05';
-  document.getElementById('thumbs').innerHTML=shoes.map((t,i)=>`<div class="${i===orbIdx?'act':''}" style="background:${t[2]}" onclick="orbIdx=${i};ang=-${i}*(Math.PI*2/5);drawOrbit()"></div>`).join('');
+  document.getElementById('thumbs').innerHTML=shoes.map((t,i)=>`<div class="${i===orbIdx?'act':''}" style="background-image:url(${t[2]});background-size:cover" onclick="orbIdx=${i};ang=-${i}*(Math.PI*2/5);drawOrbit()"></div>`).join('');
 }
 let drag=null;
 ob.addEventListener('pointerdown',e=>drag=e.clientX);
