@@ -44,6 +44,11 @@
   input[type=text], input[type=number] { width:100%; background:#0b1226; color:#fff; border:1px solid #2a3a75;
           border-radius:10px; padding:10px; font-size:15px; }
   .total { text-align:center; color:#cfe0ff; font-size:14px; margin:6px 0 2px; }
+  .slider-row { display:flex; align-items:center; gap:10px; margin:10px 0; }
+  .slider-row label { width:110px; font-size:13px; color:#cfe0ff; }
+  .slider-row output { width:36px; text-align:right; font-size:13px; color:#fff; font-weight:700; }
+  input[type=range] { flex:1; accent-color:#5b8cff; height:28px; }
+  #gradePreview { height:90px; border-radius:12px; margin:8px 0; background:linear-gradient(135deg,#f6d365,#fda085 40%,#667eea 75%,#764ba2); display:flex; align-items:center; justify-content:center; font-size:13px; color:#fff; text-shadow:0 1px 4px rgba(0,0,0,.5); }
   .hint { color:#7e8fb8; font-size:12px; text-align:center; margin-top:8px; }
   .timeline { display:flex; gap:4px; margin:10px 0 4px; height:34px; }
   .tl-block { background:linear-gradient(135deg,#3f6fe0,#7aa2ff); border-radius:7px; min-width:14px;
@@ -65,6 +70,17 @@
 <div class="card">
   <h2>🎨 ফিল্টার</h2>
   <div class="chips" id="filters"></div>
+</div>
+
+<div class="card">
+  <h2>🎨 কালার গ্রেডিং</h2>
+  <div class="chips" id="grades"></div>
+  <div id="gradePreview">প্রিভিউ — স্লাইডার টানলেই রং বদলাবে 🎚️</div>
+  <div class="slider-row"><label>☀️ উজ্জ্বলতা</label><input type="range" id="adjB" min="-50" max="50" value="0"><output id="adjBo">0</output></div>
+  <div class="slider-row"><label>◐ কন্ট্রাস্ট</label><input type="range" id="adjC" min="-50" max="50" value="0"><output id="adjCo">0</output></div>
+  <div class="slider-row"><label>🌈 রঙের ঘনত্ব</label><input type="range" id="adjS" min="-50" max="50" value="0"><output id="adjSo">0</output></div>
+  <div class="slider-row"><label>🔪 শার্পনেস</label><input type="range" id="adjSh" min="0" max="50" value="0"><output id="adjSho">0</output></div>
+  <div class="hint">সাউন্ডের মতো টান দিলেই বাড়বে-কমবে — Export-এ ঠিক এই রংই আসবে 😊</div>
 </div>
 
 <div class="card">
@@ -122,7 +138,7 @@ const rawClips = (params.get('c') || '').split(',').filter(Boolean).map(s => {
   return { i: Number(i), dur: Number(dur) || 0, w: w || 0, h: h || 0, s: 0, e: Number(dur) || 0, sp: 1 };
 });
 let clips = rawClips.slice();
-const state = { filter: 'none', asp: 'orig', q: 1080, pos: 'bottom' };
+const state = { filter: 'none', asp: 'orig', q: 1080, pos: 'bottom', grade: 'none' };
 
 if (kind === 'photo') {
   document.getElementById('subtitle').textContent = 'ছবি সাজান, তারপর Export করুন';
@@ -188,14 +204,48 @@ function renderClips() {
       });
     });
     div.querySelectorAll('[data-sp]').forEach(b => b.addEventListener('click', () => {
-      c.sp = Number(b.dataset.sp); renderClips(); renderTimeline();
+      c.sp = Number(b.dataset.sp); const GRADE_LIST = [['none','কোনোটা না'],['auto','🤖 অটো'],['cinematic','🎬 সিনেমাটিক'],['vivid','🌈 ভিভিড'],['warm','☀️ ওয়ার্ম'],['cool','❄️ কুল'],['vintage','📼 ভিন্টেজ'],['bw','⚫ সাদা-কালো']];
+const GRADE_CSS = { none:'', auto:'contrast(1.12) brightness(1.04) saturate(1.3)', cinematic:'contrast(1.18) brightness(.96) saturate(.92) sepia(.18)', vivid:'contrast(1.15) saturate(1.5)', warm:'contrast(1.08) saturate(1.15) sepia(.35)', cool:'contrast(1.1) saturate(1.05) hue-rotate(12deg)', vintage:'contrast(.95) saturate(.72) brightness(1.05) sepia(.3)', bw:'grayscale(1) contrast(1.15)' };
+chips('grades', GRADE_LIST, 'grade');
+function adjVals() { return { brightness:+document.getElementById('adjB').value, contrast:+document.getElementById('adjC').value, saturation:+document.getElementById('adjS').value, sharpness:+document.getElementById('adjSh').value }; }
+function paintPreview() {
+  const a = adjVals();
+  document.getElementById('adjBo').textContent = a.brightness;
+  document.getElementById('adjCo').textContent = a.contrast;
+  document.getElementById('adjSo').textContent = a.saturation;
+  document.getElementById('adjSho').textContent = a.sharpness;
+  const css = `brightness(${1 + a.brightness/200}) contrast(${1 + a.contrast/100}) saturate(${1 + a.saturation/100})`;
+  document.getElementById('gradePreview').style.filter = ((GRADE_CSS[state.grade]||'') + ' ' + css).trim();
+}
+['adjB','adjC','adjS','adjSh'].forEach(id => document.getElementById(id).addEventListener('input', paintPreview));
+document.getElementById('grades').addEventListener('click', () => setTimeout(paintPreview, 0));
+paintPreview();
+
+renderClips(); renderTimeline();
     }));
     div.querySelectorAll('[data-act]').forEach(b => b.addEventListener('click', () => {
       const act = b.dataset.act;
       if (act === 'del' && clips.length > 1) clips.splice(idx, 1);
       if (act === 'up' && idx > 0) [clips[idx-1], clips[idx]] = [clips[idx], clips[idx-1]];
       if (act === 'down' && idx < clips.length - 1) [clips[idx+1], clips[idx]] = [clips[idx], clips[idx+1]];
-      renderClips(); renderTimeline();
+      const GRADE_LIST = [['none','কোনোটা না'],['auto','🤖 অটো'],['cinematic','🎬 সিনেমাটিক'],['vivid','🌈 ভিভিড'],['warm','☀️ ওয়ার্ম'],['cool','❄️ কুল'],['vintage','📼 ভিন্টেজ'],['bw','⚫ সাদা-কালো']];
+const GRADE_CSS = { none:'', auto:'contrast(1.12) brightness(1.04) saturate(1.3)', cinematic:'contrast(1.18) brightness(.96) saturate(.92) sepia(.18)', vivid:'contrast(1.15) saturate(1.5)', warm:'contrast(1.08) saturate(1.15) sepia(.35)', cool:'contrast(1.1) saturate(1.05) hue-rotate(12deg)', vintage:'contrast(.95) saturate(.72) brightness(1.05) sepia(.3)', bw:'grayscale(1) contrast(1.15)' };
+chips('grades', GRADE_LIST, 'grade');
+function adjVals() { return { brightness:+document.getElementById('adjB').value, contrast:+document.getElementById('adjC').value, saturation:+document.getElementById('adjS').value, sharpness:+document.getElementById('adjSh').value }; }
+function paintPreview() {
+  const a = adjVals();
+  document.getElementById('adjBo').textContent = a.brightness;
+  document.getElementById('adjCo').textContent = a.contrast;
+  document.getElementById('adjSo').textContent = a.saturation;
+  document.getElementById('adjSho').textContent = a.sharpness;
+  const css = `brightness(${1 + a.brightness/200}) contrast(${1 + a.contrast/100}) saturate(${1 + a.saturation/100})`;
+  document.getElementById('gradePreview').style.filter = ((GRADE_CSS[state.grade]||'') + ' ' + css).trim();
+}
+['adjB','adjC','adjS','adjSh'].forEach(id => document.getElementById(id).addEventListener('input', paintPreview));
+document.getElementById('grades').addEventListener('click', () => setTimeout(paintPreview, 0));
+paintPreview();
+
+renderClips(); renderTimeline();
     }));
     wrap.appendChild(div);
   });
@@ -236,6 +286,23 @@ document.querySelectorAll('#txtpos button').forEach(b => b.addEventListener('cli
   b.classList.add('on');
 }));
 
+const GRADE_LIST = [['none','কোনোটা না'],['auto','🤖 অটো'],['cinematic','🎬 সিনেমাটিক'],['vivid','🌈 ভিভিড'],['warm','☀️ ওয়ার্ম'],['cool','❄️ কুল'],['vintage','📼 ভিন্টেজ'],['bw','⚫ সাদা-কালো']];
+const GRADE_CSS = { none:'', auto:'contrast(1.12) brightness(1.04) saturate(1.3)', cinematic:'contrast(1.18) brightness(.96) saturate(.92) sepia(.18)', vivid:'contrast(1.15) saturate(1.5)', warm:'contrast(1.08) saturate(1.15) sepia(.35)', cool:'contrast(1.1) saturate(1.05) hue-rotate(12deg)', vintage:'contrast(.95) saturate(.72) brightness(1.05) sepia(.3)', bw:'grayscale(1) contrast(1.15)' };
+chips('grades', GRADE_LIST, 'grade');
+function adjVals() { return { brightness:+document.getElementById('adjB').value, contrast:+document.getElementById('adjC').value, saturation:+document.getElementById('adjS').value, sharpness:+document.getElementById('adjSh').value }; }
+function paintPreview() {
+  const a = adjVals();
+  document.getElementById('adjBo').textContent = a.brightness;
+  document.getElementById('adjCo').textContent = a.contrast;
+  document.getElementById('adjSo').textContent = a.saturation;
+  document.getElementById('adjSho').textContent = a.sharpness;
+  const css = `brightness(${1 + a.brightness/200}) contrast(${1 + a.contrast/100}) saturate(${1 + a.saturation/100})`;
+  document.getElementById('gradePreview').style.filter = ((GRADE_CSS[state.grade]||'') + ' ' + css).trim();
+}
+['adjB','adjC','adjS','adjSh'].forEach(id => document.getElementById(id).addEventListener('input', paintPreview));
+document.getElementById('grades').addEventListener('click', () => setTimeout(paintPreview, 0));
+paintPreview();
+
 renderClips();
 
 tg.MainButton.setText('✅ Export করুন');
@@ -253,6 +320,8 @@ tg.MainButton.onClick(() => {
     txt: txt ? { text: txt, pos: state.pos,
                  start: Number(document.getElementById('txtStart').value) || 0,
                  end: Number(document.getElementById('txtEnd').value) || 0 } : {},
+    grade: state.grade,
+    adjust: adjVals(),
     tpl: state.tpl,
     tpltext: state.tpl === 'none' ? '' : [
       document.getElementById('tplTitle').value.trim(),
