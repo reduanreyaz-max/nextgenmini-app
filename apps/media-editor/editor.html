@@ -96,6 +96,19 @@
   </div>
 </div>
 
+<div class="card">
+  <h2>🎓 টিউটোরিয়াল টেমপ্লেট</h2>
+  <div class="chips" id="templates"></div>
+  <div id="tplFields" style="display:none">
+    <label class="lbl">শিরোনাম</label>
+    <input type="text" id="tplTitle" maxlength="40" placeholder="যেমন: Tutorial video">
+    <label class="lbl">লেখা (প্রতি লাইনে একটা)</label>
+    <input type="text" id="tplLine1" maxlength="60" placeholder="আমি যেভাবে এডিট করি">
+    <input type="text" id="tplLine2" maxlength="60" placeholder="তোমরাও এইভাবে করো!">
+    <input type="text" id="tplLine3" maxlength="60" placeholder="না বুঝলে speed কমিয়ে দেখো">
+  </div>
+</div>
+
 <div class="hint">Export চাপলে সার্ভার রেন্ডার করে বটে ভিডিও পাঠিয়ে দেবে 😊</div>
 
 <script>
@@ -205,6 +218,12 @@ function chips(elId, items, key) {
 }
 chips('filters', FILTERS, 'filter');
 chips('aspects', ASPECTS, 'asp');
+const TEMPLATES = [['none','❌ নেই'],['cream','🤍 ক্রিম'],['dark','🌙 ডার্ক'],['pink','🌸 পিংক'],['blue','💙 ব্লু'],['top','⬆️ টপ'],['gridred','🔴 গ্রিড রেড'],['gridgreen','🟢 গ্রিড গ্রিন']];
+state.tpl = 'none';
+chips('templates', TEMPLATES, 'tpl');
+document.getElementById('templates').addEventListener('click', () => {
+  document.getElementById('tplFields').style.display = state.tpl === 'none' ? 'none' : 'block';
+});
 
 document.querySelectorAll('#quality button').forEach(b => b.addEventListener('click', () => {
   state.q = Number(b.dataset.q);
@@ -233,7 +252,14 @@ tg.MainButton.onClick(() => {
     q: state.q,
     txt: txt ? { text: txt, pos: state.pos,
                  start: Number(document.getElementById('txtStart').value) || 0,
-                 end: Number(document.getElementById('txtEnd').value) || 0 } : {}
+                 end: Number(document.getElementById('txtEnd').value) || 0 } : {},
+    tpl: state.tpl,
+    tpltext: state.tpl === 'none' ? '' : [
+      document.getElementById('tplTitle').value.trim(),
+      document.getElementById('tplLine1').value.trim(),
+      document.getElementById('tplLine2').value.trim(),
+      document.getElementById('tplLine3').value.trim()
+    ].filter(Boolean).join('|')
   };
   tg.sendData(JSON.stringify(payload));
 });
