@@ -58,7 +58,34 @@
   .railfoot{display:flex;justify-content:space-between;margin-top:16px;align-items:flex-end}
   .shufflebtn{background:var(--ink);color:#fff;border:none;padding:11px 22px;border-radius:99px;cursor:pointer;font-weight:700}
   footer{padding:30px 5vw;border-top:1px solid var(--line);display:flex;justify-content:space-between}
-  @media(max-width:760px){.orbitwrap,.lookdetail{grid-template-columns:1fr}.rail{height:380px}.look{width:120px}.look .fig{height:230px}}
+  @media(max-width:760px){
+  nav{padding:14px 5vw} nav .links{display:none}
+  section{padding:22px 5vw 36px}
+  h1{font-size:32px}
+  .rail{height:400px;touch-action:pan-y}
+  .look{width:128px}
+  .look .fig{height:250px;border-radius:12px}
+  .badge{width:44px;height:44px;font-size:9px}
+  .lookdetail{grid-template-columns:1fr;gap:16px}
+  .stage{height:340px}
+  .orbitwrap{grid-template-columns:1fr;gap:18px}
+  .orbit{height:320px;touch-action:none}
+  .orb{width:104px;height:78px;margin:-39px 0 0 -52px}
+  .sizes{grid-template-columns:repeat(4,1fr)}
+  .sizes button{padding:13px 6px;font-size:15px}
+  .cta{padding:17px;font-size:16px}
+  .garments{overflow-x:auto;padding-bottom:8px;-webkit-overflow-scrolling:touch}
+  .g{height:210px}
+  .g.edge{flex:0 0 30px}
+  .g.front{flex:0 0 150px}
+  .railfoot{flex-direction:column;align-items:flex-start;gap:12px}
+  .railfoot>div:last-child{text-align:left!important}
+  .shufflebtn{padding:14px 26px;font-size:15px}
+  .add{width:38px;height:38px;font-size:18px}
+  .dot{width:28px;height:28px}
+  .arrows button{width:46px;height:46px;font-size:19px}
+  footer{flex-direction:column;gap:8px}
+}
 </style>
 </head>
 <body>
@@ -154,6 +181,9 @@ function openDetail(){
   document.getElementById('total').textContent='$'+L.p+'.00';
 }
 drawRail();
+let rTouch=null;
+rail.addEventListener('pointerdown',e=>rTouch=e.clientX);
+rail.addEventListener('pointerup',e=>{if(rTouch===null)return;const dx=e.clientX-rTouch;if(Math.abs(dx)>40)stepLook(dx<0?1:-1);rTouch=null});
 
 const shoes=[["AIR RUNNER 12 RETRO",149,IMG("single white sneaker red sole product photo cream background floating",21)],["COURT FLIGHT 4",129,IMG("single red basketball sneaker product photo cream background floating",22)],["STREET LOW 88",99,IMG("single blue sneaker product photo cream background floating",23)],["TRAIL X2",159,IMG("single green trail sneaker product photo cream background floating",24)],["RETRO WAVE",119,IMG("single beige retro sneaker product photo cream background floating",25)]];
 let ang=0, orbIdx=0, sizeSel=null;
@@ -161,7 +191,7 @@ const ob=document.getElementById('orbitBox');
 shoes.forEach((s,i)=>{const d=document.createElement('div');d.className='orb';d.style.backgroundImage=`url(${s[2]})`;d.style.backgroundSize='cover';d.style.backgroundPosition='center';d.onclick=()=>{orbIdx=i;ang=-i*(Math.PI*2/5);drawOrbit()};ob.appendChild(d)});
 function drawOrbit(){
   [...ob.children].forEach((el,i)=>{
-    const a=ang+i*(Math.PI*2/5), x=Math.sin(a)*200, y=Math.cos(a)*40, sc=0.5+ (Math.cos(a)+1)/2*0.6;
+    const R=Math.min(200, ob.clientWidth*0.36), a=ang+i*(Math.PI*2/5), x=Math.sin(a)*R, y=Math.cos(a)*40, sc=0.5+ (Math.cos(a)+1)/2*0.6;
     el.style.transform=`translate(${x}px,${y}px) scale(${sc})`;
     el.style.zIndex=Math.round(sc*10); el.style.opacity=0.55+(Math.cos(a)+1)/4;
   });
