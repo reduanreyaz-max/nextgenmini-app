@@ -85,6 +85,7 @@
   <button id="exportBtn">Export ✅</button>
 </header>
 
+<div id="demoBar" style="display:none;background:linear-gradient(135deg,#7a4a00,#b97a1a);color:#fff;text-align:center;padding:8px 12px;font-size:13px;font-weight:700">🎬 ডেমো মোড — আসল এডিটের জন্য বটে ভিডিও পাঠান</div>
 <div id="stageWrap">
   <div id="stage"><div id="stageInner"><div id="clipBig">🎞️</div><div id="clipMeta">প্রিভিউ</div></div></div>
 </div>
@@ -195,6 +196,7 @@ const tg = window.Telegram.WebApp;
 tg.ready(); tg.expand();
 const params = new URLSearchParams(location.search);
 const kind = params.get('k') || 'video';
+if (params.get('demo')) document.getElementById('demoBar').style.display = 'block';
 let clips = (params.get('c') || '').split(',').filter(Boolean).map(s => {
   const [i, dur, wh] = s.split(':');
   const [w, h] = (wh || '0x0').split('x').map(Number);
