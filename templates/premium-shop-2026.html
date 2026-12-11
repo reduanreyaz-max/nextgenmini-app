@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Premium Store — 2026 Collection</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{--cream:#F5F1EA;--ink:#141414;--grey:#8a8a8a;--line:#ddd5c7}
+  body{background:var(--cream);color:var(--ink);font-family:'Helvetica Neue',Arial,sans-serif;overflow-x:hidden}
+  .micro{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--grey)}
+  nav{display:flex;justify-content:space-between;align-items:center;padding:18px 5vw}
+  nav .links{display:flex;gap:26px}
+  nav .links a{color:var(--ink);text-decoration:none}
+  nav .icons{display:flex;gap:18px;font-size:15px}
+  .logo{font-weight:800;font-size:18px;letter-spacing:.05em}
+  section{padding:30px 5vw 50px}
+  h1{font-size:clamp(30px,5vw,54px);font-weight:800;letter-spacing:-.02em}
+  .sub{color:var(--grey);font-size:13px;margin-top:6px}
+  /* curved hover rail */
+  .rail{position:relative;height:430px;margin-top:20px}
+  .look{position:absolute;bottom:40px;width:170px;text-align:center;cursor:pointer;transition:all .45s ease;transform-origin:bottom center}
+  .look .fig{height:300px;border-radius:14px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:14px;color:#fff;font-weight:700;font-size:13px;box-shadow:0 18px 30px rgba(0,0,0,.18)}
+  .look .nm{margin-top:10px;font-size:12px;font-weight:700}
+  .look .pr{font-size:11px;color:var(--grey)}
+  .look.dim{opacity:.45;filter:blur(1.5px)}
+  .badge{position:absolute;top:14px;right:14px;width:52px;height:52px;border-radius:50%;background:#fff;color:var(--ink);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;letter-spacing:.1em}
+  .track{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:12px;margin-top:6px}
+  .arrows button{width:38px;height:38px;border-radius:50%;border:1px solid var(--ink);background:transparent;cursor:pointer;font-size:16px}
+  /* shop the look */
+  .lookdetail{display:none;grid-template-columns:1.2fr .8fr;gap:30px;margin-top:16px}
+  .lookdetail.open{display:grid}
+  .stage{position:relative;height:420px;border-radius:16px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:20px;color:#fff;font-weight:800;font-size:22px}
+  .dot{position:absolute;width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid var(--ink);cursor:pointer}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px}
+  .prow{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+  .prow .th{width:44px;height:44px;border-radius:8px}
+  .add{width:30px;height:30px;border-radius:50%;border:1px solid var(--ink);background:#fff;cursor:pointer;font-size:16px}
+  .cta{display:block;width:100%;background:var(--ink);color:#fff;border:none;padding:15px;border-radius:99px;font-weight:700;cursor:pointer;margin-top:16px}
+  /* orbit */
+  .orbitwrap{display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}
+  .orbit{position:relative;height:380px}
+  .orb{position:absolute;left:50%;top:50%;width:150px;height:110px;margin:-55px 0 0 -75px;border-radius:16px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:14px;box-shadow:0 16px 30px rgba(0,0,0,.2);cursor:grab;user-select:none}
+  .sizes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+  .sizes button{padding:10px;border:1px solid var(--line);background:#fff;border-radius:8px;cursor:pointer}
+  .sizes button.sel{background:var(--ink);color:#fff}
+  .thumbs{display:flex;gap:8px;margin-top:14px}
+  .thumbs div{width:52px;height:40px;border-radius:8px;cursor:pointer;border:2px solid transparent}
+  .thumbs div.act{border-color:var(--ink)}
+  /* shuffle rail */
+  .hangrail{position:relative;margin-top:26px}
+  .hangrail:before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--ink)}
+  .garments{display:flex;gap:6px;align-items:flex-start;padding-top:2px;overflow:hidden}
+  .g{height:250px;border-radius:0 0 10px 10px;transition:all .4s ease;cursor:pointer;position:relative}
+  .g:before{content:"";position:absolute;top:-2px;left:50%;width:2px;height:14px;background:var(--ink)}
+  .g.edge{width:34px;opacity:.75}
+  .g.front{width:170px;opacity:1;display:flex;align-items:flex-end;justify-content:center;padding-bottom:12px;color:#fff;font-weight:700;font-size:12px}
+  .railfoot{display:flex;justify-content:space-between;margin-top:16px;align-items:flex-end}
+  .shufflebtn{background:var(--ink);color:#fff;border:none;padding:11px 22px;border-radius:99px;cursor:pointer;font-weight:700}
+  footer{padding:30px 5vw;border-top:1px solid var(--line);display:flex;justify-content:space-between}
+  @media(max-width:760px){.orbitwrap,.lookdetail{grid-template-columns:1fr}.rail{height:380px}.look{width:120px}.look .fig{height:230px}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="logo">STORE<span style="color:#c0392b">.</span></div>
+  <div class="links micro"><a href="#looks">Looks</a><a href="#orbit">Orbit</a><a href="#rail">Collection</a></div>
+  <div class="icons"><span>⌕</span><span>◯</span><span>▣</span></div>
+</nav>
+
+<section id="looks">
+  <div class="micro">New Season — 2026</div>
+  <h1>Try the Look.</h1>
+  <p class="sub">Five looks, styled head to toe. Tap a look to shop the pieces.</p>
+  <div class="rail" id="rail"></div>
+  <div class="track"><div class="micro" id="counter">01 / 05</div><div class="arrows"><button onclick="stepLook(-1)">←</button> <button onclick="stepLook(1)">→</button></div></div>
+  <div class="lookdetail" id="detail">
+    <div class="stage" id="stage"></div>
+    <div class="panel">
+      <div class="micro">In this look · 3 pieces</div>
+      <div id="pieces"></div>
+      <div class="prow"><span class="micro">Complete the look</span><b id="total"></b></div>
+      <button class="cta" onclick="alert('Added to bag!')">Add full look to bag →</button>
+    </div>
+  </div>
+</section>
+
+<section id="orbit">
+  <div class="micro">Drag to orbit</div>
+  <h1 id="orbName">AIR RUNNER 12</h1>
+  <div class="orbitwrap">
+    <div>
+      <div class="orbit" id="orbitBox"></div>
+      <div class="thumbs" id="thumbs"></div>
+      <div class="micro" style="margin-top:10px">← <span id="orbCount">01 / 05</span> →</div>
+    </div>
+    <div>
+      <div class="micro">Premium Sneakers</div>
+      <h1 style="font-size:34px" id="orbTitle">AIR RUNNER 12 RETRO</h1>
+      <p style="font-size:20px;margin-top:8px" id="orbPrice">$149.00</p>
+      <div class="sizes" id="sizes"></div>
+      <button class="cta" id="orbCta" onclick="orbBuy()">Select a size</button>
+      <p class="sub">View full details →</p>
+    </div>
+  </div>
+</section>
+
+<section id="rail">
+  <div class="micro" style="text-align:center">New Collection — Premium Streetwear</div>
+  <div class="hangrail"><div class="garments" id="garments"></div></div>
+  <div class="railfoot">
+    <div><b id="gName">Hoodie</b><div class="sub" id="gPrice">$199.00</div></div>
+    <div style="text-align:right"><p class="sub">Crafted in heavyweight fleece.<br>Full oversized. Made to last.</p><button class="shufflebtn" onclick="shuffleRail()">⇄ Shuffle</button></div>
+  </div>
+</section>
+
+<footer><span class="micro">© 2026 Premium Store</span><span class="micro">Shop the Collection →</span></footer>
+
+<script>
+const looks=[
+ {n:"Studio Day",c:"linear-gradient(160deg,#3b3b3b,#141414)",p:312,pieces:[["Black Hoodie",129,"#222"],["Sneaker",119,"#888"],["Black Tee",64,"#333"]]},
+ {n:"Olive Mood",c:"linear-gradient(160deg,#6b7c4f,#3e4a2c)",p:268,pieces:[["Olive Sweatshirt",98,"#6b7c4f"],["Wide Pants",110,"#7a5c3e"],["Tan Shoes",60,"#c9a876"]]},
+ {n:"Clean White",c:"linear-gradient(160deg,#e8e2d5,#b9ae97)",p:214,pieces:[["White Tee",45,"#eee"],["Baggy Jeans",99,"#7d9bbd"],["Sneakers",70,"#ddd"]]},
+ {n:"Rust Walk",c:"linear-gradient(160deg,#a05c3a,#6e3c22)",p:240,pieces:[["Rust Sweater",105,"#a05c3a"],["Grey Pants",85,"#777"],["Boots",50,"#5b4632"]]},
+ {n:"Soft Grey",c:"linear-gradient(160deg,#aeb6bd,#6f7a83)",p:198,pieces:[["Grey Top",58,"#aeb6bd"],["Blue Jeans",90,"#5f7fa6"],["Cap",50,"#444"]]}
+];
+let cur=2;
+const rail=document.getElementById('rail');
+function drawRail(){
+  rail.innerHTML='';
+  const W=rail.clientWidth;
+  looks.forEach((L,i)=>{
+    const off=i-cur, d=document.createElement('div');
+    d.className='look'+(off!==0?' dim':'');
+    const x=W/2+off*(W/5.2)-85, y=Math.abs(off)*26, s=1-Math.abs(off)*0.14;
+    d.style.left=x+'px'; d.style.bottom=(40+y)+'px';
+    d.style.transform=`scale(${s})`; d.style.zIndex=10-Math.abs(off);
+    d.innerHTML=`<div class="fig" style="background:${L.c}">${off===0?'<span class="badge">VIEW</span>':''}${L.n}</div><div class="nm">${L.n}</div><div class="pr">$${L.p}.00</div>`;
+    d.onclick=()=>{cur=i;drawRail();openDetail()};
+    d.onmouseenter=()=>{if(cur!==i){cur=i;drawRail()}};
+    rail.appendChild(d);
+  });
+  document.getElementById('counter').textContent=String(cur+1).padStart(2,'0')+' / 05';
+}
+function stepLook(s){cur=(cur+s+looks.length)%looks.length;drawRail();openDetail()}
+function openDetail(){
+  const L=looks[cur], det=document.getElementById('detail');
+  det.classList.add('open');
+  const st=document.getElementById('stage');
+  st.style.background=L.c; st.textContent=L.n;
+  [[30,25],[55,55],[40,82]].forEach(([x,y])=>{const d=document.createElement('div');d.className='dot';d.style.left=x+'%';d.style.top=y+'%';st.appendChild(d)});
+  document.getElementById('pieces').innerHTML=L.pieces.map(p=>`<div class="prow"><span style="display:flex;gap:10px;align-items:center"><span class="th" style="background:${p[2]}"></span>${p[0]}<br><small style="color:#8a8a8a">$${p[1]}.00</small></span><button class="add" onclick="this.textContent='✓'">+</button></div>`).join('');
+  document.getElementById('total').textContent='$'+L.p+'.00';
+}
+drawRail();
+
+const shoes=[["AIR RUNNER 12 RETRO",149,"linear-gradient(140deg,#f2f2f2,#9aa0a6)"],["COURT FLIGHT 4",129,"linear-gradient(140deg,#d94f3d,#8f2a1d)"],["STREET LOW 88",99,"linear-gradient(140deg,#3f5f8a,#22385a)"],["TRAIL X2",159,"linear-gradient(140deg,#5d7a4a,#33482a)"],["RETRO WAVE",119,"linear-gradient(140deg,#c9a876,#8a6c44)"]];
+let ang=0, orbIdx=0, sizeSel=null;
+const ob=document.getElementById('orbitBox');
+shoes.forEach((s,i)=>{const d=document.createElement('div');d.className='orb';d.style.background=s[2];d.textContent='👟 '+s[0].split(' ')[0];d.onclick=()=>{orbIdx=i;ang=-i*(Math.PI*2/5);drawOrbit()};ob.appendChild(d)});
+function drawOrbit(){
+  [...ob.children].forEach((el,i)=>{
+    const a=ang+i*(Math.PI*2/5), x=Math.sin(a)*170, y=Math.cos(a)*46, sc=0.62+ (Math.cos(a)+1)/2*0.55;
+    el.style.transform=`translate(${x}px,${y}px) scale(${sc})`;
+    el.style.zIndex=Math.round(sc*10); el.style.opacity=0.55+(Math.cos(a)+1)/4;
+  });
+  const s=shoes[orbIdx];
+  document.getElementById('orbName').textContent=s[0];
+  document.getElementById('orbTitle').textContent=s[0];
+  document.getElementById('orbPrice').textContent='$'+s[1]+'.00';
+  document.getElementById('orbCount').textContent=String(orbIdx+1).padStart(2,'0')+' / 05';
+  document.getElementById('thumbs').innerHTML=shoes.map((t,i)=>`<div class="${i===orbIdx?'act':''}" style="background:${t[2]}" onclick="orbIdx=${i};ang=-${i}*(Math.PI*2/5);drawOrbit()"></div>`).join('');
+}
+let drag=null;
+ob.addEventListener('pointerdown',e=>drag=e.clientX);
+window.addEventListener('pointermove',e=>{if(drag===null)return;ang+=(e.clientX-drag)*0.008;drag=e.clientX;drawOrbit()});
+window.addEventListener('pointerup',()=>{drag=null;orbIdx=((Math.round(-ang/(Math.PI*2/5))%5)+5)%5;ang=-orbIdx*(Math.PI*2/5);drawOrbit()});
+const sz=document.getElementById('sizes');
+[40,41,42,43,44,45,46,47].forEach(n=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>{sizeSel=n;[...sz.children].forEach(x=>x.classList.remove('sel'));b.classList.add('sel');document.getElementById('orbCta').textContent='Add to cart — size '+n};sz.appendChild(b)});
+function orbBuy(){alert(sizeSel?('Added '+shoes[orbIdx][0]+' size '+sizeSel+' to cart!'):'Please select a size first')}
+drawOrbit();
+
+const gcols=[["Hoodie","#9aa0a6",199],["Blazer","#6f7a83",249],["Tee","#141414",59],["Coat","#e8e2d5",299],["Jacket","#3e5a3a",189],["Shirt","#3f5f8a",89],["Sweater","#a05c3a",129],["Denim","#5f7fa6",119],["Polo","#c9a876",79],["Vest","#555",99],["Cardigan","#7a6a55",139],["Parka","#2c3e50",279]];
+let gActive=0;
+function drawGarments(){
+  const g=document.getElementById('garments'); g.innerHTML='';
+  gcols.forEach((c,i)=>{
+    const d=document.createElement('div');
+    d.className='g '+(i===gActive?'front':'edge');
+    d.style.background=c[1]; if(i===gActive)d.textContent=c[0];
+    d.onclick=()=>{gActive=i;drawGarments()};
+    g.appendChild(d);
+  });
+  document.getElementById('gName').textContent=gcols[gActive][0];
+  document.getElementById('gPrice').textContent='$'+gcols[gActive][2]+'.00';
+}
+function shuffleRail(){gcols.sort(()=>Math.random()-0.5);gActive=0;drawGarments()}
+drawGarments();
+window.addEventListener('resize',drawRail);
+</script>
+</body>
+</html>
