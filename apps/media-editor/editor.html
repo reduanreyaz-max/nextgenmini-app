@@ -1,442 +1,318 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>NextGen Editor Pro</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
-  body { margin:0; font-family:-apple-system,"Noto Sans Bengali",Roboto,sans-serif; background:#05070d; color:#f2f5ff; }
-  header { display:flex; align-items:center; justify-content:space-between; padding:10px 14px; background:#0a0f1e; border-bottom:1px solid #1b2748; position:sticky; top:0; z-index:20; }
-  header .logo { font-weight:800; font-size:16px; }
-  header .logo span { color:#5b8cff; }
-  #exportBtn { background:linear-gradient(135deg,#2f7bff,#7aa2ff); color:#fff; border:none; border-radius:999px; padding:9px 20px; font-weight:800; font-size:14px; cursor:pointer; }
-  #exportBtn:active { transform:scale(.97); }
-  /* preview */
-  #stageWrap { padding:14px 14px 4px; display:flex; justify-content:center; background:radial-gradient(600px 300px at 50% -40px,#16224a 0%,#05070d 60%); }
-  #stage { position:relative; width:min(78vw,340px); aspect-ratio:9/16; background:#000; border-radius:14px; overflow:hidden; border:1px solid #26335f; box-shadow:0 12px 40px rgba(0,0,0,.6); touch-action:none; }
-  #stageInner { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; transition:filter .15s; }
-  #clipBig { font-size:52px; font-weight:900; color:rgba(255,255,255,.92); text-shadow:0 4px 18px rgba(0,0,0,.5); }
-  #clipMeta { font-size:13px; color:rgba(255,255,255,.85); background:rgba(0,0,0,.35); padding:3px 12px; border-radius:999px; }
-  .txtov { position:absolute; transform:translate(-50%,-50%); font-weight:800; white-space:nowrap; cursor:grab; padding:2px 10px; border-radius:8px; touch-action:none; }
-  .txtov.sel { outline:2px dashed #5b8cff; outline-offset:3px; }
-  /* transport */
-  #transport { display:flex; align-items:center; justify-content:center; gap:16px; padding:8px 0 2px; }
-  .tbtn { background:#141f3f; color:#fff; border:1px solid #2a3a75; width:46px; height:46px; border-radius:50%; font-size:18px; cursor:pointer; }
-  .tbtn.main { width:58px; height:58px; font-size:24px; background:#2f7bff; border-color:#2f7bff; }
-  #timeLbl { font-variant-numeric:tabular-nums; font-size:13px; color:#aebadd; min-width:96px; text-align:center; }
-  /* timeline */
-  #tlWrap { margin:8px 0 0; background:#080d1a; border-top:1px solid #1b2748; border-bottom:1px solid #1b2748; padding:8px 0 10px; }
-  #tlScroll { overflow-x:auto; overflow-y:hidden; position:relative; padding:0 14px; scrollbar-width:none; }
-  #tlScroll::-webkit-scrollbar { display:none; }
-  #ruler { position:relative; height:18px; color:#5f71a3; font-size:10px; }
-  #ruler span { position:absolute; transform:translateX(-50%); }
-  #track { position:relative; height:64px; margin-top:2px; }
-  .clipblk { position:absolute; top:0; height:64px; border-radius:9px; overflow:hidden; cursor:pointer; border:2px solid transparent; background:linear-gradient(135deg,#33549f,#5b8cff); }
-  .clipblk.sel { border-color:#ffd54d; box-shadow:0 0 0 1px #ffd54d inset; }
-  .clipblk .thumb { position:absolute; inset:0; opacity:.55; background:repeating-linear-gradient(90deg,rgba(255,255,255,.13) 0 26px,rgba(0,0,0,.13) 26px 52px); }
-  .clipblk .clbl { position:absolute; left:6px; bottom:4px; font-size:10px; font-weight:800; color:#fff; text-shadow:0 1px 3px rgba(0,0,0,.7); }
-  .handle { position:absolute; top:0; width:16px; height:100%; background:rgba(255,255,255,.92); z-index:3; cursor:ew-resize; touch-action:none; }
-  .handle::after { content:""; position:absolute; top:50%; left:50%; width:4px; height:22px; margin:-11px 0 0 -2px; border-left:2px solid #33549f; border-right:2px solid #33549f; }
-  .handle.l { left:0; border-radius:9px 0 0 9px; } .handle.r { right:0; border-radius:0 9px 9px 0; }
-  #playhead { position:absolute; top:0; bottom:0; width:2px; background:#ffd54d; z-index:5; pointer-events:none; }
-  #playhead::before { content:""; position:absolute; top:-1px; left:-6px; border:7px solid transparent; border-top:9px solid #ffd54d; }
-  /* toolbar */
-  #toolbar { display:flex; gap:2px; overflow-x:auto; padding:8px 10px 4px; scrollbar-width:none; }
-  #toolbar::-webkit-scrollbar { display:none; }
-  .tab { flex:none; background:none; border:none; color:#8fa2cf; font-size:12px; padding:7px 10px; border-radius:10px; cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:2px; min-width:62px; }
-  .tab .ic { font-size:20px; }
-  .tab.on { background:#16224a; color:#fff; }
-  /* panels */
-  .panel { display:none; padding:10px 14px 110px; }
-  .panel.on { display:block; }
-  .prow { display:flex; gap:8px; flex-wrap:wrap; margin:8px 0; }
-  .pbtn { background:#141f3f; color:#dbe6ff; border:1px solid #2a3a75; border-radius:11px; padding:10px 13px; font-size:13px; cursor:pointer; }
-  .pbtn:active { background:#22315c; }
-  .pbtn.danger { border-color:#7a2d3a; color:#ffb3c0; }
-  .chips { display:flex; flex-wrap:wrap; gap:8px; margin:8px 0; }
-  .chip { background:#141f3f; color:#dbe6ff; border:1px solid #2a3a75; border-radius:999px; padding:8px 14px; font-size:13px; cursor:pointer; }
-  .chip.on { background:#2f7bff; border-color:#2f7bff; color:#fff; font-weight:700; }
-  .srow { display:flex; align-items:center; gap:10px; margin:11px 0; }
-  .srow label { width:118px; font-size:13px; color:#cfe0ff; flex:none; }
-  .srow output { width:44px; text-align:right; font-size:13px; font-weight:800; }
-  input[type=range] { flex:1; accent-color:#2f7bff; height:28px; }
-  input[type=text] { width:100%; background:#0b1226; color:#fff; border:1px solid #2a3a75; border-radius:11px; padding:11px; font-size:15px; }
-  .swrow { display:flex; justify-content:space-between; align-items:center; padding:9px 0; font-size:14px; }
-  .switch { position:relative; width:48px; height:27px; flex:none; }
-  .switch input { opacity:0; width:0; height:0; }
-  .track2 { position:absolute; inset:0; background:#26335f; border-radius:999px; transition:.2s; }
-  .track2:before { content:""; position:absolute; width:21px; height:21px; border-radius:50%; background:#fff; top:3px; left:3px; transition:.2s; }
-  .switch input:checked + .track2 { background:#2f7bff; }
-  .switch input:checked + .track2:before { transform:translateX(21px); }
-  .hint { color:#7e8fb8; font-size:12px; margin-top:8px; line-height:1.5; }
-  .txtitem { background:#0b1226; border:1px solid #22315c; border-radius:11px; padding:9px 12px; margin:7px 0; display:flex; justify-content:space-between; align-items:center; font-size:13px; }
-  .txtitem.sel { border-color:#2f7bff; }
-  .cdot { width:26px; height:26px; border-radius:50%; border:2px solid #2a3a75; cursor:pointer; flex:none; }
-  .cdot.on { border-color:#ffd54d; transform:scale(1.12); }
-  #toast { position:fixed; left:50%; bottom:92px; transform:translateX(-50%); background:#16224a; color:#fff; padding:9px 18px; border-radius:999px; font-size:13px; opacity:0; transition:.25s; pointer-events:none; z-index:50; border:1px solid #2a3a75; }
-  #toast.show { opacity:1; }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body { font-family: -apple-system, "Segoe UI", Roboto, "Noto Sans Bengali", sans-serif; background: #0a0f1e; color: #eef2ff; height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+  #demoBar { display: none; background: linear-gradient(135deg,#7a4a00,#b97a1a); color: #fff; text-align: center; padding: 6px 10px; font-size: 12px; font-weight: 700; }
+  header { display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; background: #0d1526; border-bottom: 1px solid #1c2947; }
+  header .logo { font-size: 16px; font-weight: 800; } header .logo span { color: #4da3ff; }
+  #exportBtn { background: linear-gradient(135deg,#2f7bff,#37b6ff); color: #fff; border: none; border-radius: 20px; padding: 8px 20px; font-size: 14px; font-weight: 800; }
+  #stageWrap { padding: 8px 10px 2px; display: flex; justify-content: center; }
+  #stage { position: relative; height: 34vh; aspect-ratio: 9/16; max-width: 92vw; background: #000; border-radius: 12px; overflow: hidden; border: 1px solid #22345e; touch-action: none; }
+  #stage.a169 { aspect-ratio: 16/9; } #stage.a11 { aspect-ratio: 1/1; } #stage.a45 { aspect-ratio: 4/5; }
+  #scene { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; transition: background .4s; }
+  #sceneEmoji { font-size: 54px; filter: drop-shadow(0 4px 10px rgba(0,0,0,.5)); animation: floaty 2.4s ease-in-out infinite; }
+  #sceneLabel { font-size: 14px; font-weight: 700; color: #fff; text-shadow: 0 2px 6px rgba(0,0,0,.7); }
+  #sceneSub { font-size: 11px; color: #dbe7ff; text-shadow: 0 1px 4px rgba(0,0,0,.7); }
+  @keyframes floaty { 0%,100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-8px) scale(1.06); } }
+  .ovl { position: absolute; transform: translate(-50%,-50%); cursor: move; user-select: none; touch-action: none; white-space: nowrap; }
+  .ovl.sel { outline: 2px dashed #4da3ff; outline-offset: 3px; }
+  .txtovl { font-weight: 800; padding: 2px 8px; border-radius: 6px; }
+  #transport { display: flex; align-items: center; gap: 10px; padding: 6px 14px 2px; }
+  #playBtn { width: 38px; height: 38px; border-radius: 50%; border: none; background: #2f7bff; color: #fff; font-size: 16px; flex: none; }
+  #timeLbl { font-size: 12px; color: #9db4dd; min-width: 92px; }
+  #prog { flex: 1; height: 6px; background: #1c2947; border-radius: 3px; position: relative; cursor: pointer; }
+  #progFill { position: absolute; left: 0; top: 0; bottom: 0; width: 0%; background: #37b6ff; border-radius: 3px; }
+  #undoRedo { display: flex; gap: 6px; }
+  #undoRedo button { background: #16233f; color: #cfe0ff; border: 1px solid #26386a; border-radius: 8px; width: 34px; height: 34px; font-size: 15px; }
+  #tlWrap { padding: 6px 10px 2px; }
+  #tlScroll { overflow-x: auto; padding-bottom: 4px; }
+  #tl { position: relative; display: flex; gap: 4px; min-height: 58px; }
+  .clip { position: relative; height: 58px; border-radius: 8px; flex: none; cursor: pointer; overflow: hidden; border: 2px solid transparent; }
+  .clip.sel { border-color: #37b6ff; }
+  .clip .clbl { position: absolute; left: 4px; top: 3px; font-size: 10px; font-weight: 700; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.8); }
+  .clip .cdur { position: absolute; right: 4px; bottom: 3px; font-size: 10px; color: #fff; background: rgba(0,0,0,.55); padding: 0 4px; border-radius: 4px; }
+  .clip .rev { position: absolute; left: 4px; bottom: 3px; font-size: 10px; }
+  .handle { position: absolute; top: 0; bottom: 0; width: 14px; background: rgba(55,182,255,.85); cursor: ew-resize; touch-action: none; z-index: 3; }
+  .handle.l { left: 0; border-radius: 8px 0 0 8px; } .handle.r { right: 0; border-radius: 0 8px 8px 0; }
+  #playhead { position: absolute; top: -2px; bottom: -2px; width: 3px; background: #fff; box-shadow: 0 0 6px #37b6ff; z-index: 5; cursor: ew-resize; touch-action: none; }
+  #clipActions { display: flex; gap: 6px; padding: 4px 10px; flex-wrap: wrap; }
+  #clipActions button, .chip { background: #16233f; color: #e6efff; border: 1px solid #26386a; border-radius: 18px; padding: 6px 12px; font-size: 12px; font-weight: 700; }
+  .chip.on { background: #2f7bff; border-color: #2f7bff; color: #fff; }
+  #panel { flex: 1; overflow-y: auto; padding: 8px 12px 10px; background: #0d1526; border-top: 1px solid #1c2947; }
+  .prow { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-bottom: 8px; }
+  .plbl { font-size: 12px; color: #9db4dd; width: 100%; font-weight: 700; }
+  input[type=range] { flex: 1; accent-color: #37b6ff; }
+  input[type=text] { flex: 1; background: #16233f; border: 1px solid #26386a; color: #fff; border-radius: 10px; padding: 9px 10px; font-size: 14px; min-width: 120px; }
+  select { background: #16233f; border: 1px solid #26386a; color: #fff; border-radius: 10px; padding: 8px; font-size: 13px; }
+  .swatch { width: 30px; height: 30px; border-radius: 50%; border: 2px solid #26386a; cursor: pointer; }
+  .swatch.on { border-color: #fff; }
+  .stkGrid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; }
+  .stkGrid button { font-size: 24px; background: #16233f; border: 1px solid #26386a; border-radius: 10px; padding: 6px 0; }
+  #tabbar { display: flex; background: #0a1120; border-top: 1px solid #1c2947; padding-bottom: env(safe-area-inset-bottom); }
+  #tabbar button { flex: 1; background: none; border: none; color: #8fa6cf; font-size: 10px; font-weight: 700; padding: 7px 0 6px; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+  #tabbar button .ic { font-size: 19px; }
+  #tabbar button.on { color: #37b6ff; }
+  .hint { font-size: 11px; color: #7e93bd; }
 </style>
 </head>
 <body>
-<header>
-  <div class="logo">🎬 NextGen <span>Editor Pro</span></div>
-  <button id="exportBtn">Export ✅</button>
-</header>
-
-<div id="demoBar" style="display:none;background:linear-gradient(135deg,#7a4a00,#b97a1a);color:#fff;text-align:center;padding:8px 12px;font-size:13px;font-weight:700">🎬 ডেমো মোড — আসল এডিটের জন্য বটে ভিডিও পাঠান</div>
-<div id="stageWrap">
-  <div id="stage"><div id="stageInner"><div id="clipBig">🎞️</div><div id="clipMeta">প্রিভিউ</div></div></div>
+<div id="demoBar">🎬 ডেমো মোড — আসল এডিটের জন্য বটে ভিডিও পাঠান</div>
+<header><div class="logo">🎬 NextGen <span>Editor Pro</span></div><button id="exportBtn">Export ✅</button></header>
+<div id="stageWrap"><div id="stage"><div id="scene"><div id="sceneEmoji">🎬</div><div id="sceneLabel">ক্লিপ ১</div><div id="sceneSub">প্রিভিউ</div></div></div></div>
+<div id="transport"><button id="playBtn">▶</button><div id="timeLbl">0.0s / 0.0s</div><div id="prog"><div id="progFill"></div></div><div id="undoRedo"><button id="undoBtn">↩</button><button id="redoBtn">↪</button></div></div>
+<div id="tlWrap"><div id="tlScroll"><div id="tl"><div id="playhead"></div></div></div></div>
+<div id="clipActions">
+  <button id="splitBtn">✂️ Split</button><button id="dupBtn">⧉ Duplicate</button><button id="delBtn">🗑️ Delete</button>
+  <button id="leftBtn">◀ সরান</button><button id="rightBtn">সরান ▶</button>
 </div>
-
-<div id="transport">
-  <button class="tbtn" id="toStart">⏮️</button>
-  <button class="tbtn main" id="playBtn">▶️</button>
-  <div id="timeLbl">0:00 / 0:00</div>
-  <button class="tbtn" id="toEnd">⏭️</button>
-</div>
-
-<div id="tlWrap">
-  <div id="tlScroll">
-    <div id="ruler"></div>
-    <div id="track"><div id="playhead"></div></div>
-  </div>
-</div>
-
-<div id="toolbar"></div>
-
-<div class="panel" id="panel-edit">
-  <div class="prow">
-    <button class="pbtn" id="splitBtn">✂️ প্লেহেডে কাটুন (Split)</button>
-    <button class="pbtn" id="dupBtn">📄 ডুপ্লিকেট</button>
-    <button class="pbtn" id="leftBtn">◀️ বামে</button>
-    <button class="pbtn" id="rightBtn">▶️ ডানে</button>
-    <button class="pbtn danger" id="delBtn">🗑️ মুছুন</button>
-  </div>
-  <div class="srow"><label>⚡ স্পিড</label><input type="range" id="speedR" min="0.25" max="4" step="0.25" value="1"><output id="speedO">1x</output></div>
-  <div class="prow" id="speedChips"></div>
-  <div class="hint">টাইমলাইনে ক্লিপ বেছে নিন, দুই পাশের সাদা হ্যান্ডল টেনে ছোট-বড় করুন (Trim)। হলুদ লাইনটা যেখানে রাখবেন সেখান থেকে Split হবে।</div>
-</div>
-
-<div class="panel" id="panel-text">
-  <button class="pbtn" id="addTxt">➕ লেখা যোগ করুন</button>
-  <div id="txtList"></div>
-  <div id="txtEdit" style="display:none">
-    <input type="text" id="txtIn" maxlength="80" placeholder="লেখাটা লিখুন">
-    <div class="srow"><label>🎨 রং</label><div class="prow" id="colorRow" style="margin:0"></div></div>
-    <div class="srow"><label>🔠 সাইজ</label><input type="range" id="txtSize" min="24" max="120" value="62"><output id="txtSizeO">62</output></div>
-    <div class="prow" id="styleChips"></div>
-    <div class="prow">
-      <button class="pbtn" id="txtSetStart">⏱️ এখন থেকে শুরু</button>
-      <button class="pbtn" id="txtSetEnd">⏱️ এখানে শেষ</button>
-      <button class="pbtn" id="txtAllTime">♾️ পুরো ভিডিও</button>
-      <button class="pbtn danger" id="txtDel">🗑️ লেখা মুছুন</button>
-    </div>
-    <div class="hint" id="txtTimeLbl"></div>
-    <div class="hint">প্রিভিউতে লেখাটা আঙুল দিয়ে টেনে যেকোনো জায়গায় বসাতে পারবেন 👆</div>
-  </div>
-</div>
-
-<div class="panel" id="panel-filter">
-  <div class="hint" style="margin-top:0">ফিল্টার</div>
-  <div class="chips" id="filters"></div>
-  <div class="hint">কালার গ্রেডিং</div>
-  <div class="chips" id="grades"></div>
-  <div class="hint">প্রিভিউতে সাথে সাথে রং বদলাবে — Export-এ ঠিক এই রংই আসবে 😊</div>
-</div>
-
-<div class="panel" id="panel-adjust">
-  <div class="srow"><label>☀️ উজ্জ্বলতা</label><input type="range" id="adjB" min="-50" max="50" value="0"><output id="adjBo">0</output></div>
-  <div class="srow"><label>◐ কন্ট্রাস্ট</label><input type="range" id="adjC" min="-50" max="50" value="0"><output id="adjCo">0</output></div>
-  <div class="srow"><label>🌈 রঙের ঘনত্ব</label><input type="range" id="adjS" min="-50" max="50" value="0"><output id="adjSo">0</output></div>
-  <div class="srow"><label>🔪 শার্পনেস</label><input type="range" id="adjSh" min="0" max="50" value="0"><output id="adjSho">0</output></div>
-  <div class="swrow"><span>✨ এনহ্যান্স (পরিষ্কার + শার্প)</span><label class="switch"><input type="checkbox" id="enhance" checked><span class="track2"></span></label></div>
-  <div class="swrow"><span>🌫️ শুরুতে ফেড-ইন</span><label class="switch"><input type="checkbox" id="fadeIn"><span class="track2"></span></label></div>
-  <div class="swrow"><span>🌫️ শেষে ফেড-আউট</span><label class="switch"><input type="checkbox" id="fadeOut"><span class="track2"></span></label></div>
-</div>
-
-<div class="panel" id="panel-trans">
-  <div class="chips" id="transChips"></div>
-  <div class="hint">দুই ক্লিপের মাঝখানে এই ট্রানজিশন আসবে — CapCut-এর মতো মসৃণ বদল ✨ (কমপক্ষে ২টা ক্লিপ লাগবে)</div>
-</div>
-
-<div class="panel" id="panel-audio">
-  <div class="srow"><label>🔊 ভলিউম</label><input type="range" id="volR" min="0" max="200" value="100"><output id="volO">100%</output></div>
-  <div class="swrow"><span>🔇 শব্দ বন্ধ (Mute)</span><label class="switch"><input type="checkbox" id="mute"><span class="track2"></span></label></div>
-  <div class="hint">ভলিউম ২০০% পর্যন্ত বাড়ানো যায় — শব্দ আস্তে হলে বাড়িয়ে নিন 🎧</div>
-</div>
-
-<div class="panel" id="panel-canvas">
-  <div class="hint" style="margin-top:0">সাইজ (Aspect)</div>
-  <div class="chips" id="aspects"></div>
-  <div class="swrow"><span>🖼️ ব্লার ব্যাকগ্রাউন্ড (খালি জায়গা ভরাট)</span><label class="switch"><input type="checkbox" id="blurBg"><span class="track2"></span></label></div>
-  <div class="hint" style="margin-top:0">কোয়ালিটি</div>
-  <div class="chips" id="qualityChips"></div>
-</div>
-
-<div class="panel" id="panel-tpl">
-  <div class="chips" id="templates"></div>
-  <div id="tplFields" style="display:none">
-    <input type="text" id="tplTitle" maxlength="40" placeholder="শিরোনাম (যেমন: Tutorial video)">
-    <div style="height:8px"></div>
-    <input type="text" id="tplLine1" maxlength="60" placeholder="লাইন ১">
-    <div style="height:8px"></div>
-    <input type="text" id="tplLine2" maxlength="60" placeholder="লাইন ২">
-    <div style="height:8px"></div>
-    <input type="text" id="tplLine3" maxlength="60" placeholder="লাইন ৩">
-  </div>
-  <div class="hint">স্ক্রিন-রেকর্ডিং ভিডিওকে সুন্দর ফ্রেমে বসিয়ে বড় বাংলা লেখা যোগ করে 🎓</div>
-</div>
-
-<div id="toast"></div>
-
+<div id="panel"></div>
+<nav id="tabbar"></nav>
 <script>
-const tg = window.Telegram.WebApp;
-tg.ready(); tg.expand();
+const tg = window.Telegram && window.Telegram.WebApp;
+if (tg) { tg.ready(); tg.expand(); }
 const params = new URLSearchParams(location.search);
 const kind = params.get('k') || 'video';
 if (params.get('demo')) document.getElementById('demoBar').style.display = 'block';
-let clips = (params.get('c') || '').split(',').filter(Boolean).map(s => {
-  const [i, dur, wh] = s.split(':');
-  const [w, h] = (wh || '0x0').split('x').map(Number);
-  return { i: Number(i), dur: Number(dur) || 0, w: w || 0, h: h || 0, s: 0, e: Number(dur) || 0, sp: 1 };
+const GRADS = ['linear-gradient(135deg,#1d4ed8,#7c3aed)','linear-gradient(135deg,#0f766e,#22c55e)','linear-gradient(135deg,#b45309,#ef4444)','linear-gradient(135deg,#be185d,#f59e0b)','linear-gradient(135deg,#0369a1,#06b6d4)','linear-gradient(135deg,#6d28d9,#db2777)'];
+const EMOJIS = ['🎬','🎥','📹','🎞️','🌆','🏙️','🌄','🎉'];
+let clips = [];
+(params.get('c') || '0:10:720x1280').split(',').forEach((p, i) => {
+  const [idx, dur, res] = p.split(':');
+  clips.push({ i: parseInt(idx || i), dur: parseFloat(dur || 10), res: res || '', s: 0, e: parseFloat(dur || 10), sp: 1, rev: false });
 });
-if (!clips.length) clips = [{ i: 0, dur: 10, w: 0, h: 0, s: 0, e: 10, sp: 1 }];
-
-const state = { filter:'none', grade:'none', asp: kind==='photo' ? 'orig' : '916', q:1080, trans:'none', tpl:'none' };
-let sel = 0, playhead = 0, playing = false, lastTs = 0;
-let texts = [], selTxt = -1;
-const CLIP_GRADS = [
-  'linear-gradient(150deg,#1d3a7a,#3f6fe0 55%,#7aa2ff)','linear-gradient(150deg,#5b2a86,#9b59d0 55%,#d18cff)',
-  'linear-gradient(150deg,#0f5f56,#1fa08f 55%,#5fe0c8)','linear-gradient(150deg,#7a3a1d,#e07b3f 55%,#ffb27a)',
-  'linear-gradient(150deg,#7a1d3f,#e03f6f 55%,#ff8fb0)','linear-gradient(150deg,#274156,#4d7ca8 55%,#9fc6e8)'];
-
+let texts = [], stickers = [], selClip = 0, selOvl = null, playT = 0, playing = false, playTimer = null;
+let S = { filter: 'none', grade: 'none', adj: { brightness: 0, contrast: 0, saturation: 0, sharpness: 0 },
+  trans: 'none', vol: 100, fin: false, fout: false, blurbg: false, enh: false, mute: false,
+  asp: '916', q: 1080, tpl: 'none', tpltext: '' };
+const FILTER_CSS = { none: '', bw: 'grayscale(1)', sepia: 'sepia(.7)', vintage: 'sepia(.4) contrast(1.1) brightness(.95)', vivid: 'saturate(1.6) contrast(1.1)', bright: 'brightness(1.2)' };
+const GRADE_CSS = { none: '', warm: 'sepia(.25) saturate(1.2)', cool: 'hue-rotate(15deg) saturate(1.1)', cinema: 'contrast(1.2) saturate(.85)', neon: 'saturate(1.8) hue-rotate(-10deg)', mono: 'grayscale(1) contrast(1.15)', golden: 'sepia(.45) brightness(1.05)' };
 const $ = id => document.getElementById(id);
-function fmt(t){ t=Math.max(0,t); const m=Math.floor(t/60), s=Math.floor(t%60); return m+':'+String(s).padStart(2,'0'); }
-function toast(m){ const t=$('toast'); t.textContent=m; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),1800); }
-function clipLen(c){ return Math.max(0.1,(c.e-c.s)/c.sp); }
-function totalDur(){ return clips.reduce((a,c)=>a+clipLen(c),0); }
-function clipAt(t){ let acc=0; for(let k=0;k<clips.length;k++){ const L=clipLen(clips[k]); if(t < acc+L || k===clips.length-1) return {k, local:t-acc, start:acc}; acc+=L; } return {k:0,local:0,start:0}; }
-
-/* ---------- timeline ---------- */
-function pxPerSec(){ const w = $('tlScroll').clientWidth - 28; return Math.max(9, Math.min(60, w / Math.max(totalDur(),1))); }
-function renderTimeline(){
-  const track = $('track'), ruler = $('ruler'), pps = pxPerSec(), total = totalDur();
-  const W = Math.max(total * pps, $('tlScroll').clientWidth - 28);
-  track.style.width = W + 'px'; ruler.style.width = W + 'px';
-  ruler.innerHTML = '';
-  const step = total > 60 ? 10 : total > 25 ? 5 : 2;
-  for (let t = 0; t <= total; t += step){ const sp=document.createElement('span'); sp.style.left=(t*pps)+'px'; sp.textContent=fmt(t); ruler.appendChild(sp); }
-  track.querySelectorAll('.clipblk').forEach(e=>e.remove());
-  let acc = 0;
-  clips.forEach((c, idx) => {
-    const L = clipLen(c);
-    const d = document.createElement('div');
-    d.className = 'clipblk' + (idx===sel ? ' sel' : '');
-    d.style.left = (acc*pps)+'px'; d.style.width = Math.max(18, L*pps - 3)+'px';
-    d.style.background = CLIP_GRADS[c.i % CLIP_GRADS.length];
-    d.innerHTML = '<div class="thumb"></div><div class="clbl">🎞️ '+(idx+1)+' · '+fmt(L)+(c.sp!==1?' · '+c.sp+'x':'')+'</div>' +
-      '<div class="handle l" data-h="l"></div><div class="handle r" data-h="r"></div>';
-    d.addEventListener('pointerdown', ev => {
-      const h = ev.target.dataset && ev.target.dataset.h;
-      sel = idx;
-      if (h) startTrim(ev, idx, h, pps);
-      else { seek(acc + ((ev.clientX - d.getBoundingClientRect().left) / pps)); }
-      renderAll();
-    });
-    track.appendChild(d);
-    acc += L;
-  });
-  $('playhead').style.left = (playhead*pps)+'px';
-  $('timeLbl').textContent = fmt(playhead) + ' / ' + fmt(total);
+const stage = $('stage'), scene = $('scene'), tl = $('tl');
+const effDur = c => (c.e - c.s) / c.sp;
+const totalDur = () => clips.reduce((a, c) => a + effDur(c), 0);
+function clipAt(t) { let acc = 0; for (let i = 0; i < clips.length; i++) { const d = effDur(clips[i]); if (t < acc + d) return { i, local: t - acc, acc }; acc += d; } return { i: clips.length - 1, local: effDur(clips[clips.length-1]||{s:0,e:0,sp:1}), acc: totalDur() - effDur(clips[clips.length-1]||{s:0,e:0,sp:1}) }; }
+let undoStack = [], redoStack = [];
+function snapshot() { undoStack.push(JSON.stringify({ clips, texts, stickers, S })); if (undoStack.length > 40) undoStack.shift(); redoStack = []; }
+function restore(j) { const o = JSON.parse(j); clips = o.clips; texts = o.texts; stickers = o.stickers; S = o.S; selClip = Math.min(selClip, clips.length - 1); renderAll(); }
+$('undoBtn').onclick = () => { if (!undoStack.length) return; redoStack.push(JSON.stringify({ clips, texts, stickers, S })); restore(undoStack.pop()); };
+$('redoBtn').onclick = () => { if (!redoStack.length) return; undoStack.push(JSON.stringify({ clips, texts, stickers, S })); restore(redoStack.pop()); };
+function cssFilter() {
+  const a = S.adj;
+  return [FILTER_CSS[S.filter] || '', GRADE_CSS[S.grade] || '',
+    `brightness(${1 + a.brightness/100}) contrast(${1 + a.contrast/100}) saturate(${1 + a.saturation/100})`].join(' ');
 }
-function startTrim(ev, idx, side, pps){
-  ev.preventDefault(); ev.stopPropagation();
-  const c = clips[idx], x0 = ev.clientX, s0 = c.s, e0 = c.e;
-  function mv(e){
-    const dsec = (e.clientX - x0) / pps * c.sp;
-    if (side === 'l') c.s = Math.max(0, Math.min(e0 - 0.3, s0 + dsec));
-    else c.e = Math.min(c.dur, Math.max(s0 + 0.3, e0 + dsec));
-    renderTimeline(); renderPreview();
-  }
-  function up(){ window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up); }
-  window.addEventListener('pointermove', mv); window.addEventListener('pointerup', up);
-}
-function seek(t){ playhead = Math.max(0, Math.min(totalDur(), t)); renderTimeline(); renderPreview(); }
-$('ruler').addEventListener('pointerdown', ev => {
-  const r = $('track').getBoundingClientRect();
-  seek((ev.clientX - r.left) / pxPerSec());
-});
-
-/* ---------- preview ---------- */
-const FILTER_CSS = { none:'', vivid:'saturate(1.6) contrast(1.1)', bw:'grayscale(1) contrast(1.15)', sepia:'sepia(.7) contrast(1.05)', vintage:'sepia(.35) saturate(.75) brightness(1.06) contrast(.95)', bright:'brightness(1.25) saturate(1.1)', warm:'sepia(.3) saturate(1.2) brightness(1.05)', cool:'hue-rotate(15deg) saturate(1.05) brightness(1.02)' };
-const GRADE_CSS = { none:'', auto:'contrast(1.12) brightness(1.04) saturate(1.3)', cinematic:'contrast(1.18) brightness(.96) saturate(.92) sepia(.18)', vivid:'contrast(1.15) saturate(1.5)', warm:'contrast(1.08) saturate(1.15) sepia(.35)', cool:'contrast(1.1) saturate(1.05) hue-rotate(12deg)', vintage:'contrast(.95) saturate(.72) brightness(1.05) sepia(.3)', bw:'grayscale(1) contrast(1.15)' };
-function adjVals(){ return { brightness:+$('adjB').value, contrast:+$('adjC').value, saturation:+$('adjS').value, sharpness:+$('adjSh').value }; }
-function renderPreview(){
-  const stage = $('stage'), inner = $('stageInner');
-  const ratios = { '916':'9/16', '11':'1/1', '169':'16/9', '45':'4/5' };
-  stage.style.aspectRatio = ratios[state.asp] || (kind==='photo' && clips[0].w ? clips[0].w+'/'+clips[0].h : '9/16');
-  stage.style.width = state.asp==='169' ? 'min(92vw,420px)' : 'min(78vw,340px)';
-  const { k, local } = clipAt(playhead);
-  const c = clips[k];
-  inner.style.background = CLIP_GRADS[c.i % CLIP_GRADS.length];
-  $('clipBig').textContent = kind==='photo' ? '📸' : '🎞️ ' + (k+1);
-  $('clipMeta').textContent = kind==='photo' ? (c.w ? c.w+'×'+c.h : 'ছবি') : 'ক্লিপ '+(k+1)+' · '+fmt(c.s + local*c.sp)+' / '+fmt(c.dur);
-  const a = adjVals();
-  inner.style.filter = ((FILTER_CSS[state.filter]||'') + ' ' + (GRADE_CSS[state.grade]||'') +
-    ` brightness(${1+a.brightness/200}) contrast(${1+a.contrast/100}) saturate(${1+a.saturation/100})`).trim();
-  stage.querySelectorAll('.txtov').forEach(e=>e.remove());
+function renderStage() {
+  const { i, local } = clipAt(playT);
+  const c = clips[i];
+  scene.style.background = GRADS[i % GRADS.length];
+  scene.style.filter = cssFilter();
+  $('sceneEmoji').textContent = EMOJIS[i % EMOJIS.length];
+  $('sceneLabel').textContent = 'ক্লিপ ' + (i + 1) + (c && c.rev ? ' ⏪' : '');
+  $('sceneSub').textContent = c ? (c.s + local * c.sp).toFixed(1) + 's · ' + c.res : '';
+  stage.className = S.asp === '169' ? 'a169' : S.asp === '11' ? 'a11' : S.asp === '45' ? 'a45' : '';
+  stage.querySelectorAll('.ovl').forEach(e => e.remove());
   texts.forEach((t, ti) => {
-    const end = t.end || totalDur();
-    if (kind==='video' && (playhead < t.start || playhead > end)) return;
+    if (playT < t.st || (t.en && playT > t.en)) return;
     const d = document.createElement('div');
-    d.className = 'txtov' + (ti===selTxt ? ' sel' : '');
+    d.className = 'ovl txtovl' + (selOvl === 't' + ti ? ' sel' : '');
     d.textContent = t.text;
     d.style.left = t.x + '%'; d.style.top = t.y + '%';
-    d.style.color = t.color === 'green' ? '#7CFC00' : t.color;
-    d.style.fontSize = Math.max(11, t.size * stage.clientWidth / 620) + 'px';
-    if (t.style === 'box') d.style.background = 'rgba(0,0,0,.5)';
-    else if (t.style === 'outline') d.style.textShadow = '-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000,1px 1px 0 #000';
-    else d.style.textShadow = '2px 2px 4px rgba(0,0,0,.7)';
-    d.addEventListener('pointerdown', ev => {
-      ev.preventDefault(); selTxt = ti; renderTxtPanel();
-      const r = stage.getBoundingClientRect();
-      function mv(e){ t.x = Math.round(Math.max(4, Math.min(96, (e.clientX-r.left)/r.width*100))); t.y = Math.round(Math.max(4, Math.min(96, (e.clientY-r.top)/r.height*100))); renderPreview(); }
-      function up(){ window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up); }
-      window.addEventListener('pointermove', mv); window.addEventListener('pointerup', up);
-    });
+    d.style.color = t.color === 'yellow' ? '#ffd93d' : t.color === 'red' ? '#ff5b5b' : t.color === 'green' ? '#5bff8f' : t.color === 'blue' ? '#5bb8ff' : t.color === 'pink' ? '#ff8fd4' : '#fff';
+    d.style.fontSize = (t.size / 4.2) + 'px';
+    if (t.style === 'box') d.style.background = 'rgba(0,0,0,.55)';
+    else if (t.style === 'outline') d.style.textShadow = '2px 2px 0 #000,-2px -2px 0 #000,2px -2px 0 #000,-2px 2px 0 #000';
+    else d.style.textShadow = '3px 3px 6px rgba(0,0,0,.8)';
+    d.onpointerdown = e => dragOvl(e, t, 't' + ti);
     stage.appendChild(d);
   });
+  stickers.forEach((st, si) => {
+    if (playT < st.st || (st.en && playT > st.en)) return;
+    const d = document.createElement('div');
+    d.className = 'ovl' + (selOvl === 's' + si ? ' sel' : '');
+    d.textContent = st.emoji;
+    d.style.left = st.x + '%'; d.style.top = st.y + '%';
+    d.style.fontSize = (st.size / 2.6) + 'px';
+    d.onpointerdown = e => dragOvl(e, st, 's' + si);
+    stage.appendChild(d);
+  });
+  const td = totalDur();
+  $('timeLbl').textContent = playT.toFixed(1) + 's / ' + td.toFixed(1) + 's';
+  $('progFill').style.width = (td ? (playT / td * 100) : 0) + '%';
+  const ph = $('playhead');
+  if (ph) ph.style.left = (playheadX()) + 'px';
 }
-
-/* ---------- transport ---------- */
-function tick(ts){
-  if (!playing) return;
-  if (lastTs) playhead += (ts - lastTs) / 1000;
-  lastTs = ts;
-  if (playhead >= totalDur()){ playhead = 0; }
-  renderTimeline(); renderPreview();
-  requestAnimationFrame(tick);
+function playheadX() { let acc = 0; const { i, local } = clipAt(playT); for (let k = 0; k < i; k++) acc += effDur(clips[k]) * 12 + 4; return acc + local * 12; }
+function dragOvl(e, obj, key) {
+  e.preventDefault(); selOvl = key; snapshot();
+  const r = stage.getBoundingClientRect();
+  const move = ev => { obj.x = Math.max(2, Math.min(98, (ev.clientX - r.left) / r.width * 100)); obj.y = Math.max(2, Math.min(98, (ev.clientY - r.top) / r.height * 100)); renderStage(); };
+  const up = () => { removeEventListener('pointermove', move); removeEventListener('pointerup', up); };
+  addEventListener('pointermove', move); addEventListener('pointerup', up);
+  renderStage(); renderPanel();
 }
-$('playBtn').addEventListener('click', () => {
-  playing = !playing; lastTs = 0;
-  $('playBtn').textContent = playing ? '⏸️' : '▶️';
-  if (playing) requestAnimationFrame(tick);
-});
-$('toStart').addEventListener('click', () => seek(0));
-$('toEnd').addEventListener('click', () => seek(totalDur()));
-
-/* ---------- edit panel ---------- */
-function syncSpeed(){ const c = clips[sel]; $('speedR').value = c.sp; $('speedO').textContent = c.sp + 'x';
-  $('speedChips').querySelectorAll('.chip').forEach(b => b.classList.toggle('on', Number(b.dataset.sp) === c.sp)); }
-$('speedR').addEventListener('input', () => { clips[sel].sp = Number($('speedR').value); syncSpeed(); renderTimeline(); });
-[0.5,1,1.5,2,3].forEach(sp => { const b=document.createElement('button'); b.className='chip'; b.dataset.sp=sp; b.textContent=sp+'x';
-  b.addEventListener('click', () => { clips[sel].sp = sp; syncSpeed(); renderTimeline(); }); $('speedChips').appendChild(b); });
-$('splitBtn').addEventListener('click', () => {
-  const { k, local } = clipAt(playhead); const c = clips[k];
-  const srcT = c.s + local * c.sp;
-  if (srcT <= c.s + 0.25 || srcT >= c.e - 0.25){ toast('কাটার জন্য ক্লিপের মাঝখানে প্লেহেড রাখুন ✂️'); return; }
-  const right = { ...c, s: +srcT.toFixed(2) }; c.e = +srcT.toFixed(2);
-  clips.splice(k+1, 0, right); sel = k+1; renderAll(); toast('ক্লিপ কাটা হয়েছে ✂️');
-});
-$('dupBtn').addEventListener('click', () => { if (clips.length >= 12){ toast('সর্বোচ্চ ১২টা ক্লিপ'); return; } clips.splice(sel+1, 0, { ...clips[sel] }); sel++; renderAll(); });
-$('delBtn').addEventListener('click', () => { if (clips.length <= 1){ toast('অন্তত ১টা ক্লিপ থাকতে হবে'); return; } clips.splice(sel,1); sel = Math.max(0, sel-1); renderAll(); });
-$('leftBtn').addEventListener('click', () => { if (sel>0){ [clips[sel-1],clips[sel]]=[clips[sel],clips[sel-1]]; sel--; renderAll(); } });
-$('rightBtn').addEventListener('click', () => { if (sel<clips.length-1){ [clips[sel+1],clips[sel]]=[clips[sel],clips[sel+1]]; sel++; renderAll(); } });
-
-/* ---------- text panel ---------- */
-const COLORS = [['white','#ffffff'],['yellow','#ffd54d'],['cyan','#4dd8ff'],['pink','#ff8fb0'],['green','#7CFC00'],['orange','#ff9f43'],['black','#111111']];
-COLORS.forEach(([name, css]) => { const d=document.createElement('div'); d.className='cdot'; d.style.background=css; d.dataset.c=name;
-  d.addEventListener('click', () => { if (selTxt>=0){ texts[selTxt].color = name; renderTxtPanel(); renderPreview(); } }); $('colorRow').appendChild(d); });
-[['box','⬛ বক্সসহ'],['outline','✏️ আউটলাইন'],['plain','🌫️ ছায়া']].forEach(([v,l]) => { const b=document.createElement('button'); b.className='chip'; b.dataset.st=v; b.textContent=l;
-  b.addEventListener('click', () => { if (selTxt>=0){ texts[selTxt].style = v; renderTxtPanel(); renderPreview(); } }); $('styleChips').appendChild(b); });
-$('addTxt').addEventListener('click', () => {
-  if (texts.length >= 3){ toast('সর্বোচ্চ ৩টা লেখা'); return; }
-  texts.push({ text:'আলহামদুলিল্লাহ', x:50, y:82, size:62, color:'white', style:'box', start:0, end:0 });
-  selTxt = texts.length - 1; renderTxtPanel(); renderPreview();
-});
-$('txtIn').addEventListener('input', () => { if (selTxt>=0){ texts[selTxt].text = $('txtIn').value; renderTxtPanel(false); renderPreview(); } });
-$('txtSize').addEventListener('input', () => { if (selTxt>=0){ texts[selTxt].size = Number($('txtSize').value); $('txtSizeO').textContent = $('txtSize').value; renderPreview(); } });
-$('txtSetStart').addEventListener('click', () => { if (selTxt>=0){ texts[selTxt].start = +playhead.toFixed(1); renderTxtPanel(); renderPreview(); } });
-$('txtSetEnd').addEventListener('click', () => { if (selTxt>=0){ texts[selTxt].end = +playhead.toFixed(1); renderTxtPanel(); renderPreview(); } });
-$('txtAllTime').addEventListener('click', () => { if (selTxt>=0){ texts[selTxt].start = 0; texts[selTxt].end = 0; renderTxtPanel(); renderPreview(); } });
-$('txtDel').addEventListener('click', () => { if (selTxt>=0){ texts.splice(selTxt,1); selTxt = -1; renderTxtPanel(); renderPreview(); } });
-function renderTxtPanel(syncInput = true){
-  const list = $('txtList'); list.innerHTML = '';
-  texts.forEach((t, ti) => { const d=document.createElement('div'); d.className='txtitem'+(ti===selTxt?' sel':'');
-    d.innerHTML = '<span>✍️ '+ (t.text || '(খালি)') +'</span><span>'+fmt(t.start)+' → '+(t.end?fmt(t.end):'শেষ')+'</span>';
-    d.addEventListener('click', () => { selTxt = ti; renderTxtPanel(); renderPreview(); }); list.appendChild(d); });
-  const ed = $('txtEdit');
-  if (selTxt < 0 || !texts[selTxt]){ ed.style.display='none'; return; }
-  ed.style.display='block';
-  const t = texts[selTxt];
-  if (syncInput) $('txtIn').value = t.text;
-  $('txtSize').value = t.size; $('txtSizeO').textContent = t.size;
-  $('colorRow').querySelectorAll('.cdot').forEach(d => d.classList.toggle('on', d.dataset.c === t.color));
-  $('styleChips').querySelectorAll('.chip').forEach(b => b.classList.toggle('on', b.dataset.st === t.style));
-  $('txtTimeLbl').textContent = 'সময়: ' + fmt(t.start) + ' থেকে ' + (t.end ? fmt(t.end) : 'ভিডিওর শেষ') + ' পর্যন্ত';
+function renderTl() {
+  tl.querySelectorAll('.clip').forEach(e => e.remove());
+  clips.forEach((c, i) => {
+    const d = document.createElement('div');
+    d.className = 'clip' + (i === selClip ? ' sel' : '');
+    d.style.width = Math.max(56, effDur(c) * 12) + 'px';
+    d.style.background = GRADS[i % GRADS.length];
+    d.innerHTML = `<span class="clbl">${EMOJIS[i % EMOJIS.length]} ক্লিপ ${i + 1}</span><span class="cdur">${effDur(c).toFixed(1)}s</span>` + (c.rev ? '<span class="rev">⏪</span>' : '') +
+      (i === selClip ? '<div class="handle l"></div><div class="handle r"></div>' : '');
+    d.onclick = () => { selClip = i; let acc = 0; for (let k = 0; k < i; k++) acc += effDur(clips[k]); playT = acc; renderAll(); };
+    d.querySelectorAll('.handle').forEach(h => {
+      h.onpointerdown = e => {
+        e.preventDefault(); e.stopPropagation(); snapshot();
+        const startX = e.clientX, s0 = c.s, e0 = c.e, isL = h.classList.contains('l');
+        const move = ev => { const dt = (ev.clientX - startX) / 12 * c.sp;
+          if (isL) c.s = Math.max(0, Math.min(c.e - 0.3, s0 + dt)); else c.e = Math.max(c.s + 0.3, Math.min(c.dur, e0 + dt));
+          renderTl(); renderStage(); };
+        const up = () => { removeEventListener('pointermove', move); removeEventListener('pointerup', up); renderAll(); };
+        addEventListener('pointermove', move); addEventListener('pointerup', up);
+      };
+    });
+    tl.appendChild(d);
+  });
+  let ph = $('playhead');
+  if (!ph) { ph = document.createElement('div'); ph.id = 'playhead'; tl.appendChild(ph); }
+  ph.style.left = playheadX() + 'px';
+  ph.onpointerdown = e => { e.preventDefault(); const r = tl.getBoundingClientRect();
+    const move = ev => { let x = ev.clientX - r.left, acc = 0, t = 0;
+      for (let k = 0; k < clips.length; k++) { const w = effDur(clips[k]) * 12 + 4; if (x < acc + w) { t += Math.max(0, (x - acc) / 12); break; } acc += w; t += effDur(clips[k]); }
+      playT = Math.min(totalDur(), t); renderStage(); };
+    const up = () => { removeEventListener('pointermove', move); removeEventListener('pointerup', up); };
+    addEventListener('pointermove', move); addEventListener('pointerup', up); };
 }
-
-/* ---------- chips ---------- */
-function chips(elId, items, key, cb){
-  const el = $(elId);
-  items.forEach(([v,label]) => { const b=document.createElement('button'); b.className='chip'+(state[key]===v?' on':''); b.textContent=label;
-    b.addEventListener('click', () => { state[key]=v; el.querySelectorAll('.chip').forEach(x=>x.classList.remove('on')); b.classList.add('on'); if(cb)cb(); renderPreview(); });
-    el.appendChild(b); });
+$('playBtn').onclick = () => {
+  playing = !playing; $('playBtn').textContent = playing ? '⏸' : '▶';
+  if (playing) { playTimer = setInterval(() => { playT += 0.1; if (playT >= totalDur()) { playT = 0; } renderStage(); }, 100); }
+  else clearInterval(playTimer);
+};
+$('prog').onclick = e => { const r = e.currentTarget.getBoundingClientRect(); playT = totalDur() * (e.clientX - r.left) / r.width; renderStage(); };
+$('splitBtn').onclick = () => { const { i, local } = clipAt(playT); const c = clips[i]; const at = c.s + local * c.sp;
+  if (at - c.s < 0.3 || c.e - at < 0.3) return; snapshot();
+  clips.splice(i, 1, { ...c, e: at }, { ...c, s: at }); selClip = i + 1; renderAll(); };
+$('dupBtn').onclick = () => { snapshot(); clips.splice(selClip + 1, 0, { ...clips[selClip] }); selClip++; renderAll(); };
+$('delBtn').onclick = () => { if (clips.length <= 1) return; snapshot(); clips.splice(selClip, 1); selClip = Math.max(0, selClip - 1); renderAll(); };
+$('leftBtn').onclick = () => { if (!selClip) return; snapshot(); [clips[selClip-1], clips[selClip]] = [clips[selClip], clips[selClip-1]]; selClip--; renderAll(); };
+$('rightBtn').onclick = () => { if (selClip >= clips.length - 1) return; snapshot(); [clips[selClip+1], clips[selClip]] = [clips[selClip], clips[selClip+1]]; selClip++; renderAll(); };
+const TABS = [ ['edit','✂️','Edit'], ['text','🔤','Text'], ['sticker','😀','Sticker'], ['filter','🎨','Filter'], ['adjust','🎚️','Adjust'], ['audio','🎵','Audio'], ['frame','🖼️','Frame'], ['export','⚙️','Export'] ];
+let tab = 'edit';
+const tabbar = $('tabbar');
+TABS.forEach(([id, ic, lb]) => { const b = document.createElement('button'); b.id = 'tab-' + id; b.innerHTML = `<span class="ic">${ic}</span>${lb}`; b.onclick = () => { tab = id; renderPanel(); }; tabbar.appendChild(b); });
+function chipRow(label, opts, cur) {
+  return `<div class="prow"><span class="plbl">${label}</span>` + opts.map(([v, l]) => `<button class="chip ${cur === v ? 'on' : ''}" data-v="${v}">${l}</button>`).join('') + `</div>`;
 }
-chips('filters', [['none','কোনোটা নয়'],['vivid','🌈 রঙিন'],['bw','⚫ সাদা-কালো'],['sepia','🟤 সেপিয়া'],['vintage','📼 ভিনটেজ'],['bright','☀️ উজ্জ্বল'],['warm','🔥 উষ্ণ'],['cool','❄️ শীতল']], 'filter');
-chips('grades', [['none','কোনোটা না'],['auto','🤖 অটো'],['cinematic','🎬 সিনেমাটিক'],['vivid','🌈 ভিভিড'],['warm','☀️ ওয়ার্ম'],['cool','❄️ কুল'],['vintage','📼 ভিন্টেজ'],['bw','⚫ সাদা-কালো']], 'grade');
-chips('transChips', [['none','❌ নেই'],['fade','🌫️ ফেড'],['slide','➡️ স্লাইড'],['zoom','🔍 জুম']], 'trans');
-chips('aspects', [['orig','আসল সাইজ'],['916','9:16 Reels'],['11','1:1 স্কয়ার'],['169','16:9'],['45','4:5']], 'asp');
-chips('templates', [['none','❌ নেই'],['cream','🤍 ক্রিম'],['dark','🌙 ডার্ক'],['pink','🌸 পিংক'],['blue','💙 ব্লু'],['top','⬆️ টপ'],['gridred','🔴 গ্রিড রেড'],['gridgreen','🟢 গ্রিড গ্রিন']], 'tpl',
-  () => { $('tplFields').style.display = state.tpl==='none' ? 'none' : 'block'; });
-[[720,'720p'],[1080,'1080p']].forEach(([q,l]) => { const b=document.createElement('button'); b.className='chip'+(state.q===q?' on':''); b.textContent=l;
-  b.addEventListener('click', () => { state.q=q; $('qualityChips').querySelectorAll('.chip').forEach(x=>x.classList.remove('on')); b.classList.add('on'); }); $('qualityChips').appendChild(b); });
-['adjB','adjC','adjS','adjSh'].forEach(id => $(id).addEventListener('input', () => { const a=adjVals();
-  $('adjBo').textContent=a.brightness; $('adjCo').textContent=a.contrast; $('adjSo').textContent=a.saturation; $('adjSho').textContent=a.sharpness; renderPreview(); }));
-$('volR').addEventListener('input', () => { $('volO').textContent = $('volR').value + '%'; });
-
-/* ---------- toolbar ---------- */
-const TABS = [['edit','✂️','এডিট'],['text','✍️','লেখা'],['filter','🎨','ফিল্টার'],['adjust','🎚️','অ্যাডজাস্ট'],['trans','🔀','ট্রানজিশন'],['audio','🔊','অডিও'],['canvas','📐','ক্যানভাস'],['tpl','🎓','টিউটোরিয়াল']];
-TABS.forEach(([id, ic, label], i) => { const b=document.createElement('button'); b.className='tab'+(i===0?' on':''); b.innerHTML='<span class="ic">'+ic+'</span>'+label;
-  b.addEventListener('click', () => { document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on')); b.classList.add('on');
-    document.querySelectorAll('.panel').forEach(p=>p.classList.remove('on')); $('panel-'+id).classList.add('on'); });
-  $('toolbar').appendChild(b); });
-$('panel-edit').classList.add('on');
-
-if (kind === 'photo'){
-  $('tlWrap').style.display = 'none'; $('transport').style.display = 'none';
-  document.querySelectorAll('.tab')[0].style.display = 'none';
-  document.querySelectorAll('.tab')[4].style.display = 'none';
-  document.querySelectorAll('.tab')[5].style.display = 'none';
-  document.querySelectorAll('.tab')[1].click();
+function renderPanel() {
+  TABS.forEach(([id]) => $('tab-' + id).classList.toggle('on', id === tab));
+  const p = $('panel'), c = clips[selClip];
+  if (tab === 'edit') {
+    p.innerHTML = `<div class="prow"><span class="plbl">ক্লিপ ${selClip + 1} — স্পিড</span>` +
+      [0.25, 0.5, 1, 1.5, 2, 4].map(v => `<button class="chip ${c.sp === v ? 'on' : ''}" data-v="${v}">${v}x</button>`).join('') + `</div>
+      <div class="prow"><span class="plbl">ট্রিম (সেকেন্ড)</span><input type="range" id="trimS" min="0" max="${c.dur}" step="0.1" value="${c.s}"><span>${c.s.toFixed(1)}</span></div>
+      <div class="prow"><input type="range" id="trimE" min="0" max="${c.dur}" step="0.1" value="${c.e}"><span>${c.e.toFixed(1)}</span></div>
+      <div class="prow"><button class="chip ${c.rev ? 'on' : ''}" id="revBtn">⏪ Reverse (উল্টো)</button>
+      <button class="chip ${S.enh ? 'on' : ''}" id="enhBtn">✨ Enhance</button></div>
+      <div class="prow"><span class="plbl">ট্রানজিশন (ক্লিপের মাঝে)</span>` +
+      [['none','কোনোটা না'],['fade','Fade'],['slide','Slide'],['zoom','Zoom']].map(([v,l]) => `<button class="chip ${S.trans === v ? 'on' : ''}" data-t="${v}">${l}</button>`).join('') + `</div>
+      <p class="hint">টিপস: ক্লিপ সিলেক্ট করে দুই পাশের হ্যান্ডল টেনে ট্রিম করুন। প্লেহেড সরিয়ে ✂️ Split চাপুন।</p>`;
+    p.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { snapshot(); c.sp = parseFloat(b.dataset.v); renderAll(); });
+    p.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { snapshot(); S.trans = b.dataset.t; renderAll(); });
+    $('trimS').oninput = e => { c.s = Math.min(parseFloat(e.target.value), c.e - 0.3); renderTl(); renderStage(); };
+    $('trimE').oninput = e => { c.e = Math.max(parseFloat(e.target.value), c.s + 0.3); renderTl(); renderStage(); };
+    $('revBtn').onclick = () => { snapshot(); c.rev = !c.rev; renderAll(); };
+    $('enhBtn').onclick = () => { snapshot(); S.enh = !S.enh; renderAll(); };
+  } else if (tab === 'text') {
+    const t = selOvl && selOvl[0] === 't' ? texts[+selOvl.slice(1)] : null;
+    p.innerHTML = `<div class="prow"><input type="text" id="txtIn" placeholder="লেখা লিখুন (বাংলা/English)"><button class="chip" id="addTxt">➕ যোগ করুন</button></div>` +
+      (t ? `<div class="prow"><span class="plbl">নির্বাচিত লেখা</span><input type="text" id="txtEdit" value="${t.text.replace(/"/g,'&quot;')}"></div>
+      <div class="prow"><span class="plbl">রঙ</span>` + ['white','yellow','red','green','blue','pink'].map(col => `<div class="swatch ${t.color===col?'on':''}" data-c="${col}" style="background:${col==='white'?'#fff':col==='yellow'?'#ffd93d':col==='red'?'#ff5b5b':col==='green'?'#5bff8f':col==='blue'?'#5bb8ff':'#ff8fd4'}"></div>`).join('') + `</div>
+      <div class="prow"><span class="plbl">স্টাইল</span>` + [['box','বক্স'],['outline','আউটলাইন'],['shadow','ছায়া']].map(([v,l]) => `<button class="chip ${t.style===v?'on':''}" data-s="${v}">${l}</button>`).join('') +
+      `<button class="chip ${t.fade?'on':''}" id="fadeBtn">✨ Fade অ্যানিমেশন</button></div>
+      <div class="prow"><span class="plbl">সাইজ</span><input type="range" id="txtSize" min="24" max="120" value="${t.size}"></div>
+      <div class="prow"><span class="plbl">সময় (শুরু–শেষ সেকেন্ড, শেষ 0 = সবসময়)</span><input type="text" id="txtSt" value="${t.st}" style="max-width:70px"><input type="text" id="txtEn" value="${t.en}" style="max-width:70px"><button class="chip" id="delTxt">🗑️ মুছুন</button></div>`
+      : `<p class="hint">লেখা যোগ করে প্রিভিউতে টেনে জায়গা বদলান। সর্বোচ্চ ৩টি লেখা।</p>`);
+    $('addTxt').onclick = () => { const v = $('txtIn').value.trim(); if (!v || texts.length >= 3) return; snapshot();
+      texts.push({ text: v, x: 50, y: 80, color: 'white', style: 'box', size: 62, st: 0, en: 0, fade: true }); selOvl = 't' + (texts.length - 1); renderAll(); };
+    if (t) {
+      $('txtEdit').oninput = e => { t.text = e.target.value; renderStage(); };
+      p.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { snapshot(); t.color = b.dataset.c; renderAll(); });
+      p.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { snapshot(); t.style = b.dataset.s; renderAll(); });
+      $('fadeBtn').onclick = () => { snapshot(); t.fade = !t.fade; renderAll(); };
+      $('txtSize').oninput = e => { t.size = parseInt(e.target.value); renderStage(); };
+      $('txtSt').onchange = e => { t.st = parseFloat(e.target.value) || 0; renderStage(); };
+      $('txtEn').onchange = e => { t.en = parseFloat(e.target.value) || 0; renderStage(); };
+      $('delTxt').onclick = () => { snapshot(); texts.splice(+selOvl.slice(1), 1); selOvl = null; renderAll(); };
+    }
+  } else if (tab === 'sticker') {
+    const st = selOvl && selOvl[0] === 's' ? stickers[+selOvl.slice(1)] : null;
+    const set = ['🔥','❤️','⭐','🎉','👍','😂','😍','🤔','💯','✅','⚡','🎁','🚀','💰','📱','🤖','👑','🏆','💥','🌟','🎵','✨','🙏','💪'];
+    p.innerHTML = `<div class="prow"><span class="plbl">স্টিকার বেছে নিন (ট্যাপ = যোগ)</span></div><div class="stkGrid">` +
+      set.map(e => `<button data-e="${e}">${e}</button>`).join('') + `</div>` +
+      (st ? `<div class="prow" style="margin-top:8px"><span class="plbl">নির্বাচিত স্টিকার সাইজ</span><input type="range" id="stkSize" min="60" max="300" value="${st.size}"><button class="chip" id="delStk">🗑️ মুছুন</button></div>` : `<p class="hint">স্টিকার প্রিভিউতে টেনে জায়গা বদলান। সর্বোচ্চ ৩টি।</p>`);
+    p.querySelectorAll('[data-e]').forEach(b => b.onclick = () => { if (stickers.length >= 3) return; snapshot();
+      stickers.push({ emoji: b.dataset.e, x: 82, y: 14, size: 140, st: 0, en: 0 }); selOvl = 's' + (stickers.length - 1); renderAll(); });
+    if (st) { $('stkSize').oninput = e => { st.size = parseInt(e.target.value); renderStage(); };
+      $('delStk').onclick = () => { snapshot(); stickers.splice(+selOvl.slice(1), 1); selOvl = null; renderAll(); }; }
+  } else if (tab === 'filter') {
+    p.innerHTML = chipRow('ফিল্টার', [['none','None'],['bw','B&W'],['sepia','Sepia'],['vintage','Vintage'],['vivid','Vivid'],['bright','Bright']], S.filter) +
+      chipRow('কালার গ্রেড', [['none','None'],['warm','Warm'],['cool','Cool'],['cinema','Cinema'],['neon','Neon'],['mono','Mono'],['golden','Golden']], S.grade);
+    const rows = p.querySelectorAll('.prow');
+    rows[0].querySelectorAll('.chip').forEach(b => b.onclick = () => { snapshot(); S.filter = b.dataset.v; renderAll(); });
+    rows[1].querySelectorAll('.chip').forEach(b => b.onclick = () => { snapshot(); S.grade = b.dataset.v; renderAll(); });
+  } else if (tab === 'adjust') {
+    const a = S.adj;
+    p.innerHTML = [['brightness','☀️ Brightness'],['contrast','◐ Contrast'],['saturation','🌈 Saturation'],['sharpness','🔪 Sharpness']].map(([k, l]) =>
+      `<div class="prow"><span class="plbl">${l}</span><input type="range" data-k="${k}" min="-100" max="100" value="${a[k]}"><span>${a[k]}</span></div>`).join('') +
+      `<div class="prow"><button class="chip" id="adjReset">↺ রিসেট</button></div>`;
+    p.querySelectorAll('[data-k]').forEach(r => r.oninput = e => { a[e.target.dataset.k] = parseInt(e.target.value); e.target.nextElementSibling.textContent = e.target.value; renderStage(); });
+    $('adjReset').onclick = () => { snapshot(); S.adj = { brightness: 0, contrast: 0, saturation: 0, sharpness: 0 }; renderAll(); };
+  } else if (tab === 'audio') {
+    p.innerHTML = `<div class="prow"><span class="plbl">ভলিউম: ${S.vol}%</span><input type="range" id="vol" min="0" max="200" value="${S.vol}"></div>
+      <div class="prow"><button class="chip ${S.mute?'on':''}" id="muteBtn">🔇 Mute</button>
+      <button class="chip ${S.fin?'on':''}" id="finBtn">🌅 Fade In</button>
+      <button class="chip ${S.fout?'on':''}" id="foutBtn">🌇 Fade Out</button></div>`;
+    $('vol').oninput = e => { S.vol = parseInt(e.target.value); renderPanel(); };
+    $('muteBtn').onclick = () => { snapshot(); S.mute = !S.mute; renderAll(); };
+    $('finBtn').onclick = () => { snapshot(); S.fin = !S.fin; renderAll(); };
+    $('foutBtn').onclick = () => { snapshot(); S.fout = !S.fout; renderAll(); };
+  } else if (tab === 'frame') {
+    p.innerHTML = `<div class="prow"><span class="plbl">টিউটোরিয়াল ফ্রেম (স্ক্রিন রেকর্ডিংয়ের জন্য)</span></div>
+      <div class="prow"><select id="tplSel">` + [['none','ফ্রেম নেই'],['dark','Dark Pro'],['neon','Neon'],['sunset','Sunset'],['ocean','Ocean'],['royal','Royal'],['mint','Mint'],['rose','Rose']].map(([v,l]) => `<option value="${v}" ${S.tpl===v?'selected':''}>${l}</option>`).join('') + `</select></div>
+      <div class="prow"><input type="text" id="tplTxt" placeholder="শিরোনাম|লাইন১|লাইন২" value="${(S.tpltext||'').replace(/"/g,'&quot;')}"></div>
+      <p class="hint">ফ্রেম চালু করলে ভিডিও সুন্দর ব্যাকগ্রাউন্ডে বড় বাংলা লেখাসহ বসবে।</p>`;
+    $('tplSel').onchange = e => { snapshot(); S.tpl = e.target.value; renderAll(); };
+    $('tplTxt').oninput = e => { S.tpltext = e.target.value; };
+  } else {
+    p.innerHTML = chipRow('অ্যাসপেক্ট রেশিও', [['916','9:16 Reels'],['11','1:1'],['169','16:9'],['45','4:5'],['orig','আসল']], S.asp) +
+      chipRow('কোয়ালিটি', [['1080','1080p'],['720','720p']], String(S.q)) +
+      `<div class="prow"><button class="chip ${S.blurbg?'on':''}" id="blurBtn">🌫️ Blur Background</button></div>
+       <div class="prow"><span class="plbl">মোট দৈর্ঘ্য: ${totalDur().toFixed(1)} সেকেন্ড · ক্লিপ: ${clips.length}টি</span></div>
+       <p class="hint">সব ঠিক থাকলে উপরে Export ✅ চাপুন — তৈরি ভিডিও বটে পেয়ে যাবেন।</p>`;
+    const rows = p.querySelectorAll('.prow');
+    rows[0].querySelectorAll('.chip').forEach(b => b.onclick = () => { snapshot(); S.asp = b.dataset.v; renderAll(); });
+    rows[1].querySelectorAll('.chip').forEach(b => b.onclick = () => { snapshot(); S.q = parseInt(b.dataset.v); renderAll(); });
+    $('blurBtn').onclick = () => { snapshot(); S.blurbg = !S.blurbg; renderAll(); };
+  }
 }
-
-function renderAll(){ renderTimeline(); renderPreview(); syncSpeed(); }
-
-/* ---------- export ---------- */
-function doExport(){
-  const payload = {
-    v: 2,
-    clips: clips.map(c => ({ i:c.i, s:+c.s.toFixed(2), e:+c.e.toFixed(2), sp:c.sp })),
-    filter: state.filter, grade: state.grade, adjust: adjVals(),
-    enh: $('enhance').checked ? 1 : 0,
-    asp: state.asp, q: state.q,
-    mute: $('mute').checked ? 1 : 0, vol: Number($('volR').value),
-    fin: $('fadeIn').checked ? 1 : 0, fout: $('fadeOut').checked ? 1 : 0,
-    blurbg: $('blurBg').checked ? 1 : 0,
-    trans: state.trans,
-    texts: texts.filter(t => t.text.trim()).map(t => ({ text:t.text.trim(), x:t.x, y:t.y, size:t.size, color:t.color, style:t.style, start:t.start, end:t.end })),
-    tpl: state.tpl,
-    tpltext: state.tpl==='none' ? '' : [$('tplTitle').value.trim(),$('tplLine1').value.trim(),$('tplLine2').value.trim(),$('tplLine3').value.trim()].filter(Boolean).join('|')
-  };
-  tg.sendData(JSON.stringify(payload));
-}
-$('exportBtn').addEventListener('click', doExport);
-tg.MainButton.setText('✅ Export করুন'); tg.MainButton.show(); tg.MainButton.onClick(doExport);
-
-renderAll(); renderTxtPanel();
+function renderAll() { renderTl(); renderStage(); renderPanel(); }
+$('exportBtn').onclick = () => {
+  const payload = { clips: clips.map(c => ({ i: c.i, s: +c.s.toFixed(2), e: +c.e.toFixed(2), sp: c.sp, rev: c.rev ? 1 : 0 })),
+    texts: texts.map(t => ({ text: t.text, x: Math.round(t.x), y: Math.round(t.y), color: t.color, style: t.style, size: t.size, start: t.st, end: t.en, fade: t.fade ? 1 : 0 })),
+    stickers: stickers.map(s2 => ({ emoji: s2.emoji, x: Math.round(s2.x), y: Math.round(s2.y), size: s2.size, start: s2.st, end: s2.en })),
+    filter: S.filter, grade: S.grade, adjust: S.adj, trans: S.trans, vol: S.vol, fin: S.fin ? 1 : 0, fout: S.fout ? 1 : 0,
+    blurbg: S.blurbg ? 1 : 0, enh: S.enh ? 1 : 0, mute: S.mute ? 1 : 0, asp: S.asp, q: S.q, tpl: S.tpl, tpltext: S.tpltext,
+    txt: texts.length ? { text: texts[0].text, pos: texts[0].y < 33 ? 'top' : texts[0].y > 66 ? 'bottom' : 'center', start: texts[0].st, end: texts[0].en } : {} };
+  if (tg && tg.sendData) tg.sendData(JSON.stringify(payload));
+  else alert('Export payload:\n' + JSON.stringify(payload));
+};
+renderAll();
 </script>
 </body>
 </html>
