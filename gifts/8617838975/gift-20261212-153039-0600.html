@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>A Special Surprise For You 💝</title>
+<style>
+  :root{--accent:#e64980;--accent2:#ff8fab;--deep:#c2255c;--deep2:#a4133c;--muted:#a0617a;--bg:#fff0f6;--soft:#ffe3ec;--soft2:#ffc2d9;--text:#7a1f3d;--photo1:#ffd6e8;--photo2:#ffb3d1;--slot:#f3c6d8;--box1:#d3f9d8;--box2:#b2f2bb;--letter:#5c1a30;--card:#ffffff}
+  body.pat-dots{background:radial-gradient(color-mix(in srgb, var(--accent2) 45%, transparent) 6px, transparent 7px) 0 0/44px 44px, var(--bg)}
+  body.pat-stars{background:radial-gradient(color-mix(in srgb, var(--accent2) 55%, transparent) 2px, transparent 3px) 0 0/36px 36px, radial-gradient(color-mix(in srgb, var(--accent) 40%, transparent) 1.5px, transparent 2.5px) 18px 18px/52px 52px, var(--bg)}
+  body.pat-plain{background:linear-gradient(160deg, var(--bg), var(--soft))}
+  body.pat-grid{background:repeating-linear-gradient(0deg,color-mix(in srgb, var(--accent2) 30%, transparent) 0 2px,transparent 2px 42px),repeating-linear-gradient(90deg,color-mix(in srgb, var(--accent2) 30%, transparent) 0 2px,transparent 2px 42px),var(--bg)}
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;min-height:100dvh;overflow-x:hidden;color:var(--text);
+    background:
+      repeating-linear-gradient(0deg,color-mix(in srgb, var(--accent2) 35%, transparent) 0 34px,rgba(255,255,255,.35) 34px 68px),
+      repeating-linear-gradient(90deg,color-mix(in srgb, var(--accent2) 35%, transparent) 0 34px,rgba(255,255,255,.35) 34px 68px),
+      var(--bg);}
+  body.lay-b .gifts{flex-direction:column;align-items:center}
+  body.lay-b .gift{width:min(320px,86vw)}
+  body.lay-b .box{height:86px}
+  body.lay-b .banner{border-radius:18px}
+  body.lay-b .card{border-radius:14px}
+  body.lay-c .gifts{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  body.lay-c .gift{width:auto}
+  body.lay-c .gift:last-child{grid-column:1/3}
+  body.lay-c .banner{border-radius:50% 50% 50% 50%/38% 38% 38% 38%}
+  body.lay-c .card{border-radius:44px}
+  body.lay-d .banner{border-radius:8px;transform:rotate(-2deg)}
+  body.lay-d .card{border-radius:6px;box-shadow:10px 10px 0 var(--accent2)}
+  body.lay-d .box{border-radius:6px}
+  body.lay-d .gift:nth-child(2){transform:translateY(18px)}
+  .screen{display:none;min-height:100dvh;padding:24px 18px 110px;flex-direction:column;align-items:center;justify-content:center;animation:fade .5s ease}
+  .screen.on{display:flex}
+  @keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .card{background:var(--card);border-radius:28px;box-shadow:0 18px 50px rgba(0,0,0,.18);padding:30px 24px;width:min(430px,94vw);text-align:center;position:relative}
+  h1{font-size:26px;color:var(--deep);margin-bottom:6px}
+  .sub{color:var(--muted);font-size:14px;margin-bottom:18px}
+  .photos{display:flex;justify-content:center;gap:14px;margin-bottom:14px}
+  .photo{width:104px;height:104px;border-radius:26px;background:linear-gradient(135deg,var(--photo1),var(--photo2));display:flex;align-items:center;justify-content:center;font-size:52px;border:4px dashed var(--accent2);transform:rotate(-4deg)}
+  .photo.b{transform:rotate(4deg);margin-top:16px}
+  .forever{font-family:cursive;color:var(--accent);font-size:18px}
+  .slots{display:flex;justify-content:center;gap:12px;margin:16px 0 6px}
+  .slot{width:44px;height:44px;font-size:34px;line-height:44px;color:var(--slot);transition:.2s}
+  .slot.full{color:var(--accent);transform:scale(1.18)}
+  .slot.err{animation:shake .4s}
+  @keyframes shake{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+  .pad{display:grid;grid-template-columns:repeat(3,72px);gap:12px;justify-content:center;margin-top:14px}
+  .pad button{height:60px;border:none;border-radius:18px;background:var(--bg);font-size:24px;font-weight:700;color:var(--deep);box-shadow:0 4px 0 var(--soft2);cursor:pointer}
+  .pad button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--soft2)}
+  .hint{margin-top:14px;font-size:13px;color:var(--accent);background:none;border:none;cursor:pointer;text-decoration:underline}
+  .banner{background:linear-gradient(135deg,var(--accent2),var(--accent));color:#fff;border-radius:60px 60px 60px 14px;padding:20px 30px;text-align:center;box-shadow:0 14px 34px rgba(0,0,0,.25);margin-bottom:30px}
+  .banner h1{color:#fff;letter-spacing:1px}
+  .banner p{font-size:13px;opacity:.92}
+  .gifts{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+  .gift{width:104px;cursor:pointer;text-align:center;animation:bob 2.2s ease-in-out infinite}
+  .gift:nth-child(2){animation-delay:.35s}.gift:nth-child(3){animation-delay:.7s}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+  .box{height:104px;border-radius:22px;background:repeating-linear-gradient(90deg,var(--box2) 0 16px,var(--box1) 16px 32px);position:relative;box-shadow:0 12px 26px rgba(0,0,0,.14);display:flex;align-items:center;justify-content:center;font-size:44px}
+  .box::before{content:"🎀";position:absolute;top:-26px;font-size:38px}
+  .gift span{display:block;margin-top:10px;font-weight:700;color:var(--deep);font-size:14px}
+  .locklink{margin-top:28px;color:var(--muted);font-size:13px;background:none;border:none;cursor:pointer}
+  .badge{display:inline-block;background:var(--soft);color:var(--deep);border-radius:30px;padding:5px 16px;font-size:12px;font-weight:700;margin-bottom:10px}
+  .flowers{display:flex;justify-content:center;gap:6px;font-size:52px;margin:14px 0;flex-wrap:wrap}
+  .flowers button{background:none;border:none;font-size:52px;cursor:pointer;transition:.2s;filter:drop-shadow(0 6px 8px rgba(0,0,0,.2))}
+  .flowers button:active{transform:scale(1.25) rotate(-6deg)}
+  .modal{position:fixed;inset:0;background:color-mix(in srgb, var(--accent2) 45%, transparent);backdrop-filter:blur(5px);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
+  .modal.on{display:flex}
+  .note{background:var(--card);border-radius:26px;padding:30px 24px;width:min(360px,92vw);text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.25);animation:pop .35s ease}
+  @keyframes pop{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
+  .note .big{font-size:56px}.note p{font-size:19px;color:var(--deep2);margin:12px 0 6px;font-weight:600}
+  .note small{color:var(--muted)}
+  .vinyl{width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,var(--accent2) 0 34px,#2b2b2b 35px 88px,#444 89px 92px,#2b2b2b 93px);margin:16px auto;box-shadow:0 16px 36px rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;font-size:34px}
+  .vinyl.spin{animation:spin 3.2s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .lyric{min-height:56px;font-size:18px;font-weight:700;color:var(--deep2);padding:0 8px}
+  .controls{display:flex;gap:14px;justify-content:center;align-items:center;margin-top:10px}
+  .controls button{width:56px;height:56px;border-radius:50%;border:none;background:var(--accent);color:#fff;font-size:22px;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.28)}
+  .controls .side{background:var(--card);color:var(--accent);width:46px;height:46px;font-size:18px}
+  .songtitle{font-size:20px;font-weight:800;color:var(--text)}
+  .envelope{font-size:150px;cursor:pointer;animation:bob 2.4s ease-in-out infinite;filter:drop-shadow(0 18px 24px rgba(0,0,0,.25))}
+  .openbtn{margin-top:8px;background:var(--accent);color:#fff;border:none;border-radius:40px;padding:15px 36px;font-size:17px;font-weight:700;cursor:pointer;box-shadow:0 12px 28px rgba(0,0,0,.28)}
+  .letter{background:repeating-linear-gradient(var(--card) 0 30px,var(--soft) 30px 31px);border-radius:20px;padding:28px 24px;width:min(440px,94vw);box-shadow:0 18px 44px rgba(0,0,0,.2);text-align:left;line-height:31px;font-size:16.5px;color:var(--letter);white-space:pre-wrap;min-height:340px}
+  .backbtn{position:fixed;top:16px;left:16px;width:46px;height:46px;border-radius:50%;border:none;background:var(--deep2);color:#fff;font-size:20px;cursor:pointer;z-index:40;box-shadow:0 8px 20px rgba(0,0,0,.3)}
+  .pill{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--accent2),var(--accent));color:#fff;border-radius:40px;padding:11px 22px;display:flex;gap:10px;align-items:center;font-size:14px;font-weight:700;box-shadow:0 12px 30px rgba(0,0,0,.3);z-index:40;cursor:pointer;border:none}
+  .heart{position:fixed;pointer-events:none;animation:floatUp 4s linear forwards;z-index:5}
+  @keyframes floatUp{to{transform:translateY(-110dvh) rotate(40deg);opacity:0}}
+</style>
+</head>
+<body>
+
+<!-- ====== CONFIG: এখানে নিজের তথ্য বসান ====== -->
+<script>
+const CONFIG = {"theme": {"layout": "d", "pattern": "stars", "vars": {"--accent": "#7048e8", "--accent2": "#b197fc", "--deep": "#5f3dc4", "--deep2": "#5f3dc4", "--muted": "#341a7a", "--bg": "#f3f0ff", "--soft": "#f3f0ff", "--soft2": "#b197fc", "--text": "#341a7a", "--photo1": "#b197fc", "--photo2": "#7048e8", "--slot": "#b197fc", "--box1": "#f3f0ff", "--box2": "#b197fc", "--letter": "#341a7a", "--card": "#ffffff"}}, "title": "A Secret Gift For You 🎁", "code": "8052", "hint": "যে পাঠিয়েছে তাকে জিজ্ঞেস করো 💭", "fromName": "রিদুয়ান", "toName": "বন্ধু  💌 হাতিম", "flower": "🌹", "notes": ["বন্ধু  💌 হাতিম, তোমার হাসিই সবচেয়ে সুন্দর ☀️", "তুমি পাশে থাকলে সব কষ্ট ছোট মনে হয় 💗", "তোমার কথা মনে পড়লেই মন ভালো হয়ে যায় 🎵", "তুমিই আমার সবচেয়ে বড় উপহার 🎁", "প্রতিদিন তোমার জন্য দোয়া করি 🤲", "সারাজীবন এভাবেই পাশে থেকো 🌸"], "songs": [{"title": "🤝 বন্ধুত্বের গান", "lines": ["বন্ধু মানে পাশে থাকা…", "সুখে দুঃখে হাত ধরা…", "দূরে গেলেও মনে রাখা…", "বন্ধুত্ব থাকুক সারাজীবন…"]}], "letter": "বন্ধু  💌 হাতিম,\n\nহাতিম ভাই আমার! 😤\n\nশুনলাম তুমি নাকি বিয়ে করে ফেলছো! তাও আবার আমাদের একা ফেলে, চুপিচুপি, দাওয়াত ছাড়া! 😱\n\nআমরা এখানে এখনো ব্যাচেলর লাইফের কষ্টে দিন কাটাই, আর তুমি ওইদিকে সংসার সাজিয়ে বসে আছো! এটা কি বন্ধুত্বের কাজ হলো? 🤨\n\nবিয়ের বিরিয়ানিটা তো গেলই, অন্তত একটা মিষ্টি তো পাওনা ছিল আমাদের! 🍬 সেই হিসাব কিন্তু এখনো বাকি আছে, ভুলে যাইও না!\n\nতবে সত্যি কথা বলতে — অনেক অনেক অভিনন্দন বন্ধু! 🎉 আল্লাহ তোমাদের দুজনকে সুখে রাখুন, সংসারে বরকত দিন, আর সারাজীবন হাসিখুশি রাখুন। আমিন 🤲\n\nআর হ্যাঁ, ভাবিকে সালাম দিও। আর আমাদের দাওয়াতের পাওনা বিরিয়ানিটা যেন তাড়াতাড়ি পেয়ে যাই — না হলে কিন্তু বাসায় হানা দেবো! 😂🍗\n\n— তোমার রাগী কিন্তু ভালোবাসার বন্ধু 💗\n\n— রিদুয়ান 🎁"};
+</script>
+
+<!-- LOCK -->
+<section class="screen on" id="scr-lock">
+  <div class="card">
+    <div class="photos"><div class="photo">🌸</div><div class="photo b">💙</div></div>
+    <div class="forever">♡ forever</div>
+    <p class="sub">A little world created just for us</p>
+    <h1>Enter our secret code 🔐</h1>
+    <div class="slots" id="slots"><div class="slot">♡</div><div class="slot">♡</div><div class="slot">♡</div><div class="slot">♡</div></div>
+    <div class="pad" id="pad"></div>
+    <button class="hint" onclick="alert(CONFIG.hint)">Need a hint?</button>
+  </div>
+</section>
+
+<!-- HUB -->
+<section class="screen" id="scr-hub">
+  <div class="banner"><h1>A Secret Gift For You 🎁</h1><p>Tap any one for surprise</p></div>
+  <div class="gifts">
+    <div class="gift" onclick="go('flowers')"><div class="box">🌷</div><span>ফুলের তোড়া</span></div>
+    <div class="gift" onclick="go('songs')"><div class="box">🎵</div><span>তোমার গান</span></div>
+    <div class="gift" onclick="go('envelope')"><div class="box">💌</div><span>চিঠি</span></div>
+  </div>
+  <button class="locklink" onclick="go('lock')">🔒 Lock screen</button>
+</section>
+
+<!-- FLOWERS -->
+<section class="screen" id="scr-flowers">
+  <button class="backbtn" onclick="go('hub')">←</button>
+  <div class="card">
+    <span class="badge">Forever in Bloom 🌷</span>
+    <h1>Your Favorite Tulips</h1>
+    <p class="sub">Click each flower to reveal the secret note</p>
+    <div style="font-size:84px">🐱💐</div>
+    <div class="flowers" id="flowers"></div>
+  </div>
+</section>
+
+<!-- SONGS -->
+<section class="screen" id="scr-songs">
+  <button class="backbtn" onclick="go('hub')">←</button>
+  <div class="card">
+    <h1 style="letter-spacing:1px">SONGS THAT REMIND ME OF YOU 🎧</h1>
+    <div class="vinyl" id="vinyl">💗</div>
+    <div class="songtitle" id="songtitle"></div>
+    <div class="lyric" id="lyric">▶️ Press play to start lyrics</div>
+    <div class="controls">
+      <button class="side" onclick="changeSong(-1)">⏮</button>
+      <button id="playbtn" onclick="togglePlay()">▶️</button>
+      <button class="side" onclick="changeSong(1)">⏭</button>
+    </div>
+  </div>
+</section>
+
+<!-- ENVELOPE -->
+<section class="screen" id="scr-envelope">
+  <button class="backbtn" onclick="go('hub')">←</button>
+  <div class="envelope" onclick="openLetter()">💌</div>
+  <h1>Letter to You 💗</h1>
+  <button class="openbtn" onclick="openLetter()">Click to open letter</button>
+</section>
+
+<!-- LETTER -->
+<section class="screen" id="scr-letter">
+  <button class="backbtn" onclick="go('envelope')">←</button>
+  <div class="letter" id="letter"></div>
+  <button class="openbtn" style="margin-top:20px" onclick="go('hub')">🎁 আবার সারপ্রাইজ দেখো</button>
+</section>
+
+<div class="modal" id="modal" onclick="this.classList.remove('on')">
+  <div class="note"><div class="big">🦊🐰</div><p id="notetext"></p><small>Tap to go back</small></div>
+</div>
+
+<button class="pill" onclick="go('hub')">🎵 <span id="pilltext">A Special Surprise For You</span> 💗</button>
+
+<script>
+let entered = "";
+const slots = document.querySelectorAll(".slot");
+const pad = document.getElementById("pad");
+[1,2,3,4,5,6,7,8,9,"💗",0,"⌫"].forEach(k=>{
+  const b=document.createElement("button"); b.textContent=k;
+  b.onclick=()=>press(k); pad.appendChild(b);
+});
+function press(k){
+  if(k==="⌫"){ entered=entered.slice(0,-1); }
+  else if(k==="💗"){ burst(); return; }
+  else if(entered.length<4){ entered+=k; }
+  slots.forEach((s,i)=>{ s.textContent = i<entered.length ? "♥" : "♡"; s.classList.toggle("full", i<entered.length); });
+  if(entered.length===4){
+    if(entered===CONFIG.code){ setTimeout(()=>{ go("hub"); burst(); entered=""; slots.forEach(s=>{s.textContent="♡";s.classList.remove("full")}); },350); }
+    else{ slots.forEach(s=>s.classList.add("err")); setTimeout(()=>{ entered=""; slots.forEach(s=>{s.textContent="♡";s.classList.remove("full","err")}); },600); }
+  }
+}
+function go(name){
+  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("on"));
+  document.getElementById("scr-"+name).classList.add("on");
+  window.scrollTo(0,0);
+}
+const fl = document.getElementById("flowers");
+CONFIG.notes.forEach((n,i)=>{
+  const b=document.createElement("button"); b.textContent = CONFIG.flower || (i%2 ? "🌸" : "🌷");
+  b.onclick=()=>{ document.getElementById("notetext").textContent=n; document.getElementById("modal").classList.add("on"); burst(6); };
+  fl.appendChild(b);
+});
+let songIdx=0, playing=false, lineIdx=0, timer=null, audioCtx=null, noteTimer=null;
+const MELODY=[523,587,659,784,659,587,523,440,523,587,659,587,523,0,392,440];
+function showSong(){
+  document.getElementById("songtitle").textContent = CONFIG.songs[songIdx].title;
+  document.getElementById("lyric").textContent = "▶️ Press play to start lyrics";
+  lineIdx=0;
+}
+function changeSong(d){ stopPlay(); songIdx=(songIdx+d+CONFIG.songs.length)%CONFIG.songs.length; showSong(); }
+function togglePlay(){ playing ? stopPlay() : startPlay(); }
+function startPlay(){
+  playing=true;
+  document.getElementById("playbtn").textContent="⏸";
+  document.getElementById("vinyl").classList.add("spin");
+  const lines=CONFIG.songs[songIdx].lines;
+  const tick=()=>{ document.getElementById("lyric").textContent="🎤 "+lines[lineIdx%lines.length]; lineIdx++; };
+  tick(); timer=setInterval(tick,2600);
+  try{
+    audioCtx = audioCtx || new (window.AudioContext||window.webkitAudioContext)();
+    let mi=0;
+    const playNote=()=>{
+      if(!playing) return;
+      const f=MELODY[mi%MELODY.length]; mi++;
+      if(f){ const o=audioCtx.createOscillator(), g=audioCtx.createGain();
+        o.type="sine"; o.frequency.value=f;
+        g.gain.setValueAtTime(.12,audioCtx.currentTime);
+        g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+.55);
+        o.connect(g).connect(audioCtx.destination); o.start(); o.stop(audioCtx.currentTime+.6); }
+      noteTimer=setTimeout(playNote,420);
+    };
+    playNote();
+  }catch(e){}
+}
+function stopPlay(){
+  playing=false; clearInterval(timer); clearTimeout(noteTimer);
+  document.getElementById("playbtn").textContent="▶️";
+  document.getElementById("vinyl").classList.remove("spin");
+}
+showSong();
+let typed=false;
+function openLetter(){
+  go("letter"); burst(14);
+  if(typed) return; typed=true;
+  const el=document.getElementById("letter"); const txt=CONFIG.letter; let i=0;
+  const t=setInterval(()=>{ el.textContent=txt.slice(0,++i); if(i>=txt.length) clearInterval(t); },28);
+}
+function burst(n=16){
+  for(let i=0;i<n;i++){
+    const h=document.createElement("div"); h.className="heart";
+    h.textContent=["💗","💖","🌸","✨"][i%4];
+    h.style.left=(Math.random()*96)+"vw"; h.style.bottom="-40px";
+    h.style.fontSize=(16+Math.random()*22)+"px";
+    h.style.animationDuration=(2.6+Math.random()*2.4)+"s";
+    document.body.appendChild(h); setTimeout(()=>h.remove(),5200);
+  }
+}
+setInterval(()=>burst(2),3500);
+if(CONFIG.title) document.title = CONFIG.title;
+if(CONFIG.theme){
+  const t=CONFIG.theme;
+  if(t.vars) for(const k in t.vars) document.documentElement.style.setProperty(k,t.vars[k]);
+  if(t.pattern) document.body.classList.add("pat-"+t.pattern);
+  if(t.layout) document.body.classList.add("lay-"+t.layout);
+}
+if(!CONFIG.code) go("hub");
+</script>
+</body>
+</html>
