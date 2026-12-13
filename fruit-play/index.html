@@ -427,7 +427,7 @@ body[data-theme="pink"] .herobanner{border:1px solid rgba(255,143,184,.4);
  <div class="streak glass"><h3>🔥 দৈনিক স্ট্রিক · <span id="streakN">0</span>-দিনের স্ট্রিক</h3>
   <div class="sdays" id="streakDays"></div>
   <button class="btn" id="streakBtn" style="width:100%;margin-top:14px" onclick="claimDaily()">🎁 Claim</button></div>
- <div class="wheelbanner glass"><h3>⭐ লাকি হুইল</h3><h2>ঘুরিয়ে জিতুন<br><span class="num">50,000</span> cherries</h2>
+ <div class="wheelbanner glass"><h3>⭐ লাকি হুইল</h3><h2>ঘুরিয়ে জিতুন<br><span class="num">300</span> cherries</h2>
   <button class="btn" onclick="openWheel()">◎ এখন ঘোরান <span class="cnt" id="spinCnt">2</span></button>
   <div class="mascotWrap mirrorFloor"><div class="mascot mascot-slot"></div><div class="refl mascot-slot"></div></div></div>
  <div class="ticker glass"><div id="tick"></div></div>
@@ -758,7 +758,7 @@ if(localStorage.getItem('fp_bal')!==null&&!localStorage.getItem('fp_econ_v2')){
 /* Economy: owner price panel (💰 দাম ঠিক করুন) -> channels.json economy.
    Defaults below; loadChannels() overwrites from the bot's settings. */
 let ECON={rate_cherries:100000,rate_bdt:120,ad_reward:150,refer_bonus:1250,
- welcome_bonus:2000,task_defaults:{tg_join:1000,tg_group_msg:1000,yt_sub:420,
+ welcome_bonus:1250,task_defaults:{tg_join:1000,tg_group_msg:1000,yt_sub:420,
  yt_watch:1200,tt_follow:420,tt_watch:600,fb_follow:420,fb_like:420}};
 const takaOf=c=>c*ECON.rate_bdt/ECON.rate_cherries;
 let bal=localStorage.getItem('fp_bal')===null?ECON.welcome_bonus:+localStorage.getItem('fp_bal'), spins=localStorage.getItem('fp_spins')===null?0:+localStorage.getItem('fp_spins'); /* welcome bonus from price panel */
@@ -772,7 +772,7 @@ let todayEarn=JSON.parse(localStorage.getItem('fp_today')||'{}');
 if(todayEarn.d!==todayKey())todayEarn={d:todayKey(),amt:0};
 let earned=+localStorage.getItem('fp_earned')||bal, gamesPlayed=+localStorage.getItem('fp_games')||0;
 let streak=JSON.parse(localStorage.getItem('fp_streak')||'{"n":0,"best":0,"last":""}');
-const STREAK_R=[800,1200,1800,2500,3200,4000,5000];
+const STREAK_R=[100,150,200,250,300,400,500]; /* owner loss-fix: week 1900=৳2.28, bio gate stays */
 function render(){
  $('bal').textContent=bal.toLocaleString();
  $('balBig').textContent=bal.toLocaleString();$('bal2').textContent=bal.toLocaleString();
@@ -818,7 +818,7 @@ function add(n){bal+=n;if(n>0){todayEarn.amt+=n;earned+=n;
 function go(pg,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
  $('pg-'+pg).classList.add('on');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('on'));
  if(btn)btn.classList.add('on');window.scrollTo(0,0);hap();}
-const winners=['রাহিম +1,500 🍒','সাকিব +4,000 🍒','তানিয়া +10,000 🍒','আরিফ +2,500 🍒','নুসরাত +50,000 🍒','করিম +750 🍒'];
+const winners=['রাহিম +150 🍒','সাকিব +300 🍒','তানিয়া +250 🍒','আরিফ +150 🍒','নুসরাত +300 🍒','করিম +100 🍒'];
 $('tick').textContent='🏆 সাম্প্রতিক বিজয়ী: '+winners.join('   ·   ')+'   ·   '+winners.join('   ·   ');
 function myRefLink(){return 'https://t.me/BlackCherryPlayBot?start=ref_'+(user?.id||'guest');}
 function copyBioLink(){navigator.clipboard?.writeText(myRefLink());toast('লিংক কপি হয়েছে ✅');hap();}
@@ -965,7 +965,7 @@ function watchAd(){if(adCapLeft()<=0)return toast('আজকের বিজ্�
  add(ECON.ad_reward);confetti();$('winAmt').textContent='+'+ECON.ad_reward.toLocaleString()+' 🍒';
  $('winModal').classList.add('on');});}
 /* Wheel — monochrome glossy */
-const segs=[150,300,150,450,75,300,150,225] /* per-ad scale, max 3 ads worth */,cols=['#f4f5f7','#17181c','#9ba0aa','#ffffff','#2a2b30','#d7dae1','#101012','#6e727c'];
+const segs=[50,150,75,300,50,125,75,50] /* owner loss-fix: avg ~109/ad < 150 reward, max 300 */,cols=['#f4f5f7','#17181c','#9ba0aa','#ffffff','#2a2b30','#d7dae1','#101012','#6e727c'];
 function drawWheel(){const c=$('wheel').getContext('2d');c.clearRect(0,0,304,304);
  segs.forEach((v,i)=>{const a=i*Math.PI/4-Math.PI/2;c.beginPath();c.moveTo(152,152);
  c.arc(152,152,150,a,a+Math.PI/4);c.fillStyle=cols[i];c.fill();
@@ -1647,7 +1647,7 @@ document.addEventListener('keydown',e=>{if(!playing)return;
 /* Tasks — channel tasks are DYNAMIC: owner adds/edits/deletes channels in
    the bot admin panel (📢 চ্যানেল সেটআপ); bot publishes channels.json to
    GitHub and this page fetches it, so the list updates automatically. */
-const TASKS=[['👥','৩ জন বন্ধুকে আমন্ত্রণ করুন',5000],['🎮','৫টা গেম খেলুন',3000]];
+const TASKS=[]; /* owner 2026-12-13: social tasks removed (loss) */
 const CH_ICON={tg_join:'📢',tg_group_msg:'👥',yt_sub:'▶️',yt_watch:'▶️',
  tt_follow:'🎵',tt_watch:'🎵',fb_follow:'📘',fb_like:'📘'};
 const CH_ACT={tg_join:'জয়েন করুন',tg_group_msg:'গ্রুপে যান',yt_sub:'সাবস্ক্রাইব করুন',
@@ -1734,7 +1734,7 @@ const NETADS=[
 const ADTASKS={
  daily:[],
  exclusive:[['🔗','Short Link সম্পূর্ণ করুন',150,20,'খুলুন']],
- partner:[['🤝','পার্টনার অ্যাপে জয়েন করুন',2500,1,'খুলুন']]};
+ partner:[['🤝','পার্টনার অ্যাপে জয়েন করুন',150,1,'খুলুন']]};
 /* Daily task progress: {d:date, counts:{key:n}} — resets every day. */
 function loadTaskProg(){try{const t=JSON.parse(localStorage.getItem('fp_taskprog')||'{}');
  if(t&&t.d===todayKey()&&t.counts)return t.counts;}catch(e){}
