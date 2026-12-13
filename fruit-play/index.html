@@ -481,6 +481,92 @@ body.fs #gameModal .sheet{max-height:100dvh!important;padding-bottom:0!important
  .mascot-slot .tongue,.mascot-slot .mouthSmile,.mascot-slot .mouthO,.mascot-slot .brows,
  .mascot-slot .lensshine,.mascot-slot .shadeSpark{animation:none!important}
  .mascot-slot .tongue,.mascot-slot .mouthO,.mascot-slot .brows{opacity:0}}
+
+/* ===== THEME CONSISTENCY 2026-12-13 =====
+   Only pink had a full polish block; purple/emerald/B&W kept pink buttons
+   (.netbtn), pink diff-selected, maroon cards and a see-through nav showing
+   green/pink content glow. One token set per theme drives every surface.
+   Brand icons (Adsgram/Gigapub/Monetag/YouTube/bKash/Nagad/USDT) keep
+   their own brand colours on purpose. */
+body[data-theme="bw"]{--t-hi:#ffffff;--t-mid:#9ba0aa;--t-deep:#17181d;--t-line:rgba(255,255,255,.28);
+ --t-glow:rgba(255,255,255,.20);--t-glow2:rgba(255,255,255,.10);--mut:#aeb2bd;--line:rgba(255,255,255,.28);
+ --t-bg1:#101014;--t-bg2:#040405;--t-nav1:rgba(40,42,50,.92);--t-nav2:rgba(6,6,8,.97);
+ --t-card:linear-gradient(150deg,rgba(255,255,255,.17),rgba(30,31,38,.62) 48%,rgba(5,5,7,.78));
+ --t-sheet:linear-gradient(165deg,rgba(255,255,255,.16),rgba(24,25,31,.55) 42%,rgba(5,5,7,.94)),#0a0a0c;
+ --glass:linear-gradient(145deg,rgba(255,255,255,.15),rgba(28,29,35,.42) 48%,rgba(255,255,255,.07) 82%,rgba(5,5,7,.35))}
+body[data-theme="purple"]{--t-hi:#e9d5ff;--t-mid:#a855f7;--t-deep:#2a0a4a;--t-line:rgba(192,132,252,.40);
+ --t-glow:rgba(168,85,247,.42);--t-glow2:rgba(124,58,237,.26);--mut:#cdb2ea;--line:rgba(192,132,252,.40);
+ --t-bg1:#1d0838;--t-bg2:#0d0420;--t-nav1:rgba(76,29,149,.92);--t-nav2:rgba(18,4,38,.97);
+ --t-card:linear-gradient(150deg,rgba(168,85,247,.38),rgba(76,29,149,.58) 48%,rgba(24,5,48,.80));
+ --t-sheet:linear-gradient(165deg,rgba(168,85,247,.30),rgba(59,15,110,.55) 42%,rgba(18,4,38,.94)),#150631;
+ --glass:linear-gradient(145deg,rgba(168,85,247,.24),rgba(59,15,110,.46) 48%,rgba(192,132,252,.12) 82%,rgba(18,4,38,.38))}
+body[data-theme="pink"]{--t-hi:#ffd6e7;--t-mid:#ff4d8d;--t-deep:#4a0a26;--t-line:rgba(255,143,184,.36);
+ --t-glow:rgba(225,29,99,.42);--t-glow2:rgba(255,77,141,.26);
+ --t-bg1:#22040f;--t-bg2:#12020a;--t-nav1:rgba(122,16,60,.92);--t-nav2:rgba(24,2,13,.97);
+ --t-card:linear-gradient(150deg,rgba(255,77,141,.34),rgba(107,13,48,.55) 48%,rgba(43,3,20,.75));
+ --t-sheet:linear-gradient(165deg,rgba(255,77,141,.24),rgba(80,8,36,.5) 42%,rgba(26,2,14,.94)),#1c0310}
+body[data-theme="emerald"]{--t-hi:#fef3c7;--t-mid:#10b981;--t-deep:#04231a;--t-line:rgba(52,211,153,.40);
+ --t-glow:rgba(16,185,129,.38);--t-glow2:rgba(245,158,11,.20);--mut:#aadcc8;--line:rgba(52,211,153,.40);
+ --t-bg1:#06301f;--t-bg2:#02120b;--t-nav1:rgba(6,78,59,.92);--t-nav2:rgba(2,24,16,.97);
+ --t-card:linear-gradient(150deg,rgba(16,185,129,.34),rgba(6,78,59,.56) 48%,rgba(2,32,22,.80));
+ --t-sheet:linear-gradient(165deg,rgba(16,185,129,.28),rgba(6,60,44,.55) 42%,rgba(2,24,16,.94)),#032117;
+ --glass:linear-gradient(145deg,rgba(16,185,129,.22),rgba(6,60,44,.46) 48%,rgba(245,158,11,.10) 82%,rgba(2,24,16,.38))}
+/* page + ambient glow follow theme (no stray green/pink) */
+body{background:radial-gradient(720px 460px at 88% -80px,var(--t-glow),transparent 65%),
+ radial-gradient(640px 520px at -10% 42%,var(--t-glow2),transparent 62%),
+ radial-gradient(760px 560px at 55% 116%,var(--t-glow2),transparent 65%),
+ linear-gradient(180deg,var(--t-bg1),var(--t-bg2) 55%,var(--t-bg1))!important}
+.orb.a{background:var(--t-glow)}.orb.b{background:var(--t-glow2)}.orb.c{background:var(--t-glow2)}
+body::before{background:radial-gradient(620px 400px at 85% -60px,var(--t-glow2),transparent 65%),
+ radial-gradient(760px 520px at 50% 118%,var(--t-glow2),transparent 65%)}
+/* cards / glass / sheets */
+.glass{border-color:var(--t-line);box-shadow:0 22px 46px rgba(0,0,0,.66),0 0 26px var(--t-glow2),inset 0 1px 0 rgba(255,255,255,.40)}
+.balcard,.wheelbanner,.streak,.netcard,.netcard.yt{background:var(--t-card);border:1.5px solid var(--t-line);
+ box-shadow:0 22px 48px rgba(0,0,0,.65),0 0 34px var(--t-glow2),inset 0 1px 0 rgba(255,255,255,.45)}
+.sheet{background:var(--t-sheet);border-color:var(--t-line)}
+.gcard,.herobanner,.unlockcard{border-color:var(--t-line);box-shadow:0 20px 44px rgba(0,0,0,.62),0 0 30px var(--t-glow2)}
+.unlockcard{background:var(--t-card)}
+.avatar{border:2px solid var(--t-line);box-shadow:0 0 0 3px var(--t-glow2),0 12px 28px rgba(0,0,0,.6)}
+/* every action button follows theme (fixes pink দেখুন buttons in purple) */
+.netbtn{background:var(--btn);color:var(--btnink);
+ box-shadow:0 12px 26px var(--t-glow),inset 0 1px 0 rgba(255,255,255,.55)}
+.btn{box-shadow:0 14px 32px var(--t-glow),inset 0 1px 0 rgba(255,255,255,.65),inset 0 -7px 13px rgba(0,0,0,.28)}
+.btn.ghost{border-color:var(--t-line)}
+.pill{border:1px solid var(--t-line)}
+.pill.cherry,.lvl{background:var(--btn);color:var(--btnink);box-shadow:0 10px 26px var(--t-glow),inset 0 1px 0 rgba(255,255,255,.65)}
+.claim{box-shadow:0 18px 40px var(--t-glow),inset 0 1px 0 rgba(255,255,255,.65)}
+.claim small{color:inherit;opacity:.82}
+.tile .tic,.adcard .aic,.wrow .wic,.sday.done .circ{box-shadow:0 12px 26px var(--t-glow2),inset 0 1px 0 rgba(255,255,255,.7)}
+.netpill{color:var(--t-hi)}.netpill.cnt{color:var(--mut)}
+.adcard .rew{color:var(--t-hi)}
+/* bottom nav: opaque themed bar, no content glow bleeding through */
+nav{background:linear-gradient(180deg,var(--t-nav1),var(--t-nav2))!important;
+ border-top:1px solid var(--t-line);box-shadow:0 -16px 44px rgba(0,0,0,.7),0 -2px 24px var(--t-glow2)}
+nav button{color:var(--mut)}
+nav button.on{color:var(--t-hi);text-shadow:0 0 14px var(--t-glow)}
+nav .center{background:radial-gradient(circle at 34% 26%,var(--t-hi),var(--t-mid) 58%,var(--t-deep));
+ color:var(--btnink);border-color:var(--t-bg2);
+ box-shadow:0 16px 38px var(--t-glow),0 0 30px var(--t-glow2),inset 0 2px 0 rgba(255,255,255,.7)}
+.nbadge{background:var(--t-mid);color:#fff}
+/* selectors / tabs / inputs / misc accents */
+.diff button{border-color:var(--t-line)}
+.diff button.sel{border-color:var(--t-mid);background:var(--t-card);color:#fff;
+ box-shadow:0 0 0 1.5px var(--t-mid),0 12px 28px var(--t-glow2)}
+.diff button.sel::after{background:var(--t-mid)}
+.tabs button{border-color:var(--t-line)}
+input{border-color:var(--t-line)}input:focus{border-color:var(--t-hi)}
+.tcard{border-color:var(--t-line)}.tcard.sel{border-color:var(--t-hi);box-shadow:0 0 0 2px var(--t-glow),0 10px 22px rgba(0,0,0,.6)}
+.tcard .tick{background:var(--t-hi)}
+.dots i.on{background:var(--t-hi);box-shadow:0 0 10px var(--t-glow)}
+.adslot{border-color:var(--t-line)}
+.lbrow{border-bottom-color:var(--t-line)}
+.step{border-color:var(--t-line)}
+.sday .circ{border-color:var(--t-line)}.sday.next .circ{border-color:var(--t-mid);box-shadow:0 0 16px var(--t-glow)}
+#wheel{border-color:var(--t-hi);box-shadow:0 0 0 1px rgba(0,0,0,.5),0 26px 58px rgba(0,0,0,.8),0 0 52px var(--t-glow2)}
+.hub{border-color:var(--t-hi)}
+.brand,.wheelbanner h2 .num{background:var(--btn);-webkit-background-clip:text;background-clip:text;color:transparent}
+canvas.game{border-color:var(--t-line)}
+.payBtn{border-color:var(--t-line)}
 </style></head><body>
 <div class="orb a"></div><div class="orb b"></div><div class="orb c"></div>
 <div class="wrap">
