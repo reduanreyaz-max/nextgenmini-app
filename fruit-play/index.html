@@ -281,6 +281,29 @@ body[data-theme="purple"] .balcard,body[data-theme="pink"] .balcard,body[data-th
 .adcard .prog i{display:block;height:100%;background:var(--btn);border-radius:99px;transition:width .4s}
 .adcard .rew{font-family:Outfit;font-weight:900;color:var(--acc)}
 .adcard button{margin-left:auto;flex:none;padding:11px 17px;font-size:14.5px}
+.netcard{display:flex;align-items:center;gap:14px;border-radius:26px;padding:17px 16px;margin-top:13px;
+ background:linear-gradient(145deg,rgba(88,28,72,.72),rgba(35,12,38,.88));border:1.5px solid rgba(168,85,247,.45);
+ box-shadow:0 16px 34px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.09)}
+.netcard.yt{border-color:rgba(244,63,94,.55)}
+.netic{width:64px;height:64px;border-radius:19px;flex:none;display:flex;align-items:center;justify-content:center;
+ font-family:Outfit;font-weight:900;box-shadow:0 12px 24px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.55)}
+.netic.adsgram{background:linear-gradient(145deg,#38bdf8,#2563eb);color:#fff;font-size:34px}
+.netic.gigapub{background:#101408;color:#a3e635;font-size:13px;line-height:1.05;text-align:center;letter-spacing:.5px}
+.netic.gigapub span{color:#fff}
+.netic.monetag{background:linear-gradient(145deg,#bef264,#84cc16);color:#1a2e05;font-size:12.5px}
+.netic.adexium{background:linear-gradient(145deg,#ffffff,#dbeafe);color:#0284c7;font-size:32px}
+.netic.yt{background:linear-gradient(145deg,#fb7185,#dc2626);color:#fff;font-size:27px}
+.netmid{flex:1;min-width:0}.netmid b{font-size:18px;display:block}
+.netmid small{color:var(--mut);display:block;line-height:1.35;margin-top:2px}
+.netpills{display:flex;gap:8px;margin-top:9px;flex-wrap:wrap}
+.netpill{background:rgba(0,0,0,.38);border:1px solid rgba(255,255,255,.09);border-radius:99px;
+ padding:5px 11px;font-size:13.5px;font-weight:800;color:#fbbf24}
+.netpill.cnt{color:#d6c9dd;font-weight:700}
+.netbtn{flex:none;border:none;cursor:pointer;color:#fff;font-weight:900;font-size:16px;
+ padding:14px 20px;border-radius:17px;background:linear-gradient(145deg,#fb4d8d,#f43f5e);
+ box-shadow:0 12px 26px rgba(244,63,94,.4),inset 0 1px 0 rgba(255,255,255,.5)}
+.netbtn:disabled{opacity:.45;box-shadow:none}
+@media(max-width:380px){.netic{width:54px;height:54px}.netbtn{padding:12px 14px;font-size:14.5px}.netmid b{font-size:16px}}
 .statgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:13px}
 .statcard{border-radius:23px;padding:17px}.statcard .sic{font-size:26px}
 .statcard b{font-family:Outfit;font-size:23px;display:block;margin-top:5px}
@@ -886,6 +909,16 @@ function showAdexiumAd(){return new Promise(res=>{
   const pr=adexiumAds.requestRewardedAd('interstitial');
   if(pr&&pr.catch)pr.catch(()=>{});
  }catch(e){res(false);}});}
+function showMonetagAd(){return new Promise(res=>{
+ const fn=window.show_12482444;
+ if(typeof fn!=='function')return res(false);
+ let settled=false;const fin=v=>{if(settled)return;settled=true;res(v);};
+ const to=setTimeout(()=>fin(false),45000);
+ try{const pr=fn('pop');
+  if(pr&&pr.then)pr.then(()=>{clearTimeout(to);fin(true);})
+                    .catch(()=>{clearTimeout(to);fin(false);});
+  else{clearTimeout(to);fin(true);}
+ }catch(e){clearTimeout(to);fin(false);}});}
 function showRewardAd(kind){return new Promise(res=>{
  if(adBusy)return res(false);
  adBusy=true;toast('📺 বিজ্ঞাপন লোড হচ্ছে...');
@@ -1640,10 +1673,8 @@ function applyEconomy(e){try{
  const rt=document.getElementById('refBonusTk');
  if(rt)rt.textContent='৳'+takaOf(ECON.refer_bonus).toFixed(2);
  /* ad task cards + exclusive YT use panel prices */
- ADTASKS.daily.forEach(t=>t[2]=ECON.ad_reward);
- ADTASKS.partner.forEach(t=>{if(t[1].includes('বিজ্ঞাপন'))t[2]=ECON.ad_reward;});
- ADTASKS.exclusive.forEach(t=>{if(t[1].includes('Short Link'))t[2]=ECON.ad_reward;
-  if(t[1].includes('YouTube'))t[2]=ECON.task_defaults.yt_watch;});
+ ADTASKS.exclusive.forEach(t=>{if(t[1].includes('Short Link'))t[2]=ECON.ad_reward;});
+ if(window.renderTasks)renderTasks();
  render();}catch(err){}}
 const CH_URLS=['https://rawcdn.githack.com/reduanreyaz-max/nextgenmini-app/main/fruit-play/channels.json',
  'https://raw.githubusercontent.com/reduanreyaz-max/nextgenmini-app/main/fruit-play/channels.json'];
@@ -1687,43 +1718,86 @@ function channelCards(){
    <small>${CH_HINT[c.type]||''}</small></div>
    <div style="margin-left:auto;display:flex;flex-direction:column;gap:8px;flex:none">
    <button class="btn" onclick="openChLink(${i})">${CH_ACT[c.type]||'খুলুন'}</button>${claim}</div></div>`;}).join('');}
-/* ad-network demo slots — owner adds his zone IDs to go live */
+/* ===== Ad-network task cards (reference style, owner 2026-12-13) =====
+   Per-network daily limits; reward = ECON.ad_reward (price panel, 150)
+   per COMPLETED ad only. Counters persist in localStorage and reset
+   daily. Gigapub is a demo slot until owner signup — no free reward. */
+const NETADS=[
+ {key:'adsgram',name:'Adsgram',limit:10,ic:'adsgram',glyph:'A',
+  desc:'Watch an ad on adsgram and earn cherries'},
+ {key:'gigapub',name:'Gigapub',limit:10,ic:'gigapub',glyph:'GIGA<br><span>PUB</span>',
+  desc:'Watch an gigapub ad and earn cherry',demo:true},
+ {key:'monetag',name:'Monetag',limit:12,ic:'monetag',glyph:'monetag',
+  desc:'Watch an ad on monetag and earn cherries'},
+ {key:'adexium',name:'Adexium',limit:10,ic:'adexium',glyph:'🕊',
+  desc:'Watch an ad on adexium and earn cherries'}];
 const ADTASKS={
- daily:[['📺','Gigapub বিজ্ঞাপন দেখুন',150,10,'দেখুন'],['📺','Monetag বিজ্ঞাপন দেখুন',150,12,'দেখুন'],
-  ['🎬','Adexium বিজ্ঞাপন দেখুন',150,8,'দেখুন'],['🎬','Adsgram বিজ্ঞাপন দেখুন',150,8,'দেখুন']],
- exclusive:[['💎','YouTube টাস্ক — ভিডিও দেখুন',1200,5,'শুরু'],['🔗','Short Link সম্পূর্ণ করুন',150,20,'খুলুন']],
- partner:[['🤝','পার্টনার অ্যাপে জয়েন করুন',2500,1,'খুলুন'],['📺','Monetag পার্টনার বিজ্ঞাপন',150,10,'দেখুন']]};
-let taskProg=JSON.parse(localStorage.getItem('fp_taskprog')||'{}'),curTab='social';
+ daily:[],
+ exclusive:[['🔗','Short Link সম্পূর্ণ করুন',150,20,'খুলুন']],
+ partner:[['🤝','পার্টনার অ্যাপে জয়েন করুন',2500,1,'খুলুন']]};
+/* Daily task progress: {d:date, counts:{key:n}} — resets every day. */
+function loadTaskProg(){try{const t=JSON.parse(localStorage.getItem('fp_taskprog')||'{}');
+ if(t&&t.d===todayKey()&&t.counts)return t.counts;}catch(e){}
+ return {};}
+let taskProg=loadTaskProg(),curTab='social';
+function saveTaskProg(){localStorage.setItem('fp_taskprog',
+ JSON.stringify({d:todayKey(),counts:taskProg}));}
+function netDone(key){taskProg=loadTaskProg();return Math.min(
+ (NETADS.find(n=>n.key===key)||{}).limit||0,taskProg['net_'+key]||0);}
+function netCard(n){const done=netDone(n.key),full=done>=n.limit;
+ return `<div class="netcard"><div class="netic ${n.ic}">${n.glyph}</div>
+  <div class="netmid"><b>${n.name}</b><small>${n.desc}</small>
+  <div class="netpills"><span class="netpill">🍒 +${ECON.ad_reward.toLocaleString()}</span>
+  <span class="netpill cnt">🕐 ${done}/${n.limit}</span></div></div>
+  <button class="netbtn" ${full?'disabled':''} onclick="doNetAd('${n.key}')">${full?'✅ শেষ':'▶ দেখুন'}</button></div>`;}
+function ytCard(){return `<div class="netcard yt"><div class="netic yt">▶</div>
+  <div class="netmid"><b>YouTube টাস্ক</b>
+  <small>দেখুন, লাইক ও সাবস্ক্রাইব করে চেরি পান</small></div>
+  <button class="netbtn" onclick="openYtTasks()">› খুলুন</button></div>`;}
+function openYtTasks(){hap();taskTab('social',
+ document.querySelector('#taskTabs button'));
+ setTimeout(()=>{const el=document.getElementById('chTasks');
+  if(el)el.scrollIntoView({behavior:'smooth'});},80);
+ toast('▶️ YouTube টাস্ক নিচের চ্যানেল টাস্কে পাবেন');}
+function netCards(){/* reference order: Adsgram, Gigapub, YouTube, Monetag, Adexium */
+ return netCard(NETADS[0])+netCard(NETADS[1])+ytCard()
+       +netCard(NETADS[2])+netCard(NETADS[3]);}
+function doNetAd(key){const n=NETADS.find(x=>x.key===key);if(!n)return;hap();
+ if(n.demo)return toast('📺 Gigapub শীঘ্রই আসবে ইনশাআল্লাহ — এখন পুরস্কার নেই');
+ if(netDone(key)>=n.limit)return toast('আজকের '+n.name+' সীমা শেষ — কাল আবার আসুন 🌙');
+ if(adCapLeft()<=0)return toast('আজকের বিজ্ঞাপন পুরস্কারের সীমা শেষ 🌙');
+ if(adBusy)return toast('⏳ বিজ্ঞাপন চলছে...');
+ adBusy=true;toast('📺 বিজ্ঞাপন লোড হচ্ছে...');
+ const show=key==='adsgram'?showAdsgramAd
+           :key==='adexium'?showAdexiumAd:showMonetagAd;
+ show().then(ok=>{adBusy=false;
+  if(!ok){toast('⚠️ বিজ্ঞাপন শেষ হয়নি — পুরস্কার পাওয়া যাবে না');return;}
+  taskProg=loadTaskProg();
+  taskProg['net_'+key]=Math.min(n.limit,(taskProg['net_'+key]||0)+1);
+  saveTaskProg();countCompletedAd();
+  add(ECON.ad_reward);confetti();hap('medium');
+  toast('+'+ECON.ad_reward.toLocaleString()+' 🍒 যোগ হয়েছে');
+  renderTasks();});}
 function taskTab(tab,btn){curTab=tab;
  document.querySelectorAll('#taskTabs button').forEach(b=>b.classList.remove('sel'));
  if(btn)btn.classList.add('sel');renderTasks();hap();}
-function renderTasks(){
- if(curTab==='social'){$('taskList').innerHTML=channelCards()+TASKS.map((t,i)=>
+function renderTasks(){taskProg=loadTaskProg();
+ if(curTab==='social'){$('taskList').innerHTML=netCards()
+  +'<div id="chTasks"></div>'+channelCards()+TASKS.map((t,i)=>
   `<div class="adcard glass"><div class="aic">${t[0]}</div>
    <div><b>${t[1]}</b><small class="rew">+${t[2]} 🍒</small></div>
    <button class="btn" id="task${i}" onclick="doTask(${i},${t[2]})">করুন</button></div>`).join('');return;}
- $('taskList').innerHTML=ADTASKS[curTab].map((t,i)=>{const done=taskProg[curTab+i]||0;
+ if(curTab==='daily'){$('taskList').innerHTML=netCards();return;}
+ $('taskList').innerHTML=ADTASKS[curTab].map((t,i)=>{const k=curTab+i;
+  const done=Math.min(t[3],taskProg[k]||0);
   return `<div class="adcard glass"><div class="aic">${t[0]}</div>
    <div><b>${t[1]}</b><small><span class="rew">+${t[2]} 🍒</span> · ${done}/${t[3]}</small>
    <div class="prog"><i style="width:${done/t[3]*100}%"></i></div></div>
    <button class="btn" ${done>=t[3]?'disabled':''} onclick="doAdTask('${curTab}',${i})">${done>=t[3]?'✅ শেষ':t[4]}</button></div>`;}).join('');}
 function doAdTask(tab,i){const t=ADTASKS[tab][i],k=tab+i;hap();
- const grant=()=>{countCompletedAd();
-  taskProg[k]=Math.min(t[3],(taskProg[k]||0)+1);
-  localStorage.setItem('fp_taskprog',JSON.stringify(taskProg));
-  add(t[2]);confetti();toast('+'+t[2]+' 🍒 যোগ হয়েছে');renderTasks();};
- if(adCapLeft()<=0)return toast('আজকের বিজ্ঞাপন পুরস্কারের সীমা শেষ 🌙');
- if(t[1].includes('Adsgram')){if(adBusy)return toast('⏳ বিজ্ঞাপন চলছে...');
-   adBusy=true;toast('📺 বিজ্ঞাপন লোড হচ্ছে...');
-   showAdsgramAd().then(ok=>{adBusy=false;
-    ok?grant():toast('⚠️ বিজ্ঞাপন পাওয়া যায়নি — আবার চেষ্টা করুন');});}
- else if(t[1].includes('Adexium')){if(adBusy)return toast('⏳ বিজ্ঞাপন চলছে...');
-   adBusy=true;toast('📺 বিজ্ঞাপন লোড হচ্ছে...');
-   showAdexiumAd().then(ok=>{adBusy=false;
-    ok?grant():toast('⚠️ বিজ্ঞাপন পাওয়া যায়নি — আবার চেষ্টা করুন');});}
- else if(t[1].includes('Monetag')){showRewardAd('pop').then(ok=>
-   ok?grant():toast('⚠️ বিজ্ঞাপন পাওয়া যায়নি — আবার চেষ্টা করুন'));}
- else{toast('📺 এই বিজ্ঞাপন নেটওয়ার্ক শীঘ্রই আসবে ইনশাআল্লাহ — এখন পুরস্কার নেই');}}
+ taskProg=loadTaskProg();
+ if((taskProg[k]||0)>=t[3])return toast('আজকের সীমা শেষ 🌙');
+ toast('📺 এই টাস্ক শীঘ্রই আসবে ইনশাআল্লাহ — এখন পুরস্কার নেই');}
 renderTasks();loadChannels();
 function doTask(i,amt){const b=$('task'+i);if(b.disabled)return;b.disabled=true;b.textContent='✅ সম্পন্ন';
  add(amt);confetti();hap('medium');toast('+'+amt+' 🍒 যোগ হয়েছে');}
