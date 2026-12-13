@@ -748,14 +748,14 @@ function claimDaily(){if(streak.last===todayKey())return toast('আজকের 
    If the SDK script itself is blocked/missing, a short demo timer runs
    so the flow never dead-ends. No-fill / early close = no reward. */
 let adBusy=false,lastInterstitial=0;
-function showRewardAd(){return new Promise(res=>{
+function showRewardAd(kind){return new Promise(res=>{
  if(adBusy)return res(false);
  const fn=window.show_12482444;
  if(typeof fn!=='function'){toast('📺 বিজ্ঞাপন চলছে...');setTimeout(()=>res(true),2500);return;}
  adBusy=true;toast('📺 বিজ্ঞাপন লোড হচ্ছে...');
  let done=false;const fin=v=>{if(done)return;done=true;adBusy=false;res(v);};
  const to=setTimeout(()=>fin(false),45000);
- try{const pr=fn();
+ try{const pr=(kind==='pop')?fn('pop'):fn();
   if(pr&&pr.then)pr.then(()=>{clearTimeout(to);fin(true);})
                     .catch(()=>{clearTimeout(to);fin(false);});
   else{clearTimeout(to);fin(true);}
@@ -849,7 +849,7 @@ function claimReward(){unlockAds=0;pendingClaim=false;unlockAmt=diffReward[diff]
  $('unlockAdBtn').textContent='▶ বিজ্ঞাপন 1/2 দেখুন';
  $('unlockModal').classList.add('on');}
 function unlockAd(){if(adBusy)return;hap();const btn=$('unlockAdBtn');btn.disabled=true;
- showRewardAd().then(ok=>{btn.disabled=false;
+ showRewardAd('pop').then(ok=>{btn.disabled=false;
   if(!ok)return toast('⚠️ বিজ্ঞাপন পাওয়া যায়নি — আবার চেষ্টা করুন');
   unlockAds++;
   $('unlockProg').textContent='2-এর মধ্যে '+unlockAds+' বিজ্ঞাপন দেখা হয়েছে';
@@ -1454,7 +1454,7 @@ function doAdTask(tab,i){const t=ADTASKS[tab][i],k=tab+i;hap();
  const grant=()=>{taskProg[k]=Math.min(t[3],(taskProg[k]||0)+1);
   localStorage.setItem('fp_taskprog',JSON.stringify(taskProg));
   add(t[2]);confetti();toast('+'+t[2]+' 🍒 যোগ হয়েছে');renderTasks();};
- if(t[1].includes('Monetag')){showRewardAd().then(ok=>
+ if(t[1].includes('Monetag')){showRewardAd('pop').then(ok=>
    ok?grant():toast('⚠️ বিজ্ঞাপন পাওয়া যায়নি — আবার চেষ্টা করুন'));}
  else{toast('📺 বিজ্ঞাপন চলছে... (ডেমো স্লট)');setTimeout(grant,1600);}}
 renderTasks();
