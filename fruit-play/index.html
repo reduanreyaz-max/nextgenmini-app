@@ -384,7 +384,7 @@ body[data-theme="purple"] .balcard,body[data-theme="pink"] .balcard,body[data-th
  <div id="taskList"></div></div>
 <div class="page" id="pg-games"><h2 class="sec">🎮 সব গেম</h2><div class="games" id="gameCards2" style="flex-wrap:wrap;overflow:visible"></div></div>
 <div class="page" id="pg-friends"><h2 class="sec">👥 বন্ধুদের আমন্ত্রণ করুন</h2>
- <div class="card glass"><p>প্রতি বন্ধুর জন্য <b>1,500 🍒</b> বোনাস (প্রায় ৳1.80)!</p>
+ <div class="card glass"><p>প্রতি বন্ধুর জন্য <b id="refBonusTxt">1,250 🍒</b> বোনাস (প্রায় <span id="refBonusTk">৳1.50</span>)!</p>
  <input id="refLink" readonly><button class="btn" style="width:100%" onclick="copyRef()">🔗 লিংক কপি করুন</button>
  <button class="btn ghost" style="width:100%;margin-top:10px" onclick="shareRef()">📤 Telegram-এ শেয়ার করুন</button></div></div>
 <div class="page" id="pg-profile"><h2 class="sec">👤 প্রোফাইল</h2>
@@ -679,7 +679,13 @@ if(localStorage.getItem('fp_bal')!==null&&!localStorage.getItem('fp_econ_v2')){
  try{const t=JSON.parse(localStorage.getItem('fp_today')||'{}');if(t.amt)t.amt*=10;localStorage.setItem('fp_today',JSON.stringify(t));}catch(e){}
  try{const q=JSON.parse(localStorage.getItem('fp_pending')||'{}');if(q.amt)q.amt*=10;localStorage.setItem('fp_pending',JSON.stringify(q));}catch(e){}
  localStorage.setItem('fp_econ_v2','1');}
-let bal=localStorage.getItem('fp_bal')===null?2000:+localStorage.getItem('fp_bal'), spins=localStorage.getItem('fp_spins')===null?0:+localStorage.getItem('fp_spins'); /* welcome bonus: 2,000 🍒 = ৳2.40 */
+/* Economy: owner price panel (💰 দাম ঠিক করুন) -> channels.json economy.
+   Defaults below; loadChannels() overwrites from the bot's settings. */
+let ECON={rate_cherries:100000,rate_bdt:120,ad_reward:150,refer_bonus:1250,
+ welcome_bonus:2000,task_defaults:{tg_join:1000,tg_group_msg:1000,yt_sub:420,
+ yt_watch:1200,tt_follow:420,tt_watch:600,fb_follow:420,fb_like:420}};
+const takaOf=c=>c*ECON.rate_bdt/ECON.rate_cherries;
+let bal=localStorage.getItem('fp_bal')===null?ECON.welcome_bonus:+localStorage.getItem('fp_bal'), spins=localStorage.getItem('fp_spins')===null?0:+localStorage.getItem('fp_spins'); /* welcome bonus from price panel */
 const $=id=>document.getElementById(id);
 const user=tg?.initDataUnsafe?.user;
 if(user){$('uname').textContent=user.first_name||'খেলোয়াড়';}
@@ -695,7 +701,7 @@ const STREAK_R=[800,1200,1800,2500,3200,4000,5000];
 function render(){
  $('bal').textContent=bal.toLocaleString();
  $('balBig').textContent=bal.toLocaleString();$('bal2').textContent=bal.toLocaleString();
- const usd=(bal*120/100000).toFixed(2); /* taka */$('balUsd').textContent=usd;$('balUsd2').textContent=usd;
+ const usd=takaOf(bal).toFixed(2); /* taka, owner rate */$('balUsd').textContent=usd;$('balUsd2').textContent=usd;
  $('todayAmt').textContent='+'+todayEarn.amt.toLocaleString();
  $('spinCnt').textContent=spins;$('spinLeft').textContent=spins;
  $('pendBadge').textContent=pending.n;$('pendAmt').textContent='+'+pending.amt.toLocaleString()+' 🍒';
@@ -703,7 +709,7 @@ function render(){
  $('streakDays').innerHTML=STREAK_R.map((r,i)=>
   `<div class="sday ${i<streak.n?'done':i===streak.n?'next':''}"><div class="circ">${i<streak.n?'✓':'+'+r}</div><small>Day ${i+1}</small></div>`).join('');
  $('streakBtn').textContent=streak.last===todayKey()?'✅ আজকের Claim নেওয়া হয়েছে':'🎁 Claim +'+STREAK_R[Math.min(6,streak.n)]+' 🍒';
- $('wdProg').style.width=Math.min(100,bal/22000*100)+'%';
+ $('wdProg').style.width=Math.min(100,bal/Math.max(1,(window.WD_RULE?WD_RULE.usdt.min+WD_RULE.usdt.fee:22000))*100)+'%';
  $('stEarn').textContent=earned.toLocaleString()+' 🍒';$('stGames').textContent=gamesPlayed;
  $('stStreak').textContent=streak.best+' দিন';
  const w=localStorage.getItem('fp_wallet');if(w)$('walletTxt').textContent=w;
@@ -718,7 +724,7 @@ function openPending(){if(pending.n<=0)return toast('অপেক্ষমাণ
 function redeemPromo(){const code=$('promoIn').value.trim().toUpperCase();if(!code)return toast('কোড লিখুন 🎟️');
  if(localStorage.getItem('fp_promo_'+code))return toast('এই কোড আগেই ব্যবহার হয়েছে');
  if(code==='BLACKCHERRY'||code==='WELCOME'){localStorage.setItem('fp_promo_'+code,'1');
-  $('promoIn').value='';toast('🎉 ওয়েলকাম বোনাস 2,000 🍒 আগেই ব্যালান্সে দেওয়া হয়েছে');}
+  $('promoIn').value='';toast('🎉 ওয়েলকাম বোনাস '+ECON.welcome_bonus.toLocaleString()+' 🍒 আগেই ব্যালান্সে দেওয়া হয়েছে');}
  else toast('❌ ভুল কোড');}
 /* ===== THEME SAMPLES: tap a card to apply ===== */
 const THEMES=[
@@ -845,7 +851,7 @@ if(document.readyState==='loading')
 else startInAppAds(0);
 function watchAd(){showRewardAd().then(ok=>{
  if(!ok)return toast('⚠️ বিজ্ঞাপন পাওয়া যায়নি — একটু পরে আবার চেষ্টা করুন');
- add(150);confetti();$('winAmt').textContent='+150 🍒';
+ add(ECON.ad_reward);confetti();$('winAmt').textContent='+'+ECON.ad_reward.toLocaleString()+' 🍒';
  $('winModal').classList.add('on');});}
 /* Wheel — monochrome glossy */
 const segs=[1500,10000,2000,50000,750,2500,500,4000],cols=['#f4f5f7','#17181c','#9ba0aa','#ffffff','#2a2b30','#d7dae1','#101012','#6e727c'];
@@ -1516,13 +1522,35 @@ const CH_HINT={tg_join:'জয়েন করে ✅ চাপ দিলে অ
  tt_follow:'ফলো করে কিছুক্ষণ অপেক্ষা করুন',tt_watch:'ভিডিওটা দেখুন',
  fb_follow:'ফলো করে বটে স্ক্রিনশট পাঠান',fb_like:'লাইক/কমেন্ট করে বটে স্ক্রিনশট পাঠান'};
 let CHANNELS=null; /* null=loading, []=none */
+function applyEconomy(e){try{
+ if(+e.rate_cherries>0)ECON.rate_cherries=+e.rate_cherries;
+ if(+e.rate_bdt>0)ECON.rate_bdt=+e.rate_bdt;
+ if(+e.ad_reward>=0)ECON.ad_reward=+e.ad_reward;
+ if(+e.refer_bonus>=0)ECON.refer_bonus=+e.refer_bonus;
+ if(+e.welcome_bonus>=0)ECON.welcome_bonus=+e.welcome_bonus;
+ if(e.task_defaults)Object.assign(ECON.task_defaults,e.task_defaults);
+ /* brand-new user who opened before config arrived: top welcome up/down */
+ if(localStorage.getItem('fp_bal')===null){bal=ECON.welcome_bonus;save();}
+ const rb=document.getElementById('refBonusTxt');
+ if(rb)rb.textContent=ECON.refer_bonus.toLocaleString()+' 🍒';
+ const rt=document.getElementById('refBonusTk');
+ if(rt)rt.textContent='৳'+takaOf(ECON.refer_bonus).toFixed(2);
+ /* ad task cards + exclusive YT use panel prices */
+ ADTASKS.daily.forEach(t=>t[2]=ECON.ad_reward);
+ ADTASKS.partner.forEach(t=>{if(t[1].includes('বিজ্ঞাপন'))t[2]=ECON.ad_reward;});
+ ADTASKS.exclusive.forEach(t=>{if(t[1].includes('Short Link'))t[2]=ECON.ad_reward;
+  if(t[1].includes('YouTube'))t[2]=ECON.task_defaults.yt_watch;});
+ render();}catch(err){}}
 const CH_URLS=['https://rawcdn.githack.com/reduanreyaz-max/nextgenmini-app/main/fruit-play/channels.json',
  'https://raw.githubusercontent.com/reduanreyaz-max/nextgenmini-app/main/fruit-play/channels.json'];
 async function loadChannels(){
  for(const base of CH_URLS){
   try{const r=await fetch(base+'?t='+Date.now(),{cache:'no-store'});
    if(!r.ok)continue;const d=await r.json();
-   if(d&&Array.isArray(d.channels)){CHANNELS=d.channels;if(d.withdraw&&window.applyWdConfig)applyWdConfig(d.withdraw);renderTasks();return;}}
+   if(d&&Array.isArray(d.channels)){CHANNELS=d.channels;
+    if(d.economy)applyEconomy(d.economy);
+    if(d.withdraw&&window.applyWdConfig)applyWdConfig(d.withdraw);
+    renderTasks();return;}}
   catch(e){}}
  CHANNELS=[];renderTasks();}
 function escH(x){return String(x??'').replace(/[&<>"']/g,
