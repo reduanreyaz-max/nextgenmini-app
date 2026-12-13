@@ -1496,7 +1496,7 @@ renderTasks();
 function doTask(i,amt){const b=$('task'+i);if(b.disabled)return;b.disabled=true;b.textContent='✅ সম্পন্ন';
  add(amt);confetti();hap('medium');toast('+'+amt+' 🍒 যোগ হয়েছে');}
 const uid=user?.id||'guest';
-$('refLink').value='https://t.me/BlackCherryBot?start=ref_'+uid;
+$('refLink').value='https://t.me/BlackCherryPlayBot?start=ref_'+uid;
 function copyRef(){navigator.clipboard?.writeText($('refLink').value);toast('লিংক কপি হয়েছে ✅');}
 function shareRef(){const u='https://t.me/share/url?url='+encodeURIComponent($('refLink').value)+
  '&text='+encodeURIComponent('🖤🍒 Black Cherry — গেম খেলে আয় করুন! আমার লিংকে জয়েন করুন');
