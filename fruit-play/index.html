@@ -1508,10 +1508,9 @@ function gameOverAd(){const now=Date.now();
    Monetag promise rejects) = NO reward. */
 let entryAdDone=false;
 function entryAd(tries){if(entryAdDone)return;
- try{if(sessionStorage.getItem('bc_entry_ad')){entryAdDone=true;return;}}catch(e){}
  if(window.BC_TEST){entryAdDone=true;
-  try{sessionStorage.setItem('bc_entry_ad','1');}catch(e){}
   setTimeout(()=>showDemoAd(false),1200);return;}
+ try{if(sessionStorage.getItem('bc_entry_ad')){entryAdDone=true;return;}}catch(e){}
  const fn=window.show_12482444;
  if(typeof fn!=='function'){if((tries||0)<20)setTimeout(()=>entryAd((tries||0)+1),500);return;}
  entryAdDone=true;
@@ -3473,3 +3472,4 @@ function run3d(THREE){
 })();
 </script>
 </body></html>
+<!-- adsfix 20261214 -->
