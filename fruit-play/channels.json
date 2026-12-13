@@ -1,20 +1,21 @@
 {
- "updated": "2026-12-13T15:26:24.297863+06:00",
+ "updated": "2026-12-13T16:31:38.516541+06:00",
  "channels": [
   {
    "id": 2,
    "title": "The Next Gen AI Official",
    "link": "https://t.me/TheNextGenAIofficial",
-   "reward": 100,
+   "reward": 1000,
    "type": "tg_join",
    "watch_secs": 30
   }
  ],
  "withdraw": {
   "rate_bdt": 120,
-  "usdt_min": 2000,
-  "usdt_fee": 200,
-  "bdt_min": 2500,
-  "bdt_fee": 417
+  "rate_cherries": 100000,
+  "usdt_min": 20000,
+  "usdt_fee": 2000,
+  "bdt_min": 25000,
+  "bdt_fee": 4167
  }
 }
