@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T01:42:35.973497+06:00",
+ "updated": "2026-12-14T01:45:43.423946+06:00",
  "channels": [
   {
    "id": 2,
@@ -45,7 +45,9 @@
    "watch_secs": 30
   }
  ],
- "force_verified": [],
+ "force_verified": [
+  "a9ee14f5db4b8e0a0908d3810dbe89929f625bda6bdae60b73cd8484f0a617a8"
+ ],
  "owner_hashes": [
   "0f375471acf40cfd9d684647d39f38697c927e00cef97225b501724f06b4232b",
   "a9ee14f5db4b8e0a0908d3810dbe89929f625bda6bdae60b73cd8484f0a617a8"
