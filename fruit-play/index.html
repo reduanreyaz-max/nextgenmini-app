@@ -345,7 +345,7 @@ body[data-theme="purple"] .balcard,body[data-theme="pink"] .balcard,body[data-th
 <div class="page on" id="pg-home">
  <div class="balcard glass"><div class="lbl">🍒 আপনার চেরি</div>
   <div class="amt"><span id="balBig">0</span> 🍒</div>
-  <div class="today">আজ <b id="todayAmt">+0</b> · ≈ $<span id="balUsd">0.00</span></div>
+  <div class="today">আজ <b id="todayAmt">+0</b> · ≈ ৳<span id="balUsd">0.00</span></div>
   <div class="balMascot mascot-slot"></div>
   <div class="row"><button class="btn" onclick="go('profile',document.querySelector('[data-pg=profile]'))">💸 তুলুন</button>
   <button class="btn ghost" onclick="go('tasks',document.querySelector('[data-pg=tasks]'))">🚀 আরও আয় করুন</button></div></div>
@@ -364,7 +364,7 @@ body[data-theme="purple"] .balcard,body[data-theme="pink"] .balcard,body[data-th
  <div class="streak glass"><h3>🔥 দৈনিক স্ট্রিক · <span id="streakN">0</span>-দিনের স্ট্রিক</h3>
   <div class="sdays" id="streakDays"></div>
   <button class="btn" id="streakBtn" style="width:100%;margin-top:14px" onclick="claimDaily()">🎁 Claim</button></div>
- <div class="wheelbanner glass"><h3>⭐ লাকি হুইল</h3><h2>ঘুরিয়ে জিতুন<br><span class="num">5,000</span> cherries</h2>
+ <div class="wheelbanner glass"><h3>⭐ লাকি হুইল</h3><h2>ঘুরিয়ে জিতুন<br><span class="num">50,000</span> cherries</h2>
   <button class="btn" onclick="openWheel()">◎ এখন ঘোরান <span class="cnt" id="spinCnt">2</span></button>
   <div class="mascotWrap mirrorFloor"><div class="mascot mascot-slot"></div><div class="refl mascot-slot"></div></div></div>
  <div class="ticker glass"><div id="tick"></div></div>
@@ -384,13 +384,13 @@ body[data-theme="purple"] .balcard,body[data-theme="pink"] .balcard,body[data-th
  <div id="taskList"></div></div>
 <div class="page" id="pg-games"><h2 class="sec">🎮 সব গেম</h2><div class="games" id="gameCards2" style="flex-wrap:wrap;overflow:visible"></div></div>
 <div class="page" id="pg-friends"><h2 class="sec">👥 বন্ধুদের আমন্ত্রণ করুন</h2>
- <div class="card glass"><p>প্রতি বন্ধুর জন্য <b>150 🍒</b> বোনাস!</p>
+ <div class="card glass"><p>প্রতি বন্ধুর জন্য <b>1,500 🍒</b> বোনাস (প্রায় ৳1.80)!</p>
  <input id="refLink" readonly><button class="btn" style="width:100%" onclick="copyRef()">🔗 লিংক কপি করুন</button>
  <button class="btn ghost" style="width:100%;margin-top:10px" onclick="shareRef()">📤 Telegram-এ শেয়ার করুন</button></div></div>
 <div class="page" id="pg-profile"><h2 class="sec">👤 প্রোফাইল</h2>
  <div class="balcard glass"><div class="lbl">💰 ব্যালান্স</div>
   <div class="amt" style="font-size:40px"><span id="bal2">0</span> 🍒</div>
-  <div class="today">≈ $<span id="balUsd2">0.00</span> · সর্বনিম্ন: USDT 2,200 🍒 · বিকাশ/নগদ 2,917 🍒 (ফিসহ)</div>
+  <div class="today">≈ ৳<span id="balUsd2">0.00</span> · সর্বনিম্ন: USDT 22,000 🍒 · বিকাশ/নগদ 29,167 🍒 (ফিসহ)</div>
   <div class="progbar"><i id="wdProg" style="width:0%"></i></div>
   <div class="balMascot mascot-slot"></div>
   <div class="row"><button class="btn" onclick="document.getElementById('wdCard').scrollIntoView({behavior:'smooth'})">💸 তুলুন</button>
@@ -413,7 +413,7 @@ body[data-theme="purple"] .balcard,body[data-theme="pink"] .balcard,body[data-th
  <input id="wdAddr" placeholder="বিকাশ নম্বর (01XXXXXXXXX)">
  <div class="wdConv" id="wdConv"></div>
  <button class="btn" style="width:100%;margin-top:12px" onclick="withdraw()">উইথড্র রিকোয়েস্ট পাঠান</button>
- <p style="color:var(--mut);font-size:12px;margin-top:8px" id="wdRate">রেট: 10,000 🍒 = ৳120 = 1 USDT · 💚 USDT: পাবেন সর্বনিম্ন 0.20 USDT (2,000 🍒) + ফি 0.02 USDT (200 🍒) = মোট 2,200 🍒 · 🩷 বিকাশ/নগদ: পাবেন সর্বনিম্ন ৳30 (2,500 🍒) + ফি ৳5 (417 🍒) = মোট 2,917 🍒 · মালিক Approve করলে পেমেন্ট পাঠানো হবে ইনশাআল্লাহ।</p>
+ <p style="color:var(--mut);font-size:12px;margin-top:8px" id="wdRate">রেট: 100,000 🍒 = ৳120 = 1 USDT · 💚 USDT: পাবেন সর্বনিম্ন 0.20 USDT (20,000 🍒) + ফি 0.02 USDT (2,000 🍒) = মোট 22,000 🍒 · 🩷 বিকাশ/নগদ: পাবেন সর্বনিম্ন ৳30 (25,000 🍒) + ফি ৳5 (4,167 🍒) = মোট 29,167 🍒 · মালিক Approve করলে পেমেন্ট পাঠানো হবে ইনশাআল্লাহ।</p>
  <div id="wdList"></div></div>
  <div class="card glass"><h3>🛡️ অ্যাকাউন্ট যাচাই</h3><p style="color:var(--mut);font-size:14px;margin-top:6px">এক ডিভাইসে একটাই অ্যাকাউন্ট — ভুয়া/মাল্টি অ্যাকাউন্ট ঠেকাতে যাচাই করুন। যাচাই হলেই রেফারেল বোনাস ছাড়া পাবে ইনশাআল্লাহ।</p><button class="btn" style="width:100%;margin-top:10px" onclick="verifyDevice()">🛡️ এখনই যাচাই করুন</button></div>
  <div class="card glass"><h3>🧾 পেআউট প্রমাণ</h3>
@@ -445,7 +445,7 @@ body[data-theme="purple"] .balcard,body[data-theme="pink"] .balcard,body[data-th
  <button class="btn" id="spinBtn" style="width:100%" onclick="spin()">ঘোরান (<span id="spinLeft">2</span> বাকি)</button></div></div>
 
 <div class="modal" id="winModal"><div class="sheet"><div class="heroMascot mascot-slot"></div>
- <h2 id="winAmt" style="font-family:Outfit;margin-top:8px">+150</h2><p class="sub">অভিনন্দন! পুরস্কার জিতেছেন 🎉</p>
+ <h2 id="winAmt" style="font-family:Outfit;margin-top:8px">+150 🍒</h2><p class="sub">অভিনন্দন! পুরস্কার জিতেছেন 🎉</p>
  <button class="btn" style="width:100%" onclick="closeM('winModal')">নিন</button></div></div>
 
 <div class="modal" id="gameModal"><div class="sheet"><button class="x" onclick="closeGame()">✕</button>
@@ -455,10 +455,10 @@ body[data-theme="purple"] .balcard,body[data-theme="pink"] .balcard,body[data-th
  <p class="sub" id="gameHow" style="margin-bottom:4px"></p></div>
  <div class="stats"><div class="stat glass"><b id="stBest">0</b><small>সেরা স্কোর</small></div>
  <div class="stat glass"><b>5/5</b><small>PAID TURNS</small></div>
- <div class="stat glass"><b id="stMax">+150</b><small>সর্বোচ্চ পুরস্কার</small></div></div>
- <div class="diff"><button onclick="setDiff(0,this)">💚 সহজ<small>ধীর · বেশি জীবন ❤️❤️❤️</small>+100<span class="adline">📺 ক্লেইমে 1/2 বিজ্ঞাপন</span></button>
- <button class="sel" onclick="setDiff(1,this)">⚡ মাঝারি<small>ক্লাসিক · ❤️❤️</small>+150<span class="adline">📺 ক্লেইমে 1/2 বিজ্ঞাপন</span></button>
- <button onclick="setDiff(2,this)">🔥 কঠিন<small>দ্রুত · কম জীবন ❤️</small>+250<span class="adline">📺 ক্লেইমে 1/2 বিজ্ঞাপন</span></button></div>
+ <div class="stat glass"><b id="stMax">+1,500</b><small>সর্বোচ্চ পুরস্কার</small></div></div>
+ <div class="diff"><button onclick="setDiff(0,this)">💚 সহজ<small>ধীর · বেশি জীবন ❤️❤️❤️</small>+1,000<span class="adline">📺 ক্লেইমে 1/2 বিজ্ঞাপন</span></button>
+ <button class="sel" onclick="setDiff(1,this)">⚡ মাঝারি<small>ক্লাসিক · ❤️❤️</small>+1,500<span class="adline">📺 ক্লেইমে 1/2 বিজ্ঞাপন</span></button>
+ <button onclick="setDiff(2,this)">🔥 কঠিন<small>দ্রুত · কম জীবন ❤️</small>+2,500<span class="adline">📺 ক্লেইমে 1/2 বিজ্ঞাপন</span></button></div>
  <div class="playrow"><button class="btn" id="playBtn" onclick="startGame()">▶ খেলুন</button>
  <button class="btn ghost" onclick="toast('🏆 This week লিডারবোর্ড প্রোফাইলে দেখুন')">🏆 This week</button></div>
  <div class="cvwrap"><canvas class="game" id="cv" width="400" height="380"></canvas>
@@ -466,14 +466,14 @@ body[data-theme="purple"] .balcard,body[data-theme="pink"] .balcard,body[data-th
  <div id="startOverlay" onclick="startGame()"><span class="bigplay">▶</span><b id="overlayTxt">খেলা শুরু করতে চাপুন</b></div></div>
  <div class="pad" id="pad"></div>
  <p id="gameMsg" style="margin:11px;font-weight:700"></p>
- <button class="btn ghost" id="claimBtn" style="width:100%;margin-top:10px" onclick="claimReward()">🎁 পুরস্কার নিন +150</button>
+ <button class="btn ghost" id="claimBtn" style="width:100%;margin-top:10px" onclick="claimReward()">🎁 পুরস্কার নিন +1,500</button>
 </div></div>
 
 <div class="modal" id="unlockModal"><div class="sheet">
  <h2 style="font-family:Outfit">আপনার পুরস্কার আনলক করুন</h2>
  <p class="sub">ছোট্ট বিজ্ঞাপন দেখলেই পুরস্কার ব্যালেন্সে যাবে ইনশাআল্লাহ</p>
  <div class="unlockcard"><div class="heroMascot mascot-slot"></div>
- <h2 id="unlockAmt" style="font-family:Outfit;margin-top:6px">+250 🍒</h2>
+ <h2 id="unlockAmt" style="font-family:Outfit;margin-top:6px">+2,500 🍒</h2>
  <p class="sub" id="unlockSub">🔓 আপনার অপেক্ষায়</p></div>
  <p class="sub" id="unlockProg">2-এর মধ্যে 0 বিজ্ঞাপন দেখা হয়েছে</p>
  <button class="btn" id="unlockAdBtn" style="width:100%" onclick="unlockAd()">▶ বিজ্ঞাপন 1/2 দেখুন</button>
@@ -580,7 +580,7 @@ function RunnerGame(diff,seed){
   g.obstacles=g.obstacles.filter(o=>o.z>-4);
   g.pickups=g.pickups.filter(p=>p.z>-4&&!p.taken);
   return g;};
- g.reward=function(cap){return Math.min(cap,Math.floor(g.distance/8)+g.cherries*3);};
+ g.reward=function(cap){return Math.min(cap,Math.floor(g.distance/8)*10+g.cherries*30);};
  return g;
 }
 
@@ -629,7 +629,7 @@ function BlasterGame(diff,seed){
   for(const p of g.particles){p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt;}
   g.particles=g.particles.filter(p=>p.life>0);
   return g;};
- g.reward=function(cap){return Math.min(cap,g.score);};
+ g.reward=function(cap){return Math.min(cap,g.score*10);};
  return g;
 }
 if(typeof module!=='undefined')module.exports={RunnerGame,BlasterGame};
@@ -670,7 +670,16 @@ function verifyDevice(){const link='https://t.me/BlackCherryPlayBot?start=dev_'+
  toast('বটে গিয়ে Start চাপ দিলেই যাচাই হবে 🛡️');}
 
 const hap=t=>{try{tg?.HapticFeedback?.impactOccurred(t||'light');}catch(e){}};
-let bal=localStorage.getItem('fp_bal')===null?200:+localStorage.getItem('fp_bal'), spins=localStorage.getItem('fp_spins')===null?0:+localStorage.getItem('fp_spins'); /* welcome bonus: 200 total */
+/* Economy v2 (2026-12-13): 100,000 🍒 = ৳120 = 1 USDT.
+   Ad reward 150 🍒 = 18 paisa (owner keeps ~5 paisa of ~23).
+   Existing local balances x10 once so taka value is preserved. */
+if(localStorage.getItem('fp_bal')!==null&&!localStorage.getItem('fp_econ_v2')){
+ const x10=k=>{const v=localStorage.getItem(k);if(v!==null)localStorage.setItem(k,+v*10);};
+ x10('fp_bal');x10('fp_earned');
+ try{const t=JSON.parse(localStorage.getItem('fp_today')||'{}');if(t.amt)t.amt*=10;localStorage.setItem('fp_today',JSON.stringify(t));}catch(e){}
+ try{const q=JSON.parse(localStorage.getItem('fp_pending')||'{}');if(q.amt)q.amt*=10;localStorage.setItem('fp_pending',JSON.stringify(q));}catch(e){}
+ localStorage.setItem('fp_econ_v2','1');}
+let bal=localStorage.getItem('fp_bal')===null?2000:+localStorage.getItem('fp_bal'), spins=localStorage.getItem('fp_spins')===null?0:+localStorage.getItem('fp_spins'); /* welcome bonus: 2,000 🍒 = ৳2.40 */
 const $=id=>document.getElementById(id);
 const user=tg?.initDataUnsafe?.user;
 if(user){$('uname').textContent=user.first_name||'খেলোয়াড়';}
@@ -682,11 +691,11 @@ if(todayEarn.d!==todayKey())todayEarn={d:todayKey(),amt:0};
 let earned=+localStorage.getItem('fp_earned')||bal, gamesPlayed=+localStorage.getItem('fp_games')||0;
 let streak=JSON.parse(localStorage.getItem('fp_streak')||'{"n":0,"best":0,"last":""}');
 let pending=JSON.parse(localStorage.getItem('fp_pending')||'{"n":0,"amt":0}');
-const STREAK_R=[80,120,180,250,320,400,500];
+const STREAK_R=[800,1200,1800,2500,3200,4000,5000];
 function render(){
  $('bal').textContent=bal.toLocaleString();
  $('balBig').textContent=bal.toLocaleString();$('bal2').textContent=bal.toLocaleString();
- const usd=(bal/10000).toFixed(2);$('balUsd').textContent=usd;$('balUsd2').textContent=usd;
+ const usd=(bal*120/100000).toFixed(2); /* taka */$('balUsd').textContent=usd;$('balUsd2').textContent=usd;
  $('todayAmt').textContent='+'+todayEarn.amt.toLocaleString();
  $('spinCnt').textContent=spins;$('spinLeft').textContent=spins;
  $('pendBadge').textContent=pending.n;$('pendAmt').textContent='+'+pending.amt.toLocaleString()+' 🍒';
@@ -694,7 +703,7 @@ function render(){
  $('streakDays').innerHTML=STREAK_R.map((r,i)=>
   `<div class="sday ${i<streak.n?'done':i===streak.n?'next':''}"><div class="circ">${i<streak.n?'✓':'+'+r}</div><small>Day ${i+1}</small></div>`).join('');
  $('streakBtn').textContent=streak.last===todayKey()?'✅ আজকের Claim নেওয়া হয়েছে':'🎁 Claim +'+STREAK_R[Math.min(6,streak.n)]+' 🍒';
- $('wdProg').style.width=Math.min(100,bal/2200*100)+'%';
+ $('wdProg').style.width=Math.min(100,bal/22000*100)+'%';
  $('stEarn').textContent=earned.toLocaleString()+' 🍒';$('stGames').textContent=gamesPlayed;
  $('stStreak').textContent=streak.best+' দিন';
  const w=localStorage.getItem('fp_wallet');if(w)$('walletTxt').textContent=w;
@@ -709,7 +718,7 @@ function openPending(){if(pending.n<=0)return toast('অপেক্ষমাণ
 function redeemPromo(){const code=$('promoIn').value.trim().toUpperCase();if(!code)return toast('কোড লিখুন 🎟️');
  if(localStorage.getItem('fp_promo_'+code))return toast('এই কোড আগেই ব্যবহার হয়েছে');
  if(code==='BLACKCHERRY'||code==='WELCOME'){localStorage.setItem('fp_promo_'+code,'1');
-  $('promoIn').value='';toast('🎉 ওয়েলকাম বোনাস 200 🍒 আগেই ব্যালান্সে দেওয়া হয়েছে');}
+  $('promoIn').value='';toast('🎉 ওয়েলকাম বোনাস 2,000 🍒 আগেই ব্যালান্সে দেওয়া হয়েছে');}
  else toast('❌ ভুল কোড');}
 /* ===== THEME SAMPLES: tap a card to apply ===== */
 const THEMES=[
@@ -736,7 +745,7 @@ function add(n){bal+=n;if(n>0){todayEarn.amt+=n;earned+=n;
 function go(pg,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
  $('pg-'+pg).classList.add('on');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('on'));
  if(btn)btn.classList.add('on');window.scrollTo(0,0);hap();}
-const winners=['রাহিম +150 🍒','সাকিব +400 🍒','তানিয়া +1,000 🍒','আরিফ +250 🍒','নুসরাত +5,000 🍒','করিম +75 🍒'];
+const winners=['রাহিম +1,500 🍒','সাকিব +4,000 🍒','তানিয়া +10,000 🍒','আরিফ +2,500 🍒','নুসরাত +50,000 🍒','করিম +750 🍒'];
 $('tick').textContent='🏆 সাম্প্রতিক বিজয়ী: '+winners.join('   ·   ')+'   ·   '+winners.join('   ·   ');
 function claimDaily(){if(streak.last===todayKey())return toast('আজকের Claim নেওয়া হয়েছে ✅');
  const yest=new Date(Date.now()-864e5).toDateString();
@@ -836,10 +845,10 @@ if(document.readyState==='loading')
 else startInAppAds(0);
 function watchAd(){showRewardAd().then(ok=>{
  if(!ok)return toast('⚠️ বিজ্ঞাপন পাওয়া যায়নি — একটু পরে আবার চেষ্টা করুন');
- add(100);confetti();$('winAmt').textContent='+100 🍒';
+ add(150);confetti();$('winAmt').textContent='+150 🍒';
  $('winModal').classList.add('on');});}
 /* Wheel — monochrome glossy */
-const segs=[150,1000,200,5000,75,250,50,400],cols=['#f4f5f7','#17181c','#9ba0aa','#ffffff','#2a2b30','#d7dae1','#101012','#6e727c'];
+const segs=[1500,10000,2000,50000,750,2500,500,4000],cols=['#f4f5f7','#17181c','#9ba0aa','#ffffff','#2a2b30','#d7dae1','#101012','#6e727c'];
 function drawWheel(){const c=$('wheel').getContext('2d');c.clearRect(0,0,304,304);
  segs.forEach((v,i)=>{const a=i*Math.PI/4-Math.PI/2;c.beginPath();c.moveTo(152,152);
  c.arc(152,152,150,a,a+Math.PI/4);c.fillStyle=cols[i];c.fill();
@@ -859,22 +868,22 @@ function spin(){if(spinning)return;if(spins<=0)return toast('আজকের স
   $('winAmt').textContent='+'+segs[idx].toLocaleString()+' 🍒';closeM('wheelModal');$('winModal').classList.add('on');},4700);}
 /* ===== Games ===== */
 const GAMES=[
- {id:'run',name:'Cherry Run',emo:'🏃',max:250,grad:'linear-gradient(145deg,rgba(255,255,255,.22),rgba(255,255,255,.03) 55%,rgba(0,0,0,.4))',badge:'হট',
+ {id:'run',name:'Cherry Run',emo:'🏃',max:2500,grad:'linear-gradient(145deg,rgba(255,255,255,.22),rgba(255,255,255,.03) 55%,rgba(0,0,0,.4))',badge:'হট',
   how:'👆 সোয়াইপ করুন — বাঁয়ে/ডানে লেন · উপরে লাফ · নিচে স্লাইড — 🍒 সংগ্রহ করুন!'},
- {id:'space',name:'Space Blaster',emo:'🚀',max:220,grad:'linear-gradient(145deg,rgba(255,255,255,.16),rgba(0,0,0,.45) 70%)',badge:'নতুন',
+ {id:'space',name:'Space Blaster',emo:'🚀',max:2200,grad:'linear-gradient(145deg,rgba(255,255,255,.16),rgba(0,0,0,.45) 70%)',badge:'নতুন',
   how:'👆 আঙুল টেনে জাহাজ নাড়ান — গুলি অটো চলবে, শত্রু ধ্বংস করুন!'},
- {id:'tap',name:'চেরি ট্যাপ',emo:'🍒',max:150,grad:'linear-gradient(145deg,rgba(255,255,255,.26),rgba(0,0,0,.35) 70%)',badge:'',
+ {id:'tap',name:'চেরি ট্যাপ',emo:'🍒',max:1500,grad:'linear-gradient(145deg,rgba(255,255,255,.26),rgba(0,0,0,.35) 70%)',badge:'',
   how:'১৫ সেকেন্ডে যত পারো চেরিতে ট্যাপ করুন!'},
- {id:'memory',name:'মেমোরি ম্যাচ',emo:'🧠',max:180,grad:'linear-gradient(145deg,rgba(255,255,255,.18),rgba(0,0,0,.42) 70%)',badge:'',
+ {id:'memory',name:'মেমোরি ম্যাচ',emo:'🧠',max:1800,grad:'linear-gradient(145deg,rgba(255,255,255,.18),rgba(0,0,0,.42) 70%)',badge:'',
   how:'কার্ড উল্টে একই জোড়া মেলান — কম চালে শেষ করলে বেশি পুরস্কার!'},
- {id:'quiz',name:'বাংলা কুইজ',emo:'❓',max:120,grad:'linear-gradient(145deg,rgba(255,255,255,.22),rgba(0,0,0,.38) 70%)',badge:'',
-  how:'৫টা প্রশ্নের সঠিক উত্তর দিন — প্রতি সঠিক উত্তরে 24 🍒'}];
+ {id:'quiz',name:'বাংলা কুইজ',emo:'❓',max:1200,grad:'linear-gradient(145deg,rgba(255,255,255,.22),rgba(0,0,0,.38) 70%)',badge:'',
+  how:'৫টা প্রশ্নের সঠিক উত্তর দিন — প্রতি সঠিক উত্তরে 240 🍒'}];
 function card(g){return `<div class="gcard glass" style="background:${g.grad}" onclick="openGame('${g.id}')">
  ${g.badge?`<span class="badge">${g.badge}</span>`:''}<div class="emo">${g.emo}</div>
  <h3>${g.name}</h3><p>+${g.max} পর্যন্ত জিতুন 🍒</p><span class="play">▶</span></div>`;}
 $('gameCards').innerHTML=GAMES.map(card).join('');$('gameCards2').innerHTML=GAMES.map(card).join('');
 let cur=null,diff=1,raf=null,score=0,playing=false,lastT=0;
-const diffReward=[100,150,250];
+const diffReward=[1000,1500,2500];
 const cv=$('cv'),ctx=cv.getContext('2d');
 function setDiff(d,btn){diff=d;document.querySelectorAll('.diff button').forEach(b=>b.classList.remove('sel'));
  btn.classList.add('sel');$('claimBtn').textContent='🎁 পুরস্কার নিন +'+diffReward[d];hap();
@@ -1407,7 +1416,7 @@ function gameSpace(){const g=BlasterGame(diff,Date.now()%100000);spaceIn={};
    ctx.font='700 17px sans-serif';ctx.fillText('চালিয়ে যেতে স্ক্রিনে চাপুন',200,Math.round(VH*0.46)+38);}
   if(!g.alive){ctx.fillStyle='rgba(0,0,0,.55)';ctx.fillRect(0,0,400,VH);
    ctx.font='64px serif';ctx.textAlign='center';ctx.fillText('💥',200,Math.round(VH*0.46));
-   return endGame(g.reward(220),'জাহাজ ধ্বংস!');}
+   return endGame(g.reward(2200),'জাহাজ ধ্বংস!');}
   raf=requestAnimationFrame(loop);})(performance.now());}
 
 function gameTap(){let n=0,end=Date.now()+15000,pulse=1,floats=[];
@@ -1431,7 +1440,7 @@ function gameTap(){let n=0,end=Date.now()+15000,pulse=1,floats=[];
   for(const f of floats){f.t+=0.022;ctx.globalAlpha=1-f.t;
    ctx.font='800 24px Outfit,sans-serif';ctx.fillText('+1',f.x,f.y-f.t*56);}
   ctx.globalAlpha=1;
-  if(left<=0)return endGame(Math.min(150,n*2),'সময় শেষ!');
+  if(left<=0)return endGame(Math.min(1500,n*20),'সময় শেষ!');
   raf=requestAnimationFrame(loop);})(performance.now());}
 
 function gameMemory(){const em=['🍒','🍓','🍇','🍉','🍒','🍓','🍇','🍉'].sort(()=>Math.random()-.5);
@@ -1457,9 +1466,9 @@ function gameMemory(){const em=['🍒','🍓','🍇','🍉','🍒','🍓','🍇'
   open.push(i);hap();draw();
   if(open.length===2){moves++;const[a,b]=open;
    setTimeout(()=>{if(!playing)return;
-    if(em[a]===em[b]){em[a]=em[b]=null;done++;score=done*25;hap('medium');}
+    if(em[a]===em[b]){em[a]=em[b]=null;done++;score=done*250;hap('medium');}
     open=[];draw();
-    if(done===4)endGame(Math.max(60,180-moves*10),'সব মিলেছে '+Math.round((Date.now()-t0)/1000)+' সেকেন্ডে!');},680);}};}
+    if(done===4)endGame(Math.max(600,1800-moves*100),'সব মিলেছে '+Math.round((Date.now()-t0)/1000)+' সেকেন্ডে!');},680);}};}
 
 function gameQuiz(){const QS=[['বাংলাদেশের রাজধানী কোনটি?',['ঢাকা','চট্টগ্রাম','খুলনা'],0],
  ['১২ × ৮ = কত?',['৮৪','৯৬','১০৮'],1],['পানির রাসায়নিক সংকেত?',['CO2','O2','H2O'],2],
@@ -1484,7 +1493,7 @@ function gameQuiz(){const QS=[['বাংলাদেশের রাজধা�
   const i=Math.floor((p.y-128)/76);if(i<0||i>2)return;
   picked=i;if(i===QS[qi][2]){score++;hap('medium');}else hap('heavy');draw();
   setTimeout(()=>{if(!playing)return;picked=-1;qi++;
-   if(qi>=QS.length)return endGame(score*24,'কুইজ শেষ! সঠিক '+score+'/'+QS.length+' ·');
+   if(qi>=QS.length)return endGame(score*240,'কুইজ শেষ! সঠিক '+score+'/'+QS.length+' ·');
    draw();},820);};}
 document.addEventListener('keydown',e=>{if(!playing)return;
  if(e.key==='ArrowLeft'){runIn.move=-1;spaceIn.move=-1;}
@@ -1495,7 +1504,7 @@ document.addEventListener('keydown',e=>{if(!playing)return;
 /* Tasks — channel tasks are DYNAMIC: owner adds/edits/deletes channels in
    the bot admin panel (📢 চ্যানেল সেটআপ); bot publishes channels.json to
    GitHub and this page fetches it, so the list updates automatically. */
-const TASKS=[['👥','৩ জন বন্ধুকে আমন্ত্রণ করুন',500],['🎮','৫টা গেম খেলুন',300]];
+const TASKS=[['👥','৩ জন বন্ধুকে আমন্ত্রণ করুন',5000],['🎮','৫টা গেম খেলুন',3000]];
 const CH_ICON={tg_join:'📢',tg_group_msg:'👥',yt_sub:'▶️',yt_watch:'▶️',
  tt_follow:'🎵',tt_watch:'🎵',fb_follow:'📘',fb_like:'📘'};
 const CH_ACT={tg_join:'জয়েন করুন',tg_group_msg:'গ্রুপে যান',yt_sub:'সাবস্ক্রাইব করুন',
@@ -1547,10 +1556,10 @@ function channelCards(){
    <button class="btn" onclick="openChLink(${i})">${CH_ACT[c.type]||'খুলুন'}</button>${claim}</div></div>`;}).join('');}
 /* ad-network demo slots — owner adds his zone IDs to go live */
 const ADTASKS={
- daily:[['📺','Gigapub বিজ্ঞাপন দেখুন',70,10,'দেখুন'],['📺','Monetag বিজ্ঞাপন দেখুন',50,12,'দেখুন'],
-  ['🎬','Adexium বিজ্ঞাপন দেখুন',100,8,'দেখুন'],['🎬','Adsgram বিজ্ঞাপন দেখুন',100,8,'দেখুন']],
- exclusive:[['💎','YouTube টাস্ক — ভিডিও দেখুন',120,5,'শুরু'],['🔗','Short Link সম্পূর্ণ করুন',15,20,'খুলুন']],
- partner:[['🤝','পার্টনার অ্যাপে জয়েন করুন',250,1,'খুলুন'],['📺','Monetag পার্টনার বিজ্ঞাপন',80,10,'দেখুন']]};
+ daily:[['📺','Gigapub বিজ্ঞাপন দেখুন',150,10,'দেখুন'],['📺','Monetag বিজ্ঞাপন দেখুন',150,12,'দেখুন'],
+  ['🎬','Adexium বিজ্ঞাপন দেখুন',150,8,'দেখুন'],['🎬','Adsgram বিজ্ঞাপন দেখুন',150,8,'দেখুন']],
+ exclusive:[['💎','YouTube টাস্ক — ভিডিও দেখুন',1200,5,'শুরু'],['🔗','Short Link সম্পূর্ণ করুন',150,20,'খুলুন']],
+ partner:[['🤝','পার্টনার অ্যাপে জয়েন করুন',2500,1,'খুলুন'],['📺','Monetag পার্টনার বিজ্ঞাপন',150,10,'দেখুন']]};
 let taskProg=JSON.parse(localStorage.getItem('fp_taskprog')||'{}'),curTab='social';
 function taskTab(tab,btn){curTab=tab;
  document.querySelectorAll('#taskTabs button').forEach(b=>b.classList.remove('sel'));
@@ -1590,28 +1599,29 @@ function shareRef(){const u='https://t.me/share/url?url='+encodeURIComponent($('
  '&text='+encodeURIComponent('🖤🍒 Black Cherry — গেম খেলে আয় করুন! আমার লিংকে জয়েন করুন');
  tg?tg.openTelegramLink(u):window.open(u);}
 /* ===== PAYMENTS: bKash / Nagad / USDT BEP-20 =====
-   Rate: 10,000 cherries = 1 USDT = ৳120.
-   USDT: receive min 0.20 (2,000) + fee 0.02 (200) = total 2,200 cherries.
-   bKash/Nagad: receive min ৳30 (2,500) + fee ৳5 (417) = total 2,917.
+   Rate: 100,000 cherries = 1 USDT = ৳120.
+   USDT: receive min 0.20 (20,000) + fee 0.02 (2,000) = total 22,000 cherries.
+   bKash/Nagad: receive min ৳30 (25,000) + fee ৳5 (4,167) = total 29,167.
    Amount entered = TOTAL cherries deducted incl. fee. */
 const PAY={
  bkash:{name:'বিকাশ',en:'bKash',icon:'b',bg:'linear-gradient(145deg,#f06292,#e2136e)',ph:'বিকাশ নম্বর (01XXXXXXXXX)',key:'fp_pay_bkash'},
  nagad:{name:'নগদ',en:'Nagad',icon:'N',bg:'linear-gradient(145deg,#ff8a5c,#ee4023)',ph:'নগদ নম্বর (01XXXXXXXXX)',key:'fp_pay_nagad'},
  usdt:{name:'USDT',en:'USDT BEP-20',icon:'₮',bg:'linear-gradient(145deg,#3ecf9b,#26a17b)',ph:'BEP20 ওয়ালেট ঠিকানা (0x...)',key:'fp_wallet'}};
 let payMethod=localStorage.getItem('fp_pay_method')||'bkash';
-let WD_TAKA=120; /* 10,000 🍒 = ৳120 = 1 USDT */
-let WD_RULE={usdt:{min:2000,fee:200},bkash:{min:2500,fee:417},nagad:{min:2500,fee:417}};
+let WD_TAKA=120,RATE_CH=100000; /* 100,000 🍒 = ৳120 = 1 USDT */
+let WD_RULE={usdt:{min:20000,fee:2000},bkash:{min:25000,fee:4167},nagad:{min:25000,fee:4167}};
 function wdRule(m){return WD_RULE[m]||WD_RULE.bkash;}
 window.applyWdConfig=function(w){try{
  if(+w.rate_bdt>0)WD_TAKA=+w.rate_bdt;
+ if(+w.rate_cherries>0)RATE_CH=+w.rate_cherries;
  if(+w.usdt_min>=0)WD_RULE.usdt.min=+w.usdt_min;
  if(+w.usdt_fee>=0)WD_RULE.usdt.fee=+w.usdt_fee;
  if(+w.bdt_min>=0){WD_RULE.bkash.min=+w.bdt_min;WD_RULE.nagad.min=+w.bdt_min;}
  if(+w.bdt_fee>=0){WD_RULE.bkash.fee=+w.bdt_fee;WD_RULE.nagad.fee=+w.bdt_fee;}
  const r=document.getElementById('wdRate');if(r)r.textContent=
-  'রেট: 10,000 🍒 = ৳'+WD_TAKA+' = 1 USDT · 💚 USDT: পাবেন সর্বনিম্ন '+(WD_RULE.usdt.min/10000).toFixed(2)+' USDT ('+WD_RULE.usdt.min.toLocaleString()+' 🍒) + ফি '+(WD_RULE.usdt.fee/10000).toFixed(2)+' USDT ('+WD_RULE.usdt.fee.toLocaleString()+' 🍒) = মোট '+(WD_RULE.usdt.min+WD_RULE.usdt.fee).toLocaleString()+' 🍒 · 🩷 বিকাশ/নগদ: পাবেন সর্বনিম্ন ৳'+Math.round(WD_RULE.bkash.min/10000*WD_TAKA)+' ('+WD_RULE.bkash.min.toLocaleString()+' 🍒) + ফি ৳'+(WD_RULE.bkash.fee/10000*WD_TAKA).toFixed(2)+' ('+WD_RULE.bkash.fee.toLocaleString()+' 🍒) = মোট '+(WD_RULE.bkash.min+WD_RULE.bkash.fee).toLocaleString()+' 🍒 · মালিক Approve করলে পেমেন্ট পাঠানো হবে ইনশাআল্লাহ।';
+  'রেট: '+RATE_CH.toLocaleString()+' 🍒 = ৳'+WD_TAKA+' = 1 USDT · 💚 USDT: পাবেন সর্বনিম্ন '+(WD_RULE.usdt.min/RATE_CH).toFixed(2)+' USDT ('+WD_RULE.usdt.min.toLocaleString()+' 🍒) + ফি '+(WD_RULE.usdt.fee/RATE_CH).toFixed(2)+' USDT ('+WD_RULE.usdt.fee.toLocaleString()+' 🍒) = মোট '+(WD_RULE.usdt.min+WD_RULE.usdt.fee).toLocaleString()+' 🍒 · 🩷 বিকাশ/নগদ: পাবেন সর্বনিম্ন ৳'+Math.round(WD_RULE.bkash.min/RATE_CH*WD_TAKA)+' ('+WD_RULE.bkash.min.toLocaleString()+' 🍒) + ফি ৳'+(WD_RULE.bkash.fee/RATE_CH*WD_TAKA).toFixed(2)+' ('+WD_RULE.bkash.fee.toLocaleString()+' 🍒) = মোট '+(WD_RULE.bkash.min+WD_RULE.bkash.fee).toLocaleString()+' 🍒 · মালিক Approve করলে পেমেন্ট পাঠানো হবে ইনশাআল্লাহ।';
  if(window.wdCalc)wdCalc();}catch(e){}};
-function wdValue(m,amt){return m==='usdt'?((amt/10000).toFixed(2)+' USDT'):('৳'+(amt/10000*WD_TAKA).toFixed(2));}
+function wdValue(m,amt){return m==='usdt'?((amt/RATE_CH).toFixed(2)+' USDT'):('৳'+(amt/RATE_CH*WD_TAKA).toFixed(2));}
 function pickPay(m,scroll){payMethod=m;localStorage.setItem('fp_pay_method',m);
  document.querySelectorAll('.payBtn').forEach(b=>b.classList.toggle('sel',b.dataset.m===m));
  const inp=$('wdAddr');inp.placeholder=PAY[m].ph;
@@ -1649,8 +1659,8 @@ function withdraw(){const amt=Math.floor(+$('wdAmt').value),addr=$('wdAddr').val
  toast('✅ '+PAY[m].name+' উইথড্র রিকোয়েস্ট পাঠানো হয়েছে — পাবেন '+req.value+' (ফি '+r.fee.toLocaleString()+' 🍒, মোট কাটা '+amt.toLocaleString()+' 🍒) ইনশাআল্লাহ');
  tg?.sendData(JSON.stringify({type:'withdraw',method:m,amount:amt,fee:r.fee,payout:pay,value:req.value,account:addr,device:bcDevice,fp:bcFp}));}
 pickPay(payMethod);renderPayRows();renderWdList();
-$('lb').innerHTML=[['🥇 রাহিম','52,400'],['🥈 তানিয়া','47,900'],['🥉 সাকিব','41,200'],
- ['4. আরিফ','35,700'],['5. আপনি',bal.toLocaleString()]].map(r=>
+$('lb').innerHTML=[['🥇 রাহিম','524,000'],['🥈 তানিয়া','479,000'],['🥉 সাকিব','412,000'],
+ ['4. আরিফ','357,000'],['5. আপনি',bal.toLocaleString()]].map(r=>
  `<div class="lbrow"><span>${r[0]}</span><b style="margin-left:auto;font-family:Outfit">${r[1]} 🍒</b></div>`).join('');
 render();
 
