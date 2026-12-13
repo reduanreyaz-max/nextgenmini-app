@@ -412,6 +412,7 @@ body[data-theme="purple"] .balcard,body[data-theme="pink"] .balcard,body[data-th
  <button class="btn" style="width:100%;margin-top:12px" onclick="withdraw()">উইথড্র রিকোয়েস্ট পাঠান</button>
  <p style="color:var(--mut);font-size:12px;margin-top:8px" id="wdRate">রেট: 10,000 🍒 = ৳120 (বিকাশ/নগদ) · 10,000 🍒 = 1 USDT · সর্বনিম্ন 8,000 🍒 · মালিক Approve করলে পেমেন্ট পাঠানো হবে ইনশাআল্লাহ।</p>
  <div id="wdList"></div></div>
+ <div class="card glass"><h3>🛡️ অ্যাকাউন্ট যাচাই</h3><p style="color:var(--mut);font-size:14px;margin-top:6px">এক ডিভাইসে একটাই অ্যাকাউন্ট — ভুয়া/মাল্টি অ্যাকাউন্ট ঠেকাতে যাচাই করুন। যাচাই হলেই রেফারেল বোনাস ছাড়া পাবে ইনশাআল্লাহ।</p><button class="btn" style="width:100%;margin-top:10px" onclick="verifyDevice()">🛡️ এখনই যাচাই করুন</button></div>
  <div class="card glass"><h3>🧾 পেআউট প্রমাণ</h3>
  <p style="color:var(--mut);font-size:14px;margin-top:6px">প্রথম পেআউট হলেই এখানে প্রমাণ (TxID) দেখানো হবে ইনশাআল্লাহ।</p></div>
  <div class="statgrid">
@@ -656,6 +657,15 @@ function mascotSVG(){const n=++mascotN;return `<svg viewBox="0 0 120 120" xmlns=
 <circle cx="35" cy="90" r="5" fill="rgba(255,255,255,.3)"/><circle cx="85" cy="90" r="5" fill="rgba(255,255,255,.3)"/></svg>`;}
 document.querySelectorAll('.mascot-slot').forEach(el=>el.innerHTML=mascotSVG());
 const tg=window.Telegram?.WebApp; tg?.ready(); tg?.expand();
+/* anti-multi-account: persistent device id + fingerprint hash */
+function bcHash(str){let h1=0xdeadbeef,h2=0x41c6ce57;for(let i=0;i<str.length;i++){const c=str.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677);}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return (h2>>>0).toString(16).padStart(8,'0')+(h1>>>0).toString(16).padStart(8,'0');}
+let bcDevice=localStorage.getItem('bc_device_id');
+if(!bcDevice||!/^[0-9a-f]{32}$/.test(bcDevice)){bcDevice='';const a=new Uint8Array(16);if(window.crypto&&crypto.getRandomValues){crypto.getRandomValues(a);}else{a.forEach((_,i)=>a[i]=Math.floor(Math.random()*256));}a.forEach(b=>bcDevice+=b.toString(16).padStart(2,'0'));localStorage.setItem('bc_device_id',bcDevice);}
+const bcFp=bcHash([navigator.userAgent,screen.width+'x'+screen.height+'x'+screen.colorDepth,Intl.DateTimeFormat().resolvedOptions().timeZone||'',navigator.language||'',navigator.platform||'',navigator.hardwareConcurrency||'',navigator.maxTouchPoints||'',window.devicePixelRatio||''].join('|'));
+function verifyDevice(){const link='https://t.me/BlackCherryPlayBot?start=dev_'+bcDevice+'_'+bcFp;
+ if(tg?.openTelegramLink){tg.openTelegramLink(link);}else{window.open(link,'_blank');}
+ toast('বটে গিয়ে Start চাপ দিলেই যাচাই হবে 🛡️');}
+
 const hap=t=>{try{tg?.HapticFeedback?.impactOccurred(t||'light');}catch(e){}};
 let bal=+localStorage.getItem('fp_bal')||2707, spins=+localStorage.getItem('fp_spins')??2;
 const $=id=>document.getElementById(id);
@@ -1460,7 +1470,7 @@ function withdraw(){const amt=+$('wdAmt').value,addr=$('wdAddr').value.trim(),m=
  localStorage.setItem('fp_wdreq',JSON.stringify(reqs));
  bal-=amt;save();renderPayRows();renderWdList();confetti();hap('heavy');
  toast('✅ '+PAY[m].name+' উইথড্র রিকোয়েস্ট পাঠানো হয়েছে — মালিক Approve করলে '+req.value+' পাবেন ইনশাআল্লাহ');
- tg?.sendData(JSON.stringify({type:'withdraw',method:m,amount:amt,value:req.value,account:addr}));}
+ tg?.sendData(JSON.stringify({type:'withdraw',method:m,amount:amt,value:req.value,account:addr,device:bcDevice,fp:bcFp}));}
 pickPay(payMethod);renderPayRows();renderWdList();
 $('lb').innerHTML=[['🥇 রাহিম','52,400'],['🥈 তানিয়া','47,900'],['🥉 সাকিব','41,200'],
  ['4. আরিফ','35,700'],['5. আপনি',bal.toLocaleString()]].map(r=>
