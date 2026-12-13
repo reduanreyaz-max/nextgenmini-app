@@ -2,6 +2,7 @@
 <title>Black Cherry 🖤🍒</title><script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script src='//libtl.com/sdk.js' data-zone='12482444' data-sdk='show_12482444'></script>
 <script src="https://sad.adsgram.ai/js/sad.min.js"></script>
+<script type="text/javascript" src="https://cdn.tgads.space/assets/js/adexium-widget.min.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Outfit:wght@500;700;800;900&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Hind Siliguri','Segoe UI',system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
@@ -763,11 +764,45 @@ function showAdsgramAd(){return new Promise(res=>{
   adsgramCtrl.show().then(r=>{clearTimeout(to);fin(!r||r.done!==false);})
                     .catch(()=>{clearTimeout(to);fin(false);});
  }catch(e){res(false);}});}
+/* ===== Adexium rewarded ads (Placement #15585, Interstitial TMA) =====
+   Waterfall last fallback: Monetag -> Adsgram -> Adexium.
+   Per Adexium docs (docs.adexium.io/publisher/integration):
+   requestRewardedAd('interstitial'), adReceived -> displayAd(ads),
+   reward ONLY on adPlaybackCompleted (countdown finished).
+   noAdFound / requestAdError / adClosed before completion = no reward. */
+let adexiumAds=null;
+function showAdexiumAd(){return new Promise(res=>{
+ try{
+  if(typeof window.AdexiumWidget!=='function')return res(false);
+  if(!adexiumAds)adexiumAds=new window.AdexiumWidget({
+   wid:'512fd906-b3a5-4308-bd5d-acbb892621bd',adFormat:'interstitial'});
+  let done=false,shown=false;
+  const fin=v=>{if(done)return;done=true;clearTimeout(to);clearTimeout(to2);
+   try{adexiumAds.off('adReceived',onRecv);adexiumAds.off('noAdFound',onNone);
+    adexiumAds.off('requestAdError',onNone);
+    adexiumAds.off('adPlaybackCompleted',onDone);
+    adexiumAds.off('adClosed',onClosed);}catch(e){}
+   res(v);};
+  const onRecv=ads=>{shown=true;try{adexiumAds.displayAd(ads);}catch(e){fin(false);}};
+  const onNone=()=>fin(false);
+  const onDone=()=>fin(true);
+  const onClosed=()=>{if(shown)setTimeout(()=>fin(false),300);else fin(false);};
+  const to=setTimeout(()=>{if(!shown)fin(false);},20000);
+  const to2=setTimeout(()=>fin(false),120000);
+  adexiumAds.on('adReceived',onRecv);
+  adexiumAds.on('noAdFound',onNone);
+  adexiumAds.on('requestAdError',onNone);
+  adexiumAds.on('adPlaybackCompleted',onDone);
+  adexiumAds.on('adClosed',onClosed);
+  const pr=adexiumAds.requestRewardedAd('interstitial');
+  if(pr&&pr.catch)pr.catch(()=>{});
+ }catch(e){res(false);}});}
 function showRewardAd(kind){return new Promise(res=>{
  if(adBusy)return res(false);
  adBusy=true;toast('📺 বিজ্ঞাপন লোড হচ্ছে...');
  const fin=v=>{adBusy=false;res(v);};
- const fallback=()=>{showAdsgramAd().then(fin);};
+ const fallback=()=>{showAdsgramAd().then(ok=>{
+   if(ok)fin(true);else showAdexiumAd().then(fin);});};
  const fn=window.show_12482444;
  if(typeof fn!=='function'){fallback();return;}
  let settled=false;
@@ -1537,6 +1572,10 @@ function doAdTask(tab,i){const t=ADTASKS[tab][i],k=tab+i;hap();
  if(t[1].includes('Adsgram')){if(adBusy)return toast('⏳ বিজ্ঞাপন চলছে...');
    adBusy=true;toast('📺 বিজ্ঞাপন লোড হচ্ছে...');
    showAdsgramAd().then(ok=>{adBusy=false;
+    ok?grant():toast('⚠️ বিজ্ঞাপন পাওয়া যায়নি — আবার চেষ্টা করুন');});}
+ else if(t[1].includes('Adexium')){if(adBusy)return toast('⏳ বিজ্ঞাপন চলছে...');
+   adBusy=true;toast('📺 বিজ্ঞাপন লোড হচ্ছে...');
+   showAdexiumAd().then(ok=>{adBusy=false;
     ok?grant():toast('⚠️ বিজ্ঞাপন পাওয়া যায়নি — আবার চেষ্টা করুন');});}
  else if(t[1].includes('Monetag')){showRewardAd('pop').then(ok=>
    ok?grant():toast('⚠️ বিজ্ঞাপন পাওয়া যায়নি — আবার চেষ্টা করুন'));}
