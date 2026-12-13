@@ -1,82 +1,111 @@
 <!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>ফ্রুট প্লে আর্ন 🍒</title><script src="https://telegram.org/js/telegram-web-app.js"></script>
+<title>Black Cherry 🖤🍒</title><script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Outfit:wght@500;700;800;900&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
-body{background:linear-gradient(180deg,#2b0a14,#1c0510 40%,#16040c);color:#fff;min-height:100vh;padding-bottom:96px}
-.wrap{max-width:480px;margin:0 auto;padding:14px}
-header{display:flex;align-items:center;gap:10px}
-.avatar{width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,#ff5f8f,#c9184a);display:flex;align-items:center;justify-content:center;font-size:28px;position:relative;border:2px solid #ff8fab}
-.lvl{position:absolute;bottom:-6px;right:-6px;background:#ffb703;color:#000;font-size:11px;font-weight:800;border-radius:8px;padding:1px 6px}
-.greet{font-size:12px;color:#ffb3c6}.uname{font-weight:800;font-size:16px;max-width:150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pills{margin-left:auto;display:flex;gap:6px}
-.pill{background:rgba(255,255,255,.08);border:1px solid rgba(255,143,171,.4);border-radius:20px;padding:6px 12px;font-weight:800;font-size:14px}
-.pill.cherry{background:linear-gradient(90deg,#590d22,#800f2f)}
-.claim{margin-top:16px;background:linear-gradient(90deg,#2fbf71,#57cc99);border-radius:16px;padding:14px 16px;display:flex;align-items:center;gap:10px;cursor:pointer;box-shadow:0 6px 20px rgba(47,191,113,.35)}
-.claim b{font-size:16px}.claim small{display:block;opacity:.9}
-.claim .amt{margin-left:auto;background:rgba(0,0,0,.25);padding:6px 12px;border-radius:12px;font-weight:900}
-.wheelbanner{margin-top:14px;background:radial-gradient(circle at 85% 40%,#7b2cbf,#3c096c 60%);border-radius:20px;padding:18px;position:relative;overflow:hidden}
-.wheelbanner h3{color:#ffd60a;font-size:14px}.wheelbanner h2{font-size:24px;margin:4px 0 12px;line-height:1.25}
-.mascot{position:absolute;right:8px;top:14px;font-size:74px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.4));animation:bob 2s infinite ease-in-out}
-@keyframes bob{50%{transform:translateY(-8px) rotate(-4deg)}}
-.btn{background:linear-gradient(90deg,#ff2e7e,#ff5f8f);border:none;color:#fff;font-weight:800;font-size:16px;padding:12px 22px;border-radius:16px;cursor:pointer;box-shadow:0 6px 18px rgba(255,46,126,.45)}
-.btn .cnt{background:rgba(0,0,0,.3);border-radius:8px;padding:2px 8px;margin-left:8px}
-.btn:disabled{opacity:.5}
-.ticker{margin-top:14px;background:rgba(255,255,255,.06);border-radius:12px;padding:9px 0;overflow:hidden;white-space:nowrap;font-size:13px;color:#ffd6e0}
-.ticker div{display:inline-block;animation:tick 22s linear infinite}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Hind Siliguri','Segoe UI',system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+:root{--silver:linear-gradient(135deg,#ffffff,#c9ccd4 45%,#8e939e 70%,#e8eaee);--glass:rgba(255,255,255,.055);--line:rgba(255,255,255,.14);--mut:#a7abb6}
+body{background:#050506;color:#fff;min-height:100vh;padding-bottom:104px;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;background:
+ radial-gradient(560px 380px at 85% -60px,rgba(255,255,255,.14),transparent 65%),
+ radial-gradient(480px 340px at -80px 320px,rgba(255,255,255,.07),transparent 65%),
+ radial-gradient(700px 500px at 50% 115%,rgba(255,255,255,.09),transparent 65%)}
+.wrap{max-width:480px;margin:0 auto;padding:16px 16px 8px;position:relative;animation:fade .5s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+header{display:flex;align-items:center;gap:11px}
+.avatar{width:54px;height:54px;border-radius:18px;background:linear-gradient(150deg,#2a2b30,#0c0c0e);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;position:relative;box-shadow:0 10px 24px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.18)}
+.avatar svg{width:40px;height:40px}
+.lvl{position:absolute;bottom:-7px;right:-7px;background:var(--silver);color:#000;font-family:Outfit;font-size:11px;font-weight:800;border-radius:9px;padding:1px 7px;box-shadow:0 4px 10px rgba(0,0,0,.55)}
+.greet{font-size:12px;color:var(--mut);letter-spacing:.02em}
+.uname{font-weight:700;font-size:16.5px;max-width:140px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand{font-family:Outfit;font-weight:900;font-size:12px;letter-spacing:.28em;background:var(--silver);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pills{margin-left:auto;display:flex;gap:7px}
+.pill{background:var(--glass);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-family:Outfit;font-weight:800;font-size:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
+.pill.cherry{background:var(--silver);color:#000;border:none;box-shadow:0 8px 20px rgba(255,255,255,.16)}
+.claim{margin-top:20px;background:var(--silver);color:#000;border-radius:20px;padding:15px 17px;display:flex;align-items:center;gap:12px;cursor:pointer;box-shadow:0 14px 34px rgba(255,255,255,.14),inset 0 1px 0 #fff;transition:transform .15s}
+.claim:active{transform:scale(.98)}
+.claim b{font-family:Outfit;font-size:16.5px}.claim small{display:block;color:#3c3f46;font-weight:600}
+.claim .amt{margin-left:auto;background:#000;color:#fff;padding:7px 13px;border-radius:13px;font-family:Outfit;font-weight:900}
+.wheelbanner{margin-top:15px;border-radius:26px;padding:22px;position:relative;overflow:hidden;border:1px solid var(--line);
+ background:linear-gradient(140deg,rgba(255,255,255,.13),rgba(255,255,255,.03) 55%),radial-gradient(circle at 88% 30%,rgba(255,255,255,.22),transparent 55%),#101012;
+ box-shadow:0 22px 44px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.22)}
+.wheelbanner::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.09) 48%,transparent 62%);pointer-events:none}
+.wheelbanner h3{font-size:13.5px;color:#d7dae1;letter-spacing:.14em}
+.wheelbanner h2{font-size:27px;margin:5px 0 15px;line-height:1.3;font-weight:700}
+.wheelbanner h2 .num{font-family:Outfit;font-weight:900;background:var(--silver);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mascot{position:absolute;right:6px;top:16px;width:118px;height:118px;filter:drop-shadow(0 14px 22px rgba(0,0,0,.75));animation:bob 2.6s infinite ease-in-out}
+@keyframes bob{50%{transform:translateY(-9px) rotate(-3deg)}}
+.btn{background:var(--silver);border:none;color:#000;font-weight:700;font-size:16px;padding:13px 24px;border-radius:17px;cursor:pointer;box-shadow:0 12px 26px rgba(255,255,255,.15),inset 0 1px 0 #fff;transition:transform .15s;position:relative;z-index:1}
+.btn:active{transform:scale(.96)}
+.btn .cnt{background:#000;color:#fff;border-radius:9px;padding:2px 9px;margin-left:8px;font-family:Outfit;font-weight:800}
+.btn:disabled{opacity:.45}
+.btn.ghost{background:rgba(255,255,255,.09);color:#fff;border:1px solid var(--line);box-shadow:none;backdrop-filter:blur(10px)}
+.ticker{margin-top:15px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(12px);border-radius:15px;padding:10px 0;overflow:hidden;white-space:nowrap;font-size:13.5px;color:#d7dae1}
+.ticker div{display:inline-block;animation:tick 24s linear infinite}
 @keyframes tick{to{transform:translateX(-50%)}}
-h2.sec{margin:20px 0 12px;font-size:20px}
-.games{display:flex;gap:12px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
-.gcard{min-width:200px;border-radius:20px;padding:16px;position:relative;cursor:pointer;min-height:170px}
-.gcard .emo{font-size:56px}.gcard h3{margin-top:8px;font-size:19px}.gcard p{opacity:.9;font-size:13px}
-.badge{position:absolute;top:12px;right:12px;background:#ff2e7e;font-size:11px;font-weight:800;padding:3px 9px;border-radius:10px}
-.dots{text-align:center;margin-top:4px}.dots i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#5c2438;margin:0 3px}.dots i.on{background:#ffb703;width:22px;border-radius:5px}
-nav{position:fixed;bottom:0;left:0;right:0;background:rgba(28,5,16,.96);border-top:1px solid #4a1225;display:flex;justify-content:space-around;padding:8px 4px 14px;z-index:50}
-nav button{background:none;border:none;color:#c98a9d;font-size:12px;font-weight:700;cursor:pointer;position:relative;padding:4px 8px}
-nav button .ic{display:block;font-size:22px}
-nav button.on{color:#ff5f8f}
-nav .center{background:linear-gradient(135deg,#ff2e7e,#c9184a);width:62px;height:62px;border-radius:50%;margin-top:-30px;color:#fff;font-size:30px;border:4px solid #2b0a14;box-shadow:0 8px 22px rgba(255,46,126,.5)}
-nav .center small{display:block;font-size:10px;margin-top:-4px}
-.nbadge{position:absolute;top:0;right:2px;background:#ff2e7e;color:#fff;font-size:10px;border-radius:50%;width:17px;height:17px;line-height:17px}
-.page{display:none}.page.on{display:block}
-.card{background:rgba(255,255,255,.06);border:1px solid rgba(255,143,171,.25);border-radius:18px;padding:16px;margin-top:12px}
-.task{display:flex;align-items:center;gap:12px}.task .ic{font-size:30px}.task b{display:block}.task small{color:#ffb3c6}
-.task button{margin-left:auto}
-input{width:100%;padding:13px;border-radius:14px;border:1px solid #6d213c;background:#2b0a14;color:#fff;font-size:15px;margin:8px 0}
-.modal{position:fixed;inset:0;background:rgba(10,0,5,.82);display:none;align-items:flex-end;justify-content:center;z-index:100}
+h2.sec{margin:24px 0 13px;font-size:20.5px;font-weight:700;display:flex;align-items:center;gap:8px}
+.games{display:flex;gap:13px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none;scroll-snap-type:x mandatory}
+.games::-webkit-scrollbar{display:none}
+.gcard{min-width:205px;border-radius:24px;padding:18px;position:relative;cursor:pointer;min-height:182px;scroll-snap-align:start;overflow:hidden;
+ border:1px solid var(--line);box-shadow:0 18px 36px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.2);transition:transform .18s}
+.gcard:active{transform:scale(.97)}
+.gcard::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 82% 12%,rgba(255,255,255,.24),transparent 52%)}
+.gcard .emo{font-size:58px;filter:grayscale(1) contrast(1.15) drop-shadow(0 10px 16px rgba(0,0,0,.7));position:relative;z-index:1}
+.gcard h3{margin-top:10px;font-size:19.5px;font-family:Outfit;font-weight:800;position:relative;z-index:1}
+.gcard p{color:#cfd3db;font-size:13.5px;position:relative;z-index:1}
+.gcard .play{position:absolute;right:14px;bottom:14px;width:38px;height:38px;border-radius:50%;background:#fff;color:#000;display:flex;align-items:center;justify-content:center;font-size:15px;z-index:1;box-shadow:0 8px 18px rgba(0,0,0,.5)}
+.badge{position:absolute;top:13px;right:13px;background:#fff;color:#000;font-size:11px;font-weight:800;padding:3px 10px;border-radius:999px;z-index:2;letter-spacing:.05em}
+.dots{text-align:center;margin-top:2px}.dots i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#33353b;margin:0 3px;transition:all .3s}.dots i.on{background:#fff;width:24px;border-radius:5px}
+nav{position:fixed;bottom:0;left:0;right:0;background:rgba(10,10,12,.86);backdrop-filter:blur(18px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 4px 15px;z-index:50}
+nav button{background:none;border:none;color:#8b8f99;font-size:12px;font-weight:600;cursor:pointer;position:relative;padding:4px 9px;transition:color .2s}
+nav button .ic{display:block;font-size:22px;filter:grayscale(1);margin-bottom:1px}
+nav button.on{color:#fff}
+nav .center{background:var(--silver);width:64px;height:64px;border-radius:50%;margin-top:-32px;color:#000;border:5px solid #050506;box-shadow:0 14px 30px rgba(255,255,255,.2);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0}
+nav .center svg{width:34px;height:34px}
+nav .center small{font-size:10px;font-weight:800;margin-top:-2px}
+.nbadge{position:absolute;top:-2px;right:1px;background:#fff;color:#000;font-size:10px;font-weight:800;border-radius:50%;width:17px;height:17px;line-height:17px}
+.page{display:none}.page.on{display:block;animation:fade .35s ease}
+.card{background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(14px);border-radius:21px;padding:17px;margin-top:13px;box-shadow:0 14px 30px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.1)}
+.task{display:flex;align-items:center;gap:13px}.task .ic{font-size:30px;filter:grayscale(1)}.task b{display:block;font-size:15.5px}.task small{color:var(--mut)}
+.task button{margin-left:auto;padding:10px 18px;font-size:14.5px}
+input{width:100%;padding:14px;border-radius:15px;border:1px solid var(--line);background:rgba(0,0,0,.45);color:#fff;font-size:15px;margin:8px 0;outline:none}
+input:focus{border-color:rgba(255,255,255,.55)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.78);backdrop-filter:blur(6px);display:none;align-items:flex-end;justify-content:center;z-index:100}
 .modal.on{display:flex}
-.sheet{background:linear-gradient(180deg,#3d0c1e,#24060f);width:100%;max-width:480px;border-radius:26px 26px 0 0;padding:22px;text-align:center;max-height:92vh;overflow:auto}
-.sheet h2{font-size:26px}.sheet .sub{color:#ffb3c6;margin:6px 0 14px}
-.x{float:right;background:rgba(255,255,255,.1);border:none;color:#fff;width:36px;height:36px;border-radius:12px;font-size:18px;cursor:pointer}
-.wheelbox{position:relative;width:300px;height:300px;margin:10px auto}
-#wheel{width:300px;height:300px;border-radius:50%;border:8px solid #ffb703;transition:transform 4.5s cubic-bezier(.12,.8,.08,1);box-shadow:0 0 40px rgba(255,183,3,.35)}
-.pointer{position:absolute;top:-14px;left:50%;transform:translateX(-50%);font-size:34px;z-index:2;color:#ffb703}
-.hub{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:86px;height:86px;border-radius:50%;background:#2b0a14;border:5px solid #ffb703;display:flex;align-items:center;justify-content:center;font-size:42px}
-canvas.game{width:100%;border-radius:18px;background:linear-gradient(180deg,#3d0c1e,#1c0510);touch-action:none}
-.stats{display:flex;gap:10px;margin:12px 0}.stat{flex:1;background:rgba(255,255,255,.07);border-radius:14px;padding:10px;text-align:center}
-.stat b{display:block;font-size:18px;color:#ffd60a}.stat small{color:#ffb3c6;font-size:11px}
-.diff{display:flex;gap:10px}.diff button{flex:1;padding:14px 6px;border-radius:16px;border:2px solid #6d213c;background:rgba(255,255,255,.05);color:#fff;font-weight:800;cursor:pointer}
-.diff button.sel{border-color:#ffb703;background:rgba(255,183,3,.15)}
-.yellow{background:linear-gradient(90deg,#ffb703,#ffd60a);color:#3d2400;width:100%;margin-top:14px}
-.lbrow{display:flex;gap:10px;padding:10px 4px;border-bottom:1px solid rgba(255,255,255,.08)}
+.sheet{background:linear-gradient(180deg,#1b1c20,#0a0a0c);border:1px solid var(--line);border-bottom:none;width:100%;max-width:480px;border-radius:30px 30px 0 0;padding:24px 22px 30px;text-align:center;max-height:93vh;overflow:auto;box-shadow:0 -20px 50px rgba(0,0,0,.7);animation:up .32s cubic-bezier(.2,.9,.3,1)}
+@keyframes up{from{transform:translateY(46px);opacity:0}}
+.sheet h2{font-size:26px;font-weight:700}.sheet .sub{color:var(--mut);margin:6px 0 15px}
+.x{float:right;background:rgba(255,255,255,.09);border:1px solid var(--line);color:#fff;width:37px;height:37px;border-radius:13px;font-size:17px;cursor:pointer}
+.wheelbox{position:relative;width:304px;height:304px;margin:12px auto}
+#wheel{width:304px;height:304px;border-radius:50%;border:9px solid #e8eaee;transition:transform 4.5s cubic-bezier(.12,.8,.08,1);box-shadow:0 0 0 1px #333,0 24px 54px rgba(0,0,0,.75),0 0 44px rgba(255,255,255,.14)}
+.pointer{position:absolute;top:-15px;left:50%;transform:translateX(-50%);font-size:34px;z-index:2;color:#fff;text-shadow:0 4px 12px rgba(0,0,0,.8)}
+.hub{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:90px;height:90px;border-radius:50%;background:#0a0a0c;border:5px solid #e8eaee;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 26px rgba(0,0,0,.7)}
+.hub svg{width:64px;height:64px}
+canvas.game{width:100%;border-radius:19px;background:linear-gradient(180deg,#17181c,#080809);border:1px solid var(--line);touch-action:none}
+.stats{display:flex;gap:10px;margin:13px 0}.stat{flex:1;background:rgba(255,255,255,.055);border:1px solid var(--line);border-radius:16px;padding:11px;text-align:center}
+.stat b{display:block;font-size:18px;font-family:Outfit}.stat small{color:var(--mut);font-size:11px;letter-spacing:.04em}
+.diff{display:flex;gap:10px}.diff button{flex:1;padding:14px 6px;border-radius:17px;border:1.5px solid var(--line);background:rgba(255,255,255,.045);color:#fff;font-weight:700;font-size:15px;cursor:pointer;transition:all .18s}
+.diff button.sel{border-color:#fff;background:#fff;color:#000;box-shadow:0 10px 24px rgba(255,255,255,.18)}
+.lbrow{display:flex;gap:10px;padding:11px 4px;border-bottom:1px solid rgba(255,255,255,.08)}
 .confetti{position:fixed;inset:0;pointer-events:none;z-index:200;overflow:hidden}
 .confetti i{position:absolute;top:-20px;width:10px;height:16px;animation:fall 2.4s ease-in forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
-.adslot{border:2px dashed #6d213c;border-radius:18px;padding:18px;text-align:center;margin-top:14px;background:rgba(255,255,255,.03)}
-.toast{position:fixed;bottom:110px;left:50%;transform:translateX(-50%);background:#ff2e7e;padding:11px 20px;border-radius:16px;font-weight:800;z-index:300;display:none}
+.adslot{border:1.5px dashed rgba(255,255,255,.3);border-radius:21px;padding:19px;text-align:center;margin-top:15px;background:rgba(255,255,255,.03)}
+.toast{position:fixed;bottom:112px;left:50%;transform:translateX(-50%);background:#fff;color:#000;padding:11px 21px;border-radius:16px;font-weight:700;z-index:300;display:none;box-shadow:0 14px 34px rgba(0,0,0,.6);white-space:nowrap}
+.heroMascot{width:104px;height:104px;margin:0 auto}
 </style></head><body>
 <div class="wrap">
 <header>
- <div class="avatar">🍒<span class="lvl">7</span></div>
- <div><div class="greet" id="greet">শুভ সন্ধ্যা</div><div class="uname" id="uname">খেলোয়াড়</div></div>
+ <div class="avatar"><span class="mascot-slot"></span><span class="lvl">7</span></div>
+ <div><div class="brand">BLACK CHERRY</div><div class="uname" id="uname">খেলোয়াড়</div><div class="greet" id="greet">শুভ সন্ধ্যা</div></div>
  <div class="pills"><span class="pill">🔥 <span id="flame">0</span></span><span class="pill cherry">🍒 <span id="bal">0</span></span></div>
 </header>
 
 <div class="page on" id="pg-home">
- <div class="claim" onclick="claimDaily()"><span style="font-size:30px">🎁</span><div><b>Claim day 1</b><small>ডেইলি বোনাস নিন</small></div><span class="amt">+80 🍒</span></div>
- <div class="wheelbanner"><h3>⭐ লাকি হুইল</h3><h2>ঘুরিয়ে জিতুন<br>5,000 cherries</h2>
-  <button class="btn" onclick="openWheel()">◎ এখন ঘোরান <span class="cnt" id="spinCnt">2</span></button><div class="mascot">🤩🍒</div></div>
+ <div class="claim" onclick="claimDaily()"><span style="font-size:30px;filter:grayscale(1)">🎁</span><div><b>Claim day 1</b><small>ডেইলি বোনাস নিন</small></div><span class="amt">+80 🍒</span></div>
+ <div class="wheelbanner"><h3>⭐ লাকি হুইল</h3><h2>ঘুরিয়ে জিতুন<br><span class="num">5,000</span> cherries</h2>
+  <button class="btn" onclick="openWheel()">◎ এখন ঘোরান <span class="cnt" id="spinCnt">2</span></button><div class="mascot mascot-slot"></div></div>
  <div class="ticker"><div id="tick"></div></div>
- <div class="adslot"><div style="font-size:34px">📺</div><b>বিজ্ঞাপন দেখে পুরস্কার আনলক করুন</b><p style="color:#ffb3c6;font-size:13px;margin:6px 0 12px">Rewarded Ad · Monetag স্লট (শীঘ্রই চালু)</p>
+ <div class="adslot"><div style="font-size:34px;filter:grayscale(1)">📺</div><b>বিজ্ঞাপন দেখে পুরস্কার আনলক করুন</b><p style="color:var(--mut);font-size:13px;margin:6px 0 13px">Rewarded Ad · Monetag স্লট (শীঘ্রই চালু)</p>
  <button class="btn" onclick="watchAd()">▶️ অ্যাড দেখুন · +100 🍒</button></div>
  <h2 class="sec">🎮 জনপ্রিয় গেম</h2>
  <div class="games" id="gameCards"></div><div class="dots"><i class="on"></i><i></i><i></i></div>
@@ -85,38 +114,39 @@ canvas.game{width:100%;border-radius:18px;background:linear-gradient(180deg,#3d0
 <div class="page" id="pg-tasks"><h2 class="sec">📋 টাস্ক</h2><div id="taskList"></div></div>
 <div class="page" id="pg-games"><h2 class="sec">🎮 সব গেম</h2><div class="games" id="gameCards2" style="flex-wrap:wrap;overflow:visible"></div></div>
 <div class="page" id="pg-friends"><h2 class="sec">👥 বন্ধুদের আমন্ত্রণ করুন</h2>
- <div class="card"><p>প্রতি বন্ধুর জন্য <b style="color:#ffd60a">500 🍒</b> বোনাস + <b style="color:#ffd60a">10%</b> কমিশন!</p>
+ <div class="card"><p>প্রতি বন্ধুর জন্য <b>500 🍒</b> বোনাস + <b>10%</b> কমিশন!</p>
  <input id="refLink" readonly><button class="btn" style="width:100%" onclick="copyRef()">🔗 লিংক কপি করুন</button>
- <button class="btn yellow" onclick="shareRef()">📤 Telegram-এ শেয়ার করুন</button></div></div>
+ <button class="btn ghost" style="width:100%;margin-top:10px" onclick="shareRef()">📤 Telegram-এ শেয়ার করুন</button></div></div>
 <div class="page" id="pg-profile"><h2 class="sec">👤 প্রোফাইল</h2>
- <div class="card"><p>ব্যালেন্স: <b style="color:#ffd60a" id="bal2">0 🍒</b></p>
- <p style="color:#ffb3c6;font-size:13px;margin-top:6px">রেট: 10,000 🍒 = 1 USDT · সর্বনিম্ন উইথড্র 5,000 🍒</p></div>
+ <div class="card" style="text-align:center"><div class="heroMascot mascot-slot"></div>
+ <p style="margin-top:8px">ব্যালেন্স: <b id="bal2" style="font-family:Outfit">0 🍒</b></p>
+ <p style="color:var(--mut);font-size:13px;margin-top:6px">রেট: 10,000 🍒 = 1 USDT · সর্বনিম্ন উইথড্র 5,000 🍒</p></div>
  <div class="card"><h3>💸 উইথড্র (USDT BEP20)</h3>
  <input id="wdAmt" type="number" placeholder="পরিমাণ (🍒)"><input id="wdAddr" placeholder="BEP20 ওয়ালেট ঠিকানা (0x...)">
  <button class="btn" style="width:100%" onclick="withdraw()">উইথড্র রিকোয়েস্ট পাঠান</button>
- <p style="color:#ffb3c6;font-size:12px;margin-top:8px">মালিক Approve করলে USDT পাঠানো হবে ইনশাআল্লাহ।</p></div>
+ <p style="color:var(--mut);font-size:12px;margin-top:8px">মালিক Approve করলে USDT পাঠানো হবে ইনশাআল্লাহ।</p></div>
  <div class="card"><h3>🏆 লিডারবোর্ড</h3><div id="lb"></div></div></div>
 </div>
 
 <nav>
  <button class="on" data-pg="home" onclick="go('home',this)"><span class="ic">🏠</span>হোম</button>
  <button data-pg="tasks" onclick="go('tasks',this)"><span class="ic">📋</span>টাস্ক<span class="nbadge">6</span></button>
- <button class="center" onclick="go('games',this)">🍒<small>গেম</small></button>
+ <button class="center" onclick="go('games',this)"><span class="mascot-slot"></span><small>গেম</small></button>
  <button data-pg="friends" onclick="go('friends',this)"><span class="ic">👥</span>বন্ধু</button>
  <button data-pg="profile" onclick="go('profile',this)"><span class="ic">👤</span>প্রোফাইল</button>
 </nav>
 
 <div class="modal" id="wheelModal"><div class="sheet"><button class="x" onclick="closeM('wheelModal')">✕</button>
  <h2>লাকি হুইল</h2><p class="sub">Win up to 5,000 cherries every spin</p>
- <div class="wheelbox"><div class="pointer">▼</div><canvas id="wheel" width="300" height="300"></canvas><div class="hub">🍒</div></div>
+ <div class="wheelbox"><div class="pointer">▼</div><canvas id="wheel" width="304" height="304"></canvas><div class="hub mascot-slot"></div></div>
  <button class="btn" id="spinBtn" style="width:100%" onclick="spin()">ঘোরান (<span id="spinLeft">2</span> বাকি)</button></div></div>
 
-<div class="modal" id="winModal"><div class="sheet"><div style="font-size:64px">🎉🍒</div>
- <h2 id="winAmt">+150</h2><p class="sub">অভিনন্দন! পুরস্কার জিতেছেন</p>
+<div class="modal" id="winModal"><div class="sheet"><div class="heroMascot mascot-slot"></div>
+ <h2 id="winAmt" style="font-family:Outfit;margin-top:8px">+150</h2><p class="sub">অভিনন্দন! পুরস্কার জিতেছেন 🎉</p>
  <button class="btn" style="width:100%" onclick="closeM('winModal')">নিন</button></div></div>
 
 <div class="modal" id="gameModal"><div class="sheet"><button class="x" onclick="closeGame()">✕</button>
- <div id="gameHero" style="font-size:64px"></div><h2 id="gameTitle"></h2>
+ <div id="gameHero" style="font-size:62px;filter:grayscale(1)"></div><h2 id="gameTitle" style="font-family:Outfit"></h2>
  <div class="stats"><div class="stat"><b id="stBest">0</b><small>সেরা স্কোর</small></div>
  <div class="stat"><b>5/5</b><small>PAID TURNS</small></div>
  <div class="stat"><b id="stMax">+150</b><small>সর্বোচ্চ পুরস্কার</small></div></div>
@@ -124,18 +154,36 @@ canvas.game{width:100%;border-radius:18px;background:linear-gradient(180deg,#3d0
  <button class="sel" onclick="setDiff(1,this)">মাঝারি<br>+150</button>
  <button onclick="setDiff(2,this)">কঠিন<br>+250</button></div>
  <canvas class="game" id="cv" width="400" height="340" style="margin-top:14px"></canvas>
- <p id="gameMsg" style="margin:10px;color:#ffd60a;font-weight:800"></p>
+ <p id="gameMsg" style="margin:11px;font-weight:700"></p>
  <button class="btn" style="width:100%" id="playBtn" onclick="startGame()">▶️ খেলা শুরু করুন</button>
- <button class="btn yellow" id="claimBtn" onclick="claimReward()">🎁 পুরস্কার নিন +250</button>
- <button class="btn" style="width:100%;margin-top:10px;background:rgba(255,255,255,.12)" onclick="toast('🏆 This week লিডারবোর্ড প্রোফাইলে দেখুন')">🏆 This week লিডারবোর্ড</button>
+ <button class="btn ghost" id="claimBtn" style="width:100%;margin-top:10px" onclick="claimReward()">🎁 পুরস্কার নিন +250</button>
+ <button class="btn ghost" style="width:100%;margin-top:10px" onclick="toast('🏆 This week লিডারবোর্ড প্রোফাইলে দেখুন')">🏆 This week লিডারবোর্ড</button>
 </div></div>
 
-<div class="modal" id="unlockModal"><div class="sheet" style="background:linear-gradient(180deg,#7b2cbf,#3c096c)">
- <div style="font-size:64px">🔓🍒</div><h2>+250</h2><p class="sub">পুরস্কার আনলক হয়েছে!</p>
+<div class="modal" id="unlockModal"><div class="sheet">
+ <div class="heroMascot mascot-slot"></div><h2 style="font-family:Outfit;margin-top:8px">+250 🍒</h2><p class="sub">🔓 পুরস্কার আনলক হয়েছে!</p>
  <button class="btn" style="width:100%" onclick="closeM('unlockModal')">নিন</button></div></div>
 
 <div class="toast" id="toast"></div>
 <script>
+/* Black Cherry mascot — black cherry wearing sunglasses (original SVG) */
+const MASCOT=`<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+<defs><radialGradient id="cg" cx="35%" cy="28%" r="80%">
+<stop offset="0%" stop-color="#5a5d66"/><stop offset="38%" stop-color="#232428"/><stop offset="100%" stop-color="#050506"/></radialGradient>
+<linearGradient id="lens" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0%" stop-color="#3c3f47"/><stop offset="45%" stop-color="#0a0a0c"/><stop offset="100%" stop-color="#26282e"/></linearGradient></defs>
+<path d="M62 34 Q70 12 92 8" stroke="#e8eaee" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M92 8 Q104 2 108 12 Q98 20 90 15 Z" fill="#f4f5f7"/>
+<circle cx="60" cy="72" r="42" fill="url(#cg)" stroke="rgba(255,255,255,.35)" stroke-width="1.5"/>
+<ellipse cx="42" cy="50" rx="13" ry="8" fill="rgba(255,255,255,.5)" transform="rotate(-28 42 50)"/>
+<g><rect x="14" y="56" width="40" height="24" rx="11" fill="url(#lens)" stroke="#fff" stroke-width="3.5"/>
+<rect x="66" y="56" width="40" height="24" rx="11" fill="url(#lens)" stroke="#fff" stroke-width="3.5"/>
+<path d="M54 62 Q60 57 66 62" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+<path d="M14 60 L4 54 M106 60 L116 54" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M22 74 L34 60 M74 74 L86 60" stroke="rgba(255,255,255,.55)" stroke-width="4" stroke-linecap="round"/></g>
+<path d="M48 94 Q60 103 72 94" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>
+<circle cx="36" cy="90" r="5" fill="rgba(255,255,255,.28)"/><circle cx="84" cy="90" r="5" fill="rgba(255,255,255,.28)"/></svg>`;
+document.querySelectorAll('.mascot-slot').forEach(el=>el.innerHTML=MASCOT);
 const tg=window.Telegram?.WebApp; tg?.ready(); tg?.expand();
 let bal=+localStorage.getItem('fp_bal')||2707, spins=+localStorage.getItem('fp_spins')??2;
 const $=id=>document.getElementById(id);
@@ -147,7 +195,7 @@ function render(){$('bal').textContent=bal.toLocaleString();$('bal2').textConten
  $('spinCnt').textContent=spins;$('spinLeft').textContent=spins;}
 function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2200);}
 function confetti(){const c=document.createElement('div');c.className='confetti';
- const cols=['#ff2e7e','#ffb703','#57cc99','#7b2cbf','#ffd60a'];
+ const cols=['#ffffff','#c9ccd4','#8e939e','#3a3c42','#e8eaee'];
  for(let i=0;i<70;i++){const p=document.createElement('i');p.style.left=Math.random()*100+'%';
  p.style.background=cols[i%5];p.style.animationDelay=(Math.random()*.5)+'s';c.appendChild(p);}
  document.body.appendChild(c);setTimeout(()=>c.remove(),3200);}
@@ -161,13 +209,15 @@ function claimDaily(){if(localStorage.getItem('fp_day')==new Date().toDateString
  localStorage.setItem('fp_day',new Date().toDateString());add(80);confetti();$('winAmt').textContent='+80 🍒';$('winModal').classList.add('on');}
 function watchAd(){toast('📺 অ্যাড লোড হচ্ছে... (Monetag স্লট)');setTimeout(()=>{add(100);confetti();
  $('winAmt').textContent='+100 🍒';$('winModal').classList.add('on');},2500);}
-/* Wheel */
-const segs=[150,1000,200,5000,75,250,50,400],cols=['#ff2e7e','#2b1055','#ff8fab','#ffb703','#ff2e7e','#3d0c1e','#ff6b4a','#5a189a'];
-function drawWheel(){const c=$('wheel').getContext('2d');c.clearRect(0,0,300,300);
- segs.forEach((v,i)=>{const a=i*Math.PI/4-Math.PI/2;c.beginPath();c.moveTo(150,150);
- c.arc(150,150,148,a,a+Math.PI/4);c.fillStyle=cols[i];c.fill();
- c.save();c.translate(150,150);c.rotate(a+Math.PI/8);c.fillStyle='#fff';c.font='bold 22px sans-serif';
- c.textAlign='right';c.fillText(v>=1000?(v/1000)+'K':v,132,8);c.restore();});}
+/* Wheel — monochrome */
+const segs=[150,1000,200,5000,75,250,50,400],cols=['#f4f5f7','#17181c','#9ba0aa','#ffffff','#2a2b30','#d7dae1','#101012','#6e727c'];
+function drawWheel(){const c=$('wheel').getContext('2d');c.clearRect(0,0,304,304);
+ segs.forEach((v,i)=>{const a=i*Math.PI/4-Math.PI/2;c.beginPath();c.moveTo(152,152);
+ c.arc(152,152,150,a,a+Math.PI/4);c.fillStyle=cols[i];c.fill();
+ c.strokeStyle='rgba(255,255,255,.25)';c.stroke();
+ c.save();c.translate(152,152);c.rotate(a+Math.PI/8);
+ c.fillStyle=['#f4f5f7','#ffffff','#d7dae1'].includes(cols[i])?'#000':'#fff';
+ c.font='800 23px Outfit,sans-serif';c.textAlign='right';c.fillText(v>=1000?(v/1000)+'K':v,134,8);c.restore();});}
 drawWheel();let rot=0,spinning=false;
 function openWheel(){$('wheelModal').classList.add('on');}
 function closeM(id){$(id).classList.remove('on');}
@@ -180,14 +230,14 @@ function spin(){if(spinning)return;if(spins<=0)return toast('আজকের স
   $('winAmt').textContent='+'+segs[idx].toLocaleString()+' 🍒';closeM('wheelModal');$('winModal').classList.add('on');},4700);}
 /* Games */
 const GAMES=[
- {id:'run',name:'Cherry Run',emo:'🏃🍒',max:250,grad:'linear-gradient(135deg,#ff8500,#ff2e7e)',badge:'হট'},
- {id:'space',name:'Space Blaster',emo:'🚀👾',max:220,grad:'linear-gradient(135deg,#7b2cbf,#2b1055)',badge:'নতুন'},
- {id:'tap',name:'চেরি ট্যাপ',emo:'🍒👆',max:150,grad:'linear-gradient(135deg,#c9184a,#590d22)',badge:''},
- {id:'memory',name:'মেমোরি ম্যাচ',emo:'🧠🃏',max:180,grad:'linear-gradient(135deg,#0077b6,#03045e)',badge:''},
- {id:'quiz',name:'বাংলা কুইজ',emo:'❓🇧🇩',max:120,grad:'linear-gradient(135deg,#2fbf71,#14532d)',badge:''}];
+ {id:'run',name:'Cherry Run',emo:'🏃',max:250,grad:'linear-gradient(145deg,#3a3c42,#101012 70%)',badge:'হট'},
+ {id:'space',name:'Space Blaster',emo:'🚀',max:220,grad:'linear-gradient(145deg,#232428,#050506 70%)',badge:'নতুন'},
+ {id:'tap',name:'চেরি ট্যাপ',emo:'🍒',max:150,grad:'linear-gradient(145deg,#4a4d55,#141518 70%)',badge:''},
+ {id:'memory',name:'মেমোরি ম্যাচ',emo:'🧠',max:180,grad:'linear-gradient(145deg,#2e3036,#0a0a0c 70%)',badge:''},
+ {id:'quiz',name:'বাংলা কুইজ',emo:'❓',max:120,grad:'linear-gradient(145deg,#3f424a,#101012 70%)',badge:''}];
 function card(g){return `<div class="gcard" style="background:${g.grad}" onclick="openGame('${g.id}')">
  ${g.badge?`<span class="badge">${g.badge}</span>`:''}<div class="emo">${g.emo}</div>
- <h3>${g.name}</h3><p>+${g.max} পর্যন্ত জিতুন 🍒</p></div>`;}
+ <h3>${g.name}</h3><p>+${g.max} পর্যন্ত জিতুন 🍒</p><span class="play">▶</span></div>`;}
 $('gameCards').innerHTML=GAMES.map(card).join('');$('gameCards2').innerHTML=GAMES.map(card).join('');
 let cur=null,diff=1,raf=null,score=0,playing=false;
 const diffReward=[100,150,250];
@@ -199,7 +249,7 @@ function openGame(id){cur=GAMES.find(g=>g.id===id);$('gameHero').textContent=cur
  $('gameModal').classList.add('on');drawIdle();}
 function closeGame(){playing=false;cancelAnimationFrame(raf);closeM('gameModal');}
 function drawIdle(){const c=$('cv').getContext('2d');c.clearRect(0,0,400,340);
- c.font='70px serif';c.textAlign='center';c.fillText(cur.emo.split('')[0]+'🍒',200,180);}
+ c.font='76px serif';c.textAlign='center';c.fillText(cur.emo,200,185);}
 function endGame(pts){playing=false;cancelAnimationFrame(raf);
  const best=+localStorage.getItem('best_'+cur.id)||0;
  if(score>best)localStorage.setItem('best_'+cur.id,score);
@@ -214,15 +264,15 @@ function ptr(e){const r=cv.getBoundingClientRect();const t=e.touches?e.touches[0
 function gameRun(){let lane=1,obs=[],t=0,speed=3+diff*1.5;
  cv.onclick=e=>{const p=ptr(e);lane=p.x<133?0:p.x<266?1:2;};
  (function loop(){if(!playing)return;t++;ctx.clearRect(0,0,400,340);
-  [66,200,333].forEach((x,i)=>{ctx.fillStyle=i===lane?'rgba(255,46,126,.25)':'rgba(255,255,255,.05)';
+  [66,200,333].forEach((x,i)=>{ctx.fillStyle=i===lane?'rgba(255,255,255,.16)':'rgba(255,255,255,.04)';
    ctx.fillRect(x-60,0,120,340);});
   if(t%55===0)obs.push({lane:Math.floor(Math.random()*3),y:-30});
   ctx.font='44px serif';ctx.textAlign='center';
   obs=obs.filter(o=>o.y<380);
   for(const o of obs){o.y+=speed;ctx.fillText('🧱',[66,200,333][o.lane],o.y);
    if(o.lane===lane&&o.y>255&&o.y<310)return endGame(Math.min(diffReward[diff],score));}
-  score++;ctx.fillText('🏃🍒',[66,200,333][lane],300);
-  ctx.fillStyle='#ffd60a';ctx.font='bold 22px sans-serif';ctx.fillText('স্কোর '+score,200,32);
+  score++;ctx.fillText('🏃',[66,200,333][lane],300);
+  ctx.fillStyle='#fff';ctx.font='800 22px Outfit,sans-serif';ctx.fillText('স্কোর '+score,200,32);
   if(score>=600)return endGame(diffReward[diff]);
   raf=requestAnimationFrame(loop);})();}
 function gameSpace(){let ship=200,bul=[],foes=[],t=0;
@@ -236,14 +286,14 @@ function gameSpace(){let ship=200,bul=[],foes=[],t=0;
   for(const f of foes){f.y+=2+diff;ctx.fillText('👾',f.x,f.y);
    if(f.y>290)return endGame(Math.min(220,score*10));
    for(const b of bul)if(Math.abs(b.x-f.x)<26&&Math.abs(b.y-f.y)<26){f.y=999;b.y=-9;score++;}}
-  ctx.fillStyle='#ffd60a';ctx.font='bold 22px sans-serif';ctx.fillText('ধ্বংস '+score,200,32);
+  ctx.fillStyle='#fff';ctx.font='800 22px Outfit,sans-serif';ctx.fillText('ধ্বংস '+score,200,32);
   if(score>=15)return endGame(220);
   raf=requestAnimationFrame(loop);})();}
 function gameTap(){let n=0,end=Date.now()+15000;
  cv.onclick=()=>{if(playing){n++;score=n;}};
  (function loop(){if(!playing)return;const left=Math.max(0,(end-Date.now())/1000);
   ctx.clearRect(0,0,400,340);ctx.font='110px serif';ctx.textAlign='center';
-  ctx.fillText('🍒',200,200);ctx.fillStyle='#ffd60a';ctx.font='bold 26px sans-serif';
+  ctx.fillText('🍒',200,200);ctx.fillStyle='#fff';ctx.font='800 26px Outfit,sans-serif';
   ctx.fillText('ট্যাপ '+n+' · '+left.toFixed(0)+'s',200,60);
   if(left<=0)return endGame(Math.min(150,n*2));
   raf=requestAnimationFrame(loop);})();}
@@ -251,10 +301,10 @@ function gameMemory(){const em=['🍒','🍓','🍇','🍉','🍒','🍓','🍇'
  let open=[],done=0,moves=0;score=0;
  function draw(){ctx.clearRect(0,0,400,340);ctx.font='44px serif';ctx.textAlign='center';
   em.forEach((e,i)=>{const x=55+(i%4)*97,y=80+Math.floor(i/4)*140;
-   ctx.fillStyle=open.includes(i)||e===null?'rgba(255,183,3,.3)':'rgba(255,255,255,.1)';
+   ctx.fillStyle=open.includes(i)||e===null?'rgba(255,255,255,.3)':'rgba(255,255,255,.09)';
    ctx.beginPath();ctx.roundRect(x-42,y-55,84,110,16);ctx.fill();
    ctx.fillText(e===null?'✅':open.includes(i)?e:'❓',x,y+16);});
-  ctx.fillStyle='#ffd60a';ctx.font='bold 20px sans-serif';ctx.fillText('মিল '+done+'/4',200,32);}
+  ctx.fillStyle='#fff';ctx.font='800 20px Outfit,sans-serif';ctx.fillText('মিল '+done+'/4',200,32);}
  draw();
  cv.onclick=e=>{if(!playing)return;const p=ptr(e);
   const i=Math.floor(p.x/100)+Math.floor(p.y/170)*4;
@@ -270,7 +320,7 @@ function gameQuiz(){const QS=[['বাংলাদেশের রাজধা�
  function draw(){const q=QS[qi];ctx.clearRect(0,0,400,340);ctx.fillStyle='#fff';
   ctx.font='bold 21px sans-serif';ctx.textAlign='center';ctx.fillText(q[0],200,60);
   q[1].forEach((o,i)=>{ctx.fillStyle='rgba(255,255,255,.1)';ctx.beginPath();
-   ctx.roundRect(60,100+i*72,280,56,16);ctx.fill();ctx.fillStyle='#ffd60a';ctx.fillText(o,200,137+i*72);});}
+   ctx.roundRect(60,100+i*72,280,56,16);ctx.fill();ctx.fillStyle='#fff';ctx.fillText(o,200,137+i*72);});}
  draw();
  cv.onclick=e=>{if(!playing)return;const p=ptr(e);const i=Math.floor((p.y-100)/72);
   if(i<0||i>2)return;if(i===QS[qi][2])score++;
@@ -285,10 +335,10 @@ $('taskList').innerHTML=TASKS.map((t,i)=>`<div class="card task"><span class="ic
 function doTask(i,amt){const b=$('task'+i);if(b.disabled)return;b.disabled=true;b.textContent='✅ সম্পন্ন';
  add(amt);confetti();toast('+'+amt+' 🍒 যোগ হয়েছে');}
 const uid=user?.id||'guest';
-$('refLink').value='https://t.me/FruitPlayEarnBot?start=ref_'+uid;
+$('refLink').value='https://t.me/BlackCherryBot?start=ref_'+uid;
 function copyRef(){navigator.clipboard?.writeText($('refLink').value);toast('লিংক কপি হয়েছে ✅');}
 function shareRef(){const u='https://t.me/share/url?url='+encodeURIComponent($('refLink').value)+
- '&text='+encodeURIComponent('🍒 গেম খেলে আয় করুন! আমার লিংকে জয়েন করুন');
+ '&text='+encodeURIComponent('🖤🍒 Black Cherry — গেম খেলে আয় করুন! আমার লিংকে জয়েন করুন');
  tg?tg.openTelegramLink(u):window.open(u);}
 function withdraw(){const amt=+$('wdAmt').value,addr=$('wdAddr').value.trim();
  if(amt<5000)return toast('সর্বনিম্ন 5,000 🍒 লাগবে');
@@ -298,6 +348,6 @@ function withdraw(){const amt=+$('wdAmt').value,addr=$('wdAddr').value.trim();
  tg?.sendData(JSON.stringify({type:'withdraw',amount:amt,address:addr}));}
 $('lb').innerHTML=[['🥇 রাহিম','52,400'],['🥈 তানিয়া','47,900'],['🥉 সাকিব','41,200'],
  ['4. আরিফ','35,700'],['5. আপনি',bal.toLocaleString()]].map(r=>
- `<div class="lbrow"><span>${r[0]}</span><b style="margin-left:auto;color:#ffd60a">${r[1]} 🍒</b></div>`).join('');
+ `<div class="lbrow"><span>${r[0]}</span><b style="margin-left:auto;font-family:Outfit">${r[1]} 🍒</b></div>`).join('');
 render();
 </script></body></html>
