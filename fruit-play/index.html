@@ -867,15 +867,34 @@ function adCapLeft(){return Math.max(0,AD_DAILY_CAP-adsToday());}
    SDK missing / promise rejects. Reward ONLY on Adsgram promise
    resolve with done=true (ad watched till the end). */
 let adsgramCtrl=null;
+/* If the block is inactive / no fill, the Adsgram SDK itself pops a raw
+   English "AdsgramError" modal. Users must never see that: subscribe to
+   onError/onBannerNotFound (custom-alert path) AND sweep any SDK error
+   modal out of the DOM, then resolve false = NO reward, friendly toast. */
+const AD_UNAVAILABLE_MSG='📺 এই বিজ্ঞাপন এখন পাওয়া যাচ্ছে না, অন্য টাস্ক চেষ্টা করুন';
+function sweepAdsgramErrorModal(){
+ try{document.querySelectorAll('body > div, body > section').forEach(el=>{
+  const t=el.textContent||'';
+  if(t.includes('AdsgramError')||t.includes('is not active'))el.remove();
+ });}catch(e){}}
 function showAdsgramAd(){return new Promise(res=>{
  try{
   if(!window.Adsgram||typeof window.Adsgram.init!=='function')return res(false);
-  if(!adsgramCtrl)adsgramCtrl=window.Adsgram.init({blockId:'65228'});
-  let done=false;const fin=v=>{if(done)return;done=true;res(v);};
+  if(!adsgramCtrl){
+   adsgramCtrl=window.Adsgram.init({blockId:'65228',debug:false});
+   try{
+    adsgramCtrl.addEventListener('onError',sweepAdsgramErrorModal);
+    adsgramCtrl.addEventListener('onBannerNotFound',sweepAdsgramErrorModal);
+   }catch(e){}
+  }
+  let done=false;
+  const sweep=setInterval(sweepAdsgramErrorModal,300);
+  const fin=v=>{if(done)return;done=true;clearInterval(sweep);
+   sweepAdsgramErrorModal();res(v);};
   const to=setTimeout(()=>fin(false),60000);
   adsgramCtrl.show().then(r=>{clearTimeout(to);fin(!r||r.done!==false);})
                     .catch(()=>{clearTimeout(to);fin(false);});
- }catch(e){res(false);}});}
+ }catch(e){sweepAdsgramErrorModal();res(false);}});}
 /* ===== Adexium rewarded ads (Placement #15585, Interstitial TMA) =====
    Waterfall last fallback: Monetag -> Adsgram -> Adexium.
    Per Adexium docs (docs.adexium.io/publisher/integration):
@@ -1771,7 +1790,7 @@ function doNetAd(key){const n=NETADS.find(x=>x.key===key);if(!n)return;hap();
  const show=key==='adsgram'?showAdsgramAd
            :key==='adexium'?showAdexiumAd:showMonetagAd;
  show().then(ok=>{adBusy=false;
-  if(!ok){toast('⚠️ বিজ্ঞাপন শেষ হয়নি — পুরস্কার পাওয়া যাবে না');return;}
+  if(!ok){toast(AD_UNAVAILABLE_MSG);return;}
   taskProg=loadTaskProg();
   taskProg['net_'+key]=Math.min(n.limit,(taskProg['net_'+key]||0)+1);
   saveTaskProg();countCompletedAd();
