@@ -1,6 +1,33 @@
 {
- "updated": "2026-12-14T01:05:13.343945+06:00",
+ "updated": "2026-12-14T01:14:03.410797+06:00",
  "channels": [
+  {
+   "id": 2,
+   "title": "The Next Gen AI Official",
+   "link": "https://t.me/TheNextGenAIofficial",
+   "reward": 1000,
+   "type": "tg_join",
+   "watch_secs": 30
+  },
+  {
+   "id": 3,
+   "title": "LUCKY INCOME OFFICIAL BD",
+   "link": "https://t.me/LUCKY_INCOME_OFFICIAL_BD",
+   "reward": 420,
+   "type": "tg_join",
+   "watch_secs": 30
+  },
+  {
+   "id": 4,
+   "title": "The Next Gen AI Bot — YouTube সাবস্ক্রাইব ▶️",
+   "link": "https://www.youtube.com/@TheNextGenAIBot?sub_confirmation=1",
+   "reward": 420,
+   "type": "yt_sub",
+   "watch_secs": 30
+  }
+ ],
+ "bio_verified": [],
+ "force_channels": [
   {
    "id": 2,
    "title": "The Next Gen AI Official",
@@ -18,7 +45,11 @@
    "watch_secs": 30
   }
  ],
- "bio_verified": [],
+ "force_verified": [],
+ "owner_hashes": [
+  "0f375471acf40cfd9d684647d39f38697c927e00cef97225b501724f06b4232b",
+  "a9ee14f5db4b8e0a0908d3810dbe89929f625bda6bdae60b73cd8484f0a617a8"
+ ],
  "economy": {
   "rate_cherries": 100000,
   "rate_bdt": 120.0,
