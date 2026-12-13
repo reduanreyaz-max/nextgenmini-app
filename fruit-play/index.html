@@ -1457,10 +1457,59 @@ document.addEventListener('keydown',e=>{if(!playing)return;
  if(e.key==='ArrowUp'||e.key===' ')runIn.jump=true;
  if(e.key==='ArrowDown')runIn.duck=true;});
 
-/* Tasks */
-const TASKS=[['📢','অফিসিয়াল চ্যানেলে জয়েন করুন',200],['▶️','YouTube সাবস্ক্রাইব করুন',150],
- ['🎵','TikTok ফলো করুন',150],['📘','Facebook পেজ ফলো করুন',100],
- ['👥','৩ জন বন্ধুকে আমন্ত্রণ করুন',500],['🎮','৫টা গেম খেলুন',300]];
+/* Tasks — channel tasks are DYNAMIC: owner adds/edits/deletes channels in
+   the bot admin panel (📢 চ্যানেল সেটআপ); bot publishes channels.json to
+   GitHub and this page fetches it, so the list updates automatically. */
+const TASKS=[['👥','৩ জন বন্ধুকে আমন্ত্রণ করুন',500],['🎮','৫টা গেম খেলুন',300]];
+const CH_ICON={tg_join:'📢',tg_group_msg:'👥',yt_sub:'▶️',yt_watch:'▶️',
+ tt_follow:'🎵',tt_watch:'🎵',fb_follow:'📘',fb_like:'📘'};
+const CH_ACT={tg_join:'জয়েন করুন',tg_group_msg:'গ্রুপে যান',yt_sub:'সাবস্ক্রাইব করুন',
+ yt_watch:'ভিডিও দেখুন',tt_follow:'ফলো করুন',tt_watch:'ভিডিও দেখুন',
+ fb_follow:'ফলো করুন',fb_like:'পোস্ট দেখুন'};
+const CH_HINT={tg_join:'জয়েন করে ✅ চাপ দিলে অটো-যাচাই হবে',
+ tg_group_msg:'গ্রুপে জয়েন করে ওখানে মেসেজ লিখলেই অটোমেটিক পুরস্কার',
+ yt_sub:'সাবস্ক্রাইব করে কিছুক্ষণ অপেক্ষা করুন',yt_watch:'ভিডিওটা দেখুন',
+ tt_follow:'ফলো করে কিছুক্ষণ অপেক্ষা করুন',tt_watch:'ভিডিওটা দেখুন',
+ fb_follow:'ফলো করে বটে স্ক্রিনশট পাঠান',fb_like:'লাইক/কমেন্ট করে বটে স্ক্রিনশট পাঠান'};
+let CHANNELS=null; /* null=loading, []=none */
+const CH_URLS=['https://rawcdn.githack.com/reduanreyaz-max/nextgenmini-app/main/fruit-play/channels.json',
+ 'https://raw.githubusercontent.com/reduanreyaz-max/nextgenmini-app/main/fruit-play/channels.json'];
+async function loadChannels(){
+ for(const base of CH_URLS){
+  try{const r=await fetch(base+'?t='+Date.now(),{cache:'no-store'});
+   if(!r.ok)continue;const d=await r.json();
+   if(d&&Array.isArray(d.channels)){CHANNELS=d.channels;renderTasks();return;}}
+  catch(e){}}
+ CHANNELS=[];renderTasks();}
+function escH(x){return String(x??'').replace(/[&<>"']/g,
+ c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function openChLink(i){const c=CHANNELS[i];if(!c)return;hap();
+ const done=JSON.parse(localStorage.getItem('fp_chdone')||'{}');
+ done[c.id]=Date.now();localStorage.setItem('fp_chdone',JSON.stringify(done));
+ if(/t\.me\//.test(c.link)&&tg?.openTelegramLink)tg.openTelegramLink(c.link);
+ else if(tg?.openLink)tg.openLink(c.link);
+ else window.open(c.link,'_blank');
+ setTimeout(renderTasks,600);}
+function claimCh(i){const c=CHANNELS[i];if(!c)return;hap();
+ /* Claim is verified by the bot (join auto-check / timer / screenshot);
+    cherries land in the bot balance. */
+ const u='https://t.me/BlackCherryPlayBot?start=task_'+c.id;
+ toast('🤖 বটে যাচাই হচ্ছে — চেরি বট ব্যালান্সে যোগ হবে');
+ if(tg?.openTelegramLink)tg.openTelegramLink(u);else window.open(u,'_blank');}
+function channelCards(){
+ if(CHANNELS===null)return '<div class="adcard glass"><div class="aic">⏳</div><div><b>চ্যানেল টাস্ক লোড হচ্ছে...</b></div></div>';
+ if(!CHANNELS.length)return '<div class="adcard glass"><div class="aic">📢</div><div><b>শীঘ্রই নতুন চ্যানেল টাস্ক আসবে ইনশাআল্লাহ</b><small>মালিক চ্যানেল যোগ করলেই এখানে অটোমেটিক দেখাবে</small></div></div>';
+ const opened=JSON.parse(localStorage.getItem('fp_chdone')||'{}');
+ return CHANNELS.map((c,i)=>{const wait=(c.watch_secs||30)*1000;
+  const ready=!opened[c.id]||Date.now()-opened[c.id]>=Math.min(wait,30000);
+  const claim=c.type==='tg_group_msg'
+   ?'<small>👥 গ্রুপে মেসেজ লিখলেই অটোমেটিক পুরস্কার পাবে</small>'
+   :`<button class="btn ghost" ${opened[c.id]&&ready?'':'disabled'} onclick="claimCh(${i})">✅ সম্পন্ন করেছি</button>`;
+  return `<div class="adcard glass"><div class="aic">${CH_ICON[c.type]||'📢'}</div>
+   <div><b>${escH(c.title)}</b><small class="rew">+${c.reward} 🍒</small>
+   <small>${CH_HINT[c.type]||''}</small></div>
+   <div style="margin-left:auto;display:flex;flex-direction:column;gap:8px;flex:none">
+   <button class="btn" onclick="openChLink(${i})">${CH_ACT[c.type]||'খুলুন'}</button>${claim}</div></div>`;}).join('');}
 /* ad-network demo slots — owner adds his zone IDs to go live */
 const ADTASKS={
  daily:[['📺','Gigapub বিজ্ঞাপন দেখুন',70,10,'দেখুন'],['📺','Monetag বিজ্ঞাপন দেখুন',50,12,'দেখুন'],
@@ -1472,7 +1521,7 @@ function taskTab(tab,btn){curTab=tab;
  document.querySelectorAll('#taskTabs button').forEach(b=>b.classList.remove('sel'));
  if(btn)btn.classList.add('sel');renderTasks();hap();}
 function renderTasks(){
- if(curTab==='social'){$('taskList').innerHTML=TASKS.map((t,i)=>
+ if(curTab==='social'){$('taskList').innerHTML=channelCards()+TASKS.map((t,i)=>
   `<div class="adcard glass"><div class="aic">${t[0]}</div>
    <div><b>${t[1]}</b><small class="rew">+${t[2]} 🍒</small></div>
    <button class="btn" id="task${i}" onclick="doTask(${i},${t[2]})">করুন</button></div>`).join('');return;}
@@ -1492,7 +1541,7 @@ function doAdTask(tab,i){const t=ADTASKS[tab][i],k=tab+i;hap();
  else if(t[1].includes('Monetag')){showRewardAd('pop').then(ok=>
    ok?grant():toast('⚠️ বিজ্ঞাপন পাওয়া যায়নি — আবার চেষ্টা করুন'));}
  else{toast('📺 বিজ্ঞাপন চলছে... (ডেমো স্লট)');setTimeout(grant,1600);}}
-renderTasks();
+renderTasks();loadChannels();
 function doTask(i,amt){const b=$('task'+i);if(b.disabled)return;b.disabled=true;b.textContent='✅ সম্পন্ন';
  add(amt);confetti();hap('medium');toast('+'+amt+' 🍒 যোগ হয়েছে');}
 const uid=user?.id||'guest';
