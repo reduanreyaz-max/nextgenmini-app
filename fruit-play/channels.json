@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T16:48:49.585446+06:00",
+ "updated": "2026-12-13T16:53:11.075277+06:00",
  "channels": [
   {
    "id": 2,
@@ -16,7 +16,7 @@
   "rate_bdt": 120.0,
   "ad_reward": 150,
   "refer_bonus": 1250,
-  "welcome_bonus": 2000,
+  "welcome_bonus": 1250,
   "task_defaults": {
    "tg_join": 1000,
    "tg_group_msg": 1000,
