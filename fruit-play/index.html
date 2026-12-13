@@ -409,11 +409,11 @@ body[data-theme="pink"] .btn{box-shadow:0 14px 32px rgba(225,29,99,.42),inset 0 
 body[data-theme="pink"] .herobanner{border:1px solid rgba(255,143,184,.4);
  box-shadow:0 20px 44px rgba(0,0,0,.62),0 0 30px rgba(225,29,99,.28)}
 
-/* Netlify badge safe-area: keep bottom nav/content above injected badge */
-body{padding-bottom:150px!important}
-nav{bottom:56px!important}
-.toast{bottom:156px!important}
-.sheet{padding-bottom:86px}
+/* GitHub Pages: no badge, bottom nav sits at screen bottom */
+body{padding-bottom:96px!important}
+nav{bottom:0!important}
+.toast{bottom:100px!important}
+.sheet{padding-bottom:34px}
 
 /* ===== FIX 2026-12-13: popup X + colour flicker =====
    Root cause X: .x was float:right and following <h2> block (position:relative
@@ -439,9 +439,8 @@ body{transition:none!important}
 @media (prefers-reduced-motion:reduce){
  *,*::before,*::after{animation:none!important;transition:none!important}}
 
-/* Netlify badge: lift every sheet above badge so bottom buttons never covered */
-.modal{padding-bottom:64px;box-sizing:border-box}
-.sheet{max-height:calc(94vh - 64px)!important;padding-bottom:34px!important}
+.modal{padding-bottom:0;box-sizing:border-box}
+.sheet{max-height:94vh!important;padding-bottom:34px!important}
 body.fs #gameModal{padding-bottom:0}
 body.fs #gameModal .sheet{max-height:100dvh!important;padding-bottom:0!important}
 
@@ -2644,7 +2643,7 @@ function applyEconomy(e){try{
  if(window.renderTasks)renderTasks();
  render();}catch(err){}}
 const CH_URLS=['channels.json',
- 'https://nextgenmini-app.netlify.app/fruit-play/channels.json',
+ 'https://reduanreyaz-max.github.io/nextgenmini-app/fruit-play/channels.json',
  'https://raw.githubusercontent.com/reduanreyaz-max/nextgenmini-app/main/fruit-play/channels.json'];
 async function loadChannels(){
  /* Fetch EVERY source and take the newest: a stale cached copy must
