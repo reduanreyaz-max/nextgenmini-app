@@ -1291,12 +1291,22 @@ function run3d(THREE){
  const bridge=new THREE.Mesh(new THREE.BoxGeometry(0.18,0.08,0.09),M(0xffffff,0.35));
  bridge.position.y=0.08;shades.add(bridge);
  /* smile + cheeks */
- {const smile=new THREE.Mesh(new THREE.TorusGeometry(0.24,0.045,10,24,Math.PI),
+ const smile=new THREE.Mesh(new THREE.TorusGeometry(0.24,0.045,10,24,Math.PI),
    new THREE.MeshBasicMaterial({color:0xffffff}));
   smile.position.set(0,0.92,0.82);smile.rotation.z=Math.PI;body.add(smile);
+  const cheeks=[];
   for(const sx of[-0.55,0.55]){const ch=new THREE.Mesh(new THREE.CircleGeometry(0.13,18),
    new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0.28}));
-   ch.position.set(sx,0.98,0.72);ch.rotation.y=sx*0.7;body.add(ch);}}
+   ch.position.set(sx,0.98,0.72);ch.rotation.y=sx*0.7;body.add(ch);cheeks.push(ch);}
+  /* sweat drop — appears when an obstacle is close (reference expressions) */
+  const sweat=new THREE.Group();
+  const drop=new THREE.Mesh(new THREE.SphereGeometry(0.11,14,12),
+   new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0.9}));
+  drop.scale.y=1.5;sweat.add(drop);
+  const tip=new THREE.Mesh(new THREE.ConeGeometry(0.07,0.18,12),
+   new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0.9}));
+  tip.position.y=0.2;sweat.add(tip);
+  sweat.position.set(0.92,1.78,0.45);sweat.visible=false;body.add(sweat);
  /* tiny arms only — reference cherry glides/bobs, NO running legs */
  function limb(x,y,len,r,mat){const grp=new THREE.Group();grp.position.set(x,y,0);
   const m=new THREE.Mesh(new THREE.CapsuleGeometry(r,len,4,10),mat);
@@ -1419,6 +1429,14 @@ function run3d(THREE){
   body.visible=g.invuln>0?(Math.floor(now/110)%2===0):true;
   shades.rotation.z=Math.sin(g.runPhase*0.5)*0.06;
   shades.position.y=1.34+Math.sin(g.runPhase*0.9)*0.025;
+  /* face expressions: grin pulses, cheeks glow, sweat when danger near */
+  const grin=1+Math.sin(g.runPhase*1.3)*0.16;
+  smile.scale.set(grin,0.85+Math.sin(g.runPhase*1.3)*0.22,1);
+  for(const ch of cheeks)ch.material.opacity=0.22+Math.abs(Math.sin(g.runPhase*0.8))*0.22;
+  const danger=g.obstacles.some(o=>o.z>2&&o.z<13&&Math.abs(g.x-o.lane)<0.6);
+  sweat.visible=danger||g.invuln>0;
+  if(sweat.visible){sweat.position.y=1.78+Math.sin(now/90)*0.05;
+   sweat.rotation.z=Math.sin(now/110)*0.25;}
   shadow.position.x=hx;
   const shS=Math.max(0.45,1-g.y*0.16);shadow.scale.set(shS,shS,1);
   shadow.material.opacity=0.5*shS;
