@@ -1013,9 +1013,17 @@ function gameOverAd(){const fn=window.show_12482444,now=Date.now();
  setTimeout(()=>{try{const pr=fn({type:'inApp',inAppSettings:
    {frequency:1,capping:0.1,interval:30,timeout:5,everyPage:false}});
   if(pr&&pr.catch)pr.catch(()=>{});}catch(e){}},700);}
-/* Entry ad (owner rule): ONE interstitial on first entry into the
-   Mini App per session, then NO automatic ads while browsing.
-   The old in-app auto-interstitial frequency is disabled. */
+/* Entry ad (owner rule 2026-12-13): ONE interstitial on first entry
+   per session, then NO automatic ads while browsing.
+   CLOSEABLE, click NOT mandatory: this is a non-rewarded Monetag
+   in-app interstitial; its X/close button is SDK-controlled and
+   appears after a few seconds (SDK timing, ~5-10s) — our code never
+   requires a click, never blocks the app behind it, and no reward
+   is tied to it. Same for game-over interstitial.
+   REWARDED ads (tasks/games/wheel/revive) are opposite: must be
+   watched fully — early close/skip = SDK success callback never
+   fires (Adsgram done!==true, Adexium no adPlaybackCompleted,
+   Monetag promise rejects) = NO reward. */
 let entryAdDone=false;
 function entryAd(tries){if(entryAdDone)return;
  try{if(sessionStorage.getItem('bc_entry_ad')){entryAdDone=true;return;}}catch(e){}
