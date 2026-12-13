@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T16:34:34.464950+06:00",
+ "updated": "2026-12-13T16:37:45.447728+06:00",
  "channels": [
   {
    "id": 2,
@@ -10,6 +10,7 @@
    "watch_secs": 30
   }
  ],
+ "bio_verified": [],
  "economy": {
   "rate_cherries": 100000,
   "rate_bdt": 120.0,
