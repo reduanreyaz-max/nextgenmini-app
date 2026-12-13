@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loan BD - সহজ ও স্বচ্ছ ঋণ সেবা</title>
+    <meta name="description" content="বাংলাদেশের সবচেয়ে নির্ভরযোগ্য, সহজ এবং দ্রুত ঋণ প্রদানকারী প্ল্যাটফর্ম। পার্সোনাল ও বিজনেস লোন নিন ঝামেলাহীনভাবে।">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#087a48',
+                        primaryDark: '#065c36',
+                        accent: '#10b981',
+                        surface: '#f8fafc'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap');
+        body {
+            font-family: 'Hind Siliguri', sans-serif;
+        }
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+        }
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-surface text-slate-800 antialiased selection:bg-primary selection:text-white">
+
+    <!-- Sticky Navigation -->
+    <header class="fixed top-0 left-0 right-0 z-50 glass-nav border-b border-slate-200 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center space-x-2">
+                    <div class="bg-primary text-white p-2.5 rounded-xl font-bold text-xl shadow-md">
+                        💰
+                    </div>
+                    <div>
+                        <span class="text-2xl font-bold bg-gradient-to-r from-primary to-emerald-600 bg-clip-text text-transparent">Loan BD</span>
+                        <span class="block text-xs text-slate-500 font-medium">নিরাপদ আর্থিক সমাধান</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Menu -->
+                <nav class="hidden md:flex items-center space-x-8 font-medium">
+                    <a href="#hero" class="hover:text-primary transition-colors">হোম</a>
+                    <a href="#features" class="hover:text-primary transition-colors">সেবাসমূহ</a>
+                    <a href="#calculator" class="hover:text-primary transition-colors">লোন ক্যালকুলেটর</a>
+                    <a href="#testimonials" class="hover:text-primary transition-colors">গ্রাহক মতামত</a>
+                    <a href="#faq" class="hover:text-primary transition-colors">প্রশ্নোত্তর</a>
+                    <a href="#contact" class="hover:text-primary transition-colors">যোগাযোগ</a>
+                </nav>
+
+                <!-- Action CTA -->
+                <div class="hidden md:flex items-center space-x-4">
+                    <a href="https://wa.me/8801700000000?text=হ্যালো,%20আমি%20লোন%20সম্পর্কে%20জানতে%20চাই।" target="_blank" class="bg-primary hover:bg-primaryDark text-white px-5 py-2.5 rounded-xl font-semibold shadow-lg shadow-primary/20 transition-all transform hover:-translate-y-0.5 flex items-center space-x-2">
+                        <span>💬 হোয়াটসঅ্যাপ চ্যাট</span>
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="menu-btn" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-4 space-y-3 shadow-xl">
+            <a href="#hero" class="block px-3 py-2 rounded-md hover:bg-slate-50 font-medium">হোম</a>
+            <a href="#features" class="block px-3 py-2 rounded-md hover:bg-slate-50 font-medium">সেবাসমূহ</a>
+            <a href="#calculator" class="block px-3 py-2 rounded-md hover:bg-slate-50 font-medium">লোন ক্যালকুলেটর</a>
+            <a href="#testimonials" class="block px-3 py-2 rounded-md hover:bg-slate-50 font-medium">গ্রাহক মতামত</a>
+            <a href="#faq" class="block px-3 py-2 rounded-md hover:bg-slate-50 font-medium">প্রশ্নোত্তর</a>
+            <a href="#contact" class="block px-3 py-2 rounded-md hover:bg-slate-50 font-medium">যোগাযোগ</a>
+            <a href="https://wa.me/8801700000000?text=হ্যালো,%20আমি%20লোন%20সম্পর্কে%20জানতে%20চাই।" target="_blank" class="w-full text-center block bg-primary text-white py-2.5 rounded-xl font-semibold">হোয়াটসঅ্যাপ চ্যাট</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero" class="pt-32 pb-20 md:pt-40 md:pb-28 bg-gradient-to-b from-emerald-50/50 to-surface overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6 text-center md:text-left fade-in-up">
+                    <span class="inline-flex items-center gap-1.5 py-1.5 px-4 rounded-full text-xs font-semibold bg-emerald-100 text-primary border border-emerald-200">
+                        ✨ আসসালামু আলাইকুম! স্বাগতম Loan BD-তে
+                    </span>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-slate-900 leading-tight">
+                        আপনার আর্থিক স্বপ্ন পূরণে <span class="text-primary">সহজ ও দ্রুত</span> লোন সেবা
+                    </h1>
+                    <p class="text-lg text-slate-600 max-w-xl mx-auto md:mx-0">
+                        ৫,০০০ টাকা থেকে শুরু করে ২০ লাখ টাকা পর্যন্ত আকর্ষণীয় সুদে ও সহজ শর্তে লোন সুবিধা পান ঘরে বসেই। কোনো ঝামেলা ছাড়াই দ্রুত সেবা নিশ্চিত করছি আমরা।
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center md:justify-start gap-4 pt-4">
+                        <a href="#calculator" class="w-full sm:w-auto bg-primary hover:bg-primaryDark text-white px-8 py-4 rounded-2xl font-bold shadow-xl shadow-primary/20 transition-all transform hover:-translate-y-0.5 text-center">
+                            লোন আবেদন করুন 🚀
+                        </a>
+                        <a href="tel:+8801700000000" class="w-full sm:w-auto bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 px-8 py-4 rounded-2xl font-bold transition-all text-center flex items-center justify-center gap-2">
+                            <span>📞 কল করুন</span>
+                        </a>
+                    </div>
+                    <div class="pt-6 flex items-center justify-center md:justify-start space-x-8 text-slate-500 text-sm font-medium">
+                        <div class="flex items-center space-x-2">
+                            <span class="text-emerald-500 text-lg">✔</span> ১ লক্ষ+ সুখী গ্রাহক
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <span class="text-emerald-500 text-lg">✔</span> ১০০% নিরাপদ ও স্বচ্ছ
+                        </div>
+                    </div>
+                </div>
+                <div class="relative flex justify-center">
+                    <div class="relative w-full max-w-md bg-white p-6 rounded-3xl shadow-2xl border border-slate-100">
+                        <div class="absolute -top-4 -right-4 bg-emerald-500 text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-lg animate-bounce">
+                            ১৫ মিনিটেই অনুমোদন!
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-4 flex items-center gap-2">
+                            <span>📱</span> লোন ক্যালকুলেটর প্রিভিউ
+                        </h3>
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium text-slate-600 mb-1">পরিমাণ নির্বাচন করুন</label>
+                                <select id="preview-amount" class="w-full p-3 bg-slate-50 rounded-xl border border-slate-200 font-medium focus:outline-none focus:border-primary">
+                                    <option value="5000">৫,০০০ টাকা</option>
+                                    <option value="10000">১০,০০০ টাকা</option>
+                                    <option value="50000" selected>৫০,০০০ টাকা</option>
+                                    <option value="100000">১ লাখ টাকা</option>
+                                    <option value="500000">৫ লাখ টাকা</option>
+                                    <option value="1000000">১০ লাখ টাকা</option>
+                                    <option value="2000000">২০ লাখ টাকা</option>
+                                </select>
+                            </div>
+                            <div class="bg-emerald-50 p-4 rounded-2xl border border-emerald-100 text-center">
+                                <span class="text-xs text-slate-500 block">আনুমানিক মাসিক কিস্তি</span>
+                                <span id="preview-installment" class="text-2xl font-bold text-primary">৪,৫০০ টাকা</span>
+                            </div>
+                            <a href="#calculator" class="block w-full text-center bg-slate-900 hover:bg-slate-800 text-white py-3 rounded-xl font-semibold transition-all">
+                                বিস্তারিত হিসাব ও আবেদন
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-primary font-bold text-sm tracking-wider uppercase bg-emerald-50 px-3 py-1 rounded-full">আমাদের সেবাসমূহ</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 mt-3">কেন লোন বিডি বেছে নেবেন?</h2>
+                <p class="text-slate-600 mt-2">আমরা প্রদান করছি সর্বোচ্চ গ্রাহক সন্তুষ্টি ও নিরাপদ ঋণ প্রদানের নিশ্চয়তা।</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="bg-surface p-8 rounded-3xl border border-slate-100 shadow-sm hover:shadow-md transition-all group">
+                    <div class="w-14 h-14 bg-emerald-100 rounded-2xl flex items-center justify-center text-3xl mb-6 group-hover:scale-110 transition-transform">
+                        ⚡
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-3">দ্রুততম অনুমোদন</h3>
+                    <p class="text-slate-600 leading-relaxed">
+                        আবেদন করার সাথে সাথেই আমাদের এআই ও অভিজ্ঞ টিম যাচাই-বাছাই করে দ্রুততম সময়ে লোন অনুমোদন করে।
+                    </p>
+                </div>
+                <!-- Feature 2 -->
+                <div class="bg-surface p-8 rounded-3xl border border-slate-100 shadow-sm hover:shadow-md transition-all group">
+                    <div class="w-14 h-14 bg-emerald-100 rounded-2xl flex items-center justify-center text-3xl mb-6 group-hover:scale-110 transition-transform">
+                        🛡️
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-3">১০০% নিরাপদ ও গোপনীয়</h3>
+                    <p class="text-slate-600 leading-relaxed">
+                        আপনার ব্যক্তিগত ও আর্থিক তথ্যের গোপনীয়তা রক্ষা করা আমাদের সর্বোচ্চ অগ্রাধিকার। কোনো তথ্য বাইরে প্রকাশ করা হয় না।
+                    </p>
+                </div>
+                <!-- Feature 3 -->
+                <div class="bg-surface p-8 rounded-3xl border border-slate-100 shadow-sm hover:shadow-md transition-all group">
+                    <div class="w-14 h-14 bg-emerald-100 rounded-2xl flex items-center justify-center text-3xl mb-6 group-hover:scale-110 transition-transform">
+                        🤝
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-3">সহজ শর্ত ও কিস্তি</h3>
+                    <p class="text-slate-600 leading-relaxed">
+                        আপনার সাধ্য অনুযায়ী মাসিক বা সাপ্তাহিক কিস্তিতে ঋণ পরিশোধের সুবিধা। কোনো লুকানো চার্জ বা বাড়তি ফি নেই।
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Calculator & Application Section -->
+    <section id="calculator" class="py-20 bg-surface">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-3xl shadow-xl border border-slate-100 p-8 sm:p-12">
+                <div class="text-center mb-10">
+                    <span class="text-primary font-bold text-sm tracking-wider uppercase bg-emerald-50 px-3 py-1 rounded-full">লোন ক্যালকুলেটর ও আবেদন</span>
+                    <h2 class="text-3xl font-bold text-slate-900 mt-3">আপনার ঋণের পরিমাণ নির্বাচন করুন</h2>
+                    <p class="text-slate-600 mt-1">নিচের ড্রপডাউন থেকে আপনার প্রয়োজনীয় অ্যামাউন্ট সিলেক্ট করুন।</p>
+                </div>
+
+                <div class="space-y-6">
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-2">ঋণের পরিমাণ (টাকা)</label>
+                        <select id="loan-amount" class="w-full p-4 bg-slate-50 rounded-2xl border border-slate-200 text-lg font-bold text-slate-800 focus:outline-none focus:border-primary">
+                            <option value="5000">৫,০০০ টাকা</option>
+                            <option value="10000">১০,০০০ টাকা</option>
+                            <option value="20000">২০,০০০ টাকা</option>
+                            <option value="50000" selected>৫০,০০০ টাকা</option>
+                            <option value="100000">১ লাখ টাকা</option>
+                            <option value="200000">২ লাখ টাকা</option>
+                            <option value="500000">৫ লাখ টাকা</option>
+                            <option value="1000000">১০ লাখ টাকা</option>
+                            <option value="1500000">১৫ লাখ টাকা</option>
+                            <option value="2000000">২০ লাখ টাকা</option>
+                        </select>
+                    </div>
+
+                    <div class="bg-emerald-50/60 p-6 rounded-2xl border border-emerald-100 flex flex-col sm:flex-row justify-between items-center gap-4">
+                        <div>
+                            <span class="text-sm text-slate-600 font-medium block">নির্বাচিত পরিমাণ:</span>
+                            <span id="selected-display" class="text-2xl font-bold text-primary">৫০,০০০ টাকা</span>
+                        </div>
+                        <div class="text-right sm:text-right text-center">
+                            <span class="text-sm text-slate-600 font-medium block">আনুমানিক প্রসেসিং সময়:</span>
+                            <span class="text-lg font-bold text-slate-800">১৫ - ৩০ মিনিট</span>
+                        </div>
+                    </div>
+
+                    <button onclick="applyLoan()" class="w-full bg-primary hover:bg-primaryDark text-white py-4 rounded-2xl font-bold text-lg shadow-xl shadow-primary/20 transition-all transform hover:-translate-y-0.5">
+                        ঋণের আবেদন জমা দিন 📝
+                    </button>
+
+                    <div id="result" class="hidden mt-6 p-6 bg-emerald-50 border border-emerald-200 rounded-2xl text-slate-800 space-y-2 animate-fadeInUp">
+                        <!-- Dynamic Result Content -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-primary font-bold text-sm tracking-wider uppercase bg-emerald-50 px-3 py-1 rounded-full">গ্রাহক মতামত</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 mt-3">আমাদের গ্রাহকরা কী বলছেন?</h2>
+                <p class="text-slate-600 mt-2">যাঁরা ইতোমধ্যে লোন নিয়ে সফল হয়েছেন, তাঁদের কিছু অভিজ্ঞতা।</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="bg-surface p-8 rounded-3xl border border-slate-100 shadow-sm flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div class="text-amber-400 text-xl">⭐⭐⭐⭐⭐</div>
+                        <p class="text-slate-600 italic">
+                            "খুব অল্প সময়ে ৫০,০০০ টাকার লোন পেয়েছি। কোনো ঝামেলা ছাড়াই সরাসরি অ্যাকাউন্টে টাকা চলে এসেছে। ধন্যবাদ Loan BD টিমকে!"
+                        </p>
+                    </div>
+                    <div class="flex items-center space-x-4 mt-6 pt-6 border-t border-slate-200">
+                        <div class="w-12 h-12 bg-emerald-200 rounded-full flex items-center justify-center font-bold text-primary">
+                            র
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-800">রহিম উদ্দিন</h4>
+                            <span class="text-xs text-slate-500">ব্যবসায়ী, ঢাকা</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Testimonial 2 -->
+                <div class="bg-surface p-8 rounded-3xl border border-slate-100 shadow-sm flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div class="text-amber-400 text-xl">⭐⭐⭐⭐⭐</div>
+                        <p class="text-slate-600 italic">
+                            "অনলাইন লোন নিয়ে কিছুটা সংশয়ে ছিলাম। কিন্তু এদের সেবা দেখে মুগ্ধ হয়েছি। অত্যন্ত স্বচ্ছ এবং নির্ভরযোগ্য প্ল্যাটফর্ম।"
+                        </p>
+                    </div>
+                    <div class="flex items-center space-x-4 mt-6 pt-6 border-t border-slate-200">
+                        <div class="w-12 h-12 bg-emerald-200 rounded-full flex items-center justify-center font-bold text-primary">
+                            ফ
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-800">ফাতেমা বেগম</h4>
+                            <span class="text-xs text-slate-500">গৃহিণী, চট্টগ্রাম</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Testimonial 3 -->
+                <div class="bg-surface p-8 rounded-3xl border border-slate-100 shadow-sm flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div class="text-amber-400 text-xl">⭐⭐⭐⭐⭐</div>
+                        <p class="text-slate-600 italic">
+                            "জরুরী প্রয়োজনে ১ লাখ টাকা লোন দরকার ছিল। এদের হোয়াটসঅ্যাপ সাপোর্ট এবং প্রসেসিং খুবই ফাস্ট ছিল। দারুণ অভিজ্ঞতা!"
+                        </p>
+                    </div>
+                    <div class="flex items-center space-x-4 mt-6 pt-6 border-t border-slate-200">
+                        <div class="w-12 h-12 bg-emerald-200 rounded-full flex items-center justify-center font-bold text-primary">
+                            ক
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-800">করিম আহমেদ</h4>
+                            <span class="text-xs text-slate-500">চাকরিজীবী, সিলেট</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-20 bg-surface">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-primary font-bold text-sm tracking-wider uppercase bg-emerald-50 px-3 py-1 rounded-full">সাধারণ জিজ্ঞাসা</span>
+                <h2 class="text-3xl font-bold text-slate-900 mt-3">সচরাচর জিজ্ঞাসিত প্রশ্নাবলী</h2>
+            </div>
+
+            <div class="space-y-4">
+                <!-- FAQ Item 1 -->
+                <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+                    <button class="faq-toggle w-full px-6 py-4 text-left font-bold text-slate-800 flex justify-between items-center focus:outline-none">
+                        <span>লোন পাওয়ার জন্য কী কী যোগ্যতা লাগবে?</span>
+                        <span class="text-primary text-xl font-bold">+</span>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-4 text-slate-600 text-sm leading-relaxed">
+                        আপনার বয়স অন্তত ১৮ বছর হতে হবে, একটি সচল মোবাইল নম্বর এবং জাতীয় পরিচয়পত্র (NID) থাকতে হবে।
+                    </div>
+                </div>
+                <!-- FAQ Item 2 -->
+                <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+                    <button class="faq-toggle w-full px-6 py-4 text-left font-bold text-slate-800 flex justify-between items-center focus:outline-none">
+                        <span>টাকা পেতে কত সময় লাগে?</span>
+                        <span class="text-primary text-xl font-bold">+</span>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-4 text-slate-600 text-sm leading-relaxed">
+                        সাধারণত আবেদন সফলভাবে যাচাই হওয়ার পর ১৫ থেকে ৩০ মিনিটের মধ্যে আপনার বিকাশ, নগদ বা ব্যাংক অ্যাকাউন্টে টাকা পৌঁছে যায়।
+                    </div>
+                </div>
+                <!-- FAQ Item 3 -->
+                <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+                    <button class="faq-toggle w-full px-6 py-4 text-left font-bold text-slate-800 flex justify-between items-center focus:outline-none">
+                        <span>সুদের হার কেমন?</span>
+                        <span class="text-primary text-xl font-bold">+</span>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-4 text-slate-600 text-sm leading-relaxed">
+                        আমাদের সুদের হার সম্পূর্ণ সরকার অনুমোদিত নীতিমালা ও বাজারের সর্বনিম্ন সীমার মধ্যে রাখা হয়েছে। কোনো লুকানো চার্জ নেই।
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-gradient-to-r from-primary to-emerald-700 rounded-3xl p-8 sm:p-16 text-white text-center shadow-2xl relative overflow-hidden">
+                <div class="relative z-10 max-w-2xl mx-auto space-y-6">
+                    <span class="bg-white/25 text-white px-4 py-1.5 rounded-full text-xs font-semibold">যোগাযোগ করুন</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold">যেকোনো প্রয়োজনে আমাদের সাথে যোগাযোগ করুন</h2>
+                    <p class="text-emerald-100">
+                        আমাদের কাস্টমার সাপোর্ট টিম সপ্তাহের ৭ দিন, ২৪ ঘণ্টা আপনার সেবায় নিয়োজিত রয়েছে।
+                    </p>
+                    <div class="flex flex-wrap justify-center gap-4 pt-4">
+                        <a href="https://wa.me/8801700000000?text=হ্যালো,%20আমি%20লোন%20সম্পর্কে%20বিস্তারিত%20জানতে%20চাই।" target="_blank" class="bg-white text-primary hover:bg-slate-100 px-8 py-4 rounded-2xl font-bold shadow-lg transition-all flex items-center gap-2">
+                            <span>💬 হোয়াটসঅ্যাপে চ্যাট</span>
+                        </a>
+                        <a href="tel:+8801700000000" class="bg-emerald-800 hover:bg-emerald-900 text-white px-8 py-4 rounded-2xl font-bold shadow-lg transition-all flex items-center gap-2 border border-emerald-600">
+                            <span>📞 কল করুন</span>
+                        </a>
+                        <a href="mailto:support@loanbd.example" class="bg-transparent hover:bg-white/10 text-white px-8 py-4 rounded-2xl font-bold transition-all flex items-center gap-2 border border-white/40">
+                            <span>✉️ ইমেইল পাঠান</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div class="space-y-4">
+                    <div class="flex items-center space-x-2">
+                        <div class="bg-primary text-white p-2 rounded-xl font-bold text-lg">💰</div>
+                        <span class="text-2xl font-bold text-white">Loan BD</span>
+                    </div>
+                    <p class="text-sm">
+                        বাংলাদেশের বিশ্বস্ত ও দ্রুততম অনলাইন লোন সেবা প্রদানকারী প্ল্যাটফর্ম।
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-4">দ্রুত লিংক</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#hero" class="hover:text-white transition-colors">হোম</a></li>
+                        <li><a href="#features" class="hover:text-white transition-colors">সেবাসমূহ</a></li>
+                        <li><a href="#calculator" class="hover:text-white transition-colors">লোন ক্যালকুলেটর</a></li>
+                        <li><a href="#testimonials" class="hover:text-white transition-colors">গ্রাহক মতামত</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-4">আইনি তথ্য</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-white transition-colors">শর্তাবলী</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">গোপনীয়তা নীতি</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">নিরাপত্তা নির্দেশিকা</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-4">যোগাযোগ</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li>হোয়াটসঅ্যাপ: +৮৮০ ১৭০০-০০০০০০</li>
+                        <li>ইমেইল: support@loanbd.example</li>
+                        <li>ঠিকানা: গুলশান-১, ঢাকা, বাংলাদেশ</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-8 border-t border-slate-800 text-center text-sm text-slate-500">
+                &copy; ২০২৪ Loan BD. সর্বস্বত্ব সংরক্ষিত।
+            </div>
+        </div>
+    </footer>
+
+    <!-- Inline JavaScript -->
+    <script>
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu on click
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Hero Preview Calculator Sync
+        const previewAmount = document.getElementById('preview-amount');
+        const previewInstallment = document.getElementById('preview-installment');
+
+        function updatePreview() {
+            let val = parseInt(previewAmount.value);
+            let installment = Math.round(val / 11).toLocaleString('bn-BD');
+            previewInstallment.innerText = installment + ' টাকা';
+        }
+        previewAmount.addEventListener('change', updatePreview);
+        updatePreview();
+
+        // Main Calculator Sync
+        const loanAmount = document.getElementById('loan-amount');
+        const selectedDisplay = document.getElementById('selected-display');
+
+        loanAmount.addEventListener('change', () => {
+            let val = Number(loanAmount.value).toLocaleString('bn-BD');
+            selectedDisplay.innerText = val + ' টাকা';
+        });
+
+        // Apply Loan Action (Demo representation without external server/OTP)
+        function applyLoan() {
+            let amount = loanAmount.value;
+            let formattedAmount = Number(amount).toLocaleString('bn-BD');
+            let resultDiv = document.getElementById('result');
+            
+            resultDiv.classList.remove('hidden');
+            resultDiv.innerHTML = `
+                <h4 class="font-bold text-primary text-lg mb-1">🎉 আবেদন সফলভাবে গৃহীত হয়েছে!</h4>
+                <p class="text-sm">আপনার নির্বাচিত ঋণ: <strong>${formattedAmount} টাকা</strong>।</p>
+                <p class="text-sm mt-1">আমাদের প্রতিনিধি শীঘ্রই আপনার সাথে যোগাযোগ করবেন অথবা দ্রুত অনুমোদনের জন্য নিচে হোয়াটসঅ্যাপে চ্যাট করুন।</p>
+                <div class="mt-4">
+                    <a href="https://wa.me/8801700000000?text=হ্যালো,%20আমি%20${formattedAmount}%20টাকা%20লোনের%20জন্য%20আবেদন%20করেছি।" target="_blank" class="inline-block bg-primary text-white px-5 py-2.5 rounded-xl font-bold text-sm shadow-md">
+                        💬 হোয়াটসঅ্যাপে কনফার্ম করুন
+                    </a>
+                </div>
+            `;
+            resultDiv.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // FAQ Accordion
+        const faqToggles = document.querySelectorAll('.faq-toggle');
+        faqToggles.forEach(toggle => {
+            toggle.addEventListener('click', () => {
+                const content = toggle.nextElementSibling;
+                const icon = toggle.querySelector('span:last-child');
+                
+                content.classList.toggle('hidden');
+                if (content.classList.contains('hidden')) {
+                    icon.innerText = '+';
+                } else {
+                    icon.innerText = '-';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
