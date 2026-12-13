@@ -194,8 +194,19 @@ canvas.game{width:100%;border-radius:20px;background:linear-gradient(180deg,#171
  background:linear-gradient(160deg,#3a3d47,#101114 65%);border:1px solid rgba(255,255,255,.45);
  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 22px 48px rgba(0,0,0,.65)}
 .unlockcard h2{font-size:42px!important}
-/* FULL-SCREEN game: canvas fills whole screen, swipe only, no buttons */
-body.fs .cvwrap{position:fixed;inset:0;margin:0;z-index:60;background:#070708}
+/* FULL-SCREEN game: canvas fills whole screen edge-to-edge, swipe only, no buttons.
+   The sheet/modal use backdrop-filter, which traps position:fixed children inside
+   the bottom sheet (leaving an empty band on top) — so in fs mode the modal+sheet
+   themselves become the full screen and lose radius/padding/filters. */
+body.fs{overflow:hidden}
+body.fs #gameModal{align-items:stretch;justify-content:stretch;background:#070708;
+ -webkit-backdrop-filter:none;backdrop-filter:none}
+body.fs #gameModal .sheet{width:100vw;max-width:none;height:100dvh;max-height:100dvh;
+ border:none;border-radius:0;padding:0;overflow:hidden;animation:none;
+ -webkit-backdrop-filter:none;backdrop-filter:none;background:#070708;box-shadow:none}
+body.fs #gameModal .sheet::before{display:none}
+body.fs #gameModal .sheet>*:not(.cvwrap){display:none}
+body.fs .cvwrap{position:fixed;inset:0;width:100vw;height:100dvh;margin:0;z-index:60;background:#070708}
 body.fs canvas.game{width:100vw;height:100dvh;border-radius:0;border:none;display:block;box-shadow:none}
 body.fs #startOverlay{border-radius:0}
 #fsExit{display:none;position:absolute;top:64px;left:50%;transform:translateX(-50%);z-index:8;
@@ -492,7 +503,7 @@ function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a
    Obstacle types: block (jump or dodge), overhead (duck or dodge), wall (must dodge). */
 function RunnerGame(diff,seed){
  const rng=mulberry32(seed||12345);
- const g={lane:1,x:1,y:0,vy:0,duck:0,speed:10.5+diff*2.5,distance:0,cherries:0,score:0,
+ const g={lane:1,x:1,y:0,vy:0,duck:0,speed:9+diff*1.8,distance:0,cherries:0,score:0,
   obstacles:[],pickups:[],alive:true,spawnT:1.6,trainT:1.1,trains:0,runPhase:0,events:[],invuln:0};
  g.step=function(dt,inp){
   if(!g.alive)return g; inp=inp||{};
@@ -503,20 +514,20 @@ function RunnerGame(diff,seed){
   if(g.duck>0)g.duck-=dt;
   if(g.invuln>0)g.invuln-=dt;
   if(g.y>0||g.vy>0){g.y+=g.vy*dt;g.vy-=17*dt;if(g.y<=0){g.y=0;g.vy=0;g.events.push('land');}}
-  g.speed=Math.min(29,10.5+diff*2.5+g.distance*0.017); /* harder: faster start + quicker ramp */
+  g.speed=Math.min(21,9+diff*1.8+g.distance*0.010); /* medium: gentle start, moderate ramp */
   g.distance+=g.speed*dt; g.runPhase+=g.speed*dt*1.12;
   g.score=Math.floor(g.distance)+g.cherries*10;
-  /* dedicated TRAIN spawner: a train every ~2s, sometimes 2 lanes, escape lane always free */
+  /* dedicated TRAIN spawner: a train every ~3s (medium), sometimes 2 lanes, escape lane always free */
   g.trainT-=dt;
   if(g.trainT<=0){
-   g.trainT=1.7+rng()*0.7;
+   g.trainT=2.6+rng()*1.0;
    const blocked=new Set(g.obstacles.filter(o=>o.z>64&&o.z<96).map(o=>o.lane));
    const free=[0,1,2].filter(l=>!blocked.has(l));
    if(free.length>=2){
     const tl=free[Math.floor(rng()*free.length)];
     g.obstacles.push({lane:tl,z:82,type:'wall',passed:false});g.trains++;
     g.events.push('train');
-    if(free.length===3&&rng()<0.42){const l2=[0,1,2].find(l=>l!==tl&&rng()<0.9);
+    if(free.length===3&&rng()<0.25){const l2=[0,1,2].find(l=>l!==tl&&rng()<0.9);
      if(l2!==undefined){g.obstacles.push({lane:l2,z:82,type:'wall',passed:false});g.trains++;}}
     const esc=[0,1,2].find(l=>!g.obstacles.some(o=>o.z===82&&o.lane===l));
     if(esc!==undefined)for(let i=0;i<3;i++)g.pickups.push({lane:esc,z:78+i*3.4,taken:false});
@@ -526,7 +537,7 @@ function RunnerGame(diff,seed){
    bl.add(lane);return bl.size>=3;};
   g.spawnT-=dt;
   if(g.spawnT<=0){
-   g.spawnT=Math.max(0.95,29/g.speed)*(0.9+rng()*0.3); /* harder: denser obstacles */
+   g.spawnT=Math.max(1.3,34/g.speed)*(0.95+rng()*0.35); /* medium: wider gaps */
    const r=rng();
    if(r<0.30){ /* TRAIN (frequent, like reference) — dodge lane */
     const tl=Math.floor(rng()*3);
@@ -542,7 +553,7 @@ function RunnerGame(diff,seed){
     for(let l=0;l<3;l++)g.obstacles.push({lane:l,z:80,type:'overhead',passed:false});
    }else if(r<0.86){ /* obstacle row: never block all 3 lanes with walls */
     const lanes=[0,1,2].sort(()=>rng()-0.5);
-    const n=rng()<0.48?2:1; /* harder: two-lane rows often */
+    const n=rng()<0.32?2:1; /* medium: two-lane rows sometimes */
     for(let i=0;i<n;i++){const tr=rng();let ty=tr<0.55?'wall':tr<0.8?'block':'overhead';
      if(ty==='wall'&&wallAll(lanes[i]))ty='block';
      g.obstacles.push({lane:lanes[i],z:80,type:ty,passed:false});}
@@ -1480,7 +1491,7 @@ function run3d(THREE){
  const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
  renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
  renderer.domElement.className='game';renderer.domElement.id='cv3d';
- renderer.domElement.style.cssText='width:100vw;height:100dvh;display:block;touch-action:none;background:#101116';
+ renderer.domElement.style.cssText='position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;background:#101116';
  wrap.insertBefore(renderer.domElement,cv);
  const gl=renderer.domElement;
  /* HUD overlay (reference style) */
@@ -1508,7 +1519,7 @@ function run3d(THREE){
  scene.fog=new THREE.Fog(0x14151d,26,86);
  const camera=new THREE.PerspectiveCamera(62,innerWidth/innerHeight,0.1,220);
  function onResize(){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();
-  renderer.setSize(innerWidth,innerHeight);}
+  renderer.setSize(wrap.clientWidth||innerWidth,wrap.clientHeight||innerHeight);}
  addEventListener('resize',onResize);onResize();
  scene.add(new THREE.HemisphereLight(0xdfe4ee,0x1a1b20,1.15));
  const moonLight=new THREE.DirectionalLight(0xffffff,1.6);
