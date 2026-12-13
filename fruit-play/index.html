@@ -406,6 +406,36 @@ body{padding-bottom:150px!important}
 nav{bottom:56px!important}
 .toast{bottom:156px!important}
 .sheet{padding-bottom:86px}
+
+/* ===== FIX 2026-12-13: popup X + colour flicker =====
+   Root cause X: .x was float:right and following <h2> block (position:relative
+   via .sheet>*) painted over it, eating taps. Pin X absolute on top. */
+.sheet{position:relative}
+.sheet .x{position:absolute!important;top:14px;right:14px;z-index:50!important;float:none;
+ width:42px;height:42px;pointer-events:auto!important;touch-action:manipulation;
+ display:flex;align-items:center;justify-content:center}
+.sheet h2{padding:0 48px}
+body.fs #gameModal .sheet .x{display:none}
+/* Flicker: dozens of infinite shine sweeps + heavy backdrop-filter saturate
+   + blurred drifting orbs repaint constantly on Android WebView, flashing
+   pink/green gradients. Calm them: no infinite shine/drift/pulse-shadow,
+   lighter blur. Mascot bob (transform only) kept. */
+.glass::after,.btn::after,.pill.cherry::after,.claim::after,nav .center::after{display:none!important}
+.orb{animation:none!important}
+body{transition:none!important}
+.glass,.sheet,nav,.btn.ghost,.pad button,.diff button,input{
+ -webkit-backdrop-filter:blur(8px) saturate(1.1)!important;backdrop-filter:blur(8px) saturate(1.1)!important}
+.modal{-webkit-backdrop-filter:blur(4px)!important;backdrop-filter:blur(4px)!important}
+#playBtn,#startOverlay .bigplay,.sday.next .circ{animation:none!important}
+.lensshine,.shades,.winkeye{animation:none!important}
+@media (prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Netlify badge: lift every sheet above badge so bottom buttons never covered */
+.modal{padding-bottom:64px;box-sizing:border-box}
+.sheet{max-height:calc(94vh - 64px)!important;padding-bottom:34px!important}
+body.fs #gameModal{padding-bottom:0}
+body.fs #gameModal .sheet{max-height:100dvh!important;padding-bottom:0!important}
 </style></head><body>
 <div class="orb a"></div><div class="orb b"></div><div class="orb c"></div>
 <div class="wrap">
@@ -508,7 +538,7 @@ nav{bottom:56px!important}
  <button data-pg="profile" onclick="go('profile',this)"><span class="ic">👤</span>প্রোফাইল</button>
 </nav>
 
-<div class="modal" id="bioModal"><div class="sheet"><button class="x" onclick="closeM('bioModal')">✕</button>
+<div class="modal" id="bioModal"><div class="sheet"><button class="x" type="button" aria-label="বন্ধ করুন" onclick="closeM('bioModal')">✕</button>
  <h2 style="font-family:Outfit">🔥 স্ট্রিকের আগে একটি ধাপ</h2>
  <p class="sub">দৈনিক স্ট্রিক বোনাস পেতে আপনার Telegram বায়োতে নিজের Black Cherry রেফারেল লিংক যোগ করুন। এতে বন্ধুরা আপনার লিংকে জয়েন করবে, আপনিও রেফারেল বোনাস পাবেন ইনশাআল্লাহ।</p>
  <div class="prow" style="display:flex;gap:10px;margin-top:12px"><input id="bioLink" readonly style="flex:1;margin:0">
@@ -521,16 +551,16 @@ nav{bottom:56px!important}
  <button class="btn" style="width:100%;margin-top:10px" onclick="bioConfirm()">✅ যোগ করেছি · স্ট্রিক ক্লেম</button>
  <button class="btn ghost" style="width:100%;margin-top:10px" onclick="closeM('bioModal')">পরে করবো</button></div></div>
 
-<div class="modal" id="wheelModal"><div class="sheet"><button class="x" onclick="closeM('wheelModal')">✕</button>
+<div class="modal" id="wheelModal"><div class="sheet"><button class="x" type="button" aria-label="বন্ধ করুন" onclick="closeM('wheelModal')">✕</button>
  <h2>লাকি হুইল</h2><p class="sub">Win up to 5,000 cherries every spin</p>
  <div class="wheelbox"><div class="pointer">▼</div><canvas id="wheel" width="304" height="304"></canvas><div class="wheelGloss"></div><div class="hub mascot-slot"></div></div>
  <button class="btn" id="spinBtn" style="width:100%" onclick="spin()">ঘোরান (<span id="spinLeft">2</span> বাকি)</button></div></div>
 
-<div class="modal" id="winModal"><div class="sheet"><div class="heroMascot mascot-slot"></div>
+<div class="modal" id="winModal"><div class="sheet"><button class="x" type="button" aria-label="বন্ধ করুন" onclick="closeM('winModal')">✕</button><div class="heroMascot mascot-slot"></div>
  <h2 id="winAmt" style="font-family:Outfit;margin-top:8px">+150 🍒</h2><p class="sub">অভিনন্দন! পুরস্কার জিতেছেন 🎉</p>
  <button class="btn" style="width:100%" onclick="closeM('winModal')">নিন</button></div></div>
 
-<div class="modal" id="gameModal"><div class="sheet"><button class="x" onclick="closeGame()">✕</button>
+<div class="modal" id="gameModal"><div class="sheet"><button class="x" type="button" aria-label="বন্ধ করুন" onclick="closeGame()">✕</button>
  <div class="herobanner hero-run" id="heroBanner"><button class="howbtn" id="howBtn" onclick="openHow()">✦ কীভাবে খেলবেন</button>
  <span class="tagchip">🎮 আর্কেড</span><span id="gameHero" style="display:none"></span>
  <h2 id="gameTitle" style="font-family:Outfit"></h2>
@@ -552,7 +582,7 @@ nav{bottom:56px!important}
  <button class="btn" id="claimBtn" style="width:100%;margin-top:10px" onclick="claimReward()">🎁 পুরস্কার ক্লেইম করুন 🍒 +150 · 1 বিজ্ঞাপন</button>
 </div></div>
 
-<div class="modal" id="unlockModal"><div class="sheet">
+<div class="modal" id="unlockModal"><div class="sheet"><button class="x" type="button" aria-label="বন্ধ করুন" onclick="closeM('unlockModal')">✕</button>
  <h2 style="font-family:Outfit">আপনার পুরস্কার আনলক করুন</h2>
  <p class="sub">ছোট্ট বিজ্ঞাপন দেখলেই পুরস্কার ব্যালেন্সে যাবে ইনশাআল্লাহ</p>
  <div class="unlockcard"><div class="heroMascot mascot-slot"></div>
@@ -562,7 +592,7 @@ nav{bottom:56px!important}
  <button class="btn" id="unlockAdBtn" style="width:100%" onclick="unlockAd()">▶ বিজ্ঞাপন 1/2 দেখুন</button>
  <button class="btn ghost" style="width:100%;margin-top:10px" onclick="closeM('unlockModal')">পরে জন্য রাখুন</button></div></div>
 
-<div class="modal" id="howModal"><div class="sheet"><button class="x" onclick="closeM('howModal')">✕</button>
+<div class="modal" id="howModal"><div class="sheet"><button class="x" type="button" aria-label="বন্ধ করুন" onclick="closeM('howModal')">✕</button>
  <div class="herobanner" style="min-height:92px"><span class="tagchip">🎮 আর্কেড</span>
  <h2 id="howTitle" style="font-family:Outfit">Cherry Run কীভাবে খেলবেন</h2>
  <p class="sub">রেললাইনে দৌড়ান, ট্রেন এড়ান!</p></div>
@@ -571,7 +601,7 @@ nav{bottom:56px!important}
  <div class="step"><b class="num">3</b><span>🍒 চেরি সংগ্রহ করুন আর পাওয়ার-আপ নিন, যত দূরে যাবেন তত বেশি স্কোর!</span></div>
  <button class="btn" style="width:100%" onclick="closeM('howModal')">▶ বুঝেছি, খেলি</button></div></div>
 
-<div class="modal" id="reviveModal"><div class="sheet">
+<div class="modal" id="reviveModal"><div class="sheet"><button class="x" type="button" aria-label="বন্ধ করুন" onclick="reviveNo()">✕</button>
  <div class="heartbadge">🤍</div>
  <p class="sub" style="margin-top:12px;letter-spacing:.08em">TRIPPED ON A BARRIER!</p>
  <h2 style="font-family:Outfit">চালিয়ে যাবেন?</h2>
@@ -1001,6 +1031,12 @@ function drawWheel(){const c=$('wheel').getContext('2d');c.clearRect(0,0,304,304
 drawWheel();let rot=0,spinning=false;
 function openWheel(){$('wheelModal').classList.add('on');hap();}
 function closeM(id){$(id).classList.remove('on');}
+/* backup: delegated X + backdrop tap close (even if inline handler blocked) */
+document.addEventListener('click',function(e){
+ var x=e.target.closest?e.target.closest('.sheet .x'):null;
+ if(x){var m=x.closest('.modal');if(m&&m.id!=='gameModal'&&m.id!=='reviveModal')m.classList.remove('on');return;}
+ if(e.target.classList&&e.target.classList.contains('modal')&&e.target.id!=='gameModal'&&e.target.id!=='reviveModal')
+  e.target.classList.remove('on');});
 function spin(){if(spinning)return;if(spins<=0)return toast('আজকের স্পিন শেষ! কাল আবার আসুন 🌙');
  if(adCapLeft()<=0)return toast('আজকের বিজ্ঞাপন পুরস্কারের সীমা শেষ 🌙');
  spinning=true;toast('📺 স্পিনের জন্য বিজ্ঞাপন দেখুন');
