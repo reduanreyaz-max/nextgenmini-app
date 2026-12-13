@@ -768,6 +768,20 @@ function gameOverAd(){const fn=window.show_12482444,now=Date.now();
  setTimeout(()=>{try{const pr=fn({type:'inApp',inAppSettings:
    {frequency:2,capping:0.1,interval:30,timeout:5,everyPage:false}});
   if(pr&&pr.catch)pr.catch(()=>{});}catch(e){}},700);}
+/* Monetag In-App Interstitial — auto ads, started once on app load.
+   Settings: 2 ads within 0.1h (6 min), 30s apart, first after 5s.
+   Guarded: if the SDK is blocked/missing, silently does nothing. */
+let inAppStarted=false;
+function startInAppAds(tries){if(inAppStarted)return;
+ const fn=window.show_12482444;
+ if(typeof fn!=='function'){if((tries||0)<20)setTimeout(()=>startInAppAds((tries||0)+1),500);return;}
+ inAppStarted=true;
+ try{const pr=fn({type:'inApp',inAppSettings:
+   {frequency:2,capping:0.1,interval:30,timeout:5,everyPage:false}});
+  if(pr&&pr.catch)pr.catch(()=>{});}catch(e){}}
+if(document.readyState==='loading')
+ document.addEventListener('DOMContentLoaded',()=>startInAppAds(0));
+else startInAppAds(0);
 function watchAd(){showRewardAd().then(ok=>{
  if(!ok)return toast('⚠️ বিজ্ঞাপন পাওয়া যায়নি — একটু পরে আবার চেষ্টা করুন');
  add(100);confetti();$('winAmt').textContent='+100 🍒';
