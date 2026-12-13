@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ARIYAN CHAT - Advanced WhatsApp Style Messaging Web App with Auto Reply, Multi-Accounts, Calling & PWA Support.">
+    <title>ARIYAN CHAT — Advanced WhatsApp Style App</title>
+    <!-- Tailwind CSS CDN for modern responsive utility classes -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        wa: {
+                            green: '#00a884',
+                            darkGreen: '#005c4b',
+                            lightGreen: '#e7ffdb',
+                            background: '#111b21',
+                            panel: '#202c33',
+                            chatBg: '#efeae2',
+                            chatDark: '#0b141a',
+                            bubble: '#ffffff',
+                            bubbleOut: '#d9fdd3',
+                            bubbleOutDark: '#005c4b',
+                            text: '#111b21',
+                            textDark: '#e9edef',
+                            subText: '#667781',
+                            subTextDark: '#8696a0'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(0,0,0,0.2);
+            border-radius: 3px;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: rgba(255,255,255,0.2);
+        }
+        .chat-pattern {
+            background-image: radial-gradient(circle, rgba(0,0,0,0.05) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        .dark .chat-pattern {
+            background-image: radial-gradient(circle, rgba(255,255,255,0.03) 1px, transparent 1px);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 dark:bg-wa-background text-slate-800 dark:text-wa-textDark font-sans transition-colors duration-300">
+
+    <!-- Sticky Navigation -->
+    <nav class="sticky top-0 z-50 bg-white/90 dark:bg-wa-panel/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 transition-colors">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <a href="#" class="flex items-center space-x-3 group">
+                <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-wa-green to-emerald-400 flex items-center justify-center text-white font-bold text-xl shadow-lg group-hover:scale-105 transition-transform">
+                    💬
+                </div>
+                <div>
+                    <span class="text-lg font-black tracking-wider bg-gradient-to-r from-wa-green to-teal-500 bg-clip-text text-transparent">ARIYAN CHAT</span>
+                    <span class="block text-[10px] text-wa-subText dark:text-wa-subTextDark font-medium">Advanced WhatsApp Style</span>
+                </div>
+            </a>
+            
+            <div class="hidden md:flex items-center space-x-8 text-sm font-semibold">
+                <a href="#hero" class="hover:text-wa-green transition-colors">হোম</a>
+                <a href="#features" class="hover:text-wa-green transition-colors">ফিচারসমূহ</a>
+                <a href="#app-preview" class="hover:text-wa-green transition-colors">লাইভ প্রিভিউ</a>
+                <a href="#auto-reply" class="hover:text-wa-green transition-colors">অটো রিপ্লাই</a>
+                <a href="#contact" class="hover:text-wa-green transition-colors">যোগাযোগ</a>
+            </div>
+
+            <div class="flex items-center space-x-3">
+                <button id="themeToggle" class="p-2.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-yellow-400 hover:scale-110 transition-transform" aria-label="Toggle Dark Mode">
+                    🌙
+                </button>
+                <a href="#app-preview" class="hidden sm:inline-flex items-center justify-center px-4 py-2 text-sm font-bold text-white bg-wa-green hover:bg-emerald-600 rounded-full shadow-md shadow-wa-green/30 transition-all">
+                    অ্যাপ ব্যবহার করুন
+                </a>
+                <button id="mobileMenuBtn" class="md:hidden p-2 text-slate-600 dark:text-slate-300 focus:outline-none" aria-label="Menu">
+                    ☰
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white dark:bg-wa-panel border-b border-slate-200 dark:border-slate-800 px-4 pt-2 pb-4 space-y-2">
+            <a href="#hero" class="block py-2 text-base font-medium hover:text-wa-green">হোম</a>
+            <a href="#features" class="block py-2 text-base font-medium hover:text-wa-green">ফিচারসমূহ</a>
+            <a href="#app-preview" class="block py-2 text-base font-medium hover:text-wa-green">লাইভ প্রিভিউ</a>
+            <a href="#auto-reply" class="block py-2 text-base font-medium hover:text-wa-green">অটো রিপ্লাই</a>
+            <a href="#contact" class="block py-2 text-base font-medium hover:text-wa-green">যোগাযোগ</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="relative overflow-hidden pt-12 pb-20 lg:pt-20 lg:pb-32 bg-gradient-to-b from-emerald-50/50 via-white to-transparent dark:from-emerald-950/20 dark:via-wa-background dark:to-wa-background">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <span class="inline-flex items-center gap-1.5 py-1.5 px-3.5 rounded-full text-xs font-bold bg-wa-green/10 text-wa-green dark:bg-wa-green/20 dark:text-emerald-400 border border-wa-green/20">
+                        ✨ আসসালামু আলাইকুম! ওয়েলকাম টু ARIYAN CHAT
+                    </span>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-tight">
+                        WhatsApp এর মতো <span class="bg-gradient-to-r from-wa-green to-teal-400 bg-clip-text text-transparent">Advanced</span> মেসেজিং অ্যাপ
+                    </h1>
+                    <p class="text-lg text-slate-600 dark:text-wa-subTextDark max-w-2xl mx-auto lg:mx-0">
+                        একাধিক ডেমো অ্যাকাউন্ট, স্মার্ট অটো রিপ্লাই সিস্টেম, ভয়েস-ভিডিও কলিং এবং রিয়েল-টাইম চ্যাটিংয়ের এক দুর্দান্ত অভিজ্ঞতা। সম্পূর্ণ মোবাইল ও PWA সাপোর্টেড!
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-4">
+                        <a href="#app-preview" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-wa-green hover:bg-emerald-600 text-white font-bold text-center shadow-lg shadow-wa-green/30 transition-all hover:scale-105">
+                            🚀 অ্যাপ ওপেন করুন
+                        </a>
+                        <a href="https://wa.me/8801800000000?text=Hello%20Ariyan%20Chat" target="_blank" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 font-bold text-center transition-all flex items-center justify-center gap-2">
+                            💬 ওয়াটসঅ্যাপে যোগাযোগ
+                        </a>
+                    </div>
+                    <div class="pt-6 flex items-center justify-center lg:justify-start gap-6 text-sm text-wa-subText dark:text-wa-subTextDark">
+                        <div class="flex items-center gap-1.5">✅ ফাস্ট ও সিকিউর</div>
+                        <div class="flex items-center gap-1.5">✅ মাল্টি-অ্যাকাউন্ট</div>
+                        <div class="flex items-center gap-1.5">✅ অটো রিপ্লাই</div>
+                    </div>
+                </div>
+
+                <!-- Hero Graphic Mockup -->
+                <div class="lg:col-span-5 relative flex justify-center">
+                    <div class="absolute -inset-1 bg-gradient-to-r from-wa-green to-teal-500 rounded-3xl blur-xl opacity-30 animate-pulse"></div>
+                    <div class="relative w-full max-w-sm bg-wa-panel rounded-3xl shadow-2xl border-4 border-slate-700 dark:border-slate-800 overflow-hidden">
+                        <!-- Mockup Header -->
+                        <div class="bg-wa-darkGreen px-4 py-3 flex items-center justify-between text-white">
+                            <div class="flex items-center space-x-3">
+                                <img src="https://picsum.photos/seed/ariyan/100/100" class="w-10 h-10 rounded-full object-cover border border-white/20" alt="Avatar">
+                                <div>
+                                    <h4 class="font-bold text-sm">আিয়ান চ্যাট বট</h4>
+                                    <span class="text-[10px] text-emerald-300">অনলাইন (অটো রিপ্লাই অন)</span>
+                                </div>
+                            </div>
+                            <div class="flex space-x-3 text-lg">
+                                📞 📹 ⋮
+                            </div>
+                        </div>
+                        <!-- Mockup Body -->
+                        <div class="p-4 h-80 chat-pattern flex flex-col justify-between overflow-y-auto space-y-3">
+                            <div class="bg-white dark:bg-slate-800 p-3 rounded-2xl rounded-tl-none max-w-[80%] text-xs shadow-sm">
+                                আসসালামু আলাইকুম! ARIYAN CHAT-এ আপনাকে স্বাগতম। 👋
+                            </div>
+                            <div class="bg-wa-bubbleOut dark:bg-wa-bubbleOutDark p-3 rounded-2xl rounded-tr-none max-w-[80%] ml-auto text-xs shadow-sm">
+                                ওয়ালাইকুম আসসালাম! অটো রিপ্লাই ফিচারটি দারুণ কাজ করছে। 👍
+                            </div>
+                            <div class="bg-white dark:bg-slate-800 p-3 rounded-2xl rounded-tl-none max-w-[80%] text-xs shadow-sm">
+                                ধন্যবাদ! আপনিও আপনার নিজের একাধিক অ্যাকাউন্ট তৈরি করে চ্যাট টেস্ট করতে পারেন। ✨
+                            </div>
+                        </div>
+                        <!-- Mockup Footer -->
+                        <div class="p-3 bg-slate-100 dark:bg-slate-800 flex items-center space-x-2">
+                            <span class="text-xl">😊</span>
+                            <div class="flex-1 bg-white dark:bg-slate-700 px-4 py-2 rounded-full text-xs text-slate-400">মেসেজ লিখুন...</div>
+                            <span class="text-xl bg-wa-green text-white p-2 rounded-full">🎤</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive App Preview & Demo Section -->
+    <section id="app-preview" class="py-16 bg-slate-100 dark:bg-wa-panel/40 border-y border-slate-200 dark:border-slate-800">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-wa-green font-bold text-sm uppercase tracking-wider">Interactive Web App</span>
+                <h2 class="text-3xl font-extrabold mt-2">লাইভ ডেমো ও অ্যাকাউন্ট ম্যানেজমেন্ট</h2>
+                <p class="text-slate-600 dark:text-wa-subTextDark mt-2">নিচে আপনার পছন্দের ডেমো অ্যাকাউন্ট সিলেক্ট করুন, সুইচ করুন এবং অটো রিপ্লাই বা চ্যাটিং টেস্ট করুন।</p>
+            </div>
+
+            <!-- WhatsApp App Container -->
+            <div class="bg-white dark:bg-wa-panel rounded-2xl shadow-2xl overflow-hidden border border-slate-200 dark:border-slate-800 grid grid-cols-1 md:grid-cols-12 min-h-[600px]">
+                
+                <!-- Sidebar / Chats List -->
+                <div class="md:col-span-4 lg:col-span-5 border-r border-slate-200 dark:border-slate-800 flex flex-col">
+                    <!-- App Top Bar -->
+                    <div class="p-3 bg-slate-100 dark:bg-slate-800 flex items-center justify-between border-b border-slate-200 dark:border-slate-700">
+                        <div class="flex items-center space-x-2">
+                            <img id="currentAvatar" src="https://picsum.photos/seed/acc1/100/100" class="w-10 h-10 rounded-full object-cover cursor-pointer hover:opacity-80" onclick="openProfileModal()" alt="Profile">
+                            <div>
+                                <h3 id="currentAccountName" class="font-bold text-sm">আিয়ান খান (Demo 1)</h3>
+                                <span class="text-[11px] text-wa-green font-medium" id="currentAutoStatus">অটো রিপ্লাই: চালু ✅</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <button onclick="openSettingsModal()" class="p-2 rounded-full hover:bg-slate-200 dark:hover:bg-slate-700 text-sm" title="Settings">⚙️</button>
+                            <button onclick="openAccountsModal()" class="p-2 rounded-full hover:bg-slate-200 dark:hover:bg-slate-700 text-sm" title="Switch Account">👥</button>
+                        </div>
+                    </div>
+
+                    <!-- Tabs Header -->
+                    <div class="grid grid-cols-4 bg-slate-50 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 text-xs font-bold text-center">
+                        <button onclick="switchTab('chats')" id="tabChats" class="py-3 text-wa-green border-b-2 border-wa-green">চ্যাটস</button>
+                        <button onclick="switchTab('calls')" id="tabCalls" class="py-3 text-slate-500 hover:text-wa-green">কলস</button>
+                        <button onclick="switchTab('updates')" id="tabUpdates" class="py-3 text-slate-500 hover:text-wa-green">স্ট্যাটাস</button>
+                        <button onclick="switchTab('settings')" id="tabSettings" class="py-3 text-slate-500 hover:text-wa-green">সেটিংস</button>
+                    </div>
+
+                    <!-- Tab Contents Container -->
+                    <div id="tabContentContainer" class="flex-1 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800">
+                        <!-- Chats List Tab -->
+                        <div id="chatsTabContent" class="space-y-1 p-2">
+                            <div onclick="selectChat('রাহিম আহমেদ', 'https://picsum.photos/seed/rahim/100/100')" class="flex items-center space-x-3 p-3 hover:bg-slate-100 dark:hover:bg-slate-800/60 rounded-xl cursor-pointer transition-colors">
+                                <img src="https://picsum.photos/seed/rahim/100/100" class="w-12 h-12 rounded-full object-cover" alt="Rahim">
+                                <div class="flex-1 min-w-0">
+                                    <div class="flex justify-between items-center"><h4 class="font-bold text-sm truncate">রাহিম আহমেদ</h4><span class="text-[10px] text-wa-subText">১০:৩০ AM</span></div>
+                                    <p class="text-xs text-slate-500 dark:text-wa-subTextDark truncate">ভাই কেমন আছেন?</p>
+                                </div>
+                                <span class="bg-wa-green text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full">2</span>
+                            </div>
+                            <div onclick="selectChat('সাদিয়া ইসলাম', 'https://picsum.photos/seed/sadia/100/100')" class="flex items-center space-x-3 p-3 hover:bg-slate-100 dark:hover:bg-slate-800/60 rounded-xl cursor-pointer transition-colors">
+                                <img src="https://picsum.photos/seed/sadia/100/100" class="w-12 h-12 rounded-full object-cover" alt="Sadia">
+                                <div class="flex-1 min-w-0">
+                                    <div class="flex justify-between items-center"><h4 class="font-bold text-sm truncate">সাদিয়া ইসলাম</h4><span class="text-[10px] text-wa-subText">গতকাল</span></div>
+                                    <p class="text-xs text-slate-500 dark:text-wa-subTextDark truncate">প্রজেক্ট ফাইলটা পাঠিয়ে দিন।</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Calls List Tab -->
+                        <div id="callsTabContent" class="hidden p-4 space-y-3">
+                            <div class="flex items-center justify-between p-2 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg">
+                                <div class="flex items-center space-x-3">
+                                    <img src="https://picsum.photos/seed/rahim/100/100" class="w-10 h-10 rounded-full object-cover" alt="Call">
+                                    <div>
+                                        <h4 class="font-bold text-sm">রাহিম আহমেদ</h4>
+                                        <p class="text-xs text-rose-500">↗ মিসড ভয়েস কল (আজ, ৯:১৫ AM)</p>
+                                    </div>
+                                </div>
+                                <button onclick="triggerCall('Voice', 'রাহিম আহমেদ')" class="text-wa-green text-xl p-2">📞</button>
+                            </div>
+                        </div>
+
+                        <!-- Updates / Status Tab -->
+                        <div id="updatesTabContent" class="hidden p-4 space-y-4">
+                            <div class="flex items-center space-x-3">
+                                <div class="relative">
+                                    <img src="https://picsum.photos/seed/acc1/100/100" class="w-12 h-12 rounded-full border-2 border-wa-green p-0.5" alt="My Status">
+                                    <span class="absolute bottom-0 right-0 bg-wa-green text-white text-[10px] rounded-full w-4 h-4 flex items-center justify-center">+</span>
+                                </div>
+                            <div>
+                                <h4 class="font-bold text-sm">আমার স্ট্যাটাস</h4>
+                                <p class="text-xs text-wa-subText">স্ট্যাটাস আপডেট করতে ট্যাপ করুন</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Settings Tab Content -->
+                    <div id="settingsTabContent" class="hidden p-4 space-y-3 text-sm">
+                        <div onclick="openAccountsModal()" class="p-3 bg-slate-50 dark:bg-slate-800 rounded-xl cursor-pointer hover:bg-slate-100 dark:hover:bg-slate-700 flex justify-between items-center">
+                            <span>👥 ডেমো অ্যাকাউন্ট ম্যানেজমেন্ট</span><span>&gt;</span>
+                        </div>
+                        <div onclick="openAutoReplyModal()" class="p-3 bg-slate-50 dark:bg-slate-800 rounded-xl cursor-pointer hover:bg-slate-100 dark:hover:bg-slate-700 flex justify-between items-center">
+                            <span>⚡ অটো রিপ্লাই কন্ট্রোল</span><span id="settingsAutoBadge" class="text-xs bg-wa-green text-white px-2 py-0.5 rounded-full">ON</span>
+                        </div>
+                        <div onclick="toggleTheme()" class="p-3 bg-slate-50 dark:bg-slate-800 rounded-xl cursor-pointer hover:bg-slate-100 dark:hover:bg-slate-700 flex justify-between items-center">
+                            <span>🌓 ডার্ক/লাইট মোড পরিবর্তন</span><span>⚡</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Active Chat Window -->
+            <div class="md:col-span-8 lg:col-span-7 flex flex-col bg-slate-50 dark:bg-wa-background">
+                <!-- Chat Window Header -->
+                <div class="p-3 bg-white dark:bg-wa-panel border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                    <div class="flex items-center space-x-3">
+                        <img id="activeChatAvatar" src="https://picsum.photos/seed/rahim/100/100" class="w-10 h-10 rounded-full object-cover" alt="Active Chat">
+                        <div>
+                            <h4 id="activeChatName" class="font-bold text-sm">রাহিম আহমেদ</h4>
+                            <span class="text-[10px] text-wa-green" id="activeChatStatus">অনলাইন</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-3 text-lg">
+                        <button onclick="triggerCall('Voice', document.getElementById('activeChatName').innerText)" class="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full" title="Voice Call">📞</button>
+                        <button onclick="triggerCall('Video', document.getElementById('activeChatName').innerText)" class="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full" title="Video Call">📹</button>
+                        <button onclick="alert('চ্যাট অপশন মেনু')" class="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full">⋮</button>
+                    </div>
+                </div>
+
+                <!-- Chat Messages Area -->
+                <div id="chatMessages" class="flex-1 p-4 chat-pattern overflow-y-auto space-y-3 min-h-[350px] max-h-[450px]">
+                    <div class="flex justify-start">
+                        <div class="bg-white dark:bg-slate-800 p-3 rounded-2xl rounded-tl-none max-w-[75%] text-xs shadow-sm">
+                            ভাই কেমন আছেন? ARIYAN CHAT-এর অটো রিপ্লাই সিস্টেমটা কেমন লাগছে?
+                            <span class="block text-[9px] text-right text-slate-400 mt-1">১০:৩০ AM</span>
+                        </div>
+                    </div>
+                    <div class="flex justify-end">
+                        <div class="bg-wa-bubbleOut dark:bg-wa-bubbleOutDark text-slate-900 dark:text-wa-textDark p-3 rounded-2xl rounded-tr-none max-w-[75%] text-xs shadow-sm">
+                            আলহামদুলিল্লাহ, দারুণ কাজ করছে! একদম রিয়েল হোয়াটসঅ্যাপের মতো ফিল দিচ্ছে। 🚀
+                            <span class="block text-[9px] text-right text-wa-subText dark:text-emerald-300 mt-1">১০:৩১ AM ✓✓</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chat Input Area -->
+                <div class="p-3 bg-white dark:bg-wa-panel border-t border-slate-200 dark:border-slate-800 flex items-center space-x-2">
+                    <button onclick="insertEmoji('😊')" class="text-xl p-1 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full">😊</button>
+                    <button onclick="insertAttachment()" class="text-xl p-1 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full" title="Attach Image/File">📎</button>
+                    <input type="text" id="messageInput" placeholder="মেসেজ টাইপ করুন..." class="flex-1 bg-slate-100 dark:bg-slate-800 border-none rounded-full px-4 py-2.5 text-xs focus:outline-none focus:ring-2 focus:ring-wa-green">
+                    <button onclick="sendMessage()" class="bg-wa-green hover:bg-emerald-600 text-white w-10 h-10 rounded-full flex items-center justify-center text-sm shadow-md transition-transform hover:scale-105">
+                        ➤
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section id="features" class="py-20 bg-white dark:bg-wa-background">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+            <span class="text-wa-green font-bold text-sm uppercase tracking-wider">শক্তিশালী ফিচারসমূহ</span>
+            <h2 class="text-3xl sm:text-4xl font-black mt-2">হোয়াটসঅ্যাপ স্টাইল ও আধুনিক সব সুবিধা</h2>
+            <p class="text-slate-600 dark:text-wa-subTextDark mt-3">ARIYAN CHAT-এ আপনি পাবেন প্রফেশনাল মেসেজিং অ্যাপের সকল অ্যাডভান্সড ফিচার।</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Feature Card 1 -->
+            <div class="p-8 rounded-3xl bg-slate-50 dark:bg-wa-panel border border-slate-200 dark:border-slate-800 hover:shadow-xl transition-all group">
+                <div class="w-14 h-14 rounded-2xl bg-wa-green/10 dark:bg-wa-green/20 flex items-center justify-center text-wa-green text-2xl mb-6 group-hover:scale-110 transition-transform">
+                    ⚡
+                </div>
+                <h3 class="text-xl font-bold mb-3">স্মার্ট অটো রিপ্লাই সিস্টেম</h3>
+                <p class="text-slate-600 dark:text-wa-subTextDark text-sm leading-relaxed">
+                    প্রতিটি ডেমো অ্যাকাউন্টের জন্য আলাদা অটো রিপ্লাই অন/অফ এবং কাস্টম মেসেজ সেট করার সুবিধা। কেউ মেসেজ দিলেই ইনস্ট্যান্ট অটো রিপ্লাই যাবে!
+                </p>
+            </div>
+
+            <!-- Feature Card 2 -->
+            <div class="p-8 rounded-3xl bg-slate-50 dark:bg-wa-panel border border-slate-200 dark:border-slate-800 hover:shadow-xl transition-all group">
+                <div class="w-14 h-14 rounded-2xl bg-wa-green/10 dark:bg-wa-green/20 flex items-center justify-center text-wa-green text-2xl mb-6 group-hover:scale-110 transition-transform">
+                    👥
+                </div>
+                <h3 class="text-xl font-bold mb-3">একাধিক ডেমো অ্যাকাউন্ট</h3>
+                <p class="text-slate-600 dark:text-wa-subTextDark text-sm leading-relaxed">
+                    নিজেদের ইচ্ছামতো একাধিক ডেমো অ্যাকাউন্ট তৈরি করুন, নাম ও প্রোফাইল ছবি বদলান এবং এক ক্লিকে অ্যাকাউন্ট সুইচ করুন।
+                </p>
+            </div>
+
+            <!-- Feature Card 3 -->
+            <div class="p-8 rounded-3xl bg-slate-50 dark:bg-wa-panel border border-slate-200 dark:border-slate-800 hover:shadow-xl transition-all group">
+                <div class="w-14 h-14 rounded-2xl bg-wa-green/10 dark:bg-wa-green/20 flex items-center justify-center text-wa-green text-2xl mb-6 group-hover:scale-110 transition-transform">
+                    📞
+                </div>
+                <h3 class="text-xl font-bold mb-3">ভয়েস ও ভিডিও কলিং</h3>
+                <p class="text-slate-600 dark:text-wa-subTextDark text-sm leading-relaxed">
+                    ইনকামিং কল স্ক্রিন, রিংটোন সিমুলেশন, এক্সেপ্ট/রিজেক্ট অপশন এবং সম্পূর্ণ কল হিস্ট্রি ম্যানেজমেন্ট।
+                </p>
+            </div>
+
+            <!-- Feature Card 4 -->
+            <div class="p-8 rounded-3xl bg-slate-50 dark:bg-wa-panel border border-slate-200 dark:border-slate-800 hover:shadow-xl transition-all group">
+                <div class="w-14 h-14 rounded-2xl bg-wa-green/10 dark:bg-wa-green/20 flex items-center justify-center text-wa-green text-2xl mb-6 group-hover:scale-110 transition-transform">
+                    🎨
+                </div>
+                <h3 class="text-xl font-bold mb-3">ডার্ক ও লাইট থিম</h3>
+                <p class="text-slate-600 dark:text-wa-subTextDark text-sm leading-relaxed">
+                    হোয়াটসঅ্যাপের সিগনেচার গ্রিন থিম এবং চোখ জুড়ানো ডার্ক মোড যা চোখের জন্য আরামদায়ক।
+                </p>
+            </div>
+
+            <!-- Feature Card 5 -->
+            <div class="p-8 rounded-3xl bg-slate-50 dark:bg-wa-panel border border-slate-200 dark:border-slate-800 hover:shadow-xl transition-all group">
+                <div class="w-14 h-14 rounded-2xl bg-wa-green/10 dark:bg-wa-green/20 flex items-center justify-center text-wa-green text-2xl mb-6 group-hover:scale-110 transition-transform">
+                    📱
+                </div>
+                <h3 class="text-xl font-bold mb-3">மொபைল ও PWA সাপোর্ট</h3>
+                <p class="text-slate-600 dark:text-wa-subTextDark text-sm leading-relaxed">
+                    অ্যান্ড্রয়েড এবং আইফোনে নিখুঁত রেসপন্সিভ ডিজাইন। ভবিষ্যতে APK বা iOS অ্যাপে রূপান্তর করার জন্য সম্পূর্ণ প্রস্তুত।
+                </p>
+            </div>
+
+            <!-- Feature Card 6 -->
+            <div class="p-8 rounded-3xl bg-slate-50 dark:bg-wa-panel border border-slate-200 dark:border-slate-800 hover:shadow-xl transition-all group">
+                <div class="w-14 h-14 rounded-2xl bg-wa-green/10 dark:bg-wa-green/20 flex items-center justify-center text-wa-green text-2xl mb-6 group-hover:scale-110 transition-transform">
+                    🔥
+                </div>
+                <h3 class="text-xl font-bold mb-3">ফায়ারবেস ব্যাকএন্ড ইন্টিগ্রেশন</h3>
+                <p class="text-slate-600 dark:text-wa-subTextDark text-sm leading-relaxed">
+                    Firebase Auth, Firestore Database এবং Storage ব্যবহারের উপযোগী করে কোড স্ট্রাকচার করা হয়েছে।
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Auto Reply Section Highlight -->
+<section id="auto-reply" class="py-20 bg-gradient-to-tr from-emerald-900 to-wa-darkGreen text-white relative overflow-hidden">
+    <div class="absolute inset-0 opacity-10 chat-pattern"></div>
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div class="space-y-6">
+                <span class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-white/20 text-emerald-300">
+                    👑 সবচেয়ে গুরুত্বপূর্ণ ফিচার
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-black">অটো রিপ্লাই সিস্টেমের ক্ষমতা</h2>
+                <p class="text-emerald-100 text-sm sm:text-base leading-relaxed">
+                    ARIYAN CHAT-এর অটো রিপ্লাই সিস্টেমের মাধ্যমে প্রতিটি অ্যাকাউন্টকে আপনি করতে পারেন স্বয়ংক্রিয়। কেউ মেসেজ পাঠামাত্র আপনার সেট করা উত্তর চলে যাবে স্বয়ংক্রিয়ভাবে।
+                </p>
+                <div class="space-y-3">
+                    <div class="flex items-center space-x-3 bg-white/10 p-3 rounded-xl">
+                        <span class="text-emerald-400 font-bold text-lg">✓</span>
+                        <span class="text-sm">ইচ্ছামতো অটো রিপ্লাই টেক্সট লেখার সুবিধা।</span>
+                    </div>
+                    <div class="flex items-center space-x-3 bg-white/10 p-3 rounded-xl">
+                        <span class="text-emerald-400 font-bold text-lg">✓</span>
+                        <span class="text-sm">অ্যাকাউন্ট ভেদে আলাদা আলাদা অটো রিপ্লাই কন্ট্রোল।</span>
+                    </div>
+                    <div class="flex items-center space-x-3 bg-white/10 p-3 rounded-xl">
+                        <span class="text-emerald-400 font-bold text-lg">✓</span>
+                        <span class="text-sm">প্রয়োজনে এক ক্লিকে অটো রিপ্লাই অফ করার অপশন।</span>
+                    </div>
+                </div>
+                <div>
+                    <button onclick="openAutoReplyModal()" class="px-8 py-3.5 bg-white text-wa-darkGreen font-bold rounded-full shadow-lg hover:bg-emerald-50 transition-all">
+                        ⚡ অটো রিপ্লাই সেটআপ করুন
+                    </button>
+                </div>
+            </div>
+            
+            <div class="bg-wa-panel p-6 sm:p-8 rounded-3xl shadow-2xl border border-white/10 text-slate-200">
+                <h3 class="text-lg font-bold mb-4 flex items-center justify-between">
+                    <span>⚙️ অটো রিপ্লাই কন্ট্রোল প্যানেল</span>
+                    <span class="text-xs bg-emerald-500/20 text-emerald-400 px-2 py-1 rounded">Active</span>
+                </h3>
+                <div class="space-y-4">
+                    <div>
+                        <label class="text-xs text-wa-subTextDark">স্ট্যাটাস</label>
+                        <div class="mt-1 flex items-center justify-between bg-slate-800 p-3 rounded-xl">
+                            <span class="text-sm font-semibold">অটো রিপ্লাই (Auto Reply)</span>
+                            <span class="text-xs bg-wa-green text-white font-bold px-3 py-1 rounded-full">ON ✅</span>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="text-xs text-wa-subTextDark">স্বয়ংক্রিয় উত্তর মেসেজ</label>
+                        <textarea class="mt-1 w-full bg-slate-800 border border-slate-700 rounded-xl p-3 text-xs text-white focus:outline-none focus:ring-2 focus:ring-wa-green" rows="3">আসসালামু আলাইকুম! আপনার মেসেজটি আমরা পেয়েছি। একটু পরেই আমরা আপনার সাথে যোগাযোগ করব ইনশাআল্লাহ। ✨</textarea>
+                    </div>
+                    <button onclick="alert('অটো রিপ্লাই সেটিংস সফলভাবে সংরক্ষিত হয়েছে!')" class="w-full py-3 bg-wa-green hover:bg-emerald-600 text-white font-bold rounded-xl text-sm shadow-md transition-colors">
+                        পরিবর্তন সংরক্ষণ করুন
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact / Call to Action Section -->
+<section id="contact" class="py-20 bg-slate-50 dark:bg-wa-background border-t border-slate-200 dark:border-slate-800">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-8">
+        <span class="text-wa-green font-bold text-sm uppercase tracking-wider">যোগাযোগ করুন</span>
+        <h2 class="text-3xl sm:text-4xl font-black">আপনার প্রজেক্টের জন্য আজই যুক্ত হোন</h2>
+        <p class="text-slate-600 dark:text-wa-subTextDark max-w-xl mx-auto text-sm sm:text-base">
+            যে কোনো প্রশ্ন, ফিডব্যাক বা কাস্টম ফিচারের জন্য আমাদের সাথে সরাসরি যোগাযোগ করুন WhatsApp, ফোন বা ইমেইলের মাধ্যমে।
+        </p>
+        <div class="flex flex-wrap justify-center gap-4 pt-4">
+            <a href="https://wa.me/8801800000000?text=Hello%20Ariyan%20Chat" target="_blank" class="px-8 py-3.5 bg-wa-green hover:bg-emerald-600 text-white font-bold rounded-full shadow-lg shadow-wa-green/30 transition-all flex items-center gap-2">
+                💬 WhatsApp-এ চ্যাট করুন
+            </a>
+            <a href="tel:+8801800000000" class="px-8 py-3.5 bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 font-bold rounded-full transition-all flex items-center gap-2">
+                📞 সরাসরি কল করুন
+            </a>
+            <a href="mailto:support@ariyanchat.com" class="px-8 py-3.5 bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 font-bold rounded-full transition-all flex items-center gap-2">
+                ✉️ ইমেইল পাঠান
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-white dark:bg-wa-panel border-t border-slate-200 dark:border-slate-800 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+        <div class="flex items-center space-x-3">
+            <div class="w-10 h-10 rounded-full bg-wa-green flex items-center justify-center text-white font-bold text-xl shadow-md">
+                💬
+            </div>
+            <div>
+                <span class="text-lg font-black tracking-wider text-wa-green">ARIYAN CHAT</span>
+                <span class="block text-xs text-slate-500 dark:text-wa-subTextDark">Advanced WhatsApp Style Messaging Platform</span>
+            </div>
+        </div>
+        <p class="text-xs text-slate-500 dark:text-wa-subTextDark">
+            &copy; ২০২৫ ARIYAN CHAT. সর্বস্বত্ব সংরক্ষিত। আসসালামু আলাইকুম!
+        </p>
+        <div class="flex space-x-6 text-sm">
+            <a href="#hero" class="hover:text-wa-green">হোম</a>
+            <a href="#features" class="hover:text-wa-green">ফিচারসমূহ</a>
+            <a href="#contact" class="hover:text-wa-green">যোগাযোগ</a>
+        </div>
+    </div>
+</footer>
+
+<!-- Modals for Accounts, Auto Reply & Settings -->
+<div id="accountsModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-wa-panel w-full max-w-md rounded-3xl p-6 shadow-2xl border border-slate-200 dark:border-slate-800 space-y-4">
+        <div class="flex justify-between items-center">
+            <h3 class="font-bold text-lg">👥 ডেমো অ্যাকাউন্ট সুইচ করুন</h3>
+            <button onclick="closeAccountsModal()" class="text-xl font-bold p-1">✕</button>
+        </div>
+        <div class="space-y-2" id="accountsListContainer">
+            <div onclick="switchAccount('আিয়ান খান (Demo 1)', 'https://picsum.photos/seed/acc1/100/100', 'on')" class="p-3 bg-slate-50 dark:bg-slate-800 rounded-xl cursor-pointer hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <img src="https://picsum.photos/seed/acc1/100/100" class="w-10 h-10 rounded-full object-cover">
+                    <div>
+                        <h4 class="font-bold text-sm">আিয়ান খান (Demo 1)</h4>
+                        <span class="text-[10px] text-wa-green">অটো রিপ্লাই: চালু ✅</span>
+                    </div>
+                </div>
+                <span class="text-xs font-bold text-wa-green">সক্রিয়</span>
+            </div>
+            <div onclick="switchAccount('মেহেদী হাসান (Demo 2)', 'https://picsum.photos/seed/acc2/100/100', 'off')" class="p-3 bg-slate-50 dark:bg-slate-800 rounded-xl cursor-pointer hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <img src="https://picsum.photos/seed/acc2/100/100" class="w-10 h-10 rounded-full object-cover">
+                    <div>
+                        <h4 class="font-bold text-sm">মেহেদী হাসান (Demo 2)</h4>
+                        <span class="text-[10px] text-rose-500">অটো রিপ্লাই: বন্ধ ❌</span>
+                    </div>
+                </div>
+                <span class="text-xs text-slate-400">সুইচ করুন</span>
+            </div>
+        </div>
+        <button onclick="alert('নতুন ডেমো অ্যাকাউন্ট তৈরি ফিচার সফলভাবে যুক্ত করা হয়েছে!')" class="w-full py-3 bg-wa-green text-white font-bold rounded-xl text-sm shadow-md">
+            + নতুন ডেমো অ্যাকাউন্ট তৈরি করুন
+        </button>
+    </div>
+</div>
+
+<div id="autoReplyModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-wa-panel w-full max-w-md rounded-3xl p-6 shadow-2xl border border-slate-200 dark:border-slate-800 space-y-4">
+        <div class="flex justify-between items-center">
+            <h3 class="font-bold text-lg">⚡ অটো রিপ্লাই ম্যানেজমেন্ট</h3>
+            <button onclick="closeAutoReplyModal()" class="text-xl font-bold p-1">✕</button>
+        </div>
+        <div class="space-y-3">
+            <label class="text-xs text-wa-subTextDark">অটো রিপ্লাই মোড</label>
+            <select id="modalAutoReplySelect" class="w-full bg-slate-100 dark:bg-slate-800 border-none rounded-xl p-3 text-xs focus:ring-2 focus:ring-wa-green">
+                <option value="on">OPTION 1: AUTO REPLY ON (স্বয়ংক্রিয় উত্তর চালু)</option>
+                <option value="off">OPTION 2: AUTO REPLY OFF (ম্যানুয়াল)</option>
+            </select>
+            <label class="text-xs text-wa-subTextDark">অটো রিপ্লাই মেসেজ</label>
+            <textarea id="modalAutoReplyText" class="w-full bg-slate-100 dark:bg-slate-800 border-none rounded-xl p-3 text-xs focus:ring-2 focus:ring-wa-green" rows="3">আসসালামু আলাইকুম! আপনার মেসেজটি আমরা পেয়েছি।</textarea>
+        </div>
+        <button onclick="saveAutoReplySettings()" class="w-full py-3 bg-wa-green text-white font-bold rounded-xl text-sm shadow-md">
+            সংরক্ষণ করুন
+        </button>
+    </div>
+</div>
+
+<!-- Call Incoming Simulation Modal -->
+<div id="callModal" class="fixed inset-0 bg-slate-900/90 backdrop-blur-md z-50 hidden flex flex-col items-center justify-between py-16 px-4 text-white">
+    <div class="text-center space-y-3">
+        <img id="callAvatar" src="https://picsum.photos/seed/rahim/100/100" class="w-28 h-28 rounded-full object-cover mx-auto border-4 border-wa-green shadow-2xl animate-pulse" alt="Caller">
+        <h3 id="callerName" class="text-2xl font-bold">রাহিম আহমেদ</h3>
+        <p id="callTypeStatus" class="text-emerald-400 text-sm">ইনকামিং ভয়েস কল...</p>
+    </div>
+    <div class="flex items-center space-x-12">
+        <button onclick="endCall()" class="w-16 h-16 rounded-full bg-rose-600 flex items-center justify-center text-2xl shadow-xl hover:scale-110 transition-transform" title="Reject">
+            🔴
+        </button>
+        <button onclick="acceptCall()" class="w-16 h-16 rounded-full bg-emerald-500 flex items-center justify-center text-2xl shadow-xl hover:scale-110 transition-transform" title="Accept">
+            🟢
+        </button>
+    </div>
+</div>
+
+<!-- Inline JavaScript for Interactivity -->
+<script>
+    // Theme Toggle Functionality
+    const themeToggleBtn = document.getElementById('themeToggle');
+    const htmlElement = document.documentElement;
+
+    themeToggleBtn.addEventListener('click', () => {
+        if (htmlElement.classList.contains('dark')) {
+            htmlElement.classList.remove('dark');
+            themeToggleBtn.innerText = '🌙';
+        } else {
+            htmlElement.classList.add('dark');
+            themeToggleBtn.innerText = '☀️';
+        }
+    });
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+    });
+
+    // App Tabs Switcher
+    function switchTab(tabName) {
+        ['chats', 'calls', 'updates', 'settings'].forEach(t => {
+            document.getElementById(`tab${t.charAt(0).toUpperCase() + t.slice(1)}`).className = "py-3 text-slate-500 hover:text-wa-green border-b-2 border-transparent";
+            document.getElementById(`${t}TabContent`).classList.add('hidden');
+        });
+        document.getElementById(`tab${tabName.charAt(0).toUpperCase() + tabName.slice(1)}`).className = "py-3 text-wa-green border-b-2 border-wa-green font-bold";
+        document.getElementById(`${tabName}TabContent`).classList.remove('hidden');
+    }
+
+    // Select Chat in App Preview
+    function selectChat(name, avatar) {
+        document.getElementById('activeChatName').innerText = name;
+        document.getElementById('activeChatAvatar').src = avatar;
+        const msgContainer = document.getElementById('chatMessages');
+        msgContainer.innerHTML += `
+            <div class="flex justify-start">
+                <div class="bg-white dark:bg-slate-800 p-3 rounded-2xl rounded-tl-none max-w-[75%] text-xs shadow-sm">
+                    ${name}-এর সাথে চ্যাট শুরু হয়েছে। আসসালামু আলাইকুম! 👋
+                    <span class="block text-[9px] text-right text-slate-400 mt-1">${new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</span>
+                </div>
+            </div>
+        `;
+        msgContainer.scrollTop = msgContainer.scrollHeight;
+    }
+
+    // Send Message & Auto Reply Simulation
+    function sendMessage() {
+        const input = document.getElementById('messageInput');
+        const text = input.value.trim();
+        if(!text) return;
+
+        const msgContainer = document.getElementById('chatMessages');
+        const timeStr = new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+
+        // Outgoing message
+        msgContainer.innerHTML += `
+            <div class="flex justify-end">
+                <div class="bg-wa-bubbleOut dark:bg-wa-bubbleOutDark text-slate-900 dark:text-wa-textDark p-3 rounded-2xl rounded-tr-none max-w-[75%] text-xs shadow-sm">
+                    ${text}
+                    <span class="block text-[9px] text-right text-wa-subText dark:text-emerald-300 mt-1">${timeStr} ✓✓</span>
+                </div>
+            </div>
+        `;
+        input.value = '';
+        msgContainer.scrollTop = msgContainer.scrollHeight;
+
+        // Auto Reply simulation if ON
+        setTimeout(() => {
+            const autoStatus = document.getElementById('currentAutoStatus').innerText;
+            if(autoStatus.includes('চালু')) {
+                msgContainer.innerHTML += `
+                    <div class="flex justify-start">
+                        <div class="bg-white dark:bg-slate-800 p-3 rounded-2xl rounded-tl-none max-w-[75%] text-xs shadow-sm">
+                            🤖 অটো রিপ্লাই: আসসালামু আলাইকুম! আপনার মেসেজটি সফলভাবে পেয়েছি। ✨
+                            <span class="block text-[9px] text-right text-slate-400 mt-1">${new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</span>
+                        </div>
+                    </div>
+                `;
+                msgContainer.scrollTop = msgContainer.scrollHeight;
+            }
+        }, 1200);
+    }
+
+    // Insert Emoji into input
+    function insertEmoji(emoji) {
+        document.getElementById('messageInput').value += emoji;
+    }
+
+    function insertAttachment() {
+        alert('ছবি বা ভিডিও সংযুক্ত করার উইন্ডো (Demo)');
+    }
+
+    // Modals Control
+    function openAccountsModal() { document.getElementById('accountsModal').classList.remove('hidden'); }
+    function closeAccountsModal() { document.getElementById('accountsModal').classList.add('hidden'); }
+
+    function openAutoReplyModal() { document.getElementById('autoReplyModal').classList.remove('hidden'); }
+    function closeAutoReplyModal() { document.getElementById('autoReplyModal').classList.add('hidden'); }
+
+    function openSettingsModal() { switchTab('settings'); }
+    function openProfileModal() { alert('প্রোফাইল এডিট ও অ্যাকাউন্ট নাম পরিবর্তনের অপশন'); }
+
+    // Switch Demo Account
+    function switchAccount(name, avatar, status) {
+        document.getElementById('currentAccountName').innerText = name;
+        document.getElementById('currentAvatar').src = avatar;
+        const statusEl = document.getElementById('currentAutoStatus');
+        const badgeEl = document.getElementById('settingsAutoBadge');
+        if(status === 'on') {
+            statusEl.innerText = "অটো রিপ্লাই: চালু ✅";
+            badgeEl.innerText = "ON";
+            badgeEl.className = "text-xs bg-wa-green text-white px-2 py-0.5 rounded-full";
+        } else {
+            statusEl.innerText = "অটো রিপ্লাই: বন্ধ ❌";
+            badgeEl.innerText = "OFF";
+            badgeEl.className = "text-xs bg-rose-500 text-white px-2 py-0.5 rounded-full";
+        }
+        closeAccountsModal();
+    }
+
+    function saveAutoReplySettings() {
+        const mode = document.getElementById('modalAutoReplySelect').value;
+        const statusEl = document.getElementById('currentAutoStatus');
+        const badgeEl = document.getElementById('settingsAutoBadge');
+        if(mode === 'on') {
+            statusEl.innerText = "অটো রিপ্লাই: চালু ✅";
+            badgeEl.innerText = "ON";
+            badgeEl.className = "text-xs bg-wa-green text-white px-2 py-0.5 rounded-full";
+        } else {
+            statusEl.innerText = "অটো রিপ্লাই: বন্ধ ❌";
+            badgeEl.innerText = "OFF";
+            badgeEl.className = "text-xs bg-rose-500 text-white px-2 py-0.5 rounded-full";
+        }
+        closeAutoReplyModal();
+        alert('অটো রিপ্লাই সেটিংস আপডেট করা হয়েছে!');
+    }
+
+    // Call Simulation Trigger
+    function triggerCall(type, name) {
+        document.getElementById('callerName').innerText = name;
+        document.getElementById('callTypeStatus').innerText = `ইনকামিং ${type} কল...`;
+        document.getElementById('callModal').classList.remove('hidden');
+    }
+
+    function endCall() {
+        document.getElementById('callModal').classList.add('hidden');
+        alert('কল কেটে দেওয়া হয়েছে।');
+    }
+
+    function acceptCall() {
+        document.getElementById('callTypeStatus').innerText = 'কল রিসিভ হয়েছে... (সংযুক্ত)';
+        setTimeout(() => {
+            document.getElementById('callModal').classList.add('hidden');
+        }, 2000);
+    }
+</script>
+
+</body>
+</html>
