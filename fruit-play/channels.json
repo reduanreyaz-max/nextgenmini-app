@@ -1,11 +1,19 @@
 {
- "updated": "2026-12-14T00:17:06.742592+06:00",
+ "updated": "2026-12-14T00:42:46.736830+06:00",
  "channels": [
   {
    "id": 2,
    "title": "The Next Gen AI Official",
    "link": "https://t.me/TheNextGenAIofficial",
    "reward": 1000,
+   "type": "tg_join",
+   "watch_secs": 30
+  },
+  {
+   "id": 3,
+   "title": "LUCKY INCOME OFFICIAL BD",
+   "link": "https://t.me/LUCKY_INCOME_OFFICIAL_BD",
+   "reward": 420,
    "type": "tg_join",
    "watch_secs": 30
   }
