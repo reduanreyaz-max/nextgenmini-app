@@ -151,6 +151,22 @@ canvas.game{width:100%;border-radius:20px;background:linear-gradient(180deg,#171
 .toast{position:fixed;bottom:114px;left:50%;transform:translateX(-50%);background:var(--silver);color:#000;padding:11px 21px;border-radius:16px;font-weight:700;z-index:300;display:none;box-shadow:0 16px 38px rgba(0,0,0,.65),inset 0 1px 0 #fff;white-space:nowrap;max-width:92vw}
 .heroMascot{width:108px;height:108px;margin:0 auto;animation:bob 2.4s ease-in-out infinite}
 .heroMascot svg{width:108px;height:108px}
+/* game sheet: compact so canvas + START are visible without scrolling */
+#gameModal .sheet{padding:16px 18px 24px}
+#gameHero{font-size:36px!important;line-height:1.1}
+#gameModal h2{font-size:23px}
+#gameModal .sub{margin:3px 0 8px;font-size:14px}
+#gameModal .stats{margin:8px 0}.stat{padding:8px}
+#gameModal .diff button{padding:10px 6px}
+#playBtn{width:100%;font-size:20px;padding:17px;margin-top:12px;animation:pulseBtn 1.5s ease-in-out infinite}
+@keyframes pulseBtn{0%,100%{transform:scale(1);box-shadow:0 14px 30px rgba(255,255,255,.20),inset 0 1px 0 #fff}50%{transform:scale(1.025);box-shadow:0 16px 42px rgba(255,255,255,.42),inset 0 1px 0 #fff}}
+.cvwrap{position:relative;margin-top:12px}
+#startOverlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+ background:rgba(0,0,0,.34);border-radius:20px;cursor:pointer;z-index:5;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+#startOverlay .bigplay{width:96px;height:96px;border-radius:50%;background:var(--silver);color:#000;font-size:40px;
+ display:flex;align-items:center;justify-content:center;padding-left:8px;animation:pulseBtn 1.4s ease-in-out infinite;
+ box-shadow:0 18px 44px rgba(255,255,255,.35),inset 0 2px 0 #fff}
+#startOverlay b{font-size:19px;text-shadow:0 2px 10px #000}
 </style></head><body>
 <div class="orb a"></div><div class="orb b"></div><div class="orb c"></div>
 <div class="wrap">
@@ -215,10 +231,11 @@ canvas.game{width:100%;border-radius:20px;background:linear-gradient(180deg,#171
  <div class="diff"><button onclick="setDiff(0,this)">সহজ<br>+100</button>
  <button class="sel" onclick="setDiff(1,this)">মাঝারি<br>+150</button>
  <button onclick="setDiff(2,this)">কঠিন<br>+250</button></div>
- <canvas class="game" id="cv" width="400" height="380" style="margin-top:14px"></canvas>
+ <button class="btn" id="playBtn" onclick="startGame()">▶️ খেলা শুরু করুন</button>
+ <div class="cvwrap"><canvas class="game" id="cv" width="400" height="380"></canvas>
+ <div id="startOverlay" onclick="startGame()"><span class="bigplay">▶</span><b id="overlayTxt">খেলা শুরু করতে চাপুন</b></div></div>
  <div class="pad" id="pad"></div>
  <p id="gameMsg" style="margin:11px;font-weight:700"></p>
- <button class="btn" style="width:100%" id="playBtn" onclick="startGame()">▶️ খেলা শুরু করুন</button>
  <button class="btn ghost" id="claimBtn" style="width:100%;margin-top:10px" onclick="claimReward()">🎁 পুরস্কার নিন +150</button>
  <button class="btn ghost" style="width:100%;margin-top:10px" onclick="toast('🏆 This week লিডারবোর্ড প্রোফাইলে দেখুন')">🏆 This week লিডারবোর্ড</button>
 </div></div>
@@ -426,13 +443,18 @@ let cur=null,diff=1,raf=null,score=0,playing=false,lastT=0;
 const diffReward=[100,150,250];
 const cv=$('cv'),ctx=cv.getContext('2d');
 function setDiff(d,btn){diff=d;document.querySelectorAll('.diff button').forEach(b=>b.classList.remove('sel'));
- btn.classList.add('sel');$('claimBtn').textContent='🎁 পুরস্কার নিন +'+diffReward[d];hap();}
+ btn.classList.add('sel');$('claimBtn').textContent='🎁 পুরস্কার নিন +'+diffReward[d];hap();
+ if(cur&&!playing)startGame(); /* difficulty tap = start immediately */}
 function openGame(id){cur=GAMES.find(g=>g.id===id);$('gameHero').textContent=cur.emo;
  $('gameTitle').textContent=cur.name;$('gameHow').textContent=cur.how;$('stMax').textContent='+'+cur.max;
  $('stBest').textContent=localStorage.getItem('best_'+id)||0;
- $('gameMsg').textContent='▶️ খেলা শুরু করতে বাটনে চাপুন';
+ $('gameMsg').textContent='▶️ খেলা শুরু করতে বড় বাটনে বা স্ক্রিনে চাপুন';
  $('playBtn').textContent='▶️ খেলা শুরু করুন';buildPad(id);
- $('gameModal').classList.add('on');drawIdle();hap();}
+ $('overlayTxt').textContent='খেলা শুরু করতে চাপুন';
+ $('startOverlay').style.display='flex';
+ $('gameModal').classList.add('on');
+ document.querySelector('#gameModal .sheet').scrollTop=0;
+ drawIdle();hap();}
 function closeGame(){playing=false;cancelAnimationFrame(raf);closeM('gameModal');}
 function drawIdle(){ctx.clearRect(0,0,400,380);
  const gr=ctx.createRadialGradient(200,150,10,200,170,190);
@@ -445,12 +467,18 @@ function endGame(pts,msg){playing=false;cancelAnimationFrame(raf);hap('heavy');
  if(score>best)localStorage.setItem('best_'+cur.id,score);
  $('stBest').textContent=Math.max(best,score);
  $('gameMsg').textContent=(msg||'খেলা শেষ!')+' স্কোর '+score+' · +'+pts+' 🍒 পেয়েছেন 🎉';
- $('playBtn').textContent='🔁 আবার খেলুন';add(pts);confetti();}
+ $('playBtn').textContent='🔁 আবার খেলুন';
+ $('overlayTxt').textContent='🔁 আবার খেলতে চাপুন';
+ $('startOverlay').style.display='flex';add(pts);confetti();}
 function claimReward(){add(diffReward[diff]);hap('medium');
  document.querySelector('#unlockModal h2').textContent='+'+diffReward[diff]+' 🍒';
  $('unlockModal').classList.add('on');confetti();}
-function startGame(){if(playing)return;playing=true;score=0;lastT=performance.now();hap('medium');
+function startGame(){if(playing||!cur)return;playing=true;score=0;lastT=performance.now();hap('medium');
+ cancelAnimationFrame(raf);
+ $('startOverlay').style.display='none';
+ $('playBtn').textContent='🎮 খেলা চলছে...';
  $('gameMsg').textContent='খেলুন! 👇';
+ setTimeout(()=>cv.scrollIntoView({behavior:'smooth',block:'center'}),60);
  ({run:gameRun,space:gameSpace,tap:gameTap,memory:gameMemory,quiz:gameQuiz})[cur.id]();}
 function ptr(e){const r=cv.getBoundingClientRect();const t=e.touches?e.touches[0]:e;
  return{x:(t.clientX-r.left)*400/r.width,y:(t.clientY-r.top)*380/r.height};}
