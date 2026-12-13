@@ -347,6 +347,36 @@ body[data-theme="purple"] .balcard,body[data-theme="pink"] .balcard,body[data-th
  border-radius:50%;background:#ec4899;color:#fff;font-size:13px;font-weight:900;
  display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,.5)}
 .diff .adline{opacity:.8}
+/* ===== interface polish: dark maroon/pink glow (original) ===== */
+body[data-theme="pink"]{--pagebg:#16030d;--mut:#d8a7bb;--line:rgba(255,143,184,.30);
+ --glass:linear-gradient(145deg,rgba(255,77,141,.20),rgba(90,10,38,.42) 46%,rgba(255,143,184,.10) 80%,rgba(40,2,16,.35));
+ background:radial-gradient(720px 460px at 88% -80px,rgba(225,29,99,.42),transparent 65%),
+  radial-gradient(640px 520px at -10% 42%,rgba(147,24,74,.34),transparent 62%),
+  radial-gradient(760px 560px at 55% 116%,rgba(255,77,141,.26),transparent 65%),
+  linear-gradient(180deg,#22040f,#12020a 55%,#1c0310)}
+body[data-theme="pink"] .glass{border-radius:26px;border-color:rgba(255,143,184,.32);
+ box-shadow:0 22px 46px rgba(0,0,0,.66),0 0 26px rgba(225,29,99,.20),inset 0 1px 0 rgba(255,214,231,.42)}
+body[data-theme="pink"] .balcard,body[data-theme="pink"] .wheelbanner,body[data-theme="pink"] .streak{
+ background:linear-gradient(150deg,rgba(255,77,141,.34),rgba(107,13,48,.55) 48%,rgba(43,3,20,.72));
+ border-color:rgba(255,143,184,.48)}
+body[data-theme="pink"] .avatar{border-radius:20px;border:2px solid rgba(255,143,184,.65);
+ box-shadow:0 0 0 3px rgba(225,29,99,.22),0 12px 28px rgba(0,0,0,.6)}
+body[data-theme="pink"] .lvl{background:linear-gradient(135deg,#ff8fb8,#e11d63);color:#fff}
+body[data-theme="pink"] .pill{border:1px solid rgba(255,143,184,.4);background:rgba(80,8,36,.55)}
+body[data-theme="pink"] .pill.cherry{background:linear-gradient(135deg,#ff8fb8,#e11d63 60%,#ff4d8d);
+ box-shadow:0 10px 26px rgba(225,29,99,.5),inset 0 1px 0 #ffd6e7}
+body[data-theme="pink"] nav{background:linear-gradient(180deg,rgba(255,77,141,.16),rgba(24,2,13,.88));
+ border-top:1px solid rgba(255,143,184,.4);box-shadow:0 -16px 44px rgba(0,0,0,.7),0 -2px 24px rgba(225,29,99,.28)}
+body[data-theme="pink"] nav button.on{color:#ff8fb8;text-shadow:0 0 14px rgba(255,77,141,.8)}
+body[data-theme="pink"] nav .center{background:radial-gradient(circle at 34% 26%,#ffd6e7,#ff4d8d 55%,#c2185b);
+ border-color:#1c0310;box-shadow:0 16px 38px rgba(225,29,99,.55),0 0 30px rgba(255,77,141,.45),inset 0 2px 0 #ffd6e7}
+body[data-theme="pink"] .nbadge{background:#ff4d8d;color:#fff}
+body[data-theme="pink"] .sheet{background:linear-gradient(165deg,rgba(255,77,141,.24),rgba(80,8,36,.5) 42%,rgba(26,2,14,.92)),#1c0310;
+ border-color:rgba(255,143,184,.42)}
+body[data-theme="pink"] .gcard{border-color:rgba(255,143,184,.36)}
+body[data-theme="pink"] .btn{box-shadow:0 14px 32px rgba(225,29,99,.42),inset 0 1px 0 #ffd6e7,inset 0 -7px 13px rgba(90,0,35,.35)}
+body[data-theme="pink"] .herobanner{border:1px solid rgba(255,143,184,.4);
+ box-shadow:0 20px 44px rgba(0,0,0,.62),0 0 30px rgba(225,29,99,.28)}
 </style></head><body>
 <div class="orb a"></div><div class="orb b"></div><div class="orb c"></div>
 <div class="wrap">
@@ -752,7 +782,7 @@ document.querySelectorAll('.themeGrid').forEach(gr=>{gr.innerHTML=THEMES.map(t=>
  `<div class="tcard glass" data-theme="${t.id}" onclick="applyTheme('${t.id}')"><span class="tick">✓</span>
   <div class="prev" style="background:${t.prev}"><i style="background:${t.bar}"></i></div>
   <b>${t.name}</b><small>${t.sub} · ট্যাপ করলেই লাগবে</small></div>`).join('');});
-applyTheme(localStorage.getItem('fp_theme')||'bw');
+applyTheme(localStorage.getItem('fp_theme')||'pink');
 function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2300);}
 function confetti(){const c=document.createElement('div');c.className='confetti';
  const cols=['#ffffff','#c9ccd4','#8e939e','#3a3c42','#e8eaee'];
