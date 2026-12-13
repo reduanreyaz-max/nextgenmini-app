@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T16:31:38.516541+06:00",
+ "updated": "2026-12-13T16:33:30.681548+06:00",
  "channels": [
   {
    "id": 2,
@@ -10,8 +10,25 @@
    "watch_secs": 30
   }
  ],
+ "economy": {
+  "rate_cherries": 100000,
+  "rate_bdt": 120.0,
+  "ad_reward": 150,
+  "refer_bonus": 1250,
+  "welcome_bonus": 2000,
+  "task_defaults": {
+   "tg_join": 1000,
+   "tg_group_msg": 1000,
+   "yt_sub": 420,
+   "yt_watch": 1200,
+   "tt_follow": 420,
+   "tt_watch": 600,
+   "fb_follow": 420,
+   "fb_like": 420
+  }
+ },
  "withdraw": {
-  "rate_bdt": 120,
+  "rate_bdt": 120.0,
   "rate_cherries": 100000,
   "usdt_min": 20000,
   "usdt_fee": 2000,
