@@ -315,8 +315,8 @@ function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a
    Obstacle types: block (jump or dodge), overhead (duck or dodge), wall (must dodge). */
 function RunnerGame(diff,seed){
  const rng=mulberry32(seed||12345);
- const g={lane:1,x:1,y:0,vy:0,duck:0,speed:9+diff*2.5,distance:0,cherries:0,score:0,
-  obstacles:[],pickups:[],alive:true,spawnT:1.8,runPhase:0,events:[]};
+ const g={lane:1,x:1,y:0,vy:0,duck:0,speed:8.5+diff*2,distance:0,cherries:0,score:0,
+  obstacles:[],pickups:[],alive:true,spawnT:2.2,runPhase:0,events:[],invuln:0};
  g.step=function(dt,inp){
   if(!g.alive)return g; inp=inp||{};
   if(inp.move)g.lane=Math.max(0,Math.min(2,g.lane+inp.move));
@@ -324,13 +324,14 @@ function RunnerGame(diff,seed){
   if(inp.jump&&g.y===0){g.vy=10;g.duck=0;g.events.push('jump');}
   if(inp.duck&&g.y===0)g.duck=0.8;
   if(g.duck>0)g.duck-=dt;
+  if(g.invuln>0)g.invuln-=dt;
   if(g.y>0||g.vy>0){g.y+=g.vy*dt;g.vy-=17*dt;if(g.y<=0){g.y=0;g.vy=0;g.events.push('land');}}
-  g.speed=Math.min(24,9+diff*2.5+g.distance*0.005);
+  g.speed=Math.min(18.5,8.5+diff*2+g.distance*0.0032);
   g.distance+=g.speed*dt; g.runPhase+=g.speed*dt*1.12;
   g.score=Math.floor(g.distance)+g.cherries*10;
   g.spawnT-=dt;
   if(g.spawnT<=0){
-   g.spawnT=Math.max(1.9,36/g.speed)*(0.9+rng()*0.5);
+   g.spawnT=Math.max(2.1,38/g.speed)*(0.95+rng()*0.45);
    const r=rng();
    if(r<0.10){ /* full-width low barrier — MUST jump */
     for(let l=0;l<3;l++)g.obstacles.push({lane:l,z:80,type:'block',passed:false});
@@ -349,9 +350,10 @@ function RunnerGame(diff,seed){
   const dz=g.speed*dt;
   for(const o of g.obstacles){o.z-=dz;
    if(!o.passed&&o.z<0.9){o.passed=true;
-    if(Math.abs(g.x-o.lane)<0.36){
-     const hit=o.type==='wall'||(o.type==='block'&&g.y<0.42)||(o.type==='overhead'&&g.duck<=0);
-     if(hit){g.alive=false;g.events.push('crash');return g;}
+    if(Math.abs(g.x-o.lane)<0.30){
+     const hit=o.type==='wall'||(o.type==='block'&&g.y<0.34)||(o.type==='overhead'&&g.duck<=0&&g.y<0.25);
+     if(hit&&g.invuln<=0){g.alive=false;g.events.push('crash');return g;}
+     if(hit)g.events.push('ghost');
     }g.events.push('dodge');}}
   for(const p of g.pickups){p.z-=dz;
    if(!p.taken&&p.z<0.9&&p.z>-1.4&&Math.abs(g.x-p.lane)<0.5&&g.y<1.5){
@@ -568,32 +570,14 @@ function viewH(){return Math.round(Math.max(620,Math.min(920,400*innerHeight/Mat
 function drawCherry(x,y,s,duck,phase,jumping){
  const r=34*s,h=duck?0.66:1,sw=Math.sin(phase);
  ctx.save();ctx.translate(x,y);ctx.scale(1,h);
- /* arms (behind body, swinging opposite to legs) */
- ctx.strokeStyle='#d7dae0';ctx.lineWidth=7*s;ctx.lineCap='round';
- const aSwing=jumping?10*s:sw*13*s;
+ /* tiny arms only — reference cherry glides, no running legs */
+ ctx.strokeStyle='#d7dae0';ctx.lineWidth=6*s;ctx.lineCap='round';
+ const aSway=Math.sin(phase*0.7)*4*s;
  ctx.beginPath();
- ctx.moveTo(-r*0.82,-2*s);ctx.quadraticCurveTo(-r*1.18,10*s,-r*1.05+aSwing,24*s);
- ctx.moveTo(r*0.82,-2*s);ctx.quadraticCurveTo(r*1.18,10*s,r*1.05-aSwing,24*s);ctx.stroke();
+ ctx.moveTo(-r*0.84,2*s);ctx.quadraticCurveTo(-r*1.08,12*s,-r*0.98,20*s+aSway);
+ ctx.moveTo(r*0.84,2*s);ctx.quadraticCurveTo(r*1.08,12*s,r*0.98,20*s-aSway);ctx.stroke();
  ctx.fillStyle='#fff';
- ctx.beginPath();ctx.arc(-r*1.05+aSwing,25*s,5.5*s,0,7);ctx.arc(r*1.05-aSwing,25*s,5.5*s,0,7);ctx.fill();
- /* legs + white shoes */
- ctx.strokeStyle='#e8eaee';ctx.lineWidth=8*s;
- if(jumping){
-  ctx.beginPath();ctx.moveTo(-11*s,r*0.78);ctx.lineTo(-20*s,r*1.16);
-  ctx.moveTo(12*s,r*0.78);ctx.lineTo(22*s,r*1.08);ctx.stroke();
-  ctx.fillStyle='#fff';
-  ctx.beginPath();ctx.ellipse(-23*s,r*1.20,10*s,5*s,-0.3,0,7);
-  ctx.ellipse(25*s,r*1.12,10*s,5*s,0.3,0,7);ctx.fill();
- }else if(!duck){
-  const l1=sw*19*s,l2=-sw*19*s,lift1=Math.max(0,Math.cos(phase))*7*s,lift2=Math.max(0,-Math.cos(phase))*7*s;
-  ctx.beginPath();ctx.moveTo(-11*s,r*0.78);ctx.lineTo(-11*s+l1,r*1.34-lift1);
-  ctx.moveTo(12*s,r*0.78);ctx.lineTo(12*s+l2,r*1.34-lift2);ctx.stroke();
-  ctx.fillStyle='#fff';
-  ctx.beginPath();ctx.ellipse(-8*s+l1,r*1.38-lift1,11*s,5.5*s,0,0,7);
-  ctx.ellipse(15*s+l2,r*1.38-lift2,11*s,5.5*s,0,0,7);ctx.fill();
-  ctx.fillStyle='#111';ctx.fillRect(-19*s+l1,r*1.40-lift1,22*s,2.6*s);
-  ctx.fillRect(4*s+l2,r*1.40-lift2,22*s,2.6*s);
- }
+ ctx.beginPath();ctx.arc(-r*0.98,21*s+aSway,5*s,0,7);ctx.arc(r*0.98,21*s-aSway,5*s,0,7);ctx.fill();
  /* glossy black-cherry body */
  const g=ctx.createRadialGradient(-13*s,-16*s,4,0,0,r*1.3);
  g.addColorStop(0,'#9aa0ab');g.addColorStop(.32,'#3a3c43');g.addColorStop(.72,'#141518');g.addColorStop(1,'#030304');
@@ -887,7 +871,7 @@ function gameRun2D(){const g=RunnerGame(diff,Date.now()%100000);runIn={};
   /* player: BIG, clear, with dust + reflection + shadow */
   const sway=(counting||paused)?0:Math.sin(g.runPhase*0.5)*2.2;
   ctx.save();ctx.translate(sway,0);
-  const bob=(g.y===0&&g.duck<=0&&!counting)?Math.abs(Math.sin(g.runPhase))*7:0;
+  const bob=(g.y===0&&g.duck<=0)?6+Math.sin(g.runPhase*0.85)*5:0; /* glide hover */
   const px=200+(g.x-1)*128,py=VH-122-g.y*104+(g.duck>0?16:0)-bob;
   ctx.fillStyle='rgba(0,0,0,.55)';ctx.beginPath();
   ctx.ellipse(px,VH-34,56-g.y*10,11-g.y*2,0,0,7);ctx.fill();
@@ -935,12 +919,12 @@ function gameRun2D(){const g=RunnerGame(diff,Date.now()%100000);runIn={};
    ctx.fillText('⏸ বিরতি',200,Math.round(VH*0.46));
    ctx.font='700 17px sans-serif';ctx.fillText('চালিয়ে যেতে স্ক্রিনে চাপুন',200,Math.round(VH*0.46)+38);}
   if(!g.alive){
-   if(lives>1){lives--;g.alive=true;hap('heavy');
-    g.obstacles=g.obstacles.filter(o=>o.z>30);
+   if(lives>1){lives--;g.alive=true;g.invuln=1.8;hap('heavy');
+    g.obstacles=g.obstacles.filter(o=>o.z>26);
     toast('💥 ধাক্কা! বাকি জীবন '+lives+' 🤍');}
    else if(!revived){revived=true;hap('heavy');
     $('reviveScore').textContent=g.score;
-    reviveCb=()=>{lives=1;g.alive=true;
+    reviveCb=()=>{lives=1;g.alive=true;g.invuln=2;
      g.obstacles=g.obstacles.filter(o=>o.z>34);
      cdStart=performance.now()-2400;lastT=performance.now();
      toast('🤍 +১ জীবন! দৌড়ান!');
@@ -1183,11 +1167,12 @@ function run3d(THREE){
   '<div style="position:absolute;top:14px;left:74px;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.8)"><div style="font-weight:800;font-size:20px">Cherry Run</div><div id="hHearts" style="font-size:15px;margin-top:2px"></div></div>'+
   '<div style="position:absolute;top:14px;right:14px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.4);border-radius:16px;padding:6px 16px;text-align:center;color:#fff"><div style="font-size:11px;opacity:.75;font-weight:700">স্কোর</div><div id="hScore" style="font-size:26px;font-weight:900;line-height:1">0</div></div>'+
   '<div id="hCd" style="position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.25);color:#fff;font-size:96px;font-weight:900;text-shadow:0 0 34px rgba(255,255,255,.85)"></div>'+
+  '<div id="hFlash" style="position:absolute;inset:0;background:radial-gradient(circle,transparent 35%,rgba(255,255,255,.85));opacity:0"></div>'+
   '<div id="hPaused" style="position:absolute;inset:0;display:none;flex-direction:column;gap:8px;align-items:center;justify-content:center;background:rgba(0,0,0,.55);color:#fff"><div style="font-size:44px;font-weight:900">⏸ বিরতি</div><div style="font-weight:700">চালিয়ে যেতে স্ক্রিনে চাপুন</div></div>';
  wrap.appendChild(hud);
  const hScore=hud.querySelector('#hScore'),hHearts=hud.querySelector('#hHearts'),
        hCd=hud.querySelector('#hCd'),hPaused=hud.querySelector('#hPaused'),
-       hPause=hud.querySelector('#hPause');
+       hPause=hud.querySelector('#hPause'),hFlash=hud.querySelector('#hFlash');
  let cleaned=false;
  window.__cleanup3d=function(){if(cleaned)return;cleaned=true;
   removeEventListener('resize',onResize);
@@ -1312,20 +1297,15 @@ function run3d(THREE){
   for(const sx of[-0.55,0.55]){const ch=new THREE.Mesh(new THREE.CircleGeometry(0.13,18),
    new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0.28}));
    ch.position.set(sx,0.98,0.72);ch.rotation.y=sx*0.7;body.add(ch);}}
- /* arms + legs with white shoes */
+ /* tiny arms only — reference cherry glides/bobs, NO running legs */
  function limb(x,y,len,r,mat){const grp=new THREE.Group();grp.position.set(x,y,0);
   const m=new THREE.Mesh(new THREE.CapsuleGeometry(r,len,4,10),mat);
   m.position.y=-len/2;grp.add(m);body.add(grp);return grp;}
- const armL=limb(-0.86,1.25,0.55,0.11,M(0xd7dae0,0.6));
- const armR=limb(0.86,1.25,0.55,0.11,M(0xd7dae0,0.6));
- for(const a of[armL,armR]){const hand=new THREE.Mesh(new THREE.SphereGeometry(0.14,14,12),M(0xffffff,0.5));
-  hand.position.y=-0.66;a.add(hand);}
- const legL=limb(-0.34,0.52,0.4,0.13,M(0xe8eaee,0.6));
- const legR=limb(0.34,0.52,0.4,0.13,M(0xe8eaee,0.6));
- for(const l of[legL,legR]){const shoe=new THREE.Mesh(new THREE.BoxGeometry(0.3,0.15,0.52),M(0xffffff,0.4));
-  shoe.position.set(0,-0.52,0.1);l.add(shoe);
-  const sole=new THREE.Mesh(new THREE.BoxGeometry(0.32,0.06,0.54),M(0x111114,0.7));
-  sole.position.set(0,-0.62,0.1);l.add(sole);}
+ const armL=limb(-0.84,1.22,0.34,0.09,M(0xd7dae0,0.6));
+ const armR=limb(0.84,1.22,0.34,0.09,M(0xd7dae0,0.6));
+ armL.rotation.z=0.5;armR.rotation.z=-0.5;
+ for(const a of[armL,armR]){const hand=new THREE.Mesh(new THREE.SphereGeometry(0.11,14,12),M(0xffffff,0.5));
+  hand.position.y=-0.44;a.add(hand);}
  const shadow=new THREE.Mesh(new THREE.CircleGeometry(0.85,26),
   new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:0.5}));
  shadow.rotation.x=-Math.PI/2;shadow.position.y=0.26;scene.add(shadow);
@@ -1407,7 +1387,7 @@ function run3d(THREE){
  hPause.addEventListener('click',e=>{e.stopPropagation();paused=!paused;
   hPause.textContent=paused?'▶':'⏸';hPaused.style.display=paused?'flex':'none';hap();});
  /* --- main loop --- */
- let prevDist=0;
+ let prevDist=0,shake=0,flashT=0;
  (function loop(now){
   if(!playing||cleaned)return;
   const dt=Math.min(0.05,(now-lastT)/1000);lastT=now;
@@ -1424,18 +1404,21 @@ function run3d(THREE){
   /* hero */
   const hx=laneX(g.x),jumpY=g.y*0.85;
   const running=!counting&&!paused&&g.y===0&&g.duck<=0;
-  const bob=running?Math.abs(Math.sin(g.runPhase*1.5))*0.14:0;
-  hero.position.set(hx,jumpY+bob,0);
-  body.scale.y=g.duck>0?0.62:1;
-  body.rotation.z=(g.lane-g.x)*-0.28;
-  body.rotation.x=g.duck>0?0.35:(g.y>0?-0.12:0.06);
-  const sw=Math.sin(g.runPhase*1.5);
-  if(g.y>0){legL.rotation.x=-0.9;legR.rotation.x=0.55;armL.rotation.x=0.8;armR.rotation.x=-0.8;}
-  else if(g.duck>0){legL.rotation.x=0.7;legR.rotation.x=0.7;armL.rotation.x=-0.5;armR.rotation.x=-0.5;}
-  else{legL.rotation.x=sw*1.05;legR.rotation.x=-sw*1.05;
-   armL.rotation.x=-sw*0.95;armR.rotation.x=sw*0.95;}
-  shades.rotation.z=Math.sin(g.runPhase*0.8)*0.07;
-  shades.position.y=1.34+Math.sin(g.runPhase*1.5)*0.03;
+  /* glide-bob like reference: hover, gentle bounce + tilt, no leg run */
+  const glide=running?0.20+Math.sin(g.runPhase*0.9)*0.09:0.12;
+  hero.position.set(hx,jumpY+glide,0);
+  const squash=1+Math.sin(g.runPhase*0.9)*0.025;
+  body.scale.set(2-squash>1.03?1.03:2-squash,g.duck>0?0.62:squash,1);
+  body.rotation.z=(g.lane-g.x)*-0.30+Math.sin(g.runPhase*0.45)*0.045;
+  body.rotation.x=g.duck>0?0.35:(g.y>0?-0.10:0.05+Math.sin(g.runPhase*0.9)*0.02);
+  armL.rotation.x=Math.sin(g.runPhase*0.7)*0.22;
+  armR.rotation.x=-Math.sin(g.runPhase*0.7)*0.22;
+  armL.rotation.z=0.5+Math.sin(g.runPhase*0.9)*0.08;
+  armR.rotation.z=-0.5-Math.sin(g.runPhase*0.9)*0.08;
+  /* invincibility blink after losing a heart */
+  body.visible=g.invuln>0?(Math.floor(now/110)%2===0):true;
+  shades.rotation.z=Math.sin(g.runPhase*0.5)*0.06;
+  shades.position.y=1.34+Math.sin(g.runPhase*0.9)*0.025;
   shadow.position.x=hx;
   const shS=Math.max(0.45,1-g.y*0.16);shadow.scale.set(shS,shS,1);
   shadow.material.opacity=0.5*shS;
@@ -1468,14 +1451,19 @@ function run3d(THREE){
   if(counting){hCd.style.display='flex';
    hCd.textContent=cd<3?String(3-Math.floor(cd)):'GO!';}
   else hCd.style.display='none';
+  if(shake>0){shake=Math.max(0,shake-dt*2.2);
+   camera.position.x+=(Math.random()-0.5)*shake*0.5;
+   camera.position.y+=(Math.random()-0.5)*shake*0.4;}
+  if(flashT>0){flashT=Math.max(0,flashT-dt*2.4);hFlash.style.opacity=flashT*0.9;}
+  else hFlash.style.opacity=0;
   renderer.render(scene,camera);
   if(!g.alive){
-   if(lives>1){lives--;g.alive=true;hap('heavy');
-    g.obstacles=g.obstacles.filter(o=>o.z>30);
+   if(lives>1){lives--;g.alive=true;g.invuln=1.8;hap('heavy');
+    g.obstacles=g.obstacles.filter(o=>o.z>26);
     toast('💥 ধাক্কা! বাকি জীবন '+lives+' 🤍');}
-   else if(!revived){revived=true;hap('heavy');
+   else if(!revived){revived=true;shake=1;flashT=1;hap('heavy');
     $('reviveScore').textContent=g.score;
-    reviveCb=()=>{lives=1;g.alive=true;
+    reviveCb=()=>{lives=1;g.alive=true;g.invuln=2;
      g.obstacles=g.obstacles.filter(o=>o.z>34);
      cdStart=performance.now()-2400;lastT=performance.now();prevDist=g.distance;
      toast('🤍 +১ জীবন! দৌড়ান!');
