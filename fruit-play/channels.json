@@ -1,13 +1,4 @@
 {
- "updated": "2026-12-13T12:31:16.612652+06:00",
- "channels": [
-  {
-   "id": 1,
-   "title": "TEST-DELETE-ME",
-   "link": "https://t.me/BlackCherryPlayBot",
-   "reward": 1,
-   "type": "tg_join",
-   "watch_secs": 30
-  }
- ]
+ "updated": "2026-12-13T12:31:21.367928+06:00",
+ "channels": []
 }
