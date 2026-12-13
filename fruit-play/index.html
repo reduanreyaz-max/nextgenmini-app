@@ -670,7 +670,7 @@ function verifyDevice(){const link='https://t.me/BlackCherryPlayBot?start=dev_'+
  toast('বটে গিয়ে Start চাপ দিলেই যাচাই হবে 🛡️');}
 
 const hap=t=>{try{tg?.HapticFeedback?.impactOccurred(t||'light');}catch(e){}};
-let bal=+localStorage.getItem('fp_bal')||2707, spins=+localStorage.getItem('fp_spins')??2;
+let bal=localStorage.getItem('fp_bal')===null?200:+localStorage.getItem('fp_bal'), spins=localStorage.getItem('fp_spins')===null?0:+localStorage.getItem('fp_spins'); /* welcome bonus: 200 total */
 const $=id=>document.getElementById(id);
 const user=tg?.initDataUnsafe?.user;
 if(user){$('uname').textContent=user.first_name||'খেলোয়াড়';}
@@ -681,7 +681,7 @@ let todayEarn=JSON.parse(localStorage.getItem('fp_today')||'{}');
 if(todayEarn.d!==todayKey())todayEarn={d:todayKey(),amt:0};
 let earned=+localStorage.getItem('fp_earned')||bal, gamesPlayed=+localStorage.getItem('fp_games')||0;
 let streak=JSON.parse(localStorage.getItem('fp_streak')||'{"n":0,"best":0,"last":""}');
-let pending=JSON.parse(localStorage.getItem('fp_pending')||'{"n":1,"amt":150}');
+let pending=JSON.parse(localStorage.getItem('fp_pending')||'{"n":0,"amt":0}');
 const STREAK_R=[80,120,180,250,320,400,500];
 function render(){
  $('bal').textContent=bal.toLocaleString();
@@ -709,7 +709,7 @@ function openPending(){if(pending.n<=0)return toast('অপেক্ষমাণ
 function redeemPromo(){const code=$('promoIn').value.trim().toUpperCase();if(!code)return toast('কোড লিখুন 🎟️');
  if(localStorage.getItem('fp_promo_'+code))return toast('এই কোড আগেই ব্যবহার হয়েছে');
  if(code==='BLACKCHERRY'||code==='WELCOME'){localStorage.setItem('fp_promo_'+code,'1');
-  add(200);confetti();hap('heavy');$('promoIn').value='';toast('🎉 +200 🍒 প্রোমো বোনাস!');}
+  $('promoIn').value='';toast('🎉 ওয়েলকাম বোনাস 200 🍒 আগেই ব্যালান্সে দেওয়া হয়েছে');}
  else toast('❌ ভুল কোড');}
 /* ===== THEME SAMPLES: tap a card to apply ===== */
 const THEMES=[
