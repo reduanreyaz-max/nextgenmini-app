@@ -389,7 +389,7 @@ body[data-theme="purple"] .balcard,body[data-theme="pink"] .balcard,body[data-th
 <div class="page" id="pg-profile"><h2 class="sec">👤 প্রোফাইল</h2>
  <div class="balcard glass"><div class="lbl">💰 ব্যালান্স</div>
   <div class="amt" style="font-size:40px"><span id="bal2">0</span> 🍒</div>
-  <div class="today">≈ $<span id="balUsd2">0.00</span> · সর্বনিম্ন উইথড্র 8,000 🍒</div>
+  <div class="today">≈ $<span id="balUsd2">0.00</span> · সর্বনিম্ন: USDT 2,200 🍒 · বিকাশ/নগদ 2,917 🍒 (ফিসহ)</div>
   <div class="progbar"><i id="wdProg" style="width:0%"></i></div>
   <div class="balMascot mascot-slot"></div>
   <div class="row"><button class="btn" onclick="document.getElementById('wdCard').scrollIntoView({behavior:'smooth'})">💸 তুলুন</button>
@@ -408,11 +408,11 @@ body[data-theme="purple"] .balcard,body[data-theme="pink"] .balcard,body[data-th
   <div class="payBtn" data-m="bkash" onclick="pickPay('bkash')"><div class="pic" style="background:linear-gradient(145deg,#f06292,#e2136e)">b</div>বিকাশ<small>bKash · ৳ টাকা</small></div>
   <div class="payBtn" data-m="nagad" onclick="pickPay('nagad')"><div class="pic" style="background:linear-gradient(145deg,#ff8a5c,#ee4023)">N</div>নগদ<small>Nagad · ৳ টাকা</small></div>
   <div class="payBtn" data-m="usdt" onclick="pickPay('usdt')"><div class="pic" style="background:linear-gradient(145deg,#3ecf9b,#26a17b)">₮</div>USDT<small>BEP-20</small></div></div>
- <input id="wdAmt" type="number" inputmode="numeric" placeholder="পরিমাণ (🍒) — সর্বনিম্ন 8,000" oninput="wdCalc()">
+ <input id="wdAmt" type="number" inputmode="numeric" placeholder="ফিসহ মোট পরিমাণ (🍒)" oninput="wdCalc()">
  <input id="wdAddr" placeholder="বিকাশ নম্বর (01XXXXXXXXX)">
- <div class="wdConv" id="wdConv">8,000 🍒 = <b>৳96</b></div>
+ <div class="wdConv" id="wdConv"></div>
  <button class="btn" style="width:100%;margin-top:12px" onclick="withdraw()">উইথড্র রিকোয়েস্ট পাঠান</button>
- <p style="color:var(--mut);font-size:12px;margin-top:8px" id="wdRate">রেট: 10,000 🍒 = ৳120 (বিকাশ/নগদ) · 10,000 🍒 = 1 USDT · সর্বনিম্ন 8,000 🍒 · মালিক Approve করলে পেমেন্ট পাঠানো হবে ইনশাআল্লাহ।</p>
+ <p style="color:var(--mut);font-size:12px;margin-top:8px" id="wdRate">রেট: 10,000 🍒 = ৳120 = 1 USDT · 💚 USDT: পাবেন সর্বনিম্ন 0.20 USDT (2,000 🍒) + ফি 0.02 USDT (200 🍒) = মোট 2,200 🍒 · 🩷 বিকাশ/নগদ: পাবেন সর্বনিম্ন ৳30 (2,500 🍒) + ফি ৳5 (417 🍒) = মোট 2,917 🍒 · মালিক Approve করলে পেমেন্ট পাঠানো হবে ইনশাআল্লাহ।</p>
  <div id="wdList"></div></div>
  <div class="card glass"><h3>🛡️ অ্যাকাউন্ট যাচাই</h3><p style="color:var(--mut);font-size:14px;margin-top:6px">এক ডিভাইসে একটাই অ্যাকাউন্ট — ভুয়া/মাল্টি অ্যাকাউন্ট ঠেকাতে যাচাই করুন। যাচাই হলেই রেফারেল বোনাস ছাড়া পাবে ইনশাআল্লাহ।</p><button class="btn" style="width:100%;margin-top:10px" onclick="verifyDevice()">🛡️ এখনই যাচাই করুন</button></div>
  <div class="card glass"><h3>🧾 পেআউট প্রমাণ</h3>
@@ -693,7 +693,7 @@ function render(){
  $('streakDays').innerHTML=STREAK_R.map((r,i)=>
   `<div class="sday ${i<streak.n?'done':i===streak.n?'next':''}"><div class="circ">${i<streak.n?'✓':'+'+r}</div><small>Day ${i+1}</small></div>`).join('');
  $('streakBtn').textContent=streak.last===todayKey()?'✅ আজকের Claim নেওয়া হয়েছে':'🎁 Claim +'+STREAK_R[Math.min(6,streak.n)]+' 🍒';
- $('wdProg').style.width=Math.min(100,bal/8000*100)+'%';
+ $('wdProg').style.width=Math.min(100,bal/2200*100)+'%';
  $('stEarn').textContent=earned.toLocaleString()+' 🍒';$('stGames').textContent=gamesPlayed;
  $('stStreak').textContent=streak.best+' দিন';
  const w=localStorage.getItem('fp_wallet');if(w)$('walletTxt').textContent=w;
@@ -1478,7 +1478,7 @@ async function loadChannels(){
  for(const base of CH_URLS){
   try{const r=await fetch(base+'?t='+Date.now(),{cache:'no-store'});
    if(!r.ok)continue;const d=await r.json();
-   if(d&&Array.isArray(d.channels)){CHANNELS=d.channels;renderTasks();return;}}
+   if(d&&Array.isArray(d.channels)){CHANNELS=d.channels;if(d.withdraw&&window.applyWdConfig)applyWdConfig(d.withdraw);renderTasks();return;}}
   catch(e){}}
  CHANNELS=[];renderTasks();}
 function escH(x){return String(x??'').replace(/[&<>"']/g,
@@ -1551,45 +1551,64 @@ function shareRef(){const u='https://t.me/share/url?url='+encodeURIComponent($('
  '&text='+encodeURIComponent('🖤🍒 Black Cherry — গেম খেলে আয় করুন! আমার লিংকে জয়েন করুন');
  tg?tg.openTelegramLink(u):window.open(u);}
 /* ===== PAYMENTS: bKash / Nagad / USDT BEP-20 =====
-   Rate: 10,000 cherries = 1 USDT = ৳120. Min withdraw 8,000 cherries. */
+   Rate: 10,000 cherries = 1 USDT = ৳120.
+   USDT: receive min 0.20 (2,000) + fee 0.02 (200) = total 2,200 cherries.
+   bKash/Nagad: receive min ৳30 (2,500) + fee ৳5 (417) = total 2,917.
+   Amount entered = TOTAL cherries deducted incl. fee. */
 const PAY={
  bkash:{name:'বিকাশ',en:'bKash',icon:'b',bg:'linear-gradient(145deg,#f06292,#e2136e)',ph:'বিকাশ নম্বর (01XXXXXXXXX)',key:'fp_pay_bkash'},
  nagad:{name:'নগদ',en:'Nagad',icon:'N',bg:'linear-gradient(145deg,#ff8a5c,#ee4023)',ph:'নগদ নম্বর (01XXXXXXXXX)',key:'fp_pay_nagad'},
  usdt:{name:'USDT',en:'USDT BEP-20',icon:'₮',bg:'linear-gradient(145deg,#3ecf9b,#26a17b)',ph:'BEP20 ওয়ালেট ঠিকানা (0x...)',key:'fp_wallet'}};
 let payMethod=localStorage.getItem('fp_pay_method')||'bkash';
-const WD_MIN=8000,WD_TAKA=120; /* 10,000 🍒 = ৳120 = 1 USDT */
-function wdValue(m,amt){return m==='usdt'?((amt/10000).toFixed(2)+' USDT'):('৳'+Math.round(amt/10000*WD_TAKA).toLocaleString());}
+let WD_TAKA=120; /* 10,000 🍒 = ৳120 = 1 USDT */
+let WD_RULE={usdt:{min:2000,fee:200},bkash:{min:2500,fee:417},nagad:{min:2500,fee:417}};
+function wdRule(m){return WD_RULE[m]||WD_RULE.bkash;}
+window.applyWdConfig=function(w){try{
+ if(+w.rate_bdt>0)WD_TAKA=+w.rate_bdt;
+ if(+w.usdt_min>=0)WD_RULE.usdt.min=+w.usdt_min;
+ if(+w.usdt_fee>=0)WD_RULE.usdt.fee=+w.usdt_fee;
+ if(+w.bdt_min>=0){WD_RULE.bkash.min=+w.bdt_min;WD_RULE.nagad.min=+w.bdt_min;}
+ if(+w.bdt_fee>=0){WD_RULE.bkash.fee=+w.bdt_fee;WD_RULE.nagad.fee=+w.bdt_fee;}
+ const r=document.getElementById('wdRate');if(r)r.textContent=
+  'রেট: 10,000 🍒 = ৳'+WD_TAKA+' = 1 USDT · 💚 USDT: পাবেন সর্বনিম্ন '+(WD_RULE.usdt.min/10000).toFixed(2)+' USDT ('+WD_RULE.usdt.min.toLocaleString()+' 🍒) + ফি '+(WD_RULE.usdt.fee/10000).toFixed(2)+' USDT ('+WD_RULE.usdt.fee.toLocaleString()+' 🍒) = মোট '+(WD_RULE.usdt.min+WD_RULE.usdt.fee).toLocaleString()+' 🍒 · 🩷 বিকাশ/নগদ: পাবেন সর্বনিম্ন ৳'+Math.round(WD_RULE.bkash.min/10000*WD_TAKA)+' ('+WD_RULE.bkash.min.toLocaleString()+' 🍒) + ফি ৳'+(WD_RULE.bkash.fee/10000*WD_TAKA).toFixed(2)+' ('+WD_RULE.bkash.fee.toLocaleString()+' 🍒) = মোট '+(WD_RULE.bkash.min+WD_RULE.bkash.fee).toLocaleString()+' 🍒 · মালিক Approve করলে পেমেন্ট পাঠানো হবে ইনশাআল্লাহ।';
+ if(window.wdCalc)wdCalc();}catch(e){}};
+function wdValue(m,amt){return m==='usdt'?((amt/10000).toFixed(2)+' USDT'):('৳'+(amt/10000*WD_TAKA).toFixed(2));}
 function pickPay(m,scroll){payMethod=m;localStorage.setItem('fp_pay_method',m);
  document.querySelectorAll('.payBtn').forEach(b=>b.classList.toggle('sel',b.dataset.m===m));
  const inp=$('wdAddr');inp.placeholder=PAY[m].ph;
  inp.value=localStorage.getItem(PAY[m].key)||'';
  inp.inputMode=(m==='usdt'?'text':'numeric');wdCalc();hap();
  if(scroll){$('wdCard').scrollIntoView({behavior:'smooth'});setTimeout(()=>inp.focus(),450);}}
-function wdCalc(){const amt=+$('wdAmt').value||WD_MIN;
- $('wdConv').innerHTML=amt.toLocaleString()+' 🍒 = <b>'+wdValue(payMethod,amt)+'</b>'+
-  (amt<WD_MIN?' <span style="color:#fbbf24;font-size:12.5px">· সর্বনিম্ন 8,000 🍒</span>':'');}
+function wdCalc(){const r=wdRule(payMethod),totalMin=r.min+r.fee;
+ const amt=+$('wdAmt').value||totalMin,pay=amt-r.fee;
+ $('wdAmt').placeholder='ফিসহ মোট পরিমাণ (🍒) — সর্বনিম্ন '+totalMin.toLocaleString();
+ $('wdConv').innerHTML='💵 পাবেন: <b>'+wdValue(payMethod,Math.max(pay,0))+'</b> ('+Math.max(pay,0).toLocaleString()+' 🍒)'+
+  ' · 🧾 ফি: '+wdValue(payMethod,r.fee)+' ('+r.fee.toLocaleString()+' 🍒)'+
+  ' · 🍒 মোট কাটবে: '+amt.toLocaleString()+
+  (amt<totalMin?' <span style="color:#fbbf24;font-size:12.5px">· সর্বনিম্ন মোট '+totalMin.toLocaleString()+' 🍒 লাগবে (পাবেন '+wdValue(payMethod,r.min)+' + ফি '+wdValue(payMethod,r.fee)+')</span>':'');}
 function renderPayRows(){['bkash','nagad'].forEach(m=>{const v=localStorage.getItem(PAY[m].key);
   const el=$('payTxt-'+m);if(el)el.textContent=v||'নম্বর যোগ করা হয়নি';});
  const w=localStorage.getItem('fp_wallet');if(w)$('walletTxt').textContent=w;}
 function renderWdList(){const reqs=JSON.parse(localStorage.getItem('fp_wdreq')||'[]');
  $('wdList').innerHTML=reqs.length?'<h3 style="margin-top:16px">🧾 আমার উইথড্র রিকোয়েস্ট</h3>'+reqs.slice().reverse().map(r=>
   `<div class="wdReq"><div class="wic2" style="background:${PAY[r.method].bg}">${PAY[r.method].icon}</div>
-   <div><b>${PAY[r.method].name} · ${r.amount.toLocaleString()} 🍒 = ${r.value}</b>
+   <div><b>${PAY[r.method].name} · পাবেন ${r.value}${r.fee!=null?' · ফি '+r.fee.toLocaleString()+' 🍒 · মোট '+r.amount.toLocaleString()+' 🍒':' · '+r.amount.toLocaleString()+' 🍒'}</b>
    <small>${r.account} · ${r.date}</small></div>
    <span class="pend">⏳ Approve-এর অপেক্ষায়</span></div>`).join(''):'';}
-function withdraw(){const amt=+$('wdAmt').value,addr=$('wdAddr').value.trim(),m=payMethod;
- if(amt<WD_MIN)return toast('সর্বনিম্ন 8,000 🍒 লাগবে');
+function withdraw(){const amt=Math.floor(+$('wdAmt').value),addr=$('wdAddr').value.trim(),m=payMethod;
+ const r=wdRule(m),totalMin=r.min+r.fee,pay=amt-r.fee;
+ if(!amt||pay<r.min)return toast('সর্বনিম্ন মোট '+totalMin.toLocaleString()+' 🍒 লাগবে (পাবেন '+wdValue(m,r.min)+' + ফি '+wdValue(m,r.fee)+')');
  if(amt>bal)return toast('ব্যালেন্স কম আছে');
  if(m==='usdt'){if(!/^0x[a-fA-F0-9]{40}$/.test(addr))return toast('সঠিক BEP20 ঠিকানা দিন (0x...)');}
  else if(!/^01[3-9]\d{8}$/.test(addr))return toast('সঠিক '+PAY[m].name+' নম্বর দিন (01XXXXXXXXX)');
  localStorage.setItem(PAY[m].key,addr);
- const req={method:m,amount:amt,value:wdValue(m,amt),account:addr,
+ const req={method:m,amount:amt,fee:r.fee,payout:pay,value:wdValue(m,pay),account:addr,
   date:new Date().toLocaleString('bn-BD',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}),status:'pending'};
  const reqs=JSON.parse(localStorage.getItem('fp_wdreq')||'[]');reqs.push(req);
  localStorage.setItem('fp_wdreq',JSON.stringify(reqs));
  bal-=amt;save();renderPayRows();renderWdList();confetti();hap('heavy');
- toast('✅ '+PAY[m].name+' উইথড্র রিকোয়েস্ট পাঠানো হয়েছে — মালিক Approve করলে '+req.value+' পাবেন ইনশাআল্লাহ');
- tg?.sendData(JSON.stringify({type:'withdraw',method:m,amount:amt,value:req.value,account:addr,device:bcDevice,fp:bcFp}));}
+ toast('✅ '+PAY[m].name+' উইথড্র রিকোয়েস্ট পাঠানো হয়েছে — পাবেন '+req.value+' (ফি '+r.fee.toLocaleString()+' 🍒, মোট কাটা '+amt.toLocaleString()+' 🍒) ইনশাআল্লাহ');
+ tg?.sendData(JSON.stringify({type:'withdraw',method:m,amount:amt,fee:r.fee,payout:pay,value:req.value,account:addr,device:bcDevice,fp:bcFp}));}
 pickPay(payMethod);renderPayRows();renderWdList();
 $('lb').innerHTML=[['🥇 রাহিম','52,400'],['🥈 তানিয়া','47,900'],['🥉 সাকিব','41,200'],
  ['4. আরিফ','35,700'],['5. আপনি',bal.toLocaleString()]].map(r=>
