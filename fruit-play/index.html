@@ -246,13 +246,6 @@ body[data-theme="purple"] .balcard,body[data-theme="pink"] .balcard,body[data-th
 .tile .tic{width:52px;height:52px;margin:0 auto 7px;border-radius:17px;background:var(--btn);color:var(--btnink);
  display:flex;align-items:center;justify-content:center;font-size:25px;box-shadow:0 12px 26px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.8)}
 .tile b{font-size:13.5px}
-.pendcard{margin-top:15px;border-radius:26px;padding:19px;display:flex;align-items:center;gap:14px}
-.pendcard .gift{width:58px;height:58px;border-radius:19px;background:var(--btn);color:var(--btnink);font-size:29px;
- display:flex;align-items:center;justify-content:center;position:relative;flex:none;box-shadow:0 14px 30px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.8)}
-.pendcard .gift i{position:absolute;top:-8px;right:-8px;background:#fff;color:#000;font-style:normal;font-family:Outfit;
- font-weight:900;font-size:12px;min-width:23px;height:23px;line-height:23px;border-radius:999px;padding:0 5px;box-shadow:0 6px 14px rgba(0,0,0,.55)}
-.pendcard b{font-size:17px}.pendcard small{color:var(--mut);display:block}
-.pendcard .pamt{font-family:Outfit;font-weight:900;font-size:21px}
 .promorow{margin-top:15px;border-radius:24px;padding:16px}
 .promorow .prow{display:flex;gap:10px}.promorow input{margin:0;flex:1;text-transform:uppercase}
 .promorow .btn{flex:none;padding:13px 20px}
@@ -333,6 +326,27 @@ body[data-theme="purple"] .balcard,body[data-theme="pink"] .balcard,body[data-th
  radial-gradient(circle at 62% 40%,#fff 0 2px,transparent 3px),
  radial-gradient(circle at 90% 58%,#fff 0 1.6px,transparent 2.6px),
  linear-gradient(180deg,#232436,#07080f 70%)}
+/* game detail reference-style structure (original styling) */
+#gameModal .stat{display:flex;flex-direction:column;gap:2px}
+#gameModal .stat small{order:-1;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;opacity:.75}
+#gameModal .stat b{font-family:Outfit;font-size:21px}
+#gameModal .stat .gold{color:#fbbf24}
+.ptdots{display:flex;gap:5px;justify-content:center;margin-top:3px}
+.ptdots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.22)}
+.ptdots i.on{background:#fbbf24;box-shadow:0 0 7px rgba(251,191,36,.8)}
+.difflbl{font-weight:800;font-size:14px;margin:12px 2px 8px;opacity:.85}
+.diff button{position:relative;text-align:center}
+.diff button .dic{display:flex;align-items:center;justify-content:center;width:46px;height:46px;margin:0 auto 7px;
+ border-radius:15px;font-size:22px;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 8px 18px rgba(0,0,0,.45)}
+.diff button .dname{display:block;font-size:16px}
+.diff button .rpill{display:inline-block;margin-top:8px;padding:4px 11px;border-radius:999px;
+ background:rgba(0,0,0,.38);color:#fbbf24;font-family:Outfit;font-weight:900;font-size:14px}
+.diff button.sel{border-color:#f472b6;background:rgba(244,114,182,.14);color:#fff;
+ box-shadow:0 0 0 1.5px #f472b6,0 12px 28px rgba(244,114,182,.25)}
+.diff button.sel::after{content:'✓';position:absolute;top:-8px;right:-6px;width:22px;height:22px;
+ border-radius:50%;background:#ec4899;color:#fff;font-size:13px;font-weight:900;
+ display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,.5)}
+.diff .adline{opacity:.8}
 </style></head><body>
 <div class="orb a"></div><div class="orb b"></div><div class="orb c"></div>
 <div class="wrap">
@@ -354,10 +368,6 @@ body[data-theme="purple"] .balcard,body[data-theme="pink"] .balcard,body[data-th
   <div class="tile glass" onclick="go('games',document.querySelector('nav .center'))"><div class="tic">🎮</div><b>গেম</b></div>
   <div class="tile glass" onclick="go('profile',document.querySelector('[data-pg=profile]'))"><div class="tic">🧾</div><b>ইতিহাস</b></div>
   <div class="tile glass" onclick="toast('🏅 অর্জন 5/6 — প্রোফাইলে দেখুন')"><div class="tic">🏅</div><b>ব্যাজ</b></div></div>
- <div class="pendcard glass"><div class="gift">🎁<i id="pendBadge">0</i></div>
-  <div><b>অপেক্ষমাণ পুরস্কার</b><small>আনলক করতে বিজ্ঞাপন দেখুন</small>
-  <span class="pamt" id="pendAmt">+0 🍒</span></div>
-  <button class="btn" style="margin-left:auto" onclick="openPending()">▶ আনলক</button></div>
  <div class="promorow glass"><b>🎟️ প্রোমো কোড</b>
   <div class="prow" style="margin-top:11px"><input id="promoIn" placeholder="কোড লিখুন (যেমন BLACKCHERRY)">
   <button class="btn" onclick="redeemPromo()">রিডিম</button></div></div>
@@ -439,6 +449,19 @@ body[data-theme="purple"] .balcard,body[data-theme="pink"] .balcard,body[data-th
  <button data-pg="profile" onclick="go('profile',this)"><span class="ic">👤</span>প্রোফাইল</button>
 </nav>
 
+<div class="modal" id="bioModal"><div class="sheet"><button class="x" onclick="closeM('bioModal')">✕</button>
+ <h2 style="font-family:Outfit">🔥 স্ট্রিকের আগে একটি ধাপ</h2>
+ <p class="sub">দৈনিক স্ট্রিক বোনাস পেতে আপনার Telegram বায়োতে নিজের Black Cherry রেফারেল লিংক যোগ করুন। এতে বন্ধুরা আপনার লিংকে জয়েন করবে, আপনিও রেফারেল বোনাস পাবেন ইনশাআল্লাহ।</p>
+ <div class="prow" style="display:flex;gap:10px;margin-top:12px"><input id="bioLink" readonly style="flex:1;margin:0">
+ <button class="btn" style="flex:none;padding:13px 18px" onclick="copyBioLink()">📋 কপি</button></div>
+ <div class="step"><b class="num">1</b><span>উপরের লিংকটা <b>কপি</b> করুন</span></div>
+ <div class="step"><b class="num">2</b><span>Telegram <b>Settings → Edit Profile</b>-এ যান</span></div>
+ <div class="step"><b class="num">3</b><span><b>Bio</b>-তে লিংকটা বসিয়ে <b>Save</b> করুন</span></div>
+ <div class="step"><b class="num">4</b><span>ফিরে এসে নিচের বাটনে চাপ দিন — স্ট্রিক ক্লেম হয়ে যাবে 🎁</span></div>
+ <button class="btn ghost" style="width:100%;margin-top:8px" onclick="bioVerifyBot()">🔍 বটে যাচাই করুন</button>
+ <button class="btn" style="width:100%;margin-top:10px" onclick="bioConfirm()">✅ যোগ করেছি · স্ট্রিক ক্লেম</button>
+ <button class="btn ghost" style="width:100%;margin-top:10px" onclick="closeM('bioModal')">পরে করবো</button></div></div>
+
 <div class="modal" id="wheelModal"><div class="sheet"><button class="x" onclick="closeM('wheelModal')">✕</button>
  <h2>লাকি হুইল</h2><p class="sub">Win up to 5,000 cherries every spin</p>
  <div class="wheelbox"><div class="pointer">▼</div><canvas id="wheel" width="304" height="304"></canvas><div class="wheelGloss"></div><div class="hub mascot-slot"></div></div>
@@ -454,11 +477,12 @@ body[data-theme="purple"] .balcard,body[data-theme="pink"] .balcard,body[data-th
  <h2 id="gameTitle" style="font-family:Outfit"></h2>
  <p class="sub" id="gameHow" style="margin-bottom:4px"></p></div>
  <div class="stats"><div class="stat glass"><b id="stBest">0</b><small>সেরা স্কোর</small></div>
- <div class="stat glass"><b>5/5</b><small>PAID TURNS</small></div>
- <div class="stat glass"><b id="stMax">+300</b><small>সর্বোচ্চ পুরস্কার</small></div></div>
- <div class="diff"><button onclick="setDiff(0,this)">💚 সহজ<small>ধীর · বেশি জীবন ❤️❤️❤️</small>📺 1 অ্যাড = +150<span class="adline">2 অ্যাড = দ্বিগুণ +300</span></button>
- <button class="sel" onclick="setDiff(1,this)">⚡ মাঝারি<small>ক্লাসিক · ❤️❤️</small>📺 1 অ্যাড = +150<span class="adline">2 অ্যাড = দ্বিগুণ +300</span></button>
- <button onclick="setDiff(2,this)">🔥 কঠিন<small>দ্রুত · কম জীবন ❤️</small>📺 1 অ্যাড = +150<span class="adline">2 অ্যাড = দ্বিগুণ +300</span></button></div>
+ <div class="stat glass"><b id="paidTurns">5/5</b><small>PAID TURNS</small><span class="ptdots" id="ptDots"></span></div>
+ <div class="stat glass"><b id="stMax" class="gold">+250</b><small>সর্বোচ্চ পুরস্কার</small></div></div>
+ <div class="difflbl">কঠিনতা বাছুন</div>
+ <div class="diff"><button onclick="setDiff(0,this)"><span class="dic" style="background:linear-gradient(145deg,#34d399,#059669)">💚</span><span class="dname">সহজ</span><small>ধীর · বেশি জীবন</small><span class="rpill">🍒 +100</span><span class="adline">▶ ক্লেইমে 1 বিজ্ঞাপন</span></button>
+ <button class="sel" onclick="setDiff(1,this)"><span class="dic" style="background:linear-gradient(145deg,#fbbf24,#f59e0b)">⚡</span><span class="dname">মাঝারি</span><small>ক্লাসিক</small><span class="rpill">🍒 +150</span><span class="adline">▶ ক্লেইমে 1 বিজ্ঞাপন</span></button>
+ <button onclick="setDiff(2,this)"><span class="dic" style="background:linear-gradient(145deg,#f472b6,#db2777)">🔥</span><span class="dname">কঠিন</span><small>দ্রুত · কম জীবন</small><span class="rpill">🍒 +250</span><span class="adline">▶ ক্লেইমে 2 বিজ্ঞাপন</span></button></div>
  <div class="playrow"><button class="btn" id="playBtn" onclick="startGame()">▶ খেলুন</button>
  <button class="btn ghost" onclick="toast('🏆 This week লিডারবোর্ড প্রোফাইলে দেখুন')">🏆 This week</button></div>
  <div class="cvwrap"><canvas class="game" id="cv" width="400" height="380"></canvas>
@@ -466,7 +490,7 @@ body[data-theme="purple"] .balcard,body[data-theme="pink"] .balcard,body[data-th
  <div id="startOverlay" onclick="startGame()"><span class="bigplay">▶</span><b id="overlayTxt">খেলা শুরু করতে চাপুন</b></div></div>
  <div class="pad" id="pad"></div>
  <p id="gameMsg" style="margin:11px;font-weight:700"></p>
- <button class="btn ghost" id="claimBtn" style="width:100%;margin-top:10px" onclick="claimReward()">📺 বিজ্ঞাপন দেখে পুরস্কার নিন +150</button>
+ <button class="btn" id="claimBtn" style="width:100%;margin-top:10px" onclick="claimReward()">🎁 পুরস্কার ক্লেইম করুন 🍒 +150 · 1 বিজ্ঞাপন</button>
 </div></div>
 
 <div class="modal" id="unlockModal"><div class="sheet">
@@ -580,7 +604,7 @@ function RunnerGame(diff,seed){
   g.obstacles=g.obstacles.filter(o=>o.z>-4);
   g.pickups=g.pickups.filter(p=>p.z>-4&&!p.taken);
   return g;};
- g.reward=function(cap){return Math.min(cap,Math.floor(g.distance/8)*10+g.cherries*30);};
+ g.reward=function(cap){return Math.min(cap,Math.floor(g.distance/2)+g.cherries*10);};
  return g;
 }
 
@@ -629,7 +653,7 @@ function BlasterGame(diff,seed){
   for(const p of g.particles){p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt;}
   g.particles=g.particles.filter(p=>p.life>0);
   return g;};
- g.reward=function(cap){return Math.min(cap,g.score*10);};
+ g.reward=function(cap){return Math.min(cap,g.score);};
  return g;
 }
 if(typeof module!=='undefined')module.exports={RunnerGame,BlasterGame};
@@ -677,7 +701,6 @@ if(localStorage.getItem('fp_bal')!==null&&!localStorage.getItem('fp_econ_v2')){
  const x10=k=>{const v=localStorage.getItem(k);if(v!==null)localStorage.setItem(k,+v*10);};
  x10('fp_bal');x10('fp_earned');
  try{const t=JSON.parse(localStorage.getItem('fp_today')||'{}');if(t.amt)t.amt*=10;localStorage.setItem('fp_today',JSON.stringify(t));}catch(e){}
- try{const q=JSON.parse(localStorage.getItem('fp_pending')||'{}');if(q.amt)q.amt*=10;localStorage.setItem('fp_pending',JSON.stringify(q));}catch(e){}
  localStorage.setItem('fp_econ_v2','1');}
 /* Economy: owner price panel (💰 দাম ঠিক করুন) -> channels.json economy.
    Defaults below; loadChannels() overwrites from the bot's settings. */
@@ -696,7 +719,6 @@ let todayEarn=JSON.parse(localStorage.getItem('fp_today')||'{}');
 if(todayEarn.d!==todayKey())todayEarn={d:todayKey(),amt:0};
 let earned=+localStorage.getItem('fp_earned')||bal, gamesPlayed=+localStorage.getItem('fp_games')||0;
 let streak=JSON.parse(localStorage.getItem('fp_streak')||'{"n":0,"best":0,"last":""}');
-let pending=JSON.parse(localStorage.getItem('fp_pending')||'{"n":0,"amt":0}');
 const STREAK_R=[800,1200,1800,2500,3200,4000,5000];
 function render(){
  $('bal').textContent=bal.toLocaleString();
@@ -704,7 +726,6 @@ function render(){
  const usd=takaOf(bal).toFixed(2); /* taka, owner rate */$('balUsd').textContent=usd;$('balUsd2').textContent=usd;
  $('todayAmt').textContent='+'+todayEarn.amt.toLocaleString();
  $('spinCnt').textContent=spins;$('spinLeft').textContent=spins;
- $('pendBadge').textContent=pending.n;$('pendAmt').textContent='+'+pending.amt.toLocaleString()+' 🍒';
  $('streakN').textContent=streak.n;
  $('streakDays').innerHTML=STREAK_R.map((r,i)=>
   `<div class="sday ${i<streak.n?'done':i===streak.n?'next':''}"><div class="circ">${i<streak.n?'✓':'+'+r}</div><small>Day ${i+1}</small></div>`).join('');
@@ -714,13 +735,6 @@ function render(){
  $('stStreak').textContent=streak.best+' দিন';
  const w=localStorage.getItem('fp_wallet');if(w)$('walletTxt').textContent=w;
 }
-function openPending(){if(pending.n<=0)return toast('অপেক্ষমাণ পুরস্কার নেই 🎉');
- unlockAds=0;unlockPaid=0;unlockAmt=Math.min(pending.amt,ECON.ad_reward*2);pendingClaim=true;
- $('unlockAmt').textContent='+'+unlockAmt.toLocaleString()+' 🍒';
- $('unlockSub').textContent='🔓 আপনার অপেক্ষায়';
- $('unlockProg').textContent='2-এর মধ্যে 0 বিজ্ঞাপন দেখা হয়েছে';
- $('unlockAdBtn').textContent='▶ বিজ্ঞাপন 1/2 দেখুন';
- $('unlockModal').classList.add('on');hap();}
 function redeemPromo(){const code=$('promoIn').value.trim().toUpperCase();if(!code)return toast('কোড লিখুন 🎟️');
  if(localStorage.getItem('fp_promo_'+code))return toast('এই কোড আগেই ব্যবহার হয়েছে');
  if(code==='BLACKCHERRY'||code==='WELCOME'){localStorage.setItem('fp_promo_'+code,'1');
@@ -753,7 +767,23 @@ function go(pg,btn){document.querySelectorAll('.page').forEach(p=>p.classList.re
  if(btn)btn.classList.add('on');window.scrollTo(0,0);hap();}
 const winners=['রাহিম +1,500 🍒','সাকিব +4,000 🍒','তানিয়া +10,000 🍒','আরিফ +2,500 🍒','নুসরাত +50,000 🍒','করিম +750 🍒'];
 $('tick').textContent='🏆 সাম্প্রতিক বিজয়ী: '+winners.join('   ·   ')+'   ·   '+winners.join('   ·   ');
-function claimDaily(){if(streak.last===todayKey())return toast('আজকের Claim নেওয়া হয়েছে ✅');
+function myRefLink(){return 'https://t.me/BlackCherryPlayBot?start=ref_'+(user?.id||'guest');}
+function copyBioLink(){navigator.clipboard?.writeText(myRefLink());toast('লিংক কপি হয়েছে ✅');hap();}
+function bioVerifyBot(){const u='https://t.me/BlackCherryPlayBot?start=bio_verify';
+ toast('🤖 বটে যাচাই হচ্ছে — বায়োতে লিংক থাকলে ✅ আসবে');
+ if(tg?.openTelegramLink)tg.openTelegramLink(u);else window.open(u,'_blank');}
+function bioConfirm(){localStorage.setItem('fp_bio_ok',String(user?.id||'guest'));
+ closeM('bioModal');doClaimDaily();}
+async function bioVerifiedRemote(){try{
+ if(!user?.id||!window.BIO_HASHES||!BIO_HASHES.length)return false;
+ const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(String(user.id)));
+ const hex=[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
+ return BIO_HASHES.includes(hex);}catch(e){return false;}}
+async function claimDaily(){if(streak.last===todayKey())return toast('আজকের Claim নেওয়া হয়েছে ✅');
+ if(localStorage.getItem('fp_bio_ok')===String(user?.id||'guest'))return doClaimDaily();
+ if(await bioVerifiedRemote()){localStorage.setItem('fp_bio_ok',String(user.id));return doClaimDaily();}
+ $('bioLink').value=myRefLink();$('bioModal').classList.add('on');hap();}
+function doClaimDaily(){if(streak.last===todayKey())return toast('আজকের Claim নেওয়া হয়েছে ✅');
  const yest=new Date(Date.now()-864e5).toDateString();
  streak.n=(streak.last===yest&&streak.n<7)?streak.n+1:1;
  streak.best=Math.max(streak.best,streak.n);streak.last=todayKey();
@@ -897,28 +927,38 @@ function spinWheel(){
   $('winAmt').textContent='+'+segs[idx].toLocaleString()+' 🍒';closeM('wheelModal');$('winModal').classList.add('on');},4700);}
 /* ===== Games ===== */
 const GAMES=[
- {id:'run',name:'Cherry Run',emo:'🏃',max:2500,grad:'linear-gradient(145deg,rgba(255,255,255,.22),rgba(255,255,255,.03) 55%,rgba(0,0,0,.4))',badge:'হট',
+ {id:'run',name:'Cherry Run',emo:'🏃',max:250,grad:'linear-gradient(145deg,rgba(255,255,255,.22),rgba(255,255,255,.03) 55%,rgba(0,0,0,.4))',badge:'হট',
   how:'👆 সোয়াইপ করুন — বাঁয়ে/ডানে লেন · উপরে লাফ · নিচে স্লাইড — 🍒 সংগ্রহ করুন!'},
- {id:'space',name:'Space Blaster',emo:'🚀',max:2200,grad:'linear-gradient(145deg,rgba(255,255,255,.16),rgba(0,0,0,.45) 70%)',badge:'নতুন',
+ {id:'space',name:'Space Blaster',emo:'🚀',max:250,grad:'linear-gradient(145deg,rgba(255,255,255,.16),rgba(0,0,0,.45) 70%)',badge:'নতুন',
   how:'👆 আঙুল টেনে জাহাজ নাড়ান — গুলি অটো চলবে, শত্রু ধ্বংস করুন!'},
- {id:'tap',name:'চেরি ট্যাপ',emo:'🍒',max:1500,grad:'linear-gradient(145deg,rgba(255,255,255,.26),rgba(0,0,0,.35) 70%)',badge:'',
+ {id:'tap',name:'চেরি ট্যাপ',emo:'🍒',max:250,grad:'linear-gradient(145deg,rgba(255,255,255,.26),rgba(0,0,0,.35) 70%)',badge:'',
   how:'১৫ সেকেন্ডে যত পারো চেরিতে ট্যাপ করুন!'},
- {id:'memory',name:'মেমোরি ম্যাচ',emo:'🧠',max:1800,grad:'linear-gradient(145deg,rgba(255,255,255,.18),rgba(0,0,0,.42) 70%)',badge:'',
+ {id:'memory',name:'মেমোরি ম্যাচ',emo:'🧠',max:250,grad:'linear-gradient(145deg,rgba(255,255,255,.18),rgba(0,0,0,.42) 70%)',badge:'',
   how:'কার্ড উল্টে একই জোড়া মেলান — কম চালে শেষ করলে বেশি পুরস্কার!'},
- {id:'quiz',name:'বাংলা কুইজ',emo:'❓',max:1200,grad:'linear-gradient(145deg,rgba(255,255,255,.22),rgba(0,0,0,.38) 70%)',badge:'',
-  how:'৫টা প্রশ্নের সঠিক উত্তর দিন — প্রতি সঠিক উত্তরে 240 🍒'}];
+ {id:'quiz',name:'বাংলা কুইজ',emo:'❓',max:250,grad:'linear-gradient(145deg,rgba(255,255,255,.22),rgba(0,0,0,.38) 70%)',badge:'',
+  how:'৫টা প্রশ্নের সঠিক উত্তর দিন — যত সঠিক, তত বেশি পুরস্কার'}];
 function card(g){return `<div class="gcard glass" style="background:${g.grad}" onclick="openGame('${g.id}')">
  ${g.badge?`<span class="badge">${g.badge}</span>`:''}<div class="emo">${g.emo}</div>
  <h3>${g.name}</h3><p>+${g.max} পর্যন্ত জিতুন 🍒</p><span class="play">▶</span></div>`;}
 $('gameCards').innerHTML=GAMES.map(card).join('');$('gameCards2').innerHTML=GAMES.map(card).join('');
 let cur=null,diff=1,raf=null,score=0,playing=false,lastT=0;
-const diffReward=[1000,1500,2500];
+const diffReward=[100,150,250];
+const diffAds=[1,1,2];
+function paidLeft(){try{const q=JSON.parse(localStorage.getItem('fp_paid_turns')||'{}');
+ if(q.d!==todayKey())return 5;return Math.max(0,Math.min(5,q.left));}catch(e){return 5;}}
+function usePaidTurn(){localStorage.setItem('fp_paid_turns',
+ JSON.stringify({d:todayKey(),left:Math.max(0,paidLeft()-1)}));renderPaid();}
+function renderPaid(){const l=paidLeft();const b=$('paidTurns');if(!b)return;
+ b.textContent=l+'/5';
+ $('ptDots').innerHTML=[0,1,2,3,4].map(i=>'<i class="'+(i<l?'on':'')+'"></i>').join('');}
 const cv=$('cv'),ctx=cv.getContext('2d');
 function setDiff(d,btn){diff=d;document.querySelectorAll('.diff button').forEach(b=>b.classList.remove('sel'));
- btn.classList.add('sel');$('claimBtn').textContent='📺 বিজ্ঞাপন দেখে পুরস্কার নিন +'+ECON.ad_reward;hap();
- if(cur&&!playing)startGame(); /* difficulty tap = start immediately */}
+ btn.classList.add('sel');gameBase=0;$('stMax').textContent='+'+diffReward[d];
+ $('claimBtn').textContent='🎁 পুরস্কার ক্লেইম করুন 🍒 +'+diffReward[d]+' · '+diffAds[d]+' বিজ্ঞাপন';hap();
+ if(cur&&!playing)startGame();}
 function openGame(id){if(window.__cleanup3d)window.__cleanup3d();cur=GAMES.find(g=>g.id===id);cv.width=400;cv.height=380;ctx.setTransform(1,0,0,1,0,0);$('gameHero').textContent=cur.emo;
- $('heroBanner').className='herobanner hero-'+id;$('heroBanner').dataset.emo=cur.emo;$('gameTitle').textContent=cur.name;$('gameHow').textContent=cur.how;$('stMax').textContent='+'+(ECON.ad_reward*2);
+ $('heroBanner').className='herobanner hero-'+id;$('heroBanner').dataset.emo=cur.emo;$('gameTitle').textContent=cur.name;$('gameHow').textContent=cur.how;$('stMax').textContent='+'+diffReward[diff];renderPaid();gameBase=0;
+ $('claimBtn').textContent='🎁 পুরস্কার ক্লেইম করুন 🍒 +'+diffReward[diff]+' · '+diffAds[diff]+' বিজ্ঞাপন';
  $('stBest').textContent=localStorage.getItem('best_'+id)||0;
  $('gameMsg').textContent='▶️ খেলা শুরু করতে বড় বাটনে বা স্ক্রিনে চাপুন';
  $('playBtn').textContent='▶ খেলুন';buildPad(id);
@@ -939,23 +979,25 @@ function endGame(pts,msg){gamesPlayed++;localStorage.setItem('fp_games',gamesPla
  const best=+localStorage.getItem('best_'+cur.id)||0;
  if(score>best)localStorage.setItem('best_'+cur.id,score);
  $('stBest').textContent=Math.max(best,score);
- gameBase=Math.max(0,Math.min(Math.floor(pts)||0,ECON.ad_reward));
+ gameBase=Math.max(0,Math.min(Math.floor(pts)||0,diffReward[diff]));
  $('gameMsg').textContent=(msg||'খেলা শেষ!')+' স্কোর '+score+
-  (gameBase>0?' · 📺 বিজ্ঞাপন দেখলেই +'+gameBase+' 🍒, ২য় বিজ্ঞাপনে দ্বিগুণ +'+(gameBase*2)+' 🍒':'');
+  (gameBase>0?(paidLeft()>0?' · 🎁 ক্লেইমে '+diffAds[diff]+' বিজ্ঞাপন দেখলেই +'+gameBase+' 🍒'
+   :' · আজকের PAID TURNS শেষ — ক্লেইম কাল 🌙'):'');
  $('claimBtn').textContent=gameBase>0
-  ?'📺 বিজ্ঞাপন দেখে পুরস্কার নিন +'+gameBase+' 🍒':'🎮 আবার খেলুন';
+  ?'🎁 পুরস্কার ক্লেইম করুন 🍒 +'+gameBase+' · '+diffAds[diff]+' বিজ্ঞাপন':'🎮 আবার খেলুন';
  $('playBtn').textContent='🔁 আবার খেলুন';
  $('overlayTxt').textContent='🔁 আবার খেলতে চাপুন';
  $('startOverlay').style.display='flex';gameOverAd();}
-let unlockAds=0,unlockAmt=0,unlockPaid=0,pendingClaim=false,reviveCb=null,reviveEndCb=null,gameBase=0;
+let unlockAds=0,unlockAmt=0,unlockNeed=1,reviveCb=null,reviveEndCb=null,gameBase=0;
 function openHow(){$('howTitle').textContent=(cur?cur.name:'Cherry Run')+' কীভাবে খেলবেন';
  $('howModal').classList.add('on');hap();}
 function claimReward(){if(gameBase<=0)return toast('আগে গেম খেলুন — পুরস্কার বিজ্ঞাপন দেখলেই মিলবে 🎮');
- unlockAds=0;unlockPaid=0;pendingClaim=false;unlockAmt=gameBase*2;hap('medium');
- $('unlockAmt').textContent='+'+gameBase+' 🍒';
- $('unlockSub').textContent='📺 ১ম বিজ্ঞাপনে +'+gameBase+' 🍒 · ২য় বিজ্ঞাপনে দ্বিগুণ মোট +'+unlockAmt+' 🍒';
- $('unlockProg').textContent='2-এর মধ্যে 0 বিজ্ঞাপন দেখা হয়েছে';
- $('unlockAdBtn').textContent='▶ বিজ্ঞাপন 1/2 দেখুন (+'+gameBase+' 🍒)';
+ if(paidLeft()<=0)return toast('আজকের PAID TURNS (5/5) শেষ — কাল আবার ক্লেইম করুন 🌙');
+ unlockAds=0;unlockNeed=diffAds[diff];unlockAmt=gameBase;hap('medium');
+ $('unlockAmt').textContent='+'+unlockAmt+' 🍒';
+ $('unlockSub').textContent='📺 '+unlockNeed+' বিজ্ঞাপন শেষ করলেই +'+unlockAmt+' 🍒 ব্যালেন্সে যাবে';
+ $('unlockProg').textContent=unlockNeed+'-এর মধ্যে 0 বিজ্ঞাপন দেখা হয়েছে';
+ $('unlockAdBtn').textContent='▶ বিজ্ঞাপন 1/'+unlockNeed+' দেখুন';
  $('unlockModal').classList.add('on');}
 function unlockAd(){if(adBusy)return;
  if(adCapLeft()<=0)return toast('আজকের বিজ্ঞাপন পুরস্কারের সীমা শেষ 🌙');
@@ -963,20 +1005,15 @@ function unlockAd(){if(adBusy)return;
  showRewardAd('pop').then(ok=>{btn.disabled=false;
   if(!ok)return toast('⚠️ বিজ্ঞাপন শেষ হয়নি — পুরস্কার পাওয়া যাবে না, আবার চেষ্টা করুন');
   countCompletedAd();unlockAds++;
-  const pay=Math.min(unlockAmt-unlockPaid,
-                     pendingClaim?ECON.ad_reward:gameBase);
-  if(pay>0){add(pay);unlockPaid+=pay;confetti();hap('heavy');}
-  $('unlockProg').textContent='2-এর মধ্যে '+unlockAds+
-   ' বিজ্ঞাপন দেখা হয়েছে · পেয়েছেন +'+unlockPaid+' 🍒';
-  if(unlockAds>=2||unlockPaid>=unlockAmt){
-   if(pendingClaim){pending={n:0,amt:0};localStorage.setItem('fp_pending',JSON.stringify(pending));pendingClaim=false;render();}
-   gameBase=0;
-   $('unlockSub').textContent='✅ ব্যালেন্সে যোগ হয়েছে! মোট +'+unlockPaid+' 🍒';
+  $('unlockProg').textContent=unlockNeed+'-এর মধ্যে '+unlockAds+' বিজ্ঞাপন দেখা হয়েছে';
+  if(unlockAds>=unlockNeed){
+   add(unlockAmt);usePaidTurn();gameBase=0;confetti();hap('heavy');
+   $('unlockSub').textContent='✅ ব্যালেন্সে যোগ হয়েছে! মোট +'+unlockAmt+' 🍒';
    $('unlockAdBtn').textContent='✅ নেওয়া হয়েছে';
+   $('claimBtn').textContent='🎁 পুরস্কার ক্লেইম করুন 🍒 +'+diffReward[diff]+' · '+diffAds[diff]+' বিজ্ঞাপন';
    setTimeout(()=>closeM('unlockModal'),900);}
-  else{$('unlockSub').textContent='✅ +'+unlockPaid+' 🍒 পেয়েছেন! আরেকটা বিজ্ঞাপনে দ্বিগুণ হবে';
-   $('unlockAdBtn').textContent='▶ বিজ্ঞাপন 2/2 দেখুন (আরও +'+
-    Math.min(unlockAmt-unlockPaid,pendingClaim?ECON.ad_reward:gameBase)+' 🍒)';}});}
+  else{$('unlockSub').textContent='✅ '+unlockAds+'/'+unlockNeed+' বিজ্ঞাপন শেষ — আরেকটা দেখলেই +'+unlockAmt+' 🍒';
+   $('unlockAdBtn').textContent='▶ বিজ্ঞাপন '+(unlockAds+1)+'/'+unlockNeed+' দেখুন';}});}
 function reviveYes(){closeM('reviveModal');
  showRewardAd().then(ok=>{
   if(ok){countCompletedAd();if(reviveCb)reviveCb();}
@@ -1459,7 +1496,7 @@ function gameSpace(){const g=BlasterGame(diff,Date.now()%100000);spaceIn={};
    ctx.font='700 17px sans-serif';ctx.fillText('চালিয়ে যেতে স্ক্রিনে চাপুন',200,Math.round(VH*0.46)+38);}
   if(!g.alive){ctx.fillStyle='rgba(0,0,0,.55)';ctx.fillRect(0,0,400,VH);
    ctx.font='64px serif';ctx.textAlign='center';ctx.fillText('💥',200,Math.round(VH*0.46));
-   return endGame(g.reward(2200),'জাহাজ ধ্বংস!');}
+   return endGame(g.reward(diffReward[diff]),'জাহাজ ধ্বংস!');}
   raf=requestAnimationFrame(loop);})(performance.now());}
 
 function gameTap(){let n=0,end=Date.now()+15000,pulse=1,floats=[];
@@ -1483,7 +1520,7 @@ function gameTap(){let n=0,end=Date.now()+15000,pulse=1,floats=[];
   for(const f of floats){f.t+=0.022;ctx.globalAlpha=1-f.t;
    ctx.font='800 24px Outfit,sans-serif';ctx.fillText('+1',f.x,f.y-f.t*56);}
   ctx.globalAlpha=1;
-  if(left<=0)return endGame(Math.min(1500,n*20),'সময় শেষ!');
+  if(left<=0)return endGame(Math.min(diffReward[diff],n*2),'সময় শেষ!');
   raf=requestAnimationFrame(loop);})(performance.now());}
 
 function gameMemory(){const em=['🍒','🍓','🍇','🍉','🍒','🍓','🍇','🍉'].sort(()=>Math.random()-.5);
@@ -1509,9 +1546,9 @@ function gameMemory(){const em=['🍒','🍓','🍇','🍉','🍒','🍓','🍇'
   open.push(i);hap();draw();
   if(open.length===2){moves++;const[a,b]=open;
    setTimeout(()=>{if(!playing)return;
-    if(em[a]===em[b]){em[a]=em[b]=null;done++;score=done*250;hap('medium');}
+    if(em[a]===em[b]){em[a]=em[b]=null;done++;score=done*10;hap('medium');}
     open=[];draw();
-    if(done===4)endGame(Math.max(600,1800-moves*100),'সব মিলেছে '+Math.round((Date.now()-t0)/1000)+' সেকেন্ডে!');},680);}};}
+    if(done===4)endGame(Math.max(40,diffReward[diff]-moves*10),'সব মিলেছে '+Math.round((Date.now()-t0)/1000)+' সেকেন্ডে!');},680);}};}
 
 function gameQuiz(){const QS=[['বাংলাদেশের রাজধানী কোনটি?',['ঢাকা','চট্টগ্রাম','খুলনা'],0],
  ['১২ × ৮ = কত?',['৮৪','৯৬','১০৮'],1],['পানির রাসায়নিক সংকেত?',['CO2','O2','H2O'],2],
@@ -1536,7 +1573,7 @@ function gameQuiz(){const QS=[['বাংলাদেশের রাজধা�
   const i=Math.floor((p.y-128)/76);if(i<0||i>2)return;
   picked=i;if(i===QS[qi][2]){score++;hap('medium');}else hap('heavy');draw();
   setTimeout(()=>{if(!playing)return;picked=-1;qi++;
-   if(qi>=QS.length)return endGame(score*240,'কুইজ শেষ! সঠিক '+score+'/'+QS.length+' ·');
+   if(qi>=QS.length)return endGame(Math.floor(score*diffReward[diff]/5),'কুইজ শেষ! সঠিক '+score+'/'+QS.length+' ·');
    draw();},820);};}
 document.addEventListener('keydown',e=>{if(!playing)return;
  if(e.key==='ArrowLeft'){runIn.move=-1;spaceIn.move=-1;}
@@ -1586,6 +1623,7 @@ async function loadChannels(){
    if(!r.ok)continue;const d=await r.json();
    if(d&&Array.isArray(d.channels)){CHANNELS=d.channels;
     if(d.economy)applyEconomy(d.economy);
+    window.BIO_HASHES=Array.isArray(d.bio_verified)?d.bio_verified:[];
     if(d.withdraw&&window.applyWdConfig)applyWdConfig(d.withdraw);
     renderTasks();return;}}
   catch(e){}}
