@@ -898,6 +898,18 @@ function adsToday(){try{const d=JSON.parse(localStorage.getItem('fp_ads_day')||'
 function countCompletedAd(){const n=adsToday()+1;
  localStorage.setItem('fp_ads_day',JSON.stringify({d:todayKey(),n}));return n;}
 function adCapLeft(){return Math.max(0,AD_DAILY_CAP-adsToday());}
+/* Owner rule: reward ONLY on verified success callback.
+   Log every attempt (network, success/fail, context) locally;
+   summary piggybacks to bot DB on withdraw/device-verify
+   (Telegram sendData closes the app, so no per-ad send). */
+function logAd(net,ok,ctx){try{
+ const a=JSON.parse(localStorage.getItem('fp_ad_log')||'[]');
+ a.push({net,ok:ok?1:0,ctx:ctx||'',ts:Date.now()});
+ localStorage.setItem('fp_ad_log',JSON.stringify(a.slice(-200)));}catch(e){}}
+function adLogSummary(){try{
+ const a=JSON.parse(localStorage.getItem('fp_ad_log')||'[]');
+ const out={};a.forEach(e=>{const k=e.net+'_'+(e.ok?'ok':'fail');
+  out[k]=(out[k]||0)+1;});return out;}catch(e){return{};}}
 /* ===== Adsgram rewarded ads (Block 65292, Platform 61068) =====
    Waterfall fallback: Monetag first, Adsgram if Monetag has no fill /
    SDK missing / promise rejects. Reward ONLY on Adsgram promise
@@ -913,7 +925,7 @@ function sweepAdsgramErrorModal(){
   const t=el.textContent||'';
   if(t.includes('AdsgramError')||t.includes('is not active'))el.remove();
  });}catch(e){}}
-function showAdsgramAd(){return new Promise(res=>{
+function _showAdsgramAd(){return new Promise(res=>{
  try{
   if(!window.Adsgram||typeof window.Adsgram.init!=='function')return res(false);
   if(!adsgramCtrl){
@@ -928,7 +940,7 @@ function showAdsgramAd(){return new Promise(res=>{
   const fin=v=>{if(done)return;done=true;clearInterval(sweep);
    sweepAdsgramErrorModal();res(v);};
   const to=setTimeout(()=>fin(false),60000);
-  adsgramCtrl.show().then(r=>{clearTimeout(to);fin(!r||r.done!==false);})
+  adsgramCtrl.show().then(r=>{clearTimeout(to);fin(!!(r&&r.done===true));})
                     .catch(()=>{clearTimeout(to);fin(false);});
  }catch(e){sweepAdsgramErrorModal();res(false);}});}
 /* ===== Adexium rewarded ads (Placement #15585, Interstitial TMA) =====
@@ -938,7 +950,7 @@ function showAdsgramAd(){return new Promise(res=>{
    reward ONLY on adPlaybackCompleted (countdown finished).
    noAdFound / requestAdError / adClosed before completion = no reward. */
 let adexiumAds=null;
-function showAdexiumAd(){return new Promise(res=>{
+function _showAdexiumAd(){return new Promise(res=>{
  try{
   if(typeof window.AdexiumWidget!=='function')return res(false);
   if(!adexiumAds)adexiumAds=new window.AdexiumWidget({
@@ -964,7 +976,7 @@ function showAdexiumAd(){return new Promise(res=>{
   const pr=adexiumAds.requestRewardedAd('interstitial');
   if(pr&&pr.catch)pr.catch(()=>{});
  }catch(e){res(false);}});}
-function showMonetagAd(){return new Promise(res=>{
+function _showMonetagAd(){return new Promise(res=>{
  const fn=window.show_12482444;
  if(typeof fn!=='function')return res(false);
  let settled=false;const fin=v=>{if(settled)return;settled=true;res(v);};
@@ -972,8 +984,12 @@ function showMonetagAd(){return new Promise(res=>{
  try{const pr=fn('pop');
   if(pr&&pr.then)pr.then(()=>{clearTimeout(to);fin(true);})
                     .catch(()=>{clearTimeout(to);fin(false);});
-  else{clearTimeout(to);fin(true);}
+  else{clearTimeout(to);fin(false);}
  }catch(e){clearTimeout(to);fin(false);}});}
+
+function showAdsgramAd(){return _showAdsgramAd().then(ok=>{logAd('adsgram',ok);return ok;});}
+function showAdexiumAd(){return _showAdexiumAd().then(ok=>{logAd('adexium',ok);return ok;});}
+function showMonetagAd(){return _showMonetagAd().then(ok=>{logAd('monetag',ok);return ok;});}
 function showRewardAd(kind){return new Promise(res=>{
  if(adBusy)return res(false);
  adBusy=true;toast('📺 বিজ্ঞাপন লোড হচ্ছে...');
@@ -985,9 +1001,9 @@ function showRewardAd(kind){return new Promise(res=>{
  let settled=false;
  const to=setTimeout(()=>{if(settled)return;settled=true;fallback();},45000);
  try{const pr=(kind==='pop')?fn('pop'):fn();
-  if(pr&&pr.then)pr.then(()=>{if(settled)return;settled=true;clearTimeout(to);fin(true);})
-                    .catch(()=>{if(settled)return;settled=true;clearTimeout(to);fallback();});
-  else{settled=true;clearTimeout(to);fin(true);}
+  if(pr&&pr.then)pr.then(()=>{if(settled)return;settled=true;clearTimeout(to);logAd('monetag',true,kind||'reward');fin(true);})
+                    .catch(()=>{if(settled)return;settled=true;clearTimeout(to);logAd('monetag',false,kind||'reward');fallback();});
+  else{settled=true;clearTimeout(to);fallback();}
  }catch(e){if(!settled){settled=true;clearTimeout(to);fallback();}}});}
 /* Interstitial ONLY after a game ends (owner rule): at most once per
    90 seconds, never while a rewarded ad is running, never browsing. */
@@ -1824,7 +1840,7 @@ function netCards(){/* reference order: Adsgram, Gigapub, YouTube, Monetag, Adex
  return netCard(NETADS[0])+netCard(NETADS[1])+ytCard()
        +netCard(NETADS[2])+netCard(NETADS[3]);}
 function doNetAd(key){const n=NETADS.find(x=>x.key===key);if(!n)return;hap();
- if(n.demo)return toast('📺 Gigapub শীঘ্রই আসবে ইনশাআল্লাহ — এখন পুরস্কার নেই');
+ if(n.demo){logAd('gigapub',false,'demo');return toast('📺 Gigapub শীঘ্রই আসবে ইনশাআল্লাহ — এখন পুরস্কার নেই');}
  if(netDone(key)>=n.limit)return toast('আজকের '+n.name+' সীমা শেষ — কাল আবার আসুন 🌙');
  if(adCapLeft()<=0)return toast('আজকের বিজ্ঞাপন পুরস্কারের সীমা শেষ 🌙');
  if(adBusy)return toast('⏳ বিজ্ঞাপন চলছে...');
@@ -1927,7 +1943,7 @@ function withdraw(){const amt=Math.floor(+$('wdAmt').value),addr=$('wdAddr').val
  localStorage.setItem('fp_wdreq',JSON.stringify(reqs));
  bal-=amt;save();renderPayRows();renderWdList();confetti();hap('heavy');
  toast('✅ '+PAY[m].name+' উইথড্র রিকোয়েস্ট পাঠানো হয়েছে — পাবেন '+req.value+' (ফি '+r.fee.toLocaleString()+' 🍒, মোট কাটা '+amt.toLocaleString()+' 🍒) ইনশাআল্লাহ');
- tg?.sendData(JSON.stringify({type:'withdraw',method:m,amount:amt,fee:r.fee,payout:pay,value:req.value,account:addr,device:bcDevice,fp:bcFp}));}
+ tg?.sendData(JSON.stringify({type:'withdraw',method:m,amount:amt,fee:r.fee,payout:pay,value:req.value,account:addr,device:bcDevice,fp:bcFp,ad_log:adLogSummary()}));}
 pickPay(payMethod);renderPayRows();renderWdList();
 $('lb').innerHTML=[['🥇 রাহিম','524,000'],['🥈 তানিয়া','479,000'],['🥉 সাকিব','412,000'],
  ['4. আরিফ','357,000'],['5. আপনি',bal.toLocaleString()]].map(r=>
