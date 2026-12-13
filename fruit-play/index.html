@@ -581,7 +581,7 @@ canvas.game{border-color:var(--t-line)}
    fullscreen games, paused when tab hidden / reduced-motion. */
 #sodaFx{position:fixed;inset:0;width:100%;height:100%;z-index:150;pointer-events:none}
 body.fs #sodaFx{display:none}
-/* Force-join entry popup (soft: X / Maybe Later, no hard lockout) */
+/* Force-join entry gate (join + react, then verify; no X/later) */
 #forceJoin{position:fixed;inset:0;z-index:300;display:none;align-items:center;
  justify-content:center;padding:20px 16px 84px;background:rgba(0,0,0,.72);
  backdrop-filter:blur(6px)}
@@ -603,14 +603,13 @@ body.fs #sodaFx{display:none}
 <div class="orb a"></div><div class="orb b"></div><div class="orb c"></div>
 <div id="forceJoin" role="dialog" aria-label="চ্যানেল জয়েন">
  <div class="fjcard glass">
-  <button class="fjx" onclick="forceLater()" aria-label="বন্ধ করুন">✕</button>
   <div style="font-size:44px">📢🖤🍒</div>
   <h2>আমাদের চ্যানেলে জয়েন করুন</h2>
-  <p>আসসালামু আলাইকুম! খেলা শুরুর আগে অফিসিয়াল চ্যানেলগুলোতে জয়েন করুন — নতুন টাস্ক, অফার আর আপডেট সবার আগে ওখানেই পাবেন ইনশাআল্লাহ।</p>
+  <p>আসসালামু আলাইকুম! খেলা শুরুর আগে নিচের চ্যানেলগুলোতে <b>জয়েন করুন</b> আর চ্যানেলের একটা পোস্টে <b>রিঅ্যাক্ট/লাইক ❤️👍</b> দিন। তারপর যাচাই করলেই অ্যাপ খুলবে ইনশাআল্লাহ।</p>
   <div id="fjList"></div>
-  <button class="fjbtn verify" onclick="forceVerify()">✅ জয়েন করেছি — বটে যাচাই করুন</button>
-  <button class="fjbtn later" onclick="forceLater()">পরে করবো · Maybe Later</button>
-  <div class="fjnote">জয়েন করে বটে যাচাই শেষ হলে অ্যাপে ফিরে আসুন — পপআপ আর আসবে না। এখন না চাইলে ✕ চাপ দিয়ে খেলা শুরু করতে পারবেন।</div>
+  <button class="fjbtn verify" onclick="forceVerify()">✅ জয়েন + রিঅ্যাক্ট করেছি — যাচাই করুন</button>
+  <button class="fjbtn later" onclick="loadChannels();toast('🔄 যাচাই চেক হচ্ছে...')">🔄 যাচাই শেষ — আবার চেক করুন</button>
+  <div class="fjnote">বট আপনার চ্যানেল জয়েন অটো-যাচাই করবে। রিঅ্যাক্ট Telegram-এর নিয়মে অটো-যাচাই করা যায় না — তবু পোস্টে রিঅ্যাক্ট দিয়ে আসুন। যাচাই শেষ হলে এই পপআপ আর আসবে না।</div>
  </div>
 </div>
 <div class="wrap">
@@ -2627,10 +2626,10 @@ function claimCh(i){const c=CHANNELS[i];if(!c)return;hap();
  const u='https://t.me/BlackCherryPlayBot?start=task_'+c.id;
  toast('🤖 বটে যাচাই হচ্ছে — চেরি বট ব্যালান্সে যোগ হবে');
  if(tg?.openTelegramLink)tg.openTelegramLink(u);else window.open(u,'_blank');}
-/* ===== Force-join entry popup (soft gate, owner 2026-12-14) =====
-   Shows on Mini App entry until the bot verifies channel joins
-   (force_verified hash in channels.json). X / Maybe Later always
-   closes it for this session — never a hard lockout. */
+/* ===== Force-join entry gate (owner 2026-12-14) =====
+   App stays behind this popup until the bot verifies channel joins
+   (force_verified hash in channels.json). No X / Maybe Later.
+   Reaction is instructed but cannot be auto-verified by Telegram. */
 let FORCE={channels:[
  {title:'The Next Gen AI Official',link:'https://t.me/TheNextGenAIofficial',type:'tg_join'},
  {title:'LUCKY INCOME OFFICIAL BD',link:'https://t.me/LUCKY_INCOME_OFFICIAL_BD',type:'tg_join'}],
@@ -2639,9 +2638,6 @@ async function sha256hex(t){try{
  const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));
  return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
 }catch(e){return '';}}
-function forceLater(){hap();
- try{sessionStorage.setItem('fp_force_later','1');}catch(e){}
- document.getElementById('forceJoin').classList.remove('on');}
 function forceJoinOpen(i){const c=FORCE.channels[i];if(!c)return;hap();
  if(/t\.me\//.test(c.link)&&tg?.openTelegramLink)tg.openTelegramLink(c.link);
  else if(tg?.openLink)tg.openLink(c.link);else window.open(c.link,'_blank');}
@@ -2652,7 +2648,6 @@ function forceVerify(){hap();
  setTimeout(loadChannels,4000);}
 async function maybeShowForce(){
  const el=document.getElementById('forceJoin');if(!el)return;
- try{if(sessionStorage.getItem('fp_force_later'))return;}catch(e){}
  const uid=user?.id;
  if(uid&&localStorage.getItem('fp_force_ok_'+uid))return;
  if(uid&&(FORCE.verified.length||FORCE.owners.length)){
