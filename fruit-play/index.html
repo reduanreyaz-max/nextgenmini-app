@@ -400,6 +400,12 @@ body[data-theme="pink"] .gcard{border-color:rgba(255,143,184,.36)}
 body[data-theme="pink"] .btn{box-shadow:0 14px 32px rgba(225,29,99,.42),inset 0 1px 0 #ffd6e7,inset 0 -7px 13px rgba(90,0,35,.35)}
 body[data-theme="pink"] .herobanner{border:1px solid rgba(255,143,184,.4);
  box-shadow:0 20px 44px rgba(0,0,0,.62),0 0 30px rgba(225,29,99,.28)}
+
+/* Netlify badge safe-area: keep bottom nav/content above injected badge */
+body{padding-bottom:172px!important}
+nav{bottom:56px!important}
+.toast{bottom:178px!important}
+.sheet{padding-bottom:86px}
 </style></head><body>
 <div class="orb a"></div><div class="orb b"></div><div class="orb c"></div>
 <div class="wrap">
