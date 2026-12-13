@@ -79,6 +79,8 @@ header{display:flex;align-items:center;gap:11px}
 .btn:active{transform:scale(.96)}.btn:disabled{opacity:.45}
 .btn .cnt{background:#000;color:#fff;border-radius:9px;padding:2px 9px;margin-left:8px;font-family:Outfit;font-weight:800;position:relative;z-index:1}
 .btn.ghost{background:var(--glass);color:#fff;border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.3);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.btn.claimready{background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;border:1px solid #86efac;box-shadow:0 10px 26px rgba(34,197,94,.55),inset 0 1px 0 rgba(255,255,255,.7)}
+.taskhead{font-weight:800;font-size:17px;margin:14px 2px 10px}
 .ticker{margin-top:15px;border-radius:16px;padding:10px 0;overflow:hidden;white-space:nowrap;font-size:13.5px;color:#e6e8ee}
 .ticker div{display:inline-block;animation:tick 24s linear infinite;position:relative;z-index:1}
 @keyframes tick{to{transform:translateX(-50%)}}
@@ -705,6 +707,13 @@ body.fs #sodaFx{display:none}
 <div class="modal" id="winModal"><div class="sheet"><button class="x" type="button" aria-label="বন্ধ করুন" onclick="closeM('winModal')">✕</button><div class="heroMascot mascot-slot"></div>
  <h2 id="winAmt" style="font-family:Outfit;margin-top:8px">+150 🍒</h2><p class="sub">অভিনন্দন! পুরস্কার জিতেছেন 🎉</p>
  <button class="btn" style="width:100%" onclick="closeM('winModal')">নিন</button></div></div>
+
+<div class="modal" id="wdModal"><div class="sheet"><button class="x" type="button" aria-label="বন্ধ করুন" onclick="closeM('wdModal')">✕</button>
+ <div style="font-size:52px;text-align:center">💸</div>
+ <h2 style="font-family:Outfit;text-align:center;margin-top:6px">উইথড্র রিকোয়েস্ট পাঠানো হয়েছে ✅</h2>
+ <p class="sub" id="wdModalTxt" style="text-align:center"></p>
+ <p style="text-align:center;font-weight:700;margin:10px 0">⏳ উইথড্র পেতে ১২–২৪ ঘণ্টা সময় লাগতে পারে, অনুগ্রহ করে অপেক্ষা করুন।</p>
+ <button class="btn" style="width:100%" onclick="closeM('wdModal')">ঠিক আছে</button></div></div>
 
 <div class="modal" id="gameModal"><div class="sheet"><button class="x" type="button" aria-label="বন্ধ করুন" onclick="closeGame()">✕</button>
  <div class="herobanner hero-run" id="heroBanner"><button class="howbtn" id="howBtn" onclick="openHow()">✦ কীভাবে খেলবেন</button>
@@ -2563,10 +2572,19 @@ function escH(x){return String(x??'').replace(/[&<>"']/g,
 function openChLink(i){const c=CHANNELS[i];if(!c)return;hap();
  const done=JSON.parse(localStorage.getItem('fp_chdone')||'{}');
  done[c.id]=Date.now();localStorage.setItem('fp_chdone',JSON.stringify(done));
+ /* Activate ✅ verify IMMEDIATELY (before leaving to the channel) so it
+    is bright green when the user comes back — tg_join is verified by
+    the bot's getChatMember, no waiting timer needed. */
+ renderTasks();
  if(/t\.me\//.test(c.link)&&tg?.openTelegramLink)tg.openTelegramLink(c.link);
  else if(tg?.openLink)tg.openLink(c.link);
  else window.open(c.link,'_blank');
- setTimeout(renderTasks,600);}
+ setTimeout(renderTasks,600);
+ toast('জয়েন করে ফিরে এসে ✅ সম্পন্ন করেছি চাপুন');}
+/* Returning from the channel re-renders tasks so verify state is fresh. */
+document.addEventListener('visibilitychange',()=>{
+ if(!document.hidden&&window.renderTasks)renderTasks();});
+window.addEventListener('focus',()=>{if(window.renderTasks)renderTasks();});
 function claimCh(i){const c=CHANNELS[i];if(!c)return;hap();
  /* Claim is verified by the bot (join auto-check / timer / screenshot);
     cherries land in the bot balance. */
@@ -2577,11 +2595,23 @@ function channelCards(){
  if(CHANNELS===null)return '<div class="adcard glass"><div class="aic">⏳</div><div><b>চ্যানেল টাস্ক লোড হচ্ছে...</b></div></div>';
  if(!CHANNELS.length)return '<div class="adcard glass"><div class="aic">📢</div><div><b>শীঘ্রই নতুন চ্যানেল টাস্ক আসবে ইনশাআল্লাহ</b><small>মালিক চ্যানেল যোগ করলেই এখানে অটোমেটিক দেখাবে</small></div></div>';
  const opened=JSON.parse(localStorage.getItem('fp_chdone')||'{}');
- return CHANNELS.map((c,i)=>{const wait=(c.watch_secs||30)*1000;
-  const ready=!opened[c.id]||Date.now()-opened[c.id]>=Math.min(wait,30000);
+ return CHANNELS.map((c,i)=>{
+  /* tg_join: bot auto-verifies membership — verify button goes bright
+     the moment জয়েন করুন is tapped, no 30s grey wait (owner bug report
+     2026-12-14: button never activated). Other types keep their watch
+     timer, and a re-render is scheduled so it activates on time. */
+  const wait=c.type==='tg_join'?0:Math.min((c.watch_secs||30)*1000,30000);
+  const elapsed=opened[c.id]?Date.now()-opened[c.id]:0;
+  const ready=!!opened[c.id]&&elapsed>=wait;
+  if(opened[c.id]&&!ready)setTimeout(renderTasks,wait-elapsed+150);
+  const left=Math.ceil((wait-elapsed)/1000);
   const claim=c.type==='tg_group_msg'
    ?'<small>👥 গ্রুপে মেসেজ লিখলেই অটোমেটিক পুরস্কার পাবে</small>'
-   :`<button class="btn ghost" ${opened[c.id]&&ready?'':'disabled'} onclick="claimCh(${i})">✅ সম্পন্ন করেছি</button>`;
+   :ready
+   ?`<button class="btn claimready" onclick="claimCh(${i})">✅ সম্পন্ন করেছি</button>`
+   :opened[c.id]
+   ?`<button class="btn ghost" disabled>⏳ ${left} সেকেন্ড অপেক্ষা করুন</button>`
+   :`<button class="btn ghost" disabled>✅ সম্পন্ন করেছি</button>`;
   return `<div class="adcard glass"><div class="aic">${CH_ICON[c.type]||'📢'}</div>
    <div><b>${escH(c.title)}</b><small class="rew">+${(+c.reward||0).toLocaleString()} 🍒</small>
    <small>${CH_HINT[c.type]||''}</small></div>
@@ -2627,7 +2657,7 @@ function openYtTasks(){hap();taskTab('social',
  document.querySelector('#taskTabs button'));
  setTimeout(()=>{const el=document.getElementById('chTasks');
   if(el)el.scrollIntoView({behavior:'smooth'});},80);
- toast('▶️ YouTube টাস্ক নিচের চ্যানেল টাস্কে পাবেন');}
+ toast('▶️ YouTube টাস্ক উপরের চ্যানেল টাস্কে পাবেন');}
 function netCards(){/* reference order: Adsgram, Gigapub, YouTube, Monetag, Adexium */
  return netCard(NETADS[0])+netCard(NETADS[1])+ytCard()
        +netCard(NETADS[2])+netCard(NETADS[3]);}
@@ -2651,8 +2681,11 @@ function taskTab(tab,btn){curTab=tab;
  document.querySelectorAll('#taskTabs button').forEach(b=>b.classList.remove('sel'));
  if(btn)btn.classList.add('sel');renderTasks();hap();}
 function renderTasks(){taskProg=loadTaskProg();
- if(curTab==='social'){$('taskList').innerHTML=netCards()
-  +'<div id="chTasks"></div>'+channelCards()+TASKS.map((t,i)=>
+ if(curTab==='social'){$('taskList').innerHTML=
+  /* Owner 2026-12-14: channel join tasks FIRST, ad cards below. */
+  '<div class="taskhead" id="chTasks">📢 চ্যানেল টাস্ক</div>'+channelCards()
+  +'<div class="taskhead">📺 বিজ্ঞাপন টাস্ক</div>'+netCards()
+  +TASKS.map((t,i)=>
   `<div class="adcard glass"><div class="aic">${t[0]}</div>
    <div><b>${t[1]}</b><small class="rew">+${t[2]} 🍒</small></div>
    <button class="btn" id="task${i}" onclick="doTask(${i},${t[2]})">করুন</button></div>`).join('');return;}
@@ -2734,7 +2767,8 @@ function withdraw(){const amt=Math.floor(+$('wdAmt').value),addr=$('wdAddr').val
  const reqs=JSON.parse(localStorage.getItem('fp_wdreq')||'[]');reqs.push(req);
  localStorage.setItem('fp_wdreq',JSON.stringify(reqs));
  bal-=amt;save();renderPayRows();renderWdList();confetti();hap('heavy');
- toast('✅ '+PAY[m].name+' উইথড্র রিকোয়েস্ট পাঠানো হয়েছে — পাবেন '+req.value+' (ফি '+r.fee.toLocaleString()+' 🍒, মোট কাটা '+amt.toLocaleString()+' 🍒) ইনশাআল্লাহ');
+ $('wdModalTxt').textContent=PAY[m].name+'-এ পাবেন '+req.value+' (ফি '+r.fee.toLocaleString()+' 🍒, মোট কাটা '+amt.toLocaleString()+' 🍒) ইনশাআল্লাহ। মালিক Approve করলে পেমেন্ট পাঠানো হবে।';
+ $('wdModal').classList.add('on');
  tg?.sendData(JSON.stringify({type:'withdraw',method:m,amount:amt,fee:r.fee,payout:pay,value:req.value,account:addr,device:bcDevice,fp:bcFp,games:gamesPlayed,ad_log:adLogSummary()}));}
 pickPay(payMethod);renderPayRows();renderWdList();
 function renderLb(){$('lb').innerHTML=
