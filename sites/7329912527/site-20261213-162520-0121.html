@@ -1,0 +1,1632 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LOAN BD - দ্রুত ও সহজ ডিজিটাল লোন প্ল্যাটফর্ম | The Next Gen AI Bot</title>
+  <meta name="description" content="LOAN BD - আসসালামু আলাইকুম! ঘরে বসেই সহজ শর্তে পার্সোনাল লোন, ক্ষুদ্র ব্যবসা ঋণ ও জরুরি আর্থিক সহায়তা। দ্রুত ভেরিফিকেশন ও সহজ কিস্তি সুবিধা।">
+  <style>
+    :root {
+      --primary: #d71950;
+      --primary-dark: #9e103b;
+      --primary-light: #fef0f4;
+      --secondary: #1a2538;
+      --accent: #ed681c;
+      --bkash: #c90088;
+      --bg: #f5f8fc;
+      --card-bg: #ffffff;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --success: #10b981;
+      --shadow: 0 10px 30px -5px rgba(215, 25, 80, 0.1), 0 4px 12px rgba(0, 0, 0, 0.05);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hind Siliguri", "SolaimanLipi", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* Sticky Navigation */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 2px 15px rgba(0, 0, 0, 0.06);
+      transition: all 0.3s ease;
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .brand-logo .badge-logo {
+      background: var(--primary);
+      color: white;
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 16px;
+      letter-spacing: 1px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-weight: 600;
+      color: var(--secondary);
+      font-size: 15px;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .nav-cta {
+      background: var(--primary);
+      color: white !important;
+      padding: 10px 20px;
+      border-radius: 30px;
+      box-shadow: 0 4px 14px rgba(215, 25, 80, 0.35);
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .nav-cta:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 28px;
+      cursor: pointer;
+      color: var(--secondary);
+    }
+
+    /* Container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 45px;
+    }
+
+    .section-title span {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary);
+      padding: 6px 16px;
+      border-radius: 50px;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .section-title h2 {
+      font-size: 32px;
+      color: var(--secondary);
+      font-weight: 800;
+      line-height: 1.3;
+    }
+
+    .section-title p {
+      color: var(--text-muted);
+      margin-top: 8px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+      font-size: 16px;
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      padding: 70px 0 60px;
+      background: linear-gradient(135deg, #fff2f6 0%, #f4f7fc 100%);
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .greeting-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      padding: 8px 18px;
+      border-radius: 30px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--primary);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      margin-bottom: 20px;
+      border: 1px solid rgba(215, 25, 80, 0.15);
+    }
+
+    .hero-content h1 {
+      font-size: 44px;
+      line-height: 1.25;
+      color: var(--secondary);
+      margin-bottom: 18px;
+      font-weight: 800;
+    }
+
+    .hero-content h1 span {
+      color: var(--primary);
+      background: linear-gradient(45deg, #d71950, #ed681c);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-content p {
+      font-size: 17px;
+      color: var(--text-muted);
+      margin-bottom: 30px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-bottom: 30px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 14px 26px;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      transition: all 0.25s ease;
+      text-align: center;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      box-shadow: 0 4px 15px rgba(215, 25, 80, 0.35);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: white;
+      color: var(--secondary);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: #f8fafc;
+      border-color: #cbd5e1;
+    }
+
+    .btn-whatsapp {
+      background: #25d366;
+      color: white;
+    }
+
+    .btn-whatsapp:hover {
+      background: #1da851;
+      transform: translateY(-2px);
+    }
+
+    .trust-bullets {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--secondary);
+    }
+
+    .trust-item .icon {
+      font-size: 20px;
+    }
+
+    /* Hero Card / Interactive Simulation Preview */
+    .hero-card {
+      background: white;
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      position: relative;
+    }
+
+    .hero-balance-banner {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      border-radius: 14px;
+      padding: 22px;
+      color: white;
+      text-align: center;
+      margin-bottom: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-balance-banner::after {
+      content: "LOAN BD DEMO";
+      position: absolute;
+      bottom: -10px;
+      right: 10px;
+      font-size: 32px;
+      font-weight: 900;
+      opacity: 0.08;
+      pointer-events: none;
+    }
+
+    .hero-balance-banner small {
+      font-size: 13px;
+      opacity: 0.9;
+      letter-spacing: 0.5px;
+    }
+
+    .hero-balance-banner h3 {
+      font-size: 36px;
+      font-weight: 800;
+      margin: 8px 0;
+    }
+
+    .quick-tiles-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .action-tile {
+      background: #f8fafc;
+      border: 1px solid #edf2f7;
+      border-radius: 12px;
+      padding: 14px 8px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--secondary);
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+
+    .action-tile:hover {
+      background: var(--primary-light);
+      color: var(--primary);
+      transform: translateY(-2px);
+      border-color: rgba(215, 25, 80, 0.3);
+    }
+
+    .action-tile span {
+      display: block;
+      font-size: 24px;
+      margin-bottom: 6px;
+    }
+
+    /* Features Section */
+    .features-section {
+      padding: 80px 0;
+      background: white;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 25px;
+    }
+
+    .feature-card {
+      background: var(--bg);
+      padding: 30px 24px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      transition: all 0.3s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.06);
+      border-color: rgba(215, 25, 80, 0.3);
+    }
+
+    .feature-icon {
+      width: 58px;
+      height: 58px;
+      background: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      border-radius: 14px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .feature-card h3 {
+      font-size: 20px;
+      color: var(--secondary);
+      margin-bottom: 12px;
+    }
+
+    .feature-card p {
+      font-size: 15px;
+      color: var(--text-muted);
+    }
+
+    /* Products / Services Section */
+    .services-section {
+      padding: 80px 0;
+      background: var(--bg);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+    }
+
+    .service-card {
+      background: white;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .service-img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      background: #cbd5e1;
+    }
+
+    .service-body {
+      padding: 24px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .service-body .badge {
+      align-self: flex-start;
+      background: #fee2e2;
+      color: var(--primary);
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      border-radius: 20px;
+      margin-bottom: 12px;
+    }
+
+    .service-body h3 {
+      font-size: 21px;
+      color: var(--secondary);
+      margin-bottom: 10px;
+    }
+
+    .service-body p {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .service-meta {
+      list-style: none;
+      margin-bottom: 22px;
+      padding-bottom: 16px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .service-meta li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      color: var(--secondary);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .service-body .btn {
+      margin-top: auto;
+      width: 100%;
+    }
+
+    /* Interactive Calculator Section */
+    .calculator-section {
+      padding: 80px 0;
+      background: white;
+    }
+
+    .calc-container {
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      border-radius: 24px;
+      color: white;
+      padding: 40px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 40px;
+      align-items: center;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    .calc-inputs h3 {
+      font-size: 26px;
+      margin-bottom: 24px;
+      color: #fff;
+    }
+
+    .calc-group {
+      margin-bottom: 24px;
+    }
+
+    .calc-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .calc-value-badge {
+      background: var(--primary);
+      color: white;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    input[type=range] {
+      width: 100%;
+      height: 8px;
+      border-radius: 5px;
+      background: #334155;
+      outline: none;
+      -webkit-appearance: none;
+    }
+
+    input[type=range]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--primary);
+      cursor: pointer;
+      box-shadow: 0 0 10px rgba(215, 25, 80, 0.7);
+    }
+
+    .calc-results {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 18px;
+      padding: 30px;
+      text-align: center;
+      backdrop-filter: blur(10px);
+    }
+
+    .calc-results small {
+      font-size: 14px;
+      color: #94a3b8;
+    }
+
+    .calc-results .emi-amount {
+      font-size: 40px;
+      font-weight: 900;
+      color: #38bdf8;
+      margin: 8px 0 20px;
+    }
+
+    .calc-breakdown {
+      display: flex;
+      justify-content: space-between;
+      padding: 14px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 14px;
+      color: #cbd5e1;
+    }
+
+    .calc-breakdown strong {
+      color: white;
+    }
+
+    /* Live Interactive Demo App (Interactive Sandbox without passwords) */
+    .demo-sandbox-section {
+      padding: 80px 0;
+      background: #f1f4fa;
+    }
+
+    .sandbox-card {
+      max-width: 520px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+      border: 1px solid var(--border);
+    }
+
+    .sandbox-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sandbox-header span {
+      font-weight: 700;
+      color: var(--secondary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .live-tag {
+      background: #dcfce7;
+      color: #15803d;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 20px;
+    }
+
+    .account-balance-card {
+      background: linear-gradient(135deg, #d71950, #9e103b);
+      color: white;
+      border-radius: 16px;
+      padding: 22px;
+      text-align: center;
+      margin-bottom: 22px;
+      position: relative;
+    }
+
+    .account-balance-card h2 {
+      font-size: 38px;
+      font-weight: 900;
+      margin: 6px 0;
+      letter-spacing: 0.5px;
+    }
+
+    .interactive-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .interactive-btn {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 16px 8px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--secondary);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .interactive-btn:hover {
+      background: #fee2e2;
+      color: var(--primary);
+      border-color: #fca5a5;
+    }
+
+    .interactive-btn span {
+      display: block;
+      font-size: 26px;
+      margin-bottom: 6px;
+    }
+
+    .demo-output-box {
+      background: #fffbeb;
+      border: 1px solid #fef3c7;
+      border-radius: 12px;
+      padding: 16px;
+      font-size: 14px;
+      color: #92400e;
+      line-height: 1.6;
+      display: none;
+    }
+
+    .demo-output-box.show {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+
+    /* Testimonials */
+    .testimonials-section {
+      padding: 80px 0;
+      background: white;
+    }
+
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px;
+    }
+
+    .testimonial-card {
+      background: var(--bg);
+      border-radius: 16px;
+      padding: 28px;
+      border: 1px solid var(--border);
+    }
+
+    .stars {
+      color: #f59e0b;
+      margin-bottom: 14px;
+      font-size: 18px;
+    }
+
+    .testimonial-card p {
+      font-style: italic;
+      color: var(--secondary);
+      font-size: 15px;
+      margin-bottom: 20px;
+    }
+
+    .client-info {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .client-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 18px;
+    }
+
+    /* FAQ Section */
+    .faq-section {
+      padding: 80px 0;
+      background: var(--bg);
+    }
+
+    .faq-container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .faq-item {
+      background: white;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      transition: all 0.2s;
+    }
+
+    .faq-question {
+      padding: 20px 24px;
+      font-weight: 700;
+      color: var(--secondary);
+      font-size: 17px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .faq-question:hover {
+      color: var(--primary);
+    }
+
+    .faq-icon {
+      font-size: 20px;
+      transition: transform 0.3s ease;
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, padding 0.35s ease;
+      padding: 0 24px;
+      color: var(--text-muted);
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    .faq-item.active .faq-answer {
+      max-height: 250px;
+      padding: 0 24px 20px;
+    }
+
+    .faq-item.active .faq-icon {
+      transform: rotate(180deg);
+      color: var(--primary);
+    }
+
+    /* Contact Section */
+    .contact-section {
+      padding: 80px 0;
+      background: white;
+    }
+
+    .contact-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      background: linear-gradient(135deg, #fff5f8, #f8faff);
+      border-radius: 24px;
+      padding: 45px;
+      border: 1px solid #fecdd3;
+    }
+
+    .contact-info h3 {
+      font-size: 28px;
+      color: var(--secondary);
+      margin-bottom: 14px;
+      font-weight: 800;
+    }
+
+    .contact-info p {
+      color: var(--text-muted);
+      margin-bottom: 28px;
+      font-size: 16px;
+    }
+
+    .contact-methods {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .contact-card-link {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 20px;
+      background: white;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      transition: all 0.25s;
+    }
+
+    .contact-card-link:hover {
+      transform: translateX(6px);
+      border-color: var(--primary);
+      box-shadow: 0 6px 18px rgba(215, 25, 80, 0.1);
+    }
+
+    .c-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+    }
+
+    .c-icon.wa { background: #dcfce7; color: #16a34a; }
+    .c-icon.phone { background: #e0f2fe; color: #0284c7; }
+    .c-icon.mail { background: #fce7f3; color: #db2777; }
+
+    .c-text strong {
+      display: block;
+      color: var(--secondary);
+      font-size: 15px;
+    }
+
+    .c-text span {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .contact-badge-box {
+      background: white;
+      border-radius: 18px;
+      padding: 30px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .support-hours {
+      background: var(--primary-light);
+      padding: 20px;
+      border-radius: 14px;
+      margin-bottom: 20px;
+    }
+
+    .support-hours h4 {
+      color: var(--primary);
+      margin-bottom: 6px;
+      font-size: 16px;
+    }
+
+    .support-hours p {
+      font-size: 14px;
+      color: var(--secondary);
+      margin: 0;
+    }
+
+    /* Footer */
+    footer {
+      background: #0f172a;
+      color: #94a3b8;
+      padding: 60px 0 25px;
+      font-size: 14px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    .footer-brand h2 {
+      color: white;
+      font-size: 26px;
+      margin-bottom: 14px;
+    }
+
+    .footer-brand p {
+      max-width: 360px;
+      line-height: 1.7;
+    }
+
+    .footer-links h4 {
+      color: white;
+      font-size: 16px;
+      margin-bottom: 18px;
+    }
+
+    .footer-links ul {
+      list-style: none;
+    }
+
+    .footer-links li {
+      margin-bottom: 10px;
+    }
+
+    .footer-links a:hover {
+      color: white;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 25px;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+      .calc-container {
+        grid-template-columns: 1fr;
+      }
+      .contact-wrapper {
+        grid-template-columns: 1fr;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: white;
+        flex-direction: column;
+        padding: 24px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        gap: 16px;
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .mobile-menu-btn {
+        display: block;
+      }
+
+      .hero-content h1 {
+        font-size: 32px;
+      }
+
+      .trust-bullets {
+        grid-template-columns: 1fr;
+      }
+
+      .section-title h2 {
+        font-size: 26px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Navbar -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="#" class="brand-logo">
+        <span class="badge-logo">LOAN BD</span>
+      </a>
+
+      <button class="mobile-menu-btn" id="menuBtn" aria-label="মেনু খুলুন">☰</button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">হোম</a></li>
+        <li><a href="#services">ঋণ সেবাসমূহ</a></li>
+        <li><a href="#calculator">ক্যালকুলেটর</a></li>
+        <li><a href="#demo">সিমুলেশন পোর্টাল</a></li>
+        <li><a href="#faq">জিজ্ঞাসা</a></li>
+        <li><a href="#contact" class="nav-cta">যোগাযোগ করুন 📞</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-content">
+          <div class="greeting-pill">
+            <span>✨</span> আসসালামু আলাইকুম! LOAN BD-তে স্বাগতম
+          </div>
+          <h1>সহজ শর্তে ও দ্রুততম সময়ে <span>ডিজিটাল লোন</span> সুবিধা</h1>
+          <p>ঝামেলাহীন ও স্বচ্ছ সুদের হারে তাৎক্ষণিক পার্সোনাল, ক্ষুদ্র ব্যবসা ও জরুরি অর্থায়ন। কোনো লুকানো চার্জ ছাড়া আধুনিক প্ল্যাটফর্মে আবেদন ও দ্রুত পরামর্শ নিন।</p>
+          
+          <div class="hero-actions">
+            <a href="https://wa.me/8801700000000?text=আসসালামু%20আলাইকুম,%20আমি%20LOAN%20BD%20থেকে%20লোনের%20বিষয়ে%20জানতে%20চাই" target="_blank" class="btn btn-whatsapp">
+              <span>💬</span> হোয়াটসঅ্যাপে লোন পরামর্শ
+            </a>
+            <a href="#calculator" class="btn btn-secondary">
+              <span>🧮</span> কিস্তি হিসাব করুন
+            </a>
+          </div>
+
+          <div class="trust-bullets">
+            <div class="trust-item">
+              <span class="icon">⚡</span>
+              <span>দ্রুত যাচাই ও অনুমোদন</span>
+            </div>
+            <div class="trust-item">
+              <span class="icon">🔒</span>
+              <span>১০০% নিরাপদ প্রক্রিয়া</span>
+            </div>
+            <div class="trust-item">
+              <span class="icon">📱</span>
+              <span>bKash / Nagad সেবা</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Interactive Hero Box -->
+        <div class="hero-card">
+          <div class="hero-balance-banner">
+            <small>আপনার আনুমানিক অনুমোদিত লোন লিমিট</small>
+            <h3>৳ ১,৫০,০০০</h3>
+            <p style="font-size: 13px; opacity: 0.9;">সহজ মাসিক কিস্তিতে পরিশোধযোগ্য</p>
+          </div>
+
+          <p style="font-weight: 700; font-size: 14px; margin-bottom: 12px; color: var(--secondary);">দ্রুত সেবা নির্বাচন করুন:</p>
+          <div class="quick-tiles-grid">
+            <a href="#calculator" class="action-tile">
+              <span>📊</span>
+              EMI ক্যালকুলেটর
+            </a>
+            <a href="#demo" class="action-tile">
+              <span>💸</span>
+              ডেমো পোর্টাল
+            </a>
+            <a href="https://wa.me/8801700000000?text=আসসালামু%20আলাইকুম,%20আমি%20তাত্ক্ষণিক%20ক্যাশ%20আউট%20সম্পর্কে%20জানতে%20চাই" target="_blank" class="action-tile">
+              <span>🏧</span>
+              ক্যাশ সহায়তা
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features-section">
+    <div class="container">
+      <div class="section-title">
+        <span>কেন LOAN BD?</span>
+        <h2>আমাদের বিশেষ সুবিধাসমূহ</h2>
+        <p>সবার জন্য উন্মুক্ত, নিরাপদ এবং সহজ ডিজিটাল ফাইন্যান্সিং অভিজ্ঞতা</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">📑</div>
+          <h3>সহজ ও ন্যূনতম কাগজপত্র</h3>
+          <p>জাতীয় পরিচয়পত্র ও ন্যূনতম আয়ের তথ্যের ভিত্তিতে ঝামেলামুক্ত উপায়ে আবেদন যাচাইয়ের পরামর্শ।</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">⏱️</div>
+          <h3>তাত্ক্ষণিক রেসপন্স</h3>
+          <p>দেরি না করে সরাসরি আমাদের অভিজ্ঞ প্রতিনিধিদের মাধ্যমে দ্রুততম সময়ে সেবা নিশ্চিত করুন।</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">💳</div>
+          <h3>মোবাইল ব্যাংকিং সাপোর্ট</h3>
+          <p>বিকাশ, নগদ ও রকেটের মাধ্যমে কিস্তি পরিশোধ ও দ্রুত লোন গ্রহণের সহজবোধ্য গাইডলাইন।</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🤝</div>
+          <h3>স্বচ্ছ সুদের হার</h3>
+          <p>কোনো প্রকার গোপনীয় বা অতিরিক্ত ফি নেই। আবেদনের পূর্বেই জেনে নিন সঠিক হিসাব।</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services / Loan Packages Section -->
+  <section class="services-section" id="services">
+    <div class="container">
+      <div class="section-title">
+        <span>লোন প্যাকেজসমূহ</span>
+        <h2>আপনার প্রয়োজনের উপযোগী সমাধান</h2>
+        <p>ব্যক্তিগত খরচ বা ব্যবসার প্রসার—আমরা সবসময় আপনার পাশে আছি</p>
+      </div>
+
+      <div class="services-grid">
+        <!-- Service 1 -->
+        <div class="service-card">
+          <img src="https://picsum.photos/seed/loanperson/800/600" alt="Personal Loan" class="service-img">
+          <div class="service-body">
+            <span class="badge">ব্যক্তিগত ঋণ</span>
+            <h3>পার্সোনাল লোন (Personal)</h3>
+            <p>চিকিৎসা, কেনাকাটা কিংবা পারিবারিক যেকোনো জরুরি প্রয়োজনে দ্রুত লোন সুবিধা।</p>
+            <ul class="service-meta">
+              <li>✓ লোনের পরিমাণ: ৳ ২০,০০০ - ৳ ৩,০০,০০০</li>
+              <li>✓ মেয়াদ: ৬ মাস থেকে ২৪ মাস</li>
+              <li>✓ সর্বনিম্ন প্রসেসিং ফি</li>
+            </ul>
+            <a href="https://wa.me/8801700000000?text=আসসালামু%20আলাইকুম,%20আমি%20পার্সোনাল%20লোন%20নিতে%20আগ্রহী" target="_blank" class="btn btn-primary">
+              আবেদন নির্দেশিকা নিন
+            </a>
+          </div>
+        </div>
+
+        <!-- Service 2 -->
+        <div class="service-card">
+          <img src="https://picsum.photos/seed/loansme/800/600" alt="SME Business Loan" class="service-img">
+          <div class="service-body">
+            <span class="badge" style="background:#e0f2fe; color:#0284c7;">ব্যবসা উন্নয়ন</span>
+            <h3>ক্ষুদ্র ও মাঝারি ব্যবসা লোন (SME)</h3>
+            <p>দোকান বিস্তার, স্টক ক্রয় বা নতুন উদ্যোগের জন্য সাশ্রয়ী সুদের হারে ব্যবসা ঋণ।</p>
+            <ul class="service-meta">
+              <li>✓ লোনের পরিমাণ: ৳ ৫০,০০০ - ৳ ১০,০০,০০০</li>
+              <li>✓ মেয়াদ: ১২ মাস থেকে ৩৬ মাস</li>
+              <li>✓ নমনীয় পরিশোধের বিকল্প</li>
+            </ul>
+            <a href="https://wa.me/8801700000000?text=আসসালামু%20আলাইকুম,%20আমি%20SME%20ব্যবসা%20লোনের%20ব্যাপারে%20কথা%20বলতে%20চাই" target="_blank" class="btn btn-primary">
+              আবেদন নির্দেশিকা নিন
+            </a>
+          </div>
+        </div>
+
+        <!-- Service 3 -->
+        <div class="service-card">
+          <img src="https://picsum.photos/seed/loanfast/800/600" alt="Instant Micro Loan" class="service-img">
+          <div class="service-body">
+            <span class="badge" style="background:#fef3c7; color:#b45309;">জরুরি সমাধান</span>
+            <h3>ইনস্ট্যান্ট মাইক্রো লোন</h3>
+            <p>মাসের শেষে হঠাৎ অর্থের টানাটানি? জরুরি প্রয়োজনে তাৎক্ষণিক মাইক্রো অর্থায়ন সাপোর্ট।</p>
+            <ul class="service-meta">
+              <li>✓ লোনের পরিমাণ: ৳ ৫,০০০ - ৳ ৫০,০০০</li>
+              <li>✓ মেয়াদ: ১ মাস থেকে ৬ মাস</li>
+              <li>✓ তাৎক্ষণিক বিকাশ/নগদে সুবিধা</li>
+            </ul>
+            <a href="https://wa.me/8801700000000?text=আসসালামু%20আলাইকুম,%20আমার%20জরুরি%20ইনস্ট্যান্ট%20মাইক্রো%20লোন%20প্রয়োজন" target="_blank" class="btn btn-primary">
+              আবেদন নির্দেশিকা নিন
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Loan EMI Calculator -->
+  <section class="calculator-section" id="calculator">
+    <div class="container">
+      <div class="calc-container">
+        <div class="calc-inputs">
+          <h3>স্মার্ট EMI লোন ক্যালকুলেটর</h3>
+          
+          <div class="calc-group">
+            <div class="calc-label-row">
+              <span>লোনের পরিমাণ:</span>
+              <span class="calc-value-badge" id="amountBadge">৳ ৫০,০০০</span>
+            </div>
+            <input type="range" id="loanAmount" min="10000" max="500000" step="5000" value="50000">
+          </div>
+
+          <div class="calc-group">
+            <div class="calc-label-row">
+              <span>পরিশোধের মেয়াদ (মাস):</span>
+              <span class="calc-value-badge" id="durationBadge">১২ মাস</span>
+            </div>
+            <input type="range" id="loanDuration" min="3" max="36" step="1" value="12">
+          </div>
+
+          <div class="calc-group">
+            <div class="calc-label-row">
+              <span>বার্ষিক সুদের হার (আনুমানিক):</span>
+              <span class="calc-value-badge" id="rateBadge">৯%</span>
+            </div>
+            <input type="range" id="interestRate" min="5" max="15" step="0.5" value="9">
+          </div>
+        </div>
+
+        <div class="calc-results">
+          <small>আনুমানিক প্রতি মাসের কিস্তি (EMI)</small>
+          <div class="emi-amount" id="monthlyEmi">৳ ৪,৩৭৩</div>
+
+          <div class="calc-breakdown">
+            <span>মূল লোন টাকা:</span>
+            <strong id="displayPrincipal">৳ ৫০,০০০</strong>
+          </div>
+          <div class="calc-breakdown">
+            <span>মোট অতিরিক্ত সুদ:</span>
+            <strong id="displayInterest">৳ ২,৪৭৪</strong>
+          </div>
+          <div class="calc-breakdown">
+            <span>সর্বমোট পরিশোধ:</span>
+            <strong id="displayTotal">৳ ৫২,৪৭৪</strong>
+          </div>
+
+          <a id="applyCalcBtn" href="https://wa.me/8801700000000" target="_blank" class="btn btn-whatsapp" style="width: 100%; margin-top: 20px;">
+            এই প্যাকেজে আবেদন করুন 🚀
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Demo Portal / Simulator -->
+  <section class="demo-sandbox-section" id="demo">
+    <div class="container">
+      <div class="section-title">
+        <span>ইন্টারেক্টিভ সিমুলেশন</span>
+        <h2>LOAN BD ডেমো অ্যাকাউন্ট পোর্টাল</h2>
+        <p>কোনো পাসওয়ার্ড ছাড়াই আমাদের ডিজিটাল ড্যাশবোর্ড ও লেনদেন প্রক্রিয়া পরীক্ষা করুন</p>
+      </div>
+
+      <div class="sandbox-card">
+        <div class="sandbox-header">
+          <span>🛡️ ডেমো ইউজার ড্যাশবোর্ড</span>
+          <span class="live-tag">● লাইভ সিমুলেটর</span>
+        </div>
+
+        <div class="account-balance-card">
+          <p style="font-size: 13px; opacity: 0.9;">আপনার ডেমো ব্যালেন্স</p>
+          <h2 id="demoBalance">৳ ২৫,০০০.০০</h2>
+          <span style="font-size: 12px; background: rgba(255,255,255,0.2); padding: 4px 10px; border-radius: 12px;">LOAN BD Verified Simulator</span>
+        </div>
+
+        <div class="interactive-grid">
+          <button class="interactive-btn" onclick="simulateAction('send')">
+            <span>💸</span>
+            Send Money
+          </button>
+          <button class="interactive-btn" onclick="simulateAction('cashout')">
+            <span>🏧</span>
+            Cash Out
+          </button>
+          <button class="interactive-btn" onclick="simulateAction('apply')">
+            <span>📄</span>
+            Loan Apply
+          </button>
+          <button class="interactive-btn" onclick="simulateAction('deposit')">
+            <span>➕</span>
+            জমা করুন
+          </button>
+          <button class="interactive-btn" onclick="simulateAction('history')">
+            <span>📋</span>
+            হিস্ট্রি
+          </button>
+          <button class="interactive-btn" onclick="simulateAction('support')">
+            <span>☎️</span>
+            হেল্পলাইন
+          </button>
+        </div>
+
+        <div class="demo-output-box" id="demoOutput">
+          <!-- Live Interactive Messages Appear Here -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="testimonials-section">
+    <div class="container">
+      <div class="section-title">
+        <span>সন্তুষ্ট গ্রাহকগণ</span>
+        <h2>গ্রাহকদের বাস্তব অভিজ্ঞতা</h2>
+        <p>সারা বাংলাদেশ থেকে হাজারো মানুষ LOAN BD সেবায় আস্থা রেখেছেন</p>
+      </div>
+
+      <div class="testimonial-grid">
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>"আমার ছোট গ্রোসারি দোকানের মালামাল তুলতে টাকার খুব দরকার ছিল। LOAN BD-এর সহায়তায় দ্রুত সমাধান পেয়েছি। কিস্তি পরিশোধের নিয়মও অত্যন্ত সহজ।"</p>
+          <div class="client-info">
+            <div class="client-avatar">রা</div>
+            <div>
+              <h4 style="font-size: 16px; color: var(--secondary);">রফিকুল ইসলাম</h4>
+              <small style="color: var(--text-muted);">ব্যবসায়ী, মিরপুর, ঢাকা</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>"হাসপাতালের জরুরি খরচের সময় দ্রুত গাইডলাইন ও প্রসেসিং পেয়েছি। কোনো হিডেন চার্জ ছিল না, তারা সরাসরি পুরো প্রক্রিয়া বুঝিয়ে দিয়েছে।"</p>
+          <div class="client-info">
+            <div class="client-avatar" style="background:#ed681c;">সা</div>
+            <div>
+              <h4 style="font-size: 16px; color: var(--secondary);">সাদিয়া সুলতানা</h4>
+              <small style="color: var(--text-muted);">চাকরিজীবী, চট্টগ্রাম</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>"ক্যালকুলেটরে হিসেব করে আবেদন করেছিলাম। প্রতিনিধির ব্যবহার খুবই চমৎকার ছিল। সম্পূর্ণ ঝামেলামুক্ত ডিজিটাল ফিন্যান্সিং সেবা।"</p>
+          <div class="client-info">
+            <div class="client-avatar" style="background:#0284c7;">তা</div>
+            <div>
+              <h4 style="font-size: 16px; color: var(--secondary);">তানভীর আহমেদ</h4>
+              <small style="color: var(--text-muted);">ফ্রিল্যান্সার, সিলেট</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Accordion -->
+  <section class="faq-section" id="faq">
+    <div class="container">
+      <div class="section-title">
+        <span>সাধারণ জিজ্ঞাসা</span>
+        <h2>সচরাচর জিজ্ঞাসিত প্রশ্ন</h2>
+        <p>লোন সেবা এবং আবেদন সংক্রান্ত প্রয়োজনীয় তথ্যাবলী</p>
+      </div>
+
+      <div class="faq-container">
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>১. লোন পাওয়ার জন্য কি কি যোগ্যতার প্রয়োজন?</span>
+            <span class="faq-icon">▼</span>
+          </div>
+          <div class="faq-answer">
+            আবেদনকারীকে অবশ্যই বাংলাদেশের নাগরিক হতে হবে, বয়স ১৮ থেকে ৬০ বছরের মধ্যে থাকতে হবে এবং বৈধ জাতীয় পরিচয়পত্র (NID) ও আয়ের প্রমাণ থাকতে হবে।
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>২. লোনের টাকা কিভাবে গ্রহণ ও কিস্তি পরিশোধ করব?</span>
+            <span class="faq-icon">▼</span>
+          </div>
+          <div class="faq-answer">
+            আপনি আপনার বিকাশ (bKash), নগদ (Nagad), রকেট বা যেকোনো ব্যাংক একাউন্টের মাধ্যমে লোনের টাকা গ্রহণ এবং প্রতি মাসের নির্ধারিত কিস্তি ঘরে বসেই পরিশোধ করতে পারবেন।
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>৩. আবেদন প্রক্রিয়াকরণে কত সময় লাগে?</span>
+            <span class="faq-icon">▼</span>
+          </div>
+          <div class="faq-answer">
+            সাধারণত আবেদন এবং প্রয়োজনীয় তথ্য পর্যালোচনার পর ২৪ থেকে ৪৮ ঘণ্টার মধ্যেই আপনার লোন অনুমোদন ও ট্রান্সফারের ব্যবস্থা করা হয়।
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>৪. এখানে কি কোনো গোপন বা অতিরিক্ত চার্জ আছে?</span>
+            <span class="faq-icon">▼</span>
+          </div>
+          <div class="faq-answer">
+            না, LOAN BD সম্পূর্ণ স্বচ্ছতায় বিশ্বাস করে। লোন চূড়ান্ত করার আগেই আপনাকে মোট সুদ, সার্ভিস ফি ও কিস্তির পরিমাণ স্পষ্টভাবে জানানো হবে।
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="contact-section" id="contact">
+    <div class="container">
+      <div class="contact-wrapper">
+        <div class="contact-info">
+          <h3>সরাসরি যোগাযোগ করুন</h3>
+          <p>আপনার যেকোনো ঋণ সংক্রান্ত জিজ্ঞাসা বা দ্রুত সহায়তার জন্য আমাদের কাস্টমার সাপোর্ট টিমের সাথে যোগাযোগ করুন।</p>
+
+          <div class="contact-methods">
+            <a href="https://wa.me/8801700000000?text=আসসালামু%20আলাইকুম,%20আমি%20LOAN%20BD%20সম্পর্কে%20জানতে%20চাই" target="_blank" class="contact-card-link">
+              <div class="c-icon wa">💬</div>
+              <div class="c-text">
+                <strong>WhatsApp চ্যাট</strong>
+                <span>+880 1700-000000 (তাৎক্ষণিক উত্তর)</span>
+              </div>
+            </a>
+
+            <a href="tel:+8801700000000" class="contact-card-link">
+              <div class="c-icon phone">📞</div>
+              <div class="c-text">
+                <strong>ফোন কল হেল্পলাইন</strong>
+                <span>+880 1700-000000 (সকাল ৯টা - রাত ৯টা)</span>
+              </div>
+            </a>
+
+            <a href="mailto:support@loanbd.com" class="contact-card-link">
+              <div class="c-icon mail">✉️</div>
+              <div class="c-text">
+                <strong>ইমেইল সাপোর্ট</strong>
+                <span>support@loanbd.com</span>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <div class="contact-badge-box">
+          <div class="support-hours">
+            <h4>⏰ গ্রাহক সেবা সময়</h4>
+            <p>শনিবার - বৃহস্পতিবার: সকাল ৯:০০ টা থেকে রাত ৯:০০ টা পর্যন্ত। জরুরি প্রয়োজনে হোয়াটসঅ্যাপে মেসেজ দিয়ে রাখতে পারেন।</p>
+          </div>
+
+          <div style="background: white; border: 1px dashed var(--primary); padding: 18px; border-radius: 12px; text-align: center;">
+            <p style="font-weight: 700; color: var(--primary); margin-bottom: 6px;">আমাদের হেড অফিস</p>
+            <p style="font-size: 14px; color: var(--text-muted); margin: 0;">লেভেল ৪, গুলশান এভিনিউ, ঢাকা-১২১২, বাংলাদেশ।</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h2>LOAN BD</h2>
+          <p>সহজ, নিরাপদ ও নির্ভরযোগ্য ডিজিটাল লোন পরামর্শ প্ল্যাটফর্ম। বাংলাদেশের প্রতিটি নাগরিকের আর্থিক স্বাবলম্বিতা অর্জনে আমরা অঙ্গীকারবদ্ধ।</p>
+        </div>
+
+        <div class="footer-links">
+          <h4>কুইক লিংকস</h4>
+          <ul>
+            <li><a href="#home">হোম পেজ</a></li>
+            <li><a href="#services">ঋণ স্কিমসমূহ</a></li>
+            <li><a href="#calculator">ইএমআই ক্যালকুলেটর</a></li>
+            <li><a href="#demo">সিমুলেশন পোর্টাল</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-links">
+          <h4>সরাসরি সাহায্য</h4>
+          <ul>
+            <li><a href="https://wa.me/8801700000000" target="_blank">হোয়াটসঅ্যাপ সাপোর্ট</a></li>
+            <li><a href="tel:+8801700000000">হেল্পলাইন কল</a></li>
+            <li><a href="mailto:support@loanbd.com">ইমেইল পরামর্শ</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2025 LOAN BD. সর্বস্বত্ব সংরক্ষিত। প্ল্যাটফর্ম ডেভেলপমেন্ট: <strong>The Next Gen AI Bot</strong></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Inline JavaScript -->
+  <script>
+    // Mobile Navigation Toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+
+    menuBtn.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+
+    // Close menu when clicking nav item
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+      });
+    });
+
+    // Interactive Loan Calculator Logic
+    const amountInput = document.getElementById('loanAmount');
+    const durationInput = document.getElementById('loanDuration');
+    const rateInput = document.getElementById('interestRate');
+
+    const amountBadge = document.getElementById('amountBadge');
+    const durationBadge = document.getElementById('durationBadge');
+    const rateBadge = document.getElementById('rateBadge');
+
+    const monthlyEmi = document.getElementById('monthlyEmi');
+    const displayPrincipal = document.getElementById('displayPrincipal');
+    const displayInterest = document.getElementById('displayInterest');
+    const displayTotal = document.getElementById('displayTotal');
+    const applyCalcBtn = document.getElementById('applyCalcBtn');
+
+    function calculateLoan() {
+      const p = parseFloat(amountInput.value);
+      const n = parseInt(durationInput.value);
+      const r = parseFloat(rateInput.value) / 12 / 100;
+
+      // Badges
+      amountBadge.innerText = '৳ ' + p.toLocaleString('en-IN');
+      durationBadge.innerText = n + ' মাস';
+      rateBadge.innerText = rateInput.value + '%';
+
+      // EMI Formula: [P x R x (1+R)^N]/[(1+R)^N-1]
+      const emi = (p * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+      const totalAmount = emi * n;
+      const totalInterest = totalAmount - p;
+
+      monthlyEmi.innerText = '৳ ' + Math.round(emi).toLocaleString('en-IN');
+      displayPrincipal.innerText = '৳ ' + p.toLocaleString('en-IN');
+      displayInterest.innerText = '৳ ' + Math.round(totalInterest).toLocaleString('en-IN');
+      displayTotal.innerText = '৳ ' + Math.round(totalAmount).toLocaleString('en-IN');
+
+      // Update CTA WhatsApp message with calculated values
+      const msg = encodeURIComponent(`আসসালামু আলাইকুম, আমি LOAN BD থেকে ৳${p} টাকার ${n} মাসের প্যাকেজে লোন আবেদন সংক্রান্ত তথ্য জানতে চাই।`);
+      applyCalcBtn.href = `https://wa.me/8801700000000?text=${msg}`;
+    }
+
+    amountInput.addEventListener('input', calculateLoan);
+    durationInput.addEventListener('input', calculateLoan);
+    rateInput.addEventListener('input', calculateLoan);
+    calculateLoan();
+
+    // FAQ Accordion
+    document.querySelectorAll('.faq-question').forEach(item => {
+      item.addEventListener('click', () => {
+        const parent = item.parentElement;
+        const isActive = parent.classList.contains('active');
+        document.querySelectorAll('.faq-item').forEach(el => el.classList.remove('active'));
+        if (!isActive) {
+          parent.classList.add('active');
+        }
+      });
+    });
+
+    // Demo Sandbox Simulator Logic
+    let currentBalance = 25000;
+    const demoBalanceEl = document.getElementById('demoBalance');
+    const demoOutput = document.getElementById('demoOutput');
+
+    function simulateAction(type) {
+      demoOutput.classList.remove('show');
+      void demoOutput.offsetWidth; // trigger reflow
+      demoOutput.classList.add('show');
+
+      if (type === 'send') {
+        if (currentBalance >= 1000) {
+          currentBalance -= 1000;
+          demoBalanceEl.innerText = '৳ ' + currentBalance.toLocaleString('en-IN') + '.00';
+          demoOutput.innerHTML = '✅ <strong>সফল ডেমো ট্রান্সফার:</strong> ৳ ১,০০০ টাকা অন্য অ্যাকাউন্টে টেস্ট সেন্ড করা হয়েছে। নতুন ব্যালেন্স: ৳ ' + currentBalance.toLocaleString('en-IN');
+        } else {
+          demoOutput.innerHTML = '⚠️ <strong>পর্যাপ্ত ব্যালেন্স নেই!</strong> অনুগ্রহ করে ব্যালেন্স জমা করুন।';
+        }
+      } else if (type === 'cashout') {
+        if (currentBalance >= 500) {
+          currentBalance -= 500;
+          demoBalanceEl.innerText = '৳ ' + currentBalance.toLocaleString('en-IN') + '.00';
+          demoOutput.innerHTML = '🏧 <strong>ক্যাশ আউট সফল:</strong> ডেমো এজেন্ট থেকে ৳ ৫০০ ক্যাশ আউট সম্পন্ন হয়েছে।';
+        } else {
+          demoOutput.innerHTML = '⚠️ <strong>ক্যাশ আউটের জন্য পর্যাপ্ত ব্যালেন্স নেই!</strong>';
+        }
+      } else if (type === 'apply') {
+        demoOutput.innerHTML = '📄 <strong>লোন প্রসেসিং স্ট্যাটাস:</strong> আপনার ডেমো আবেদনটি প্রাথমিক ভেরিফিকেশনে রয়েছে। আসল লোন প্রসেসের জন্য নিচের WhatsApp বাটনে যোগাযোগ করুন।';
+      } else if (type === 'deposit') {
+        currentBalance += 5000;
+        demoBalanceEl.innerText = '৳ ' + currentBalance.toLocaleString('en-IN') + '.00';
+        demoOutput.innerHTML = '➕ <strong>ব্যালেন্স যোগ হয়েছে:</strong> ডেমো টেস্ট ডিপোজিট হিসেবে ৳ ৫,০০০ যোগ হয়েছে!';
+      } else if (type === 'history') {
+        demoOutput.innerHTML = '📋 <strong>সাম্প্রতিক লেনদেন:</strong><br>• লোন অনুমোদন ক্রেডিট: +৳ ২৫,০০০<br>•
