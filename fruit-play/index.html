@@ -456,7 +456,7 @@ body.fs #gameModal .sheet{max-height:100dvh!important;padding-bottom:0!important
   <div class="tile glass" onclick="go('friends',document.querySelector('[data-pg=friends]'))"><div class="tic">👥</div><b>আমন্ত্রণ</b></div>
   <div class="tile glass" onclick="go('games',document.querySelector('nav .center'))"><div class="tic">🎮</div><b>গেম</b></div>
   <div class="tile glass" onclick="go('profile',document.querySelector('[data-pg=profile]'))"><div class="tic">🧾</div><b>ইতিহাস</b></div>
-  <div class="tile glass" onclick="toast('🏅 অর্জন 5/6 — প্রোফাইলে দেখুন')"><div class="tic">🏅</div><b>ব্যাজ</b></div></div>
+  <div class="tile glass" onclick="go('profile',document.querySelector('[data-pg=profile]'))"><div class="tic">🏅</div><b>ব্যাজ</b></div></div>
  <div class="promorow glass"><b>🎟️ প্রোমো কোড</b>
   <div class="prow" style="margin-top:11px"><input id="promoIn" placeholder="কোড লিখুন (যেমন BLACKCHERRY)">
   <button class="btn" onclick="redeemPromo()">রিডিম</button></div></div>
@@ -522,7 +522,7 @@ body.fs #gameModal .sheet{max-height:100dvh!important;padding-bottom:0!important
   <div class="statcard glass"><span class="sic">🎮</span><b id="stGames">0</b><small>গেম খেলেছেন</small></div>
   <div class="statcard glass"><span class="sic">🔥</span><b id="stStreak">0 দিন</b><small>সেরা স্ট্রিক</small></div>
   <div class="statcard glass"><span class="sic">👥</span><b id="stFriends">0</b><small>বন্ধু</small></div></div>
- <div class="card glass"><h3>🏅 অর্জন · 5/6</h3><div class="achrow">
+ <div class="card glass"><h3>🏅 অর্জন</h3><div class="achrow">
   <div class="ach glass">🎮<small>প্রথম গেম</small></div><div class="ach glass">🔥<small>স্ট্রিক</small></div>
   <div class="ach glass">🎡<small>হুইল</small></div><div class="ach glass">👥<small>আমন্ত্রণ</small></div>
   <div class="ach glass">📺<small>বিজ্ঞাপন</small></div><div class="ach glass lock">💎<small>প্রিমিয়াম</small></div></div></div>
@@ -552,7 +552,7 @@ body.fs #gameModal .sheet{max-height:100dvh!important;padding-bottom:0!important
  <button class="btn ghost" style="width:100%;margin-top:10px" onclick="closeM('bioModal')">পরে করবো</button></div></div>
 
 <div class="modal" id="wheelModal"><div class="sheet"><button class="x" type="button" aria-label="বন্ধ করুন" onclick="closeM('wheelModal')">✕</button>
- <h2>লাকি হুইল</h2><p class="sub">Win up to 5,000 cherries every spin</p>
+ <h2>লাকি হুইল</h2><p class="sub">প্রতি স্পিনে সর্বোচ্চ 300 🍒 জিতুন</p>
  <div class="wheelbox"><div class="pointer">▼</div><canvas id="wheel" width="304" height="304"></canvas><div class="wheelGloss"></div><div class="hub mascot-slot"></div></div>
  <button class="btn" id="spinBtn" style="width:100%" onclick="spin()">ঘোরান (<span id="spinLeft">2</span> বাকি)</button></div></div>
 
@@ -621,7 +621,8 @@ function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a
 function RunnerGame(diff,seed){
  const rng=mulberry32(seed||12345);
  const g={lane:1,x:1,y:0,vy:0,duck:0,speed:9+diff*1.8,distance:0,cherries:0,score:0,
-  obstacles:[],pickups:[],alive:true,spawnT:1.6,trainT:1.1,trains:0,runPhase:0,events:[],invuln:0};
+  obstacles:[],pickups:[],powers:[],alive:true,spawnT:1.6,trainT:1.1,trains:0,runPhase:0,events:[],invuln:0,
+  powerT:7+rng()*5,magnetT:0,boostT:0,starT:0,shield:0};
  g.step=function(dt,inp){
   if(!g.alive)return g; inp=inp||{};
   if(inp.move)g.lane=Math.max(0,Math.min(2,g.lane+inp.move));
@@ -630,10 +631,20 @@ function RunnerGame(diff,seed){
   if(inp.duck&&g.y===0)g.duck=0.8;
   if(g.duck>0)g.duck-=dt;
   if(g.invuln>0)g.invuln-=dt;
+  if(g.magnetT>0)g.magnetT-=dt;
+  if(g.boostT>0)g.boostT-=dt;
+  if(g.starT>0)g.starT-=dt;
   if(g.y>0||g.vy>0){g.y+=g.vy*dt;g.vy-=17*dt;if(g.y<=0){g.y=0;g.vy=0;g.events.push('land');}}
-  g.speed=Math.min(21,9+diff*1.8+g.distance*0.010); /* medium: gentle start, moderate ramp */
+  g.speed=Math.min(21,9+diff*1.8+g.distance*0.010)*(g.boostT>0?1.45:1); /* boost = speed burst */
   g.distance+=g.speed*dt; g.runPhase+=g.speed*dt*1.12;
-  g.score=Math.floor(g.distance)+g.cherries*10;
+  g.score=Math.floor(g.distance)+g.cherries*(g.starT>0?20:10);
+  /* power-ups spawn every ~12-18s: magnet / boost / shield / star */
+  g.powerT-=dt;
+  if(g.powerT<=0){g.powerT=12+rng()*6;
+   const types=['magnet','boost','shield','star'];
+   g.powers.push({lane:Math.floor(rng()*3),z:80,
+    type:types[Math.floor(rng()*types.length)],taken:false});
+   g.events.push('power_spawn');}
   /* dedicated TRAIN spawner: a train every ~3s (medium), sometimes 2 lanes, escape lane always free */
   g.trainT-=dt;
   if(g.trainT<=0){
@@ -684,14 +695,28 @@ function RunnerGame(diff,seed){
    if(!o.passed&&o.z<0.9){o.passed=true;
     if(Math.abs(g.x-o.lane)<0.30){
      const hit=o.type==='wall'||(o.type==='block'&&g.y<0.34)||(o.type==='overhead'&&g.duck<=0&&g.y<0.25);
-     if(hit&&g.invuln<=0){g.alive=false;g.events.push('crash');return g;}
-     if(hit)g.events.push('ghost');
+     if(hit&&g.boostT>0){g.events.push('smash');} /* boost smashes through */
+     else if(hit&&g.shield>0&&g.invuln<=0){g.shield--;g.invuln=1.6;
+      g.events.push('shield_used');}
+     else if(hit&&g.invuln<=0){g.alive=false;g.events.push('crash');return g;}
+     else if(hit)g.events.push('ghost');
     }g.events.push('dodge');}}
   for(const p of g.pickups){p.z-=dz;
+   if(g.magnetT>0&&!p.taken&&p.z<15&&p.z>-1){ /* magnet pulls cherries in */
+    p.lane+=(g.x-p.lane)*Math.min(1,dt*7);}
    if(!p.taken&&p.z<0.9&&p.z>-1.4&&Math.abs(g.x-p.lane)<0.5&&g.y<1.5){
     p.taken=true;g.cherries++;g.events.push('cherry');}}
+  for(const p of g.powers){p.z-=dz;
+   if(!p.taken&&p.z<0.9&&p.z>-1.6&&Math.abs(g.x-p.lane)<0.55&&g.y<1.6){
+    p.taken=true;
+    if(p.type==='magnet')g.magnetT=8;
+    else if(p.type==='boost')g.boostT=5;
+    else if(p.type==='shield')g.shield=Math.min(2,g.shield+1);
+    else if(p.type==='star'){g.starT=8;g.shield=Math.min(2,g.shield+1);}
+    g.events.push('power_'+p.type);}}
   g.obstacles=g.obstacles.filter(o=>o.z>-4);
   g.pickups=g.pickups.filter(p=>p.z>-4&&!p.taken);
+  g.powers=g.powers.filter(p=>p.z>-4&&!p.taken);
   return g;};
  g.reward=function(cap){return Math.min(cap,Math.floor(g.distance/2)+g.cherries*10);};
  return g;
@@ -700,16 +725,28 @@ function RunnerGame(diff,seed){
 /* Space Blaster: move + auto/manual fire, enemy waves, enemy fire, lives. Field 400x380. */
 function BlasterGame(diff,seed){
  const rng=mulberry32(seed||777);
- const g={shipX:200,shipY:330,bullets:[],foes:[],eBullets:[],particles:[],
-  score:0,kills:0,wave:1,lives:3,alive:true,t:0,fireT:0,spawnT:0.4,events:[]};
+ const g={shipX:200,shipY:330,bullets:[],foes:[],eBullets:[],particles:[],powers:[],
+  score:0,kills:0,wave:1,lives:3,alive:true,t:0,fireT:0,spawnT:0.4,events:[],
+  powerT:6,doubleT:0,shield:0,invuln:0};
  g.step=function(dt,inp){
   if(!g.alive)return g; inp=inp||{}; g.t+=dt;
   if(inp.targetX!==undefined)g.shipX+=(inp.targetX-g.shipX)*Math.min(1,dt*14);
   if(inp.move)g.shipX+=inp.move*320*dt;
   g.shipX=Math.max(24,Math.min(376,g.shipX));
+  if(g.doubleT>0)g.doubleT-=dt;
+  if(g.invuln>0)g.invuln-=dt;
+  /* power-ups drop every ~9-13s: double shot / shield / bomb */
+  g.powerT-=dt;
+  if(g.powerT<=0){g.powerT=9+rng()*4;
+   const types=['double','shield','bomb'];
+   g.powers.push({x:40+rng()*320,y:-24,vy:95,
+    type:types[Math.floor(rng()*types.length)],taken:false});
+   g.events.push('power_spawn');}
   g.fireT-=dt;
-  if((inp.fire||inp.autoFire)&&g.fireT<=0){g.fireT=0.16;
+  if((inp.fire||inp.autoFire)&&g.fireT<=0){g.fireT=g.doubleT>0?0.11:0.16;
    g.bullets.push({x:g.shipX-9,y:g.shipY-16});g.bullets.push({x:g.shipX+9,y:g.shipY-16});
+   if(g.doubleT>0){g.bullets.push({x:g.shipX-20,y:g.shipY-8,vx:-70});
+    g.bullets.push({x:g.shipX+20,y:g.shipY-8,vx:70});}
    g.events.push('shoot');}
   g.wave=1+Math.floor(g.kills/8);
   g.spawnT-=dt;
@@ -717,7 +754,7 @@ function BlasterGame(diff,seed){
    const tough=rng()<0.12+g.wave*0.03;
    g.foes.push({x:30+rng()*340,y:-26,hp:tough?3:1,maxHp:tough?3:1,
     vy:52+diff*16+g.wave*7+rng()*26,vx:(rng()-0.5)*46,ph:rng()*6.28,fireT:1+rng()*2.2,tough});}
-  for(const b of g.bullets)b.y-=520*dt;
+  for(const b of g.bullets){b.y-=520*dt;if(b.vx)b.x+=b.vx*dt;}
   g.bullets=g.bullets.filter(b=>b.y>-14);
   for(const f of g.foes){f.y+=f.vy*dt;f.x+=Math.sin(g.t*2.2+f.ph)*f.vx*dt;
    f.x=Math.max(22,Math.min(378,f.x));
@@ -727,10 +764,29 @@ function BlasterGame(diff,seed){
      g.eBullets.push({x:f.x,y:f.y+14,vx:dx/L*150,vy:dy/L*150});}}
    if(f.y>(g.fieldH||352)){f.dead=true;g.lives--;g.events.push('breach');
     if(g.lives<=0){g.alive=false;g.events.push('gameover');return g;}}}
+  const hurt=()=>{ /* shield absorbs one hit, else lose a life */
+   if(g.invuln>0)return false;
+   if(g.shield>0){g.shield--;g.invuln=1.2;g.events.push('shield_used');return false;}
+   g.lives--;g.invuln=1.2;g.events.push('hit');
+   for(let i=0;i<14;i++)g.particles.push({x:g.shipX,y:g.shipY,vx:(rng()-0.5)*260,vy:(rng()-0.5)*260,life:0.55});
+   return g.lives<=0;};
   for(const b of g.eBullets){b.x+=b.vx*dt;b.y+=b.vy*dt;
-   if(Math.hypot(b.x-g.shipX,b.y-g.shipY)<20){b.dead=true;g.lives--;g.events.push('hit');
-    for(let i=0;i<14;i++)g.particles.push({x:g.shipX,y:g.shipY,vx:(rng()-0.5)*260,vy:(rng()-0.5)*260,life:0.55});
-    if(g.lives<=0){g.alive=false;g.events.push('gameover');return g;}}}
+   if(Math.hypot(b.x-g.shipX,b.y-g.shipY)<20){b.dead=true;
+    if(hurt()){g.alive=false;g.events.push('gameover');return g;}}}
+  for(const f of g.foes){ /* foe crashing into ship (was missing) */
+   if(!f.dead&&Math.hypot(f.x-g.shipX,f.y-g.shipY)<34){f.dead=true;
+    g.events.push('foe_crash');
+    if(hurt()){g.alive=false;g.events.push('gameover');return g;}}}
+  for(const p of g.powers){p.y+=p.vy*dt;
+   if(!p.taken&&Math.hypot(p.x-g.shipX,p.y-g.shipY)<36){p.taken=true;
+    if(p.type==='double')g.doubleT=10;
+    else if(p.type==='shield')g.shield=Math.min(2,g.shield+1);
+    else if(p.type==='bomb'){let n=0;
+     for(const f of g.foes)if(!f.dead){f.dead=true;n++;
+      for(let i=0;i<10;i++)g.particles.push({x:f.x,y:f.y,vx:(rng()-0.5)*300,vy:(rng()-0.5)*300,life:0.6});}
+     g.eBullets=[];g.score+=n*5;g.events.push('bomb_clear');}
+    g.events.push('power_'+p.type);}}
+  g.powers=g.powers.filter(p=>!p.taken&&p.y<430);
   g.eBullets=g.eBullets.filter(b=>!b.dead&&b.y<400&&b.x>-10&&b.x<410);
   for(const b of g.bullets)for(const f of g.foes){
    if(!f.dead&&Math.abs(b.x-f.x)<24&&Math.abs(b.y-f.y)<24){
@@ -797,12 +853,16 @@ let ECON={rate_cherries:100000,rate_bdt:120,ad_reward:150,refer_bonus:1250,
  welcome_bonus:1250,task_defaults:{tg_join:1000,tg_group_msg:1000,yt_sub:420,
  yt_watch:1200,tt_follow:420,tt_watch:600,fb_follow:420,fb_like:420}};
 const takaOf=c=>c*ECON.rate_bdt/ECON.rate_cherries;
-let bal=localStorage.getItem('fp_bal')===null?ECON.welcome_bonus:+localStorage.getItem('fp_bal'), spins=localStorage.getItem('fp_spins')===null?0:+localStorage.getItem('fp_spins'); /* welcome bonus from price panel */
+let bal=localStorage.getItem('fp_bal')===null?ECON.welcome_bonus:+localStorage.getItem('fp_bal');
+/* daily wheel spins: 2/day, reset each day (audit fix: spins were never granted) */
+let spins=(()=>{try{const q=JSON.parse(localStorage.getItem('fp_spins_day')||'{}');
+ if(q.d===new Date().toDateString())return Math.max(0,Math.min(2,+q.n||0));}catch(e){}
+ return 2;})();
 const $=id=>document.getElementById(id);
 const user=tg?.initDataUnsafe?.user;
 if(user){$('uname').textContent=user.first_name||'খেলোয়াড়';}
 const h=new Date().getHours(); $('greet').textContent=h<12?'শুভ সকাল':h<17?'শুভ দুপুর':'শুভ সন্ধ্যা';
-function save(){localStorage.setItem('fp_bal',bal);localStorage.setItem('fp_spins',spins);render();}
+function save(){localStorage.setItem('fp_bal',bal);localStorage.setItem('fp_spins_day',JSON.stringify({d:todayKey(),n:spins}));render();}
 const todayKey=()=>new Date().toDateString();
 let todayEarn=JSON.parse(localStorage.getItem('fp_today')||'{}');
 if(todayEarn.d!==todayKey())todayEarn={d:todayKey(),amt:0};
@@ -823,6 +883,12 @@ function render(){
  $('stEarn').textContent=earned.toLocaleString()+' 🍒';$('stGames').textContent=gamesPlayed;
  $('stStreak').textContent=streak.best+' দিন';
  const w=localStorage.getItem('fp_wallet');if(w)$('walletTxt').textContent=w;
+ const lvl=document.querySelector('.avatar .lvl');
+ if(lvl)lvl.textContent=Math.min(99,1+Math.floor(earned/5000));
+ if(window.renderLb)renderLb();
+ const ach=[gamesPlayed>0,streak.best>0,spins<2,false,adsToday()>0,false];
+ document.querySelectorAll('#pg-profile .ach').forEach((el,i)=>
+  el.classList.toggle('lock',!ach[i]));
 }
 function redeemPromo(){const code=$('promoIn').value.trim().toUpperCase();if(!code)return toast('কোড লিখুন 🎟️');
  if(localStorage.getItem('fp_promo_'+code))return toast('এই কোড আগেই ব্যবহার হয়েছে');
@@ -854,8 +920,8 @@ function add(n){bal+=n;if(n>0){todayEarn.amt+=n;earned+=n;
 function go(pg,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
  $('pg-'+pg).classList.add('on');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('on'));
  if(btn)btn.classList.add('on');window.scrollTo(0,0);hap();}
-const winners=['রাহিম +150 🍒','সাকিব +300 🍒','তানিয়া +250 🍒','আরিফ +150 🍒','নুসরাত +300 🍒','করিম +100 🍒'];
-$('tick').textContent='🏆 সাম্প্রতিক বিজয়ী: '+winners.join('   ·   ')+'   ·   '+winners.join('   ·   ');
+const tips=['🎮 গেম খেলে পুরস্কার ক্লেইম করুন','🧲 Cherry Run-এ ম্যাগনেট নিলে চেরি নিজে আসবে','🛡️ শিল্ড থাকলে একবার ধাক্কা বাঁচবে','🔫 Space Blaster-এ ডাবল শট নিন','👥 বন্ধুকে আমন্ত্রণ করলে রেফারেল বোনাস','🔥 প্রতিদিন স্ট্রিক ক্লেইম করুন'];
+$('tick').textContent=tips.join('   ·   ')+'   ·   '+tips.join('   ·   ');
 function myRefLink(){return 'https://t.me/BlackCherryPlayBot?start=ref_'+(user?.id||'guest');}
 function copyBioLink(){navigator.clipboard?.writeText(myRefLink());toast('লিংক কপি হয়েছে ✅');hap();}
 function bioVerifyBot(){const u='https://t.me/BlackCherryPlayBot?start=bio_verify';
@@ -1076,9 +1142,9 @@ function spinWheel(){
 /* ===== Games ===== */
 const GAMES=[
  {id:'run',name:'Cherry Run',emo:'🏃',max:250,grad:'linear-gradient(145deg,rgba(255,255,255,.22),rgba(255,255,255,.03) 55%,rgba(0,0,0,.4))',badge:'হট',
-  how:'👆 সোয়াইপ করুন — বাঁয়ে/ডানে লেন · উপরে লাফ · নিচে স্লাইড — 🍒 সংগ্রহ করুন!'},
+  how:'👆 সোয়াইপ — লেন · লাফ · স্লাইড — 🍒 আর 🧲⚡🛡️⭐ পাওয়ার-আপ নিন!'},
  {id:'space',name:'Space Blaster',emo:'🚀',max:250,grad:'linear-gradient(145deg,rgba(255,255,255,.16),rgba(0,0,0,.45) 70%)',badge:'নতুন',
-  how:'👆 আঙুল টেনে জাহাজ নাড়ান — গুলি অটো চলবে, শত্রু ধ্বংস করুন!'},
+  how:'👆 আঙুল টেনে জাহাজ নাড়ান — 🔫🛡️💣 পাওয়ার-আপ নিন!'},
  {id:'tap',name:'চেরি ট্যাপ',emo:'🍒',max:250,grad:'linear-gradient(145deg,rgba(255,255,255,.26),rgba(0,0,0,.35) 70%)',badge:'',
   how:'১৫ সেকেন্ডে যত পারো চেরিতে ট্যাপ করুন!'},
  {id:'memory',name:'মেমোরি ম্যাচ',emo:'🧠',max:250,grad:'linear-gradient(145deg,rgba(255,255,255,.18),rgba(0,0,0,.42) 70%)',badge:'',
@@ -1103,7 +1169,7 @@ const cv=$('cv'),ctx=cv.getContext('2d');
 function setDiff(d,btn){diff=d;document.querySelectorAll('.diff button').forEach(b=>b.classList.remove('sel'));
  btn.classList.add('sel');gameBase=0;$('stMax').textContent='+'+diffReward[d];
  $('claimBtn').textContent='🎁 পুরস্কার ক্লেইম করুন 🍒 +'+diffReward[d]+' · '+diffAds[d]+' বিজ্ঞাপন';hap();
- if(cur&&!playing)startGame();}
+ if(cur&&!playing)drawIdle();}
 function openGame(id){if(window.__cleanup3d)window.__cleanup3d();cur=GAMES.find(g=>g.id===id);cv.width=400;cv.height=380;ctx.setTransform(1,0,0,1,0,0);$('gameHero').textContent=cur.emo;
  $('heroBanner').className='herobanner hero-'+id;$('heroBanner').dataset.emo=cur.emo;$('gameTitle').textContent=cur.name;$('gameHow').textContent=cur.how;$('stMax').textContent='+'+diffReward[diff];renderPaid();gameBase=0;
  $('claimBtn').textContent='🎁 পুরস্কার ক্লেইম করুন 🍒 +'+diffReward[diff]+' · '+diffAds[diff]+' বিজ্ঞাপন';
@@ -1115,7 +1181,7 @@ function openGame(id){if(window.__cleanup3d)window.__cleanup3d();cur=GAMES.find(
  $('gameModal').classList.add('on');
  document.querySelector('#gameModal .sheet').scrollTop=0;
  drawIdle();hap();}
-function closeGame(){playing=false;cancelAnimationFrame(raf);if(window.__cleanup3d)window.__cleanup3d();document.body.classList.remove('fs');closeM('gameModal');}
+function closeGame(){playing=false;cancelAnimationFrame(raf);if(window.__cleanup3d)window.__cleanup3d();document.body.classList.remove('fs');closeM('reviveModal');closeM('unlockModal');closeM('howModal');closeM('gameModal');}
 function drawIdle(){ctx.clearRect(0,0,400,380);
  const gr=ctx.createRadialGradient(200,150,10,200,170,190);
  gr.addColorStop(0,'rgba(255,255,255,.20)');gr.addColorStop(1,'rgba(255,255,255,0)');
@@ -1138,6 +1204,14 @@ function endGame(pts,msg){gamesPlayed++;localStorage.setItem('fp_games',gamesPla
  $('startOverlay').style.display='flex';gameOverAd();}
 let unlockAds=0,unlockAmt=0,unlockNeed=1,reviveCb=null,reviveEndCb=null,gameBase=0;
 function openHow(){$('howTitle').textContent=(cur?cur.name:'Cherry Run')+' কীভাবে খেলবেন';
+ const steps={
+  run:['ট্র্যাক বদলাতে বাঁয়ে বা ডানে <b>সোয়াইপ</b> করুন','বাধা টপকাতে <b>উপরে</b> সোয়াইপ = লাফ ⬆️, নিচে সোয়াইপ = স্লাইড ⬇️','পাওয়ার-আপ নিন: 🧲 ম্যাগনেট চেরি টানে · ⚡ বুস্টে ধাক্কা ভাঙে · 🛡️ শিল্ড একবার বাঁচায় · ⭐ স্টারে দ্বিগুণ স্কোর'],
+  space:['আঙুল টেনে জাহাজ নাড়ান, গুলি <b>অটো</b> চলবে','শত্রুর গুলি আর ধাক্কা এড়ান — জীবন ৩টা 🤍','পাওয়ার-আপ নিন: 🔫 ডাবল শট · 🛡️ শিল্ড একবার বাঁচায় · 💣 বোমায় সব শত্রু শেষ'],
+  tap:['১৫ সেকেন্ডে যত পারো চেরিতে <b>ট্যাপ</b> করুন','ট্যাপ বেশি = পুরস্কার বেশি','সময় শেষ হলেই রাউন্ড শেষ'],
+  memory:['কার্ডে ট্যাপ করে উল্টান','একই জোড়া মেলান — ৪ জোড়া আছে','কম চালে শেষ করলে বেশি পুরস্কার'],
+  quiz:['৫টা প্রশ্ন, প্রতিটায় ৩টা অপশন','সঠিক উত্তরে ট্যাপ করুন','যত সঠিক, তত বেশি পুরস্কার']};
+ const st=steps[cur?cur.id:'run']||steps.run;
+ document.querySelectorAll('#howModal .step span').forEach((el,i)=>{if(st[i])el.innerHTML=st[i];});
  $('howModal').classList.add('on');hap();}
 function claimReward(){if(gameBase<=0)return toast('আগে গেম খেলুন — পুরস্কার বিজ্ঞাপন দেখলেই মিলবে 🎮');
  if(paidLeft()<=0)return toast('আজকের PAID TURNS (5/5) শেষ — কাল আবার ক্লেইম করুন 🌙');
@@ -1265,6 +1339,24 @@ function drawPickupCherry(x,y,s,now,z){
  ctx.fillStyle='#fff';ctx.font='800 '+(13*s+6)+'px sans-serif';ctx.textAlign='center';
  ctx.fillText('✦',r*1.05,-r*0.75+Math.sin(now/180+z)*2*s);
  ctx.restore();}
+const POWER_META={magnet:{e:'🧲',n:'ম্যাগনেট',c:'#ff5c8a'},boost:{e:'⚡',n:'স্পিড বুস্ট',c:'#ffd60a'},
+ shield:{e:'🛡️',n:'শিল্ড',c:'#4cc9f0'},star:{e:'⭐',n:'স্টার',c:'#ffe45e'},
+ double:{e:'🔫',n:'ডাবল শট',c:'#ff9f1c'},bomb:{e:'💣',n:'বোমা',c:'#ff5c5c'}};
+function drawPower2D(x,y,s,now,type){const m=POWER_META[type]||POWER_META.star;
+ const bob=Math.sin(now/200+x)*3.5*s,r=19*s+6;
+ ctx.save();ctx.translate(x,y+bob);
+ const halo=ctx.createRadialGradient(0,0,2,0,0,r*2.2);
+ halo.addColorStop(0,m.c+'cc');halo.addColorStop(1,'rgba(0,0,0,0)');
+ ctx.fillStyle=halo;ctx.beginPath();ctx.arc(0,0,r*2.2,0,7);ctx.fill();
+ ctx.fillStyle='rgba(10,10,14,.92)';ctx.beginPath();ctx.arc(0,0,r,0,7);ctx.fill();
+ ctx.strokeStyle=m.c;ctx.lineWidth=Math.max(2,3.4*s);ctx.stroke();
+ ctx.font=(r*1.15)+'px serif';ctx.textAlign='center';ctx.textBaseline='middle';
+ ctx.fillText(m.e,0,1);ctx.textBaseline='alphabetic';ctx.restore();}
+function powerToast(ev){const t=ev.replace('power_','');
+ if(POWER_META[t])toast(POWER_META[t].e+' '+POWER_META[t].n+' পেয়েছেন!');
+ else if(ev==='shield_used')toast('🛡️ শিল্ড বাঁচিয়ে দিলো!');
+ else if(ev==='smash')toast('⚡ বুস্টে ভেঙে গেলো!');
+ else if(ev==='bomb_clear')toast('💣 বোমায় সব শত্রু শেষ!');}
 function gameRun2D(){const g=RunnerGame(diff,Date.now()%100000);runIn={};
  let lives=[3,2,1][diff],revived=false,paused=false,cdStart=performance.now(),lastNow=performance.now();
  /* hi-DPI canvas so everything looks sharp, not blurry */
@@ -1294,7 +1386,7 @@ function gameRun2D(){const g=RunnerGame(diff,Date.now()%100000);runIn={};
   if(!counting&&!paused){g.step(dt,runIn);}
   runIn={};
   score=g.score;
-  for(const ev of g.events.splice(0))if(ev==='cherry'||ev==='jump')hap();
+  for(const ev of g.events.splice(0)){if(ev==='cherry'||ev==='jump')hap();if(ev.startsWith('power_')||ev==='shield_used'||ev==='smash'){hap('medium');powerToast(ev);}}
   /* ===== scene copied from reference composition (B&W) =====
      Tall building WALLS fill both edges top-to-bottom, only a narrow
      sky strip remains top-center, moon peeks behind right buildings,
@@ -1428,10 +1520,12 @@ function gameRun2D(){const g=RunnerGame(diff,Date.now()%100000);runIn={};
    ctx.lineTo(200+(lane-1)*128+off,VH);ctx.stroke();}
   /* pickups + obstacles far→near, big & high-contrast */
   const items=[...g.pickups.map(p=>({...p,kind:'cherry'})),
+               ...g.powers.map(p=>({...p,kind:'power'})),
                ...g.obstacles.map(o=>({...o,kind:o.type}))].sort((a,b)=>b.z-a.z);
   for(const it of items){const p=laneX(it.lane,it.z);if(p.s<0.04)continue;
    const near=it.z<15;
-   if(it.kind==='cherry'){drawPickupCherry(p.x,p.y-30*p.s-8,p.s,now,it.z);}
+   if(it.kind==='power'){drawPower2D(p.x,p.y-34*p.s-10,p.s,now,it.type);}
+   else if(it.kind==='cherry'){drawPickupCherry(p.x,p.y-30*p.s-8,p.s,now,it.z);}
    else if(it.kind==='block'){const w=110*p.s+12,hh=64*p.s+10;
     ctx.fillStyle='rgba(0,0,0,.5)';ctx.beginPath();ctx.ellipse(p.x,p.y+3,w*0.52,7*p.s+2,0,0,7);ctx.fill();
     ctx.save();if(near){ctx.shadowColor='rgba(255,255,255,.85)';ctx.shadowBlur=18;}
@@ -1523,6 +1617,17 @@ function gameRun2D(){const g=RunnerGame(diff,Date.now()%100000);runIn={};
   ctx.font='15px sans-serif';
   ctx.fillText('🤍'.repeat(Math.max(0,lives))+'🖤'.repeat(Math.max(0,[3,2,1][diff]-lives))+'  🍒'+g.cherries,68,56);
   ctx.shadowBlur=0;
+  {const chips=[];if(g.magnetT>0)chips.push('🧲 '+Math.ceil(g.magnetT)+'s');
+   if(g.boostT>0)chips.push('⚡ '+Math.ceil(g.boostT)+'s');
+   if(g.starT>0)chips.push('⭐ '+Math.ceil(g.starT)+'s');
+   if(g.shield>0)chips.push('🛡️×'+g.shield);
+   chips.forEach((c,i)=>{ctx.fillStyle='rgba(0,0,0,.6)';
+    ctx.beginPath();ctx.roundRect(12,68+i*34,86,28,14);ctx.fill();
+    ctx.strokeStyle='rgba(255,255,255,.45)';ctx.stroke();
+    ctx.fillStyle='#fff';ctx.font='800 14px sans-serif';ctx.textAlign='center';
+    ctx.fillText(c,55,87+i*34);});ctx.textAlign='left';}
+  if(g.shield>0||g.boostT>0){ctx.strokeStyle=g.boostT>0?'rgba(255,214,10,.85)':'rgba(76,201,240,.85)';
+   ctx.lineWidth=3;ctx.beginPath();ctx.arc(px,py,52,0,7);ctx.stroke();}
   ctx.fillStyle='rgba(0,0,0,.55)';ctx.beginPath();ctx.roundRect(306,12,82,56,16);ctx.fill();
   ctx.strokeStyle='rgba(255,255,255,.4)';ctx.stroke();
   ctx.fillStyle='rgba(255,255,255,.75)';ctx.font='700 11px sans-serif';ctx.textAlign='center';
@@ -1575,7 +1680,7 @@ function gameSpace(){const g=BlasterGame(diff,Date.now()%100000);spaceIn={};
   const dt=Math.min(0.05,(now-lastT)/1000);lastT=now;
   if(!paused){g.step(dt,{...spaceIn,autoFire:true});spaceIn.fire=false;spaceIn.move=0;}
   score=g.score;
-  for(const ev of g.events.splice(0))if(ev==='kill'||ev==='hit')hap(ev==='hit'?'heavy':'light');
+  for(const ev of g.events.splice(0)){if(ev==='kill'||ev==='hit')hap(ev==='hit'?'heavy':'light');if(ev.startsWith('power_')||ev==='shield_used'||ev==='bomb_clear'){hap('medium');powerToast(ev);}}
   const sky=ctx.createLinearGradient(0,0,0,VH);
   sky.addColorStop(0,'#0c0d12');sky.addColorStop(1,'#050506');
   ctx.fillStyle=sky;ctx.fillRect(0,0,400,VH);
@@ -1603,6 +1708,8 @@ function gameSpace(){const g=BlasterGame(diff,Date.now()%100000);spaceIn={};
   for(const b of g.eBullets){ctx.fillStyle='#fff';ctx.shadowColor='#fff';ctx.shadowBlur=11;
    ctx.beginPath();ctx.arc(b.x,b.y,4.6,0,7);ctx.fill();ctx.shadowBlur=0;
    ctx.fillStyle='#050506';ctx.beginPath();ctx.arc(b.x,b.y,2,0,7);ctx.fill();}
+  /* falling power-ups */
+  for(const p of g.powers)drawPower2D(p.x,p.y,0.9,now,p.type);
   /* particles */
   for(const p of g.particles){ctx.globalAlpha=Math.max(0,p.life*1.7);
    ctx.fillStyle='#fff';ctx.fillRect(p.x-2,p.y-2,4,4);}
@@ -1623,6 +1730,10 @@ function gameSpace(){const g=BlasterGame(diff,Date.now()%100000);spaceIn={};
   ctx.fillStyle='#0a0a0c';ctx.beginPath();ctx.ellipse(sx,sy-8,7,11,0,0,7);ctx.fill();
   ctx.fillStyle='rgba(255,255,255,.8)';ctx.beginPath();
   ctx.ellipse(sx-2.4,sy-13,2.4,4.4,-0.4,0,7);ctx.fill();
+  if(g.shield>0){ctx.strokeStyle='rgba(76,201,240,.9)';ctx.lineWidth=3;
+   ctx.beginPath();ctx.arc(sx,sy,42+Math.sin(now/180)*3,0,7);ctx.stroke();}
+  if(g.invuln>0&&Math.floor(now/110)%2===0){ctx.fillStyle='rgba(255,255,255,.18)';
+   ctx.beginPath();ctx.arc(sx,sy,40,0,7);ctx.fill();}
   /* HUD: pause+name+hearts left, wave center, score right */
   ctx.fillStyle='rgba(0,0,0,.62)';ctx.beginPath();ctx.roundRect(10,10,178,50,16);ctx.fill();
   ctx.strokeStyle='rgba(255,255,255,.45)';ctx.lineWidth=1.6;ctx.stroke();
@@ -1638,6 +1749,13 @@ function gameSpace(){const g=BlasterGame(diff,Date.now()%100000);spaceIn={};
   ctx.strokeStyle='rgba(255,255,255,.45)';ctx.stroke();
   ctx.fillStyle='#fff';ctx.font='900 24px Outfit,sans-serif';ctx.textAlign='right';
   ctx.fillText(g.score,378,44);
+  {const chips=[];if(g.doubleT>0)chips.push('🔫 ডাবল '+Math.ceil(g.doubleT)+'s');
+   if(g.shield>0)chips.push('🛡️ শিল্ড ×'+g.shield);
+   chips.forEach((c,i)=>{ctx.fillStyle='rgba(0,0,0,.6)';
+    ctx.beginPath();ctx.roundRect(10,68+i*34,128,28,14);ctx.fill();
+    ctx.strokeStyle='rgba(255,255,255,.45)';ctx.stroke();
+    ctx.fillStyle='#fff';ctx.font='800 14px sans-serif';ctx.textAlign='center';
+    ctx.fillText(c,74,87+i*34);});}
   if(paused){ctx.fillStyle='rgba(0,0,0,.55)';ctx.fillRect(0,0,400,VH);
    ctx.fillStyle='#fff';ctx.font='900 44px Outfit,sans-serif';ctx.textAlign='center';
    ctx.fillText('⏸ বিরতি',200,Math.round(VH*0.46));
@@ -1761,7 +1879,8 @@ function applyEconomy(e){try{
  ADTASKS.exclusive.forEach(t=>{if(t[1].includes('Short Link'))t[2]=ECON.ad_reward;});
  if(window.renderTasks)renderTasks();
  render();}catch(err){}}
-const CH_URLS=['https://rawcdn.githack.com/reduanreyaz-max/nextgenmini-app/main/fruit-play/channels.json',
+const CH_URLS=['channels.json',
+ 'https://nextgenmini-app.netlify.app/fruit-play/channels.json',
  'https://raw.githubusercontent.com/reduanreyaz-max/nextgenmini-app/main/fruit-play/channels.json'];
 async function loadChannels(){
  for(const base of CH_URLS){
@@ -1878,7 +1997,7 @@ function renderTasks(){taskProg=loadTaskProg();
   return `<div class="adcard glass"><div class="aic">${t[0]}</div>
    <div><b>${t[1]}</b><small><span class="rew">+${t[2]} 🍒</span> · ${done}/${t[3]}</small>
    <div class="prog"><i style="width:${done/t[3]*100}%"></i></div></div>
-   <button class="btn" ${done>=t[3]?'disabled':''} onclick="doAdTask('${curTab}',${i})">${done>=t[3]?'✅ শেষ':t[4]}</button></div>`;}).join('');}
+   <button class="btn ghost" disabled>শীঘ্রই</button></div>`;}).join('');}
 function doAdTask(tab,i){const t=ADTASKS[tab][i],k=tab+i;hap();
  taskProg=loadTaskProg();
  if((taskProg[k]||0)>=t[3])return toast('আজকের সীমা শেষ 🌙');
@@ -1953,9 +2072,10 @@ function withdraw(){const amt=Math.floor(+$('wdAmt').value),addr=$('wdAddr').val
  toast('✅ '+PAY[m].name+' উইথড্র রিকোয়েস্ট পাঠানো হয়েছে — পাবেন '+req.value+' (ফি '+r.fee.toLocaleString()+' 🍒, মোট কাটা '+amt.toLocaleString()+' 🍒) ইনশাআল্লাহ');
  tg?.sendData(JSON.stringify({type:'withdraw',method:m,amount:amt,fee:r.fee,payout:pay,value:req.value,account:addr,device:bcDevice,fp:bcFp,ad_log:adLogSummary()}));}
 pickPay(payMethod);renderPayRows();renderWdList();
-$('lb').innerHTML=[['🥇 রাহিম','524,000'],['🥈 তানিয়া','479,000'],['🥉 সাকিব','412,000'],
- ['4. আরিফ','357,000'],['5. আপনি',bal.toLocaleString()]].map(r=>
- `<div class="lbrow"><span>${r[0]}</span><b style="margin-left:auto;font-family:Outfit">${r[1]} 🍒</b></div>`).join('');
+function renderLb(){$('lb').innerHTML=
+ `<div class="lbrow"><span>🍒 আপনি</span><b style="margin-left:auto;font-family:Outfit">${bal.toLocaleString()} 🍒</b></div>
+  <p style="color:var(--mut);font-size:12.5px;margin-top:8px">সবার লিডারবোর্ড বটে দেখুন — @BlackCherryPlayBot 🏆</p>`;}
+renderLb();
 render();
 
 /* ===== Cherry Run REAL 3D (Three.js, lazy-loaded) =====
@@ -2234,7 +2354,29 @@ function run3d(THREE){
   const stem=new THREE.Mesh(new THREE.CylinderGeometry(0.03,0.03,0.4,6),M(0xf2f3f6,0.5));
   stem.position.set(0.08,0.45,0);stem.rotation.z=-0.4;grp.add(stem);
   return grp;}
- const obsMesh=new Map(),pickMesh=new Map();
+ function makePower(type){const m=POWER_META[type]||POWER_META.star;
+  const grp=new THREE.Group();
+  const col=new THREE.Color(m.c);
+  const ball=new THREE.Mesh(new THREE.SphereGeometry(0.42,24,18),
+   new THREE.MeshStandardMaterial({color:0x0a0a0e,roughness:0.25,
+    emissive:col,emissiveIntensity:0.55}));
+  grp.add(ball);
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(0.5,0.05,10,32),
+   new THREE.MeshBasicMaterial({color:col}));
+  ring.rotation.x=Math.PI/2.4;grp.add(ring);
+  const c=document.createElement('canvas');c.width=c.height=128;
+  const x=c.getContext('2d');x.font='84px serif';x.textAlign='center';
+  x.textBaseline='middle';x.fillText(m.e,64,68);
+  const spr=new THREE.Sprite(new THREE.SpriteMaterial({
+   map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false}));
+  spr.scale.set(0.95,0.95,1);spr.position.z=0.25;grp.add(spr);
+  const gl5=glowSprite(2.2,0.6);grp.add(gl5);
+  return grp;}
+ const obsMesh=new Map(),pickMesh=new Map(),powMesh=new Map();
+ /* power HUD chips (3D) */
+ const hPower=document.createElement('div');
+ hPower.style.cssText='position:absolute;top:76px;left:14px;display:flex;flex-direction:column;gap:6px';
+ hud.appendChild(hPower);
  /* --- controls: swipe / tap only --- */
  let tx=0,ty=0;
  gl.addEventListener('touchstart',e=>{const t=e.touches[0];tx=t.clientX;ty=t.clientY;},{passive:true});
@@ -2259,7 +2401,7 @@ function run3d(THREE){
   const cd=(now-cdStart)/1000,counting=cd<3.35;
   if(!counting&&!paused)g.step(dt,runIn);
   runIn={};score=g.score;
-  for(const ev of g.events.splice(0))if(ev==='cherry'||ev==='jump')hap();
+  for(const ev of g.events.splice(0)){if(ev==='cherry'||ev==='jump')hap();if(ev.startsWith('power_')||ev==='shield_used'||ev==='smash'){hap('medium');powerToast(ev);}}
   const dz=g.distance-prevDist;prevDist=g.distance;
   /* world streaming */
   sleepers.position.z=g.distance%SLP_SP;
@@ -2329,6 +2471,29 @@ function run3d(THREE){
    m.position.set(laneX(p.lane),0.95+Math.sin(now/240+p.z)*0.12,-p.z);
    m.rotation.y=now/300+p.z;}
   for(const [p,m] of pickMesh)if(!seenP.has(p)){scene.remove(m);pickMesh.delete(p);}
+  const seenW=new Set();
+  for(const p of g.powers){seenW.add(p);
+   let m=powMesh.get(p);
+   if(!m){m=makePower(p.type);scene.add(m);powMesh.set(p,m);}
+   m.position.set(laneX(p.lane),1.15+Math.sin(now/240+p.z)*0.14,-p.z);
+   m.rotation.y=now/280+p.z;}
+  for(const [p,m] of powMesh)if(!seenW.has(p)){scene.remove(m);powMesh.delete(p);}
+  /* shield / boost ring around hero */
+  if(g.shield>0||g.boostT>0){
+   if(!hero.userData.ring){const r=new THREE.Mesh(
+     new THREE.TorusGeometry(1.25,0.05,10,40),
+     new THREE.MeshBasicMaterial({color:0x4cc9f0,transparent:true,opacity:0.9}));
+    r.rotation.x=Math.PI/2.6;hero.add(r);hero.userData.ring=r;}
+   hero.userData.ring.visible=true;
+   hero.userData.ring.material.color.set(g.boostT>0?0xffd60a:0x4cc9f0);
+   hero.userData.ring.rotation.z=now/300;
+  }else if(hero.userData.ring)hero.userData.ring.visible=false;
+  {const chips=[];if(g.magnetT>0)chips.push('🧲 ম্যাগনেট '+Math.ceil(g.magnetT)+'s');
+   if(g.boostT>0)chips.push('⚡ বুস্ট '+Math.ceil(g.boostT)+'s');
+   if(g.starT>0)chips.push('⭐ স্টার '+Math.ceil(g.starT)+'s');
+   if(g.shield>0)chips.push('🛡️ শিল্ড ×'+g.shield);
+   const html=chips.map(c=>'<div style="background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.45);border-radius:14px;padding:5px 12px;color:#fff;font-weight:800;font-size:14px">'+c+'</div>').join('');
+   if(hPower.innerHTML!==html)hPower.innerHTML=html;}
   /* camera behind/above, gentle follow + sway */
   camera.position.set(hx*0.55,5.3+Math.sin(g.runPhase*1.5)*0.05,8.4);
   camera.lookAt(hx*0.72,1.5,-14);
