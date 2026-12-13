@@ -1,6 +1,15 @@
 {
- "updated": "2026-12-13T13:36:21.778068+06:00",
- "channels": [],
+ "updated": "2026-12-13T15:16:37.767804+06:00",
+ "channels": [
+  {
+   "id": 2,
+   "title": "The Next Gen AI Official",
+   "link": "https://t.me/TheNextGenAIofficial",
+   "reward": 100,
+   "type": "tg_join",
+   "watch_secs": 30
+  }
+ ],
  "withdraw": {
   "rate_bdt": 120,
   "usdt_min": 2000,
