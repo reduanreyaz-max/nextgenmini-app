@@ -455,10 +455,10 @@ body[data-theme="purple"] .balcard,body[data-theme="pink"] .balcard,body[data-th
  <p class="sub" id="gameHow" style="margin-bottom:4px"></p></div>
  <div class="stats"><div class="stat glass"><b id="stBest">0</b><small>সেরা স্কোর</small></div>
  <div class="stat glass"><b>5/5</b><small>PAID TURNS</small></div>
- <div class="stat glass"><b id="stMax">+1,500</b><small>সর্বোচ্চ পুরস্কার</small></div></div>
- <div class="diff"><button onclick="setDiff(0,this)">💚 সহজ<small>ধীর · বেশি জীবন ❤️❤️❤️</small>+1,000<span class="adline">📺 ক্লেইমে 1/2 বিজ্ঞাপন</span></button>
- <button class="sel" onclick="setDiff(1,this)">⚡ মাঝারি<small>ক্লাসিক · ❤️❤️</small>+1,500<span class="adline">📺 ক্লেইমে 1/2 বিজ্ঞাপন</span></button>
- <button onclick="setDiff(2,this)">🔥 কঠিন<small>দ্রুত · কম জীবন ❤️</small>+2,500<span class="adline">📺 ক্লেইমে 1/2 বিজ্ঞাপন</span></button></div>
+ <div class="stat glass"><b id="stMax">+300</b><small>সর্বোচ্চ পুরস্কার</small></div></div>
+ <div class="diff"><button onclick="setDiff(0,this)">💚 সহজ<small>ধীর · বেশি জীবন ❤️❤️❤️</small>📺 1 অ্যাড = +150<span class="adline">2 অ্যাড = দ্বিগুণ +300</span></button>
+ <button class="sel" onclick="setDiff(1,this)">⚡ মাঝারি<small>ক্লাসিক · ❤️❤️</small>📺 1 অ্যাড = +150<span class="adline">2 অ্যাড = দ্বিগুণ +300</span></button>
+ <button onclick="setDiff(2,this)">🔥 কঠিন<small>দ্রুত · কম জীবন ❤️</small>📺 1 অ্যাড = +150<span class="adline">2 অ্যাড = দ্বিগুণ +300</span></button></div>
  <div class="playrow"><button class="btn" id="playBtn" onclick="startGame()">▶ খেলুন</button>
  <button class="btn ghost" onclick="toast('🏆 This week লিডারবোর্ড প্রোফাইলে দেখুন')">🏆 This week</button></div>
  <div class="cvwrap"><canvas class="game" id="cv" width="400" height="380"></canvas>
@@ -466,7 +466,7 @@ body[data-theme="purple"] .balcard,body[data-theme="pink"] .balcard,body[data-th
  <div id="startOverlay" onclick="startGame()"><span class="bigplay">▶</span><b id="overlayTxt">খেলা শুরু করতে চাপুন</b></div></div>
  <div class="pad" id="pad"></div>
  <p id="gameMsg" style="margin:11px;font-weight:700"></p>
- <button class="btn ghost" id="claimBtn" style="width:100%;margin-top:10px" onclick="claimReward()">🎁 পুরস্কার নিন +1,500</button>
+ <button class="btn ghost" id="claimBtn" style="width:100%;margin-top:10px" onclick="claimReward()">📺 বিজ্ঞাপন দেখে পুরস্কার নিন +150</button>
 </div></div>
 
 <div class="modal" id="unlockModal"><div class="sheet">
@@ -715,7 +715,7 @@ function render(){
  const w=localStorage.getItem('fp_wallet');if(w)$('walletTxt').textContent=w;
 }
 function openPending(){if(pending.n<=0)return toast('অপেক্ষমাণ পুরস্কার নেই 🎉');
- unlockAds=0;unlockAmt=pending.amt;pendingClaim=true;
+ unlockAds=0;unlockPaid=0;unlockAmt=Math.min(pending.amt,ECON.ad_reward*2);pendingClaim=true;
  $('unlockAmt').textContent='+'+unlockAmt.toLocaleString()+' 🍒';
  $('unlockSub').textContent='🔓 আপনার অপেক্ষায়';
  $('unlockProg').textContent='2-এর মধ্যে 0 বিজ্ঞাপন দেখা হয়েছে';
@@ -765,6 +765,20 @@ function claimDaily(){if(streak.last===todayKey())return toast('আজকের 
    If the SDK script itself is blocked/missing, a short demo timer runs
    so the flow never dead-ends. No-fill / early close = no reward. */
 let adBusy=false,lastInterstitial=0;
+/* ===== Owner ad rules (2026-12-13) =====
+   1) ONE interstitial on first entry per session.
+   2) NO automatic ads while browsing afterwards — ads only after
+      game over / reward unlock / revive, or rewarded tasks the user
+      chooses. In-app auto-interstitial frequency is DISABLED.
+   3) Reward strictly per completed ad: 1 ad = ad_reward (150),
+      2 ads = 300. Every completed rewarded ad is counted; daily cap
+      40 rewarded ads. No completed ad = no reward. */
+const AD_DAILY_CAP=40;
+function adsToday(){try{const d=JSON.parse(localStorage.getItem('fp_ads_day')||'{}');
+ return d.d===todayKey()?+d.n||0:0;}catch(e){return 0;}}
+function countCompletedAd(){const n=adsToday()+1;
+ localStorage.setItem('fp_ads_day',JSON.stringify({d:todayKey(),n}));return n;}
+function adCapLeft(){return Math.max(0,AD_DAILY_CAP-adsToday());}
 /* ===== Adsgram rewarded ads (Block 65228, Platform 61068) =====
    Waterfall fallback: Monetag first, Adsgram if Monetag has no fill /
    SDK missing / promise rejects. Reward ONLY on Adsgram promise
@@ -827,34 +841,38 @@ function showRewardAd(kind){return new Promise(res=>{
                     .catch(()=>{if(settled)return;settled=true;clearTimeout(to);fallback();});
   else{settled=true;clearTimeout(to);fin(true);}
  }catch(e){if(!settled){settled=true;clearTimeout(to);fallback();}}});}
-/* Big in-app interstitial after a game ends — moderate frequency:
-   at most once per 90 seconds, never while a rewarded ad is running. */
+/* Interstitial ONLY after a game ends (owner rule): at most once per
+   90 seconds, never while a rewarded ad is running, never browsing. */
 function gameOverAd(){const fn=window.show_12482444,now=Date.now();
  if(typeof fn!=='function'||adBusy||now-lastInterstitial<90000)return;
  lastInterstitial=now;
  setTimeout(()=>{try{const pr=fn({type:'inApp',inAppSettings:
-   {frequency:2,capping:0.1,interval:30,timeout:5,everyPage:false}});
+   {frequency:1,capping:0.1,interval:30,timeout:5,everyPage:false}});
   if(pr&&pr.catch)pr.catch(()=>{});}catch(e){}},700);}
-/* Monetag In-App Interstitial — auto ads, started once on app load.
-   Settings: 2 ads within 0.1h (6 min), 30s apart, first after 5s.
-   Guarded: if the SDK is blocked/missing, silently does nothing. */
-let inAppStarted=false;
-function startInAppAds(tries){if(inAppStarted)return;
+/* Entry ad (owner rule): ONE interstitial on first entry into the
+   Mini App per session, then NO automatic ads while browsing.
+   The old in-app auto-interstitial frequency is disabled. */
+let entryAdDone=false;
+function entryAd(tries){if(entryAdDone)return;
+ try{if(sessionStorage.getItem('bc_entry_ad')){entryAdDone=true;return;}}catch(e){}
  const fn=window.show_12482444;
- if(typeof fn!=='function'){if((tries||0)<20)setTimeout(()=>startInAppAds((tries||0)+1),500);return;}
- inAppStarted=true;
- try{const pr=fn({type:'inApp',inAppSettings:
-   {frequency:2,capping:0.1,interval:30,timeout:5,everyPage:false}});
-  if(pr&&pr.catch)pr.catch(()=>{});}catch(e){}}
+ if(typeof fn!=='function'){if((tries||0)<20)setTimeout(()=>entryAd((tries||0)+1),500);return;}
+ entryAdDone=true;
+ try{sessionStorage.setItem('bc_entry_ad','1');}catch(e){}
+ setTimeout(()=>{try{const pr=fn({type:'inApp',inAppSettings:
+   {frequency:1,capping:0.1,interval:30,timeout:5,everyPage:false}});
+  if(pr&&pr.catch)pr.catch(()=>{});}catch(e){}},1200);}
 if(document.readyState==='loading')
- document.addEventListener('DOMContentLoaded',()=>startInAppAds(0));
-else startInAppAds(0);
-function watchAd(){showRewardAd().then(ok=>{
- if(!ok)return toast('⚠️ বিজ্ঞাপন পাওয়া যায়নি — একটু পরে আবার চেষ্টা করুন');
+ document.addEventListener('DOMContentLoaded',()=>entryAd(0));
+else entryAd(0);
+function watchAd(){if(adCapLeft()<=0)return toast('আজকের বিজ্ঞাপন পুরস্কারের সীমা শেষ — কাল আবার আসুন 🌙');
+ showRewardAd().then(ok=>{
+ if(!ok)return toast('⚠️ বিজ্ঞাপন শেষ হয়নি — পুরস্কার পাওয়া যাবে না, আবার চেষ্টা করুন');
+ countCompletedAd();
  add(ECON.ad_reward);confetti();$('winAmt').textContent='+'+ECON.ad_reward.toLocaleString()+' 🍒';
  $('winModal').classList.add('on');});}
 /* Wheel — monochrome glossy */
-const segs=[1500,10000,2000,50000,750,2500,500,4000],cols=['#f4f5f7','#17181c','#9ba0aa','#ffffff','#2a2b30','#d7dae1','#101012','#6e727c'];
+const segs=[150,300,150,450,75,300,150,225] /* per-ad scale, max 3 ads worth */,cols=['#f4f5f7','#17181c','#9ba0aa','#ffffff','#2a2b30','#d7dae1','#101012','#6e727c'];
 function drawWheel(){const c=$('wheel').getContext('2d');c.clearRect(0,0,304,304);
  segs.forEach((v,i)=>{const a=i*Math.PI/4-Math.PI/2;c.beginPath();c.moveTo(152,152);
  c.arc(152,152,150,a,a+Math.PI/4);c.fillStyle=cols[i];c.fill();
@@ -866,7 +884,12 @@ drawWheel();let rot=0,spinning=false;
 function openWheel(){$('wheelModal').classList.add('on');hap();}
 function closeM(id){$(id).classList.remove('on');}
 function spin(){if(spinning)return;if(spins<=0)return toast('আজকের স্পিন শেষ! কাল আবার আসুন 🌙');
- spinning=true;spins--;save();hap('medium');
+ if(adCapLeft()<=0)return toast('আজকের বিজ্ঞাপন পুরস্কারের সীমা শেষ 🌙');
+ spinning=true;toast('📺 স্পিনের জন্য বিজ্ঞাপন দেখুন');
+ showRewardAd().then(ok=>{if(!ok){spinning=false;
+   return toast('⚠️ বিজ্ঞাপন শেষ হয়নি — স্পিন হবে না');}
+  countCompletedAd();spins--;save();hap('medium');spinWheel();});}
+function spinWheel(){
  const idx=Math.floor(Math.random()*8);
  rot+=360*6+(360-idx*45-22.5)-(rot%360);
  $('wheel').style.transform=`rotate(${rot}deg)`;
@@ -892,10 +915,10 @@ let cur=null,diff=1,raf=null,score=0,playing=false,lastT=0;
 const diffReward=[1000,1500,2500];
 const cv=$('cv'),ctx=cv.getContext('2d');
 function setDiff(d,btn){diff=d;document.querySelectorAll('.diff button').forEach(b=>b.classList.remove('sel'));
- btn.classList.add('sel');$('claimBtn').textContent='🎁 পুরস্কার নিন +'+diffReward[d];hap();
+ btn.classList.add('sel');$('claimBtn').textContent='📺 বিজ্ঞাপন দেখে পুরস্কার নিন +'+ECON.ad_reward;hap();
  if(cur&&!playing)startGame(); /* difficulty tap = start immediately */}
 function openGame(id){if(window.__cleanup3d)window.__cleanup3d();cur=GAMES.find(g=>g.id===id);cv.width=400;cv.height=380;ctx.setTransform(1,0,0,1,0,0);$('gameHero').textContent=cur.emo;
- $('heroBanner').className='herobanner hero-'+id;$('heroBanner').dataset.emo=cur.emo;$('gameTitle').textContent=cur.name;$('gameHow').textContent=cur.how;$('stMax').textContent='+'+cur.max;
+ $('heroBanner').className='herobanner hero-'+id;$('heroBanner').dataset.emo=cur.emo;$('gameTitle').textContent=cur.name;$('gameHow').textContent=cur.how;$('stMax').textContent='+'+(ECON.ad_reward*2);
  $('stBest').textContent=localStorage.getItem('best_'+id)||0;
  $('gameMsg').textContent='▶️ খেলা শুরু করতে বড় বাটনে বা স্ক্রিনে চাপুন';
  $('playBtn').textContent='▶ খেলুন';buildPad(id);
@@ -916,33 +939,47 @@ function endGame(pts,msg){gamesPlayed++;localStorage.setItem('fp_games',gamesPla
  const best=+localStorage.getItem('best_'+cur.id)||0;
  if(score>best)localStorage.setItem('best_'+cur.id,score);
  $('stBest').textContent=Math.max(best,score);
- $('gameMsg').textContent=(msg||'খেলা শেষ!')+' স্কোর '+score+' · +'+pts+' 🍒 পেয়েছেন 🎉';
+ gameBase=Math.max(0,Math.min(Math.floor(pts)||0,ECON.ad_reward));
+ $('gameMsg').textContent=(msg||'খেলা শেষ!')+' স্কোর '+score+
+  (gameBase>0?' · 📺 বিজ্ঞাপন দেখলেই +'+gameBase+' 🍒, ২য় বিজ্ঞাপনে দ্বিগুণ +'+(gameBase*2)+' 🍒':'');
+ $('claimBtn').textContent=gameBase>0
+  ?'📺 বিজ্ঞাপন দেখে পুরস্কার নিন +'+gameBase+' 🍒':'🎮 আবার খেলুন';
  $('playBtn').textContent='🔁 আবার খেলুন';
  $('overlayTxt').textContent='🔁 আবার খেলতে চাপুন';
- $('startOverlay').style.display='flex';add(pts);confetti();gameOverAd();}
-let unlockAds=0,unlockAmt=0,pendingClaim=false,reviveCb=null,reviveEndCb=null;
+ $('startOverlay').style.display='flex';gameOverAd();}
+let unlockAds=0,unlockAmt=0,unlockPaid=0,pendingClaim=false,reviveCb=null,reviveEndCb=null,gameBase=0;
 function openHow(){$('howTitle').textContent=(cur?cur.name:'Cherry Run')+' কীভাবে খেলবেন';
  $('howModal').classList.add('on');hap();}
-function claimReward(){unlockAds=0;pendingClaim=false;unlockAmt=diffReward[diff];hap('medium');
- $('unlockAmt').textContent='+'+unlockAmt+' 🍒';
- $('unlockSub').textContent='🔓 আপনার অপেক্ষায়';
+function claimReward(){if(gameBase<=0)return toast('আগে গেম খেলুন — পুরস্কার বিজ্ঞাপন দেখলেই মিলবে 🎮');
+ unlockAds=0;unlockPaid=0;pendingClaim=false;unlockAmt=gameBase*2;hap('medium');
+ $('unlockAmt').textContent='+'+gameBase+' 🍒';
+ $('unlockSub').textContent='📺 ১ম বিজ্ঞাপনে +'+gameBase+' 🍒 · ২য় বিজ্ঞাপনে দ্বিগুণ মোট +'+unlockAmt+' 🍒';
  $('unlockProg').textContent='2-এর মধ্যে 0 বিজ্ঞাপন দেখা হয়েছে';
- $('unlockAdBtn').textContent='▶ বিজ্ঞাপন 1/2 দেখুন';
+ $('unlockAdBtn').textContent='▶ বিজ্ঞাপন 1/2 দেখুন (+'+gameBase+' 🍒)';
  $('unlockModal').classList.add('on');}
-function unlockAd(){if(adBusy)return;hap();const btn=$('unlockAdBtn');btn.disabled=true;
+function unlockAd(){if(adBusy)return;
+ if(adCapLeft()<=0)return toast('আজকের বিজ্ঞাপন পুরস্কারের সীমা শেষ 🌙');
+ hap();const btn=$('unlockAdBtn');btn.disabled=true;
  showRewardAd('pop').then(ok=>{btn.disabled=false;
-  if(!ok)return toast('⚠️ বিজ্ঞাপন পাওয়া যায়নি — আবার চেষ্টা করুন');
-  unlockAds++;
-  $('unlockProg').textContent='2-এর মধ্যে '+unlockAds+' বিজ্ঞাপন দেখা হয়েছে';
-  if(unlockAds>=2){add(unlockAmt);confetti();hap('heavy');
+  if(!ok)return toast('⚠️ বিজ্ঞাপন শেষ হয়নি — পুরস্কার পাওয়া যাবে না, আবার চেষ্টা করুন');
+  countCompletedAd();unlockAds++;
+  const pay=Math.min(unlockAmt-unlockPaid,
+                     pendingClaim?ECON.ad_reward:gameBase);
+  if(pay>0){add(pay);unlockPaid+=pay;confetti();hap('heavy');}
+  $('unlockProg').textContent='2-এর মধ্যে '+unlockAds+
+   ' বিজ্ঞাপন দেখা হয়েছে · পেয়েছেন +'+unlockPaid+' 🍒';
+  if(unlockAds>=2||unlockPaid>=unlockAmt){
    if(pendingClaim){pending={n:0,amt:0};localStorage.setItem('fp_pending',JSON.stringify(pending));pendingClaim=false;render();}
-   $('unlockSub').textContent='✅ ব্যালেন্সে যোগ হয়েছে!';
+   gameBase=0;
+   $('unlockSub').textContent='✅ ব্যালেন্সে যোগ হয়েছে! মোট +'+unlockPaid+' 🍒';
    $('unlockAdBtn').textContent='✅ নেওয়া হয়েছে';
    setTimeout(()=>closeM('unlockModal'),900);}
-  else $('unlockAdBtn').textContent='▶ বিজ্ঞাপন 2/2 দেখুন';});}
+  else{$('unlockSub').textContent='✅ +'+unlockPaid+' 🍒 পেয়েছেন! আরেকটা বিজ্ঞাপনে দ্বিগুণ হবে';
+   $('unlockAdBtn').textContent='▶ বিজ্ঞাপন 2/2 দেখুন (আরও +'+
+    Math.min(unlockAmt-unlockPaid,pendingClaim?ECON.ad_reward:gameBase)+' 🍒)';}});}
 function reviveYes(){closeM('reviveModal');
  showRewardAd().then(ok=>{
-  if(ok){if(reviveCb)reviveCb();}
+  if(ok){countCompletedAd();if(reviveCb)reviveCb();}
   else{toast('⚠️ বিজ্ঞাপন পাওয়া যায়নি — আবার চেষ্টা করুন');
        $('reviveModal').classList.add('on');}});}
 function reviveNo(){closeM('reviveModal');if(reviveEndCb)reviveEndCb();}
@@ -1603,9 +1640,11 @@ function renderTasks(){
    <div class="prog"><i style="width:${done/t[3]*100}%"></i></div></div>
    <button class="btn" ${done>=t[3]?'disabled':''} onclick="doAdTask('${curTab}',${i})">${done>=t[3]?'✅ শেষ':t[4]}</button></div>`;}).join('');}
 function doAdTask(tab,i){const t=ADTASKS[tab][i],k=tab+i;hap();
- const grant=()=>{taskProg[k]=Math.min(t[3],(taskProg[k]||0)+1);
+ const grant=()=>{countCompletedAd();
+  taskProg[k]=Math.min(t[3],(taskProg[k]||0)+1);
   localStorage.setItem('fp_taskprog',JSON.stringify(taskProg));
   add(t[2]);confetti();toast('+'+t[2]+' 🍒 যোগ হয়েছে');renderTasks();};
+ if(adCapLeft()<=0)return toast('আজকের বিজ্ঞাপন পুরস্কারের সীমা শেষ 🌙');
  if(t[1].includes('Adsgram')){if(adBusy)return toast('⏳ বিজ্ঞাপন চলছে...');
    adBusy=true;toast('📺 বিজ্ঞাপন লোড হচ্ছে...');
    showAdsgramAd().then(ok=>{adBusy=false;
@@ -1616,7 +1655,7 @@ function doAdTask(tab,i){const t=ADTASKS[tab][i],k=tab+i;hap();
     ok?grant():toast('⚠️ বিজ্ঞাপন পাওয়া যায়নি — আবার চেষ্টা করুন');});}
  else if(t[1].includes('Monetag')){showRewardAd('pop').then(ok=>
    ok?grant():toast('⚠️ বিজ্ঞাপন পাওয়া যায়নি — আবার চেষ্টা করুন'));}
- else{toast('📺 বিজ্ঞাপন চলছে... (ডেমো স্লট)');setTimeout(grant,1600);}}
+ else{toast('📺 এই বিজ্ঞাপন নেটওয়ার্ক শীঘ্রই আসবে ইনশাআল্লাহ — এখন পুরস্কার নেই');}}
 renderTasks();loadChannels();
 function doTask(i,amt){const b=$('task'+i);if(b.disabled)return;b.disabled=true;b.textContent='✅ সম্পন্ন';
  add(amt);confetti();hap('medium');toast('+'+amt+' 🍒 যোগ হয়েছে');}
