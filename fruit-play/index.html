@@ -1,6 +1,22 @@
 <!DOCTYPE html>
-<!-- v20261214testmode --><html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<!-- v20261214adsgramfix --><html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Black Cherry 🖤🍒</title><script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script>/* Adsgram raw-error guard (2026-12-14): the SDK pops its own
+   English "AdsgramError / Block ... is not active" alert via
+   Telegram showAlert/showPopup or window.alert. Users must NEVER see
+   it — swallow only Adsgram-matching alerts, pass everything else. */
+(function(){var bad=function(x){return /AdsgramError|adsgram\.ai|Block\s*\d+\s+is not active/i.test(String(x==null?'':x));};
+window.__bcBadAdAlert=bad;
+try{var wa=window.alert;window.alert=function(m){if(bad(m))return;return wa.call(window,m);};}catch(e){}
+try{var tg=window.Telegram&&window.Telegram.WebApp;if(tg){
+ if(typeof tg.showAlert==='function'){var sa=tg.showAlert.bind(tg);
+  tg.showAlert=function(m,cb){if(bad(m)){if(cb)try{cb();}catch(e){}return;}return sa(m,cb);};}
+ if(typeof tg.showPopup==='function'){var sp=tg.showPopup.bind(tg);
+  tg.showPopup=function(p,cb){var t='';try{t=((p&&p.title)||'')+' '+((p&&p.message)||'');}catch(e){}
+   if(bad(t)){if(cb)try{cb('close');}catch(e){}return;}return sp(p,cb);};}
+ if(typeof tg.showConfirm==='function'){var sc=tg.showConfirm.bind(tg);
+  tg.showConfirm=function(m,cb){if(bad(m)){if(cb)try{cb(false);}catch(e){}return;}return sc(m,cb);};}}
+}catch(e){}})();</script>
 <script src='//libtl.com/sdk.js' data-zone='12482444' data-sdk='show_12482444'></script>
 <script src="https://sad.adsgram.ai/js/sad.min.js"></script>
 <script type="text/javascript" src="https://cdn.tgads.space/assets/js/adexium-widget.min.js"></script>
@@ -1393,11 +1409,15 @@ let adsgramCtrl=null;
    English "AdsgramError" modal. Users must never see that: subscribe to
    onError/onBannerNotFound (custom-alert path) AND sweep any SDK error
    modal out of the DOM, then resolve false = NO reward, friendly toast. */
-const AD_UNAVAILABLE_MSG='📺 এই বিজ্ঞাপন এখন পাওয়া যাচ্ছে না, অন্য টাস্ক চেষ্টা করুন';
+const AD_UNAVAILABLE_MSG='📺 বিজ্ঞাপন এখন পাওয়া যাচ্ছে না, অন্য অ্যাড দেখো';
 function sweepAdsgramErrorModal(){
- try{document.querySelectorAll('body > div, body > section').forEach(el=>{
+ try{document.querySelectorAll('div,section,aside,dialog').forEach(el=>{
   const t=el.textContent||'';
-  if(t.includes('AdsgramError')||t.includes('is not active'))el.remove();
+  if(t.length>900||!(t.includes('AdsgramError')||/Block\s*\d+\s+is not active/.test(t)))return;
+  let top=el;
+  while(top.parentElement&&top.parentElement!==document.body&&
+        (top.parentElement.textContent||'').length<=900)top=top.parentElement;
+  top.remove();
  });}catch(e){}}
 function _showAdsgramAd(){return new Promise(res=>{
  try{
@@ -1410,9 +1430,12 @@ function _showAdsgramAd(){return new Promise(res=>{
    }catch(e){}
   }
   let done=false;
-  const sweep=setInterval(sweepAdsgramErrorModal,300);
+  const sweep=setInterval(sweepAdsgramErrorModal,150);
   const fin=v=>{if(done)return;done=true;clearInterval(sweep);
-   sweepAdsgramErrorModal();res(v);};
+   sweepAdsgramErrorModal();
+   let n=0;const tail=setInterval(()=>{sweepAdsgramErrorModal();
+    if(++n>20)clearInterval(tail);},150);
+   res(v);};
   const to=setTimeout(()=>fin(false),60000);
   adsgramCtrl.show().then(r=>{clearTimeout(to);fin(!!(r&&r.done===true));})
                     .catch(()=>{clearTimeout(to);fin(false);});
@@ -2804,9 +2827,17 @@ function doNetAd(key){const n=NETADS.find(x=>x.key===key);if(!n)return;hap();
  if(adCapLeft()<=0)return toast('আজকের বিজ্ঞাপন পুরস্কারের সীমা শেষ 🌙');
  if(adBusy)return toast('⏳ বিজ্ঞাপন চলছে...');
  adBusy=true;toast('📺 বিজ্ঞাপন লোড হচ্ছে...');
- const show=key==='adsgram'?showAdsgramAd
-           :key==='adexium'?showAdexiumAd:showMonetagAd;
- show().then(ok=>{adBusy=false;
+ /* Adsgram inactive/no-fill -> friendly note + automatic fallback
+    Monetag, then Adexium. Reward only on a completed ad. */
+ const chain=key==='adsgram'?[showAdsgramAd,showMonetagAd,showAdexiumAd]
+            :key==='adexium'?[showAdexiumAd,showMonetagAd]
+            :[showMonetagAd,showAdexiumAd];
+ const attempt=i=>chain[i]().then(ok=>{
+  if(!ok&&i+1<chain.length){toast(AD_UNAVAILABLE_MSG);
+   return new Promise(r=>setTimeout(r,900)).then(()=>{
+    toast('📺 বিজ্ঞাপন লোড হচ্ছে...');return attempt(i+1);});}
+  return ok;});
+ attempt(0).then(ok=>{adBusy=false;
   if(!ok){toast(AD_UNAVAILABLE_MSG);return;}
   taskProg=loadTaskProg();
   taskProg['net_'+key]=Math.min(n.limit,(taskProg['net_'+key]||0)+1);
