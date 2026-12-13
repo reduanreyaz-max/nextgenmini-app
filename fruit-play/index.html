@@ -862,7 +862,7 @@ function adsToday(){try{const d=JSON.parse(localStorage.getItem('fp_ads_day')||'
 function countCompletedAd(){const n=adsToday()+1;
  localStorage.setItem('fp_ads_day',JSON.stringify({d:todayKey(),n}));return n;}
 function adCapLeft(){return Math.max(0,AD_DAILY_CAP-adsToday());}
-/* ===== Adsgram rewarded ads (Block 65228, Platform 61068) =====
+/* ===== Adsgram rewarded ads (Block 65292, Platform 61068) =====
    Waterfall fallback: Monetag first, Adsgram if Monetag has no fill /
    SDK missing / promise rejects. Reward ONLY on Adsgram promise
    resolve with done=true (ad watched till the end). */
@@ -881,7 +881,7 @@ function showAdsgramAd(){return new Promise(res=>{
  try{
   if(!window.Adsgram||typeof window.Adsgram.init!=='function')return res(false);
   if(!adsgramCtrl){
-   adsgramCtrl=window.Adsgram.init({blockId:'65228',debug:false});
+   adsgramCtrl=window.Adsgram.init({blockId:'65292',debug:false});
    try{
     adsgramCtrl.addEventListener('onError',sweepAdsgramErrorModal);
     adsgramCtrl.addEventListener('onBannerNotFound',sweepAdsgramErrorModal);
