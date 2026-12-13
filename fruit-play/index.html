@@ -676,7 +676,7 @@ function gameRun(){const g=RunnerGame(diff,Date.now()%100000);runIn={};
   if(paused){paused=false;return;}
   if(p.y<150)runIn.jump=true;
   else runIn.move=p.x<150?-1:p.x>250?1:0;if(p.x>=150&&p.x<=250)runIn.duck=true;};
- const horizon=Math.round(VH*0.40),groundY=VH-36;
+ const horizon=Math.round(VH*0.42),groundY=VH-28;
  const laneX=(lane,z)=>{const s=1/(1+z*0.032);
   return{x:200+(lane-1)*128*s,y:horizon+(groundY-horizon)*s,s};};
  const roadHalf=z=>{const s=1/(1+z*0.032);return 34+166*s;};
@@ -688,55 +688,105 @@ function gameRun(){const g=RunnerGame(diff,Date.now()%100000);runIn={};
   runIn={};
   score=g.score;
   for(const ev of g.events.splice(0))if(ev==='cherry'||ev==='jump')hap();
-  /* sky */
-  const sky=ctx.createLinearGradient(0,0,0,VH);
-  sky.addColorStop(0,'#262833');sky.addColorStop(.3,'#17181f');sky.addColorStop(1,'#070708');
-  ctx.fillStyle=sky;ctx.fillRect(0,0,400,VH);
+  /* ===== scene copied from reference composition (B&W) =====
+     Tall building WALLS fill both edges top-to-bottom, only a narrow
+     sky strip remains top-center, moon peeks behind right buildings,
+     vanishing point ~42%, tracks wide to the bottom edges. */
+  const sky=ctx.createLinearGradient(0,0,0,horizon+30);
+  sky.addColorStop(0,'#33343f');sky.addColorStop(.55,'#1d1e26');sky.addColorStop(1,'#101116');
+  ctx.fillStyle=sky;ctx.fillRect(0,0,400,horizon+30);
   ctx.fillStyle='#fff';
-  for(let i=0;i<52;i++){const sx=(i*83)%400,sy=(i*47)%Math.max(60,horizon-40);
-   ctx.globalAlpha=0.35+0.6*Math.abs(Math.sin(now/700+i));ctx.fillRect(sx,sy,2.2,2.2);}
+  for(let i=0;i<40;i++){const sx=86+(i*61)%228,sy=(i*43)%Math.max(50,horizon-120);
+   ctx.globalAlpha=0.3+0.6*Math.abs(Math.sin(now/700+i));ctx.fillRect(sx,sy,2,2);}
   ctx.globalAlpha=1;
-  const moon=ctx.createRadialGradient(334,118,4,334,118,46);
-  moon.addColorStop(0,'rgba(255,255,255,.98)');moon.addColorStop(.4,'rgba(255,255,255,.5)');moon.addColorStop(1,'rgba(255,255,255,0)');
-  ctx.fillStyle=moon;ctx.beginPath();ctx.arc(334,118,46,0,7);ctx.fill();
-  ctx.fillStyle='#f4f5f8';ctx.beginPath();ctx.arc(334,118,17,0,7);ctx.fill();
-  ctx.fillStyle='rgba(0,0,0,.14)';ctx.beginPath();ctx.arc(328,99,4,0,7);ctx.arc(340,110,3,0,7);ctx.fill();
-  /* city skyline silhouette with lit windows */
-  ctx.fillStyle='#0d0e12';
-  const bh=[34,50,30,44,56,34,48,32,42,54,36,46];
-  for(let i=0;i<12;i++){const bw=38,bx=i*36-8,hh=bh[i];
-   ctx.fillRect(bx,horizon+8-hh,bw,hh);
-   ctx.fillStyle='rgba(255,255,255,.55)';
-   for(let wy=0;wy<Math.floor(hh/14);wy++)for(let wx=0;wx<3;wx++)
-    if((i*7+wy*3+wx)%3!==0)ctx.fillRect(bx+6+wx*11,horizon-hh+14+wy*14,5,6);
-   ctx.fillStyle='#0d0e12';}
-  /* side ground */
-  ctx.fillStyle='#101116';ctx.fillRect(0,horizon+8,400,VH-horizon-8);
-  /* night-city buildings both sides, lit windows, passing by */
-  const bzs=[];for(let i=0;i<8;i++)bzs.push(88-((i*11+g.distance)%88));bzs.sort((a,b)=>b-a);
-  for(let bi=0;bi<8;bi++){const z=bzs[bi],i=bi;if(z<1.5)continue;
-   const p=laneX(1,z),half=roadHalf(z);
+  /* big moon right-of-center, behind the skyline/buildings */
+  const moonX=292,moonY=horizon-104;
+  const moon=ctx.createRadialGradient(moonX,moonY,6,moonX,moonY,74);
+  moon.addColorStop(0,'rgba(255,255,255,.95)');moon.addColorStop(.45,'rgba(255,255,255,.38)');moon.addColorStop(1,'rgba(255,255,255,0)');
+  ctx.fillStyle=moon;ctx.beginPath();ctx.arc(moonX,moonY,74,0,7);ctx.fill();
+  ctx.fillStyle='#f2f3f6';ctx.beginPath();ctx.arc(moonX,moonY,34,0,7);ctx.fill();
+  const glow=ctx.createRadialGradient(200,horizon,10,200,horizon,230);
+  glow.addColorStop(0,'rgba(255,255,255,.20)');glow.addColorStop(1,'rgba(255,255,255,0)');
+  ctx.fillStyle=glow;ctx.fillRect(0,0,400,horizon+10);
+  /* distant skyline across the vanishing point */
+  const skyH=[64,92,58,104,72,118,66,96,98,86,70];
+  for(let i=0;i<11;i++){const bw=34,bx=22+i*33,hh=skyH[i];
+   ctx.fillStyle=i%2?'#17181f':'#1e1f27';ctx.fillRect(bx,horizon+4-hh,bw,hh);
+   ctx.fillStyle='rgba(255,255,255,.6)';
+   for(let wy=0;wy<Math.floor(hh/15);wy++)for(let wx=0;wx<3;wx++)
+    if((i*7+wy*3+wx)%3!==0)ctx.fillRect(bx+5+wx*10,horizon-hh+12+wy*15,4.5,5.5);}
+  /* side ground / sidewalk triangles */
+  ctx.fillStyle='#0c0d10';ctx.fillRect(0,horizon,400,VH-horizon);
+  /* --- tall close building walls: perspective segments streaming past --- */
+  const wallPt=(side,z,frac)=>{ /* frac 0=base 1=top */
+   const q=laneX(1,z),ix=200+side*(roadHalf(z)+30*q.s+5);
+   const topY=horizon-560*q.s-26;
+   /* wall base diagonal ends ~62% down the edges like the reference,
+      dark sidewalk triangle below it */
+   const baseY=horizon+(VH*0.62-horizon)*q.s;
+   return{x:ix,y:baseY+(topY-baseY)*frac,s:q.s};};
+  const segLen=11,off=g.distance%segLen;
+  for(let si=9;si>=-1;si--){
+   const zNear=si*segLen-off,zFar=zNear+segLen;
+   if(zFar<0.4)continue;
+   const seed=Math.floor((g.distance+si*segLen)/segLen);
    for(const side of[-1,1]){
-    const bw=62*p.s+12,bh=205*p.s+30,baseY=p.y+16*p.s;
-    const bx=side<0?200-half-bw-26*p.s-6:200+half+26*p.s+6;
-    const bg2=ctx.createLinearGradient(bx,baseY-bh,bx+bw,baseY);
-    bg2.addColorStop(0,side<0?'#26272f':'#1b1c22');bg2.addColorStop(1,'#0b0c0f');
-    ctx.fillStyle=bg2;ctx.fillRect(bx,baseY-bh,bw,bh);
-    ctx.strokeStyle='rgba(255,255,255,.28)';ctx.lineWidth=1.4;
-    ctx.strokeRect(bx,baseY-bh,bw,bh);
-    const cols=3,rows=6,ww=bw/(cols+1.4),wh=bh/(rows+2.2);
-    for(let wy=0;wy<rows;wy++)for(let wx=0;wx<cols;wx++){
-     const lit=((i*13+wy*7+wx*3+(side>0?5:0))%4)!==0;
-     ctx.fillStyle=lit?'rgba(255,255,255,.88)':'rgba(255,255,255,.13)';
-     ctx.fillRect(bx+ww*0.55+wx*(ww*1.18),baseY-bh+wh*0.8+wy*(wh*1.28),ww*0.72,wh*0.78);}
-    /* street lamp in front of building */
-    const lx=200+side*(half+16*p.s+5);
-    ctx.strokeStyle='rgba(235,238,243,.95)';ctx.lineWidth=Math.max(1.6,4.4*p.s);ctx.lineCap='round';
-    ctx.beginPath();ctx.moveTo(lx,baseY);ctx.lineTo(lx,baseY-82*p.s);
-    ctx.lineTo(lx-side*17*p.s,baseY-82*p.s);ctx.stroke();
-    const gl=ctx.createRadialGradient(lx-side*19*p.s,baseY-80*p.s,1,lx-side*19*p.s,baseY-80*p.s,30*p.s+5);
+    const nB=wallPt(side,Math.max(0,zNear),0),nT=wallPt(side,Math.max(0,zNear),1);
+    const fB=wallPt(side,zFar,0),fT=wallPt(side,zFar,1);
+    /* inner wall face */
+    const shade=((seed+(side>0?3:0))%3);
+    ctx.fillStyle=['#23242d','#1a1b22','#2b2c36'][shade];
+    ctx.beginPath();ctx.moveTo(fB.x,fB.y);ctx.lineTo(nB.x,nB.y);
+    ctx.lineTo(nT.x,nT.y);ctx.lineTo(fT.x,fT.y);ctx.closePath();ctx.fill();
+    /* windows on the wall, perspective-interpolated */
+    const rows=9,cols=3;
+    for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
+     const lit=((seed*13+r*7+c*3+(side>0?5:0))%5)<3;
+     if(!lit&&((seed+r+c)%2))continue;
+     const u0=0.14+c*0.27,u1=u0+0.16,v0=0.07+r*0.102,v1=v0+0.062;
+     const P=(u,v)=>{const bx=fB.x+(nB.x-fB.x)*u,by=fB.y+(nB.y-fB.y)*u;
+      const tx=fT.x+(nT.x-fT.x)*u,ty=fT.y+(nT.y-fT.y)*u;
+      return{x:bx+(tx-bx)*v,y:by+(ty-by)*v};};
+     const a=P(u0,v0),b=P(u1,v0),d=P(u1,v1),e=P(u0,v1);
+     ctx.fillStyle=lit?(((seed+r*3+c)%3)?'rgba(255,255,255,.88)':'rgba(255,255,255,.55)'):'rgba(255,255,255,.13)';
+     ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);
+     ctx.lineTo(d.x,d.y);ctx.lineTo(e.x,e.y);ctx.closePath();ctx.fill();}
+    /* vertical building edge (front corner) */
+    ctx.strokeStyle='rgba(255,255,255,.34)';ctx.lineWidth=Math.max(1.2,3*nB.s);
+    ctx.beginPath();ctx.moveTo(nB.x,nB.y);ctx.lineTo(nT.x,nT.y);ctx.stroke();
+    /* roof line */
+    ctx.strokeStyle='rgba(255,255,255,.20)';ctx.lineWidth=1.4;
+    ctx.beginPath();ctx.moveTo(fT.x,fT.y);ctx.lineTo(nT.x,nT.y);ctx.stroke();}}
+  /* building FRONT faces at segment boundaries — big slabs at the edges */
+  for(let si=9;si>=0;si--){
+   const z=si*segLen-off+segLen;if(z<2)continue;
+   const seed2=Math.floor((g.distance+si*segLen)/segLen)+1;
+   for(const side of[-1,1]){
+    const b=wallPt(side,z,0),t=wallPt(side,z,1);
+    const edgeX=side<0?0:400,fx=b.x;
+    if(side<0&&(fx<6||fx>190))continue;
+    if(side>0&&(fx>394||fx<210))continue;
+    ctx.fillStyle=((seed2+(side>0?2:0))%2)?'#2e2f39':'#24252e';
+    ctx.fillRect(Math.min(edgeX,fx),t.y,Math.abs(fx-edgeX),b.y-t.y);
+    const fw=Math.abs(fx-edgeX),cols=Math.max(1,Math.floor(fw/19)),rows=11;
+    const fh=(b.y-t.y)/rows;
+    for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
+     if(((seed2*11+r*5+c*3)%5)>=3)continue;
+     ctx.fillStyle=((seed2+r+c)%3)?'rgba(255,255,255,.9)':'rgba(255,255,255,.5)';
+     ctx.fillRect(Math.min(edgeX,fx)+5+c*(fw/Math.max(1,cols)),t.y+fh*0.25+r*fh,Math.min(10,fw/cols*0.52),fh*0.48);}
+    ctx.strokeStyle='rgba(255,255,255,.4)';ctx.lineWidth=2;
+    ctx.beginPath();ctx.moveTo(fx,b.y);ctx.lineTo(fx,t.y);ctx.stroke();}}
+  /* street lamps along the tracks, in front of the walls */
+  const lzs=[];for(let i=0;i<7;i++)lzs.push(77-((i*11+g.distance)%77));lzs.sort((a,b)=>b-a);
+  for(const z of lzs){if(z<1.2)continue;const q=laneX(1,z);
+   for(const side of[-1,1]){
+    const lx=200+side*(roadHalf(z)+13*q.s+3),baseY=horizon+(VH*0.74-horizon)*q.s,topY2=baseY-128*q.s-8;
+    ctx.strokeStyle='rgba(10,10,12,.9)';ctx.lineWidth=Math.max(2,5*q.s);ctx.lineCap='round';
+    ctx.beginPath();ctx.moveTo(lx,baseY);ctx.lineTo(lx,topY2);
+    ctx.lineTo(lx-side*20*q.s,topY2);ctx.stroke();
+    const gl=ctx.createRadialGradient(lx-side*22*q.s,topY2+3,1,lx-side*22*q.s,topY2+3,34*q.s+6);
     gl.addColorStop(0,'rgba(255,255,255,.98)');gl.addColorStop(1,'rgba(255,255,255,0)');
-    ctx.fillStyle=gl;ctx.beginPath();ctx.arc(lx-side*19*p.s,baseY-80*p.s,30*p.s+5,0,7);ctx.fill();}}
+    ctx.fillStyle=gl;ctx.beginPath();ctx.arc(lx-side*22*q.s,topY2+3,34*q.s+6,0,7);ctx.fill();}}
   /* road with moving bands (speed you can see) */
   ctx.fillStyle='#1b1c21';ctx.beginPath();
   ctx.moveTo(200-roadHalf(90),horizon);ctx.lineTo(200+roadHalf(90),horizon);
@@ -838,7 +888,7 @@ function gameRun(){const g=RunnerGame(diff,Date.now()%100000);runIn={};
   const sway=(counting||paused)?0:Math.sin(g.runPhase*0.5)*2.2;
   ctx.save();ctx.translate(sway,0);
   const bob=(g.y===0&&g.duck<=0&&!counting)?Math.abs(Math.sin(g.runPhase))*7:0;
-  const px=200+(g.x-1)*128,py=VH-104-g.y*104+(g.duck>0?16:0)-bob;
+  const px=200+(g.x-1)*128,py=VH-122-g.y*104+(g.duck>0?16:0)-bob;
   ctx.fillStyle='rgba(0,0,0,.55)';ctx.beginPath();
   ctx.ellipse(px,VH-34,56-g.y*10,11-g.y*2,0,0,7);ctx.fill();
   if(g.y===0&&g.duck<=0&&!counting){ /* dust kicked BEHIND feet, streaming down toward camera */
@@ -851,26 +901,27 @@ function gameRun(){const g=RunnerGame(diff,Date.now()%100000);runIn={};
     const ly=((i*97+g.distance*26)%(VH+20))-10,lx=200+side*(176+((i*37)%20));
     ctx.beginPath();ctx.moveTo(lx,ly);ctx.lineTo(lx+side*7,ly+34+g.speed*1.6);ctx.stroke();}}
   ctx.save();ctx.globalAlpha=0.15;ctx.translate(0,2*(VH-36));ctx.scale(1,-1);
-  drawCherry(px,py,1.52,g.duck>0,g.runPhase,g.y>0);ctx.restore();
+  drawCherry(px,py,1.38,g.duck>0,g.runPhase,g.y>0);ctx.restore();
   ctx.save();ctx.translate(px,py+64);ctx.scale(1,1+Math.sin(g.runPhase*2)*0.022);ctx.translate(-px,-(py+64));
-  drawCherry(px,py,1.52,g.duck>0,g.runPhase,g.y>0);ctx.restore();
+  drawCherry(px,py,1.38,g.duck>0,g.runPhase,g.y>0);ctx.restore();
   ctx.restore(); /* camera sway */
-  /* HUD like reference: ⏸ + title + hearts left, score right */
-  ctx.fillStyle='rgba(0,0,0,.62)';ctx.beginPath();ctx.roundRect(10,10,168,50,16);ctx.fill();
-  ctx.strokeStyle='rgba(255,255,255,.45)';ctx.lineWidth=1.6;ctx.stroke();
-  ctx.fillStyle='#fff';ctx.font='900 20px sans-serif';ctx.textAlign='left';
-  ctx.fillText(paused?'▶':'⏸',22,42);
-  ctx.font='800 16px Outfit,sans-serif';ctx.fillText('Cherry Run',52,33);
-  ctx.font='14px sans-serif';
-  ctx.fillText('🤍'.repeat(Math.max(0,lives))+'🖤'.repeat(Math.max(0,[3,2,1][diff]-lives)),52,52);
-  ctx.fillStyle='rgba(0,0,0,.62)';ctx.beginPath();ctx.roundRect(282,10,108,50,16);ctx.fill();
-  ctx.strokeStyle='rgba(255,255,255,.45)';ctx.stroke();
-  ctx.fillStyle='#fff';ctx.font='900 24px Outfit,sans-serif';ctx.textAlign='right';
-  ctx.fillText(g.score,378,44);
-  ctx.fillStyle='rgba(0,0,0,.5)';ctx.beginPath();ctx.roundRect(186,14,88,36,13);ctx.fill();
-  ctx.strokeStyle='rgba(255,255,255,.35)';ctx.stroke();
-  ctx.fillStyle='#fff';ctx.font='900 16px Outfit,sans-serif';ctx.textAlign='center';
-  ctx.fillText('🍒 '+g.cherries+' · '+Math.floor(g.distance)+'m',230,38);
+  /* HUD copied from reference: ⏸ square + title + hearts left, score box right */
+  ctx.fillStyle='rgba(0,0,0,.55)';ctx.beginPath();ctx.roundRect(12,12,46,46,14);ctx.fill();
+  ctx.strokeStyle='rgba(255,255,255,.4)';ctx.lineWidth=1.6;ctx.stroke();
+  ctx.fillStyle='#fff';ctx.font='900 19px sans-serif';ctx.textAlign='center';
+  ctx.fillText(paused?'▶':'⏸',35,43);
+  ctx.textAlign='left';ctx.font='800 19px Outfit,sans-serif';
+  ctx.shadowColor='rgba(0,0,0,.7)';ctx.shadowBlur=6;
+  ctx.fillText('Cherry Run',68,34);
+  ctx.font='15px sans-serif';
+  ctx.fillText('🤍'.repeat(Math.max(0,lives))+'🖤'.repeat(Math.max(0,[3,2,1][diff]-lives))+'  🍒'+g.cherries,68,56);
+  ctx.shadowBlur=0;
+  ctx.fillStyle='rgba(0,0,0,.55)';ctx.beginPath();ctx.roundRect(306,12,82,56,16);ctx.fill();
+  ctx.strokeStyle='rgba(255,255,255,.4)';ctx.stroke();
+  ctx.fillStyle='rgba(255,255,255,.75)';ctx.font='700 11px sans-serif';ctx.textAlign='center';
+  ctx.fillText('স্কোর',347,29);
+  ctx.fillStyle='#fff';ctx.font='900 25px Outfit,sans-serif';
+  ctx.fillText(g.score,347,58);
   if(counting){const n=3-Math.floor(cd);
    ctx.fillStyle='rgba(0,0,0,.28)';ctx.fillRect(0,0,400,VH);
    const frac=cd-Math.floor(cd),pop=1+0.35*Math.max(0,1-frac*3);
