@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- v20261214chb --><html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<!-- v20261214testmode --><html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Black Cherry 🖤🍒</title><script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script src='//libtl.com/sdk.js' data-zone='12482444' data-sdk='show_12482444'></script>
 <script src="https://sad.adsgram.ai/js/sad.min.js"></script>
@@ -1136,6 +1136,63 @@ if(typeof module!=='undefined')module.exports={RunnerGame,BlasterGame,ShooterGam
 /*ENGINE-END*/
 </script>
 <script>
+/* Full sandbox (owner /testmode): fresh storage namespace + demo ads.
+   Activated by ?test=<token> from the bot; stays until ?test=0.
+   No UI label anywhere; real ad SDKs are never called in sandbox. */
+window.BC_TEST=(function(){
+ try{
+  const q=new URLSearchParams(location.search),t=q.get('test');
+  const raw=window.localStorage;
+  if(t==='0'){raw.removeItem('bc_test_on');raw.removeItem('bc_test_tok');return false;}
+  if(t){raw.setItem('bc_test_on','1');
+   if(raw.getItem('bc_test_tok')!==t){
+    for(let i=raw.length-1;i>=0;i--){const k=raw.key(i);if(k&&k.startsWith('tst_'))raw.removeItem(k);}
+    try{sessionStorage.removeItem('bc_entry_ad');}catch(e){}
+    raw.setItem('bc_test_tok',t);}}
+  if(raw.getItem('bc_test_on')!=='1')return false;
+  const pre=k=>String(k).startsWith('bc_test_')?k:'tst_'+k;
+  const g=Storage.prototype.getItem,st=Storage.prototype.setItem,rm=Storage.prototype.removeItem;
+  Storage.prototype.getItem=function(k){return g.call(this,pre(k));};
+  Storage.prototype.setItem=function(k,v){return st.call(this,pre(k),v);};
+  Storage.prototype.removeItem=function(k){return rm.call(this,pre(k));};
+  return true;
+ }catch(e){return false;}
+})();
+function showDemoAd(rewarded){
+ return new Promise(res=>{
+  const ads=[
+   {g:'linear-gradient(160deg,#3b0764,#db2777 60%,#f59e0b)',e:'🍒',t:'Cherry Quest',d:'দৌড়াও, লাফ দাও, চেরি জমাও!',b:'▶ এখনই খেলুন'},
+   {g:'linear-gradient(160deg,#082f49,#0369a1 55%,#22d3ee)',e:'🚀',t:'Space Blaster',d:'ভিনগ্রহীদের হারিয়ে গ্যালাক্সি বাঁচাও!',b:'▶ খেলা শুরু'},
+   {g:'linear-gradient(160deg,#052e16,#16a34a 60%,#a3e635)',e:'🧩',t:'Puzzle King',d:'প্রতিদিন নতুন ধাঁধা, মগজের ব্যায়াম!',b:'▶ চ্যালেঞ্জ নিন'}];
+  const a=ads[Math.floor(Math.random()*ads.length)];
+  const total=rewarded?6000:5000,closeAt=rewarded?total:3000;
+  const el=document.createElement('div');
+  el.style.cssText='position:fixed;inset:0;z-index:9999;background:'+a.g+';display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;padding:28px;overflow:hidden';
+  el.innerHTML='<div style="position:absolute;top:16px;left:16px;background:rgba(0,0,0,.45);padding:4px 12px;border-radius:999px;font-size:13px;font-weight:700">Ad</div>'
+   +'<button id="daX" style="position:absolute;top:14px;right:14px;width:42px;height:42px;border:none;border-radius:50%;background:rgba(0,0,0,.5);color:#fff;font-size:20px;display:none;cursor:pointer">✕</button>'
+   +'<div style="position:absolute;top:16px;right:16px;background:rgba(0,0,0,.45);padding:6px 14px;border-radius:999px;font-weight:800" id="daT"></div>'
+   +'<div style="font-size:110px;line-height:1;filter:drop-shadow(0 18px 30px rgba(0,0,0,.45));animation:bob 1.6s ease-in-out infinite">'+a.e+'</div>'
+   +'<div style="font-family:Outfit,sans-serif;font-size:42px;font-weight:900;margin:18px 0 8px;text-shadow:0 4px 18px rgba(0,0,0,.4)">'+a.t+'</div>'
+   +'<div style="font-size:19px;font-weight:600;opacity:.95">'+a.d+'</div>'
+   +'<button style="margin-top:30px;border:none;border-radius:999px;padding:16px 42px;font-size:19px;font-weight:800;background:#fff;color:#111;box-shadow:0 14px 34px rgba(0,0,0,.35)">'+a.b+'</button>'
+   +(rewarded?'<div style="margin-top:20px;font-weight:700;background:rgba(0,0,0,.35);padding:8px 18px;border-radius:999px">🎁 পুরস্কার পেতে বিজ্ঞাপন শেষ পর্যন্ত দেখুন</div>':'')
+   +'<div style="position:absolute;left:0;right:0;bottom:0;height:6px;background:rgba(0,0,0,.35)"><div id="daBar" style="height:100%;width:0;background:#fff"></div></div>';
+  document.body.appendChild(el);
+  const t0=Date.now();let done=false;
+  const fin=v=>{if(done)return;done=true;clearInterval(iv);el.remove();res(v);};
+  const iv=setInterval(()=>{
+   const el2=Date.now()-t0;
+   el.querySelector('#daBar').style.width=Math.min(100,el2/total*100)+'%';
+   el.querySelector('#daT').textContent=Math.max(0,Math.ceil((total-el2)/1000))+'s';
+   if(el2>=closeAt){el.querySelector('#daT').style.display='none';
+    el.querySelector('#daX').style.display='block';}
+   if(el2>=total)fin(true);
+  },100);
+  el.querySelector('#daX').onclick=()=>fin(Date.now()-t0>=total-150);
+ });
+}
+</script>
+<script>
 /* Black Cherry mascot — black cherry wearing MOVING sunglasses (original SVG) */
 let mascotN=0;
 function mascotSVG(){const n=++mascotN;return `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
@@ -1405,10 +1462,14 @@ function _showMonetagAd(){return new Promise(res=>{
   else{clearTimeout(to);fin(false);}
  }catch(e){clearTimeout(to);fin(false);}});}
 
-function showAdsgramAd(){return _showAdsgramAd().then(ok=>{logAd('adsgram',ok);return ok;});}
-function showAdexiumAd(){return _showAdexiumAd().then(ok=>{logAd('adexium',ok);return ok;});}
-function showMonetagAd(){return _showMonetagAd().then(ok=>{logAd('monetag',ok);return ok;});}
-function showRewardAd(kind){return new Promise(res=>{
+function showAdsgramAd(){if(window.BC_TEST)return showDemoAd(true);return _showAdsgramAd().then(ok=>{logAd('adsgram',ok);return ok;});}
+function showAdexiumAd(){if(window.BC_TEST)return showDemoAd(true);return _showAdexiumAd().then(ok=>{logAd('adexium',ok);return ok;});}
+function showMonetagAd(){if(window.BC_TEST)return showDemoAd(true);return _showMonetagAd().then(ok=>{logAd('monetag',ok);return ok;});}
+function showRewardAd(kind){if(window.BC_TEST){
+ if(adBusy)return Promise.resolve(false);adBusy=true;
+ toast('📺 বিজ্ঞাপন লোড হচ্ছে...');
+ return showDemoAd(true).then(v=>{adBusy=false;return v;});}
+ return new Promise(res=>{
  if(adBusy)return res(false);
  adBusy=true;toast('📺 বিজ্ঞাপন লোড হচ্ছে...');
  const fin=v=>{adBusy=false;res(v);};
@@ -1425,7 +1486,10 @@ function showRewardAd(kind){return new Promise(res=>{
  }catch(e){if(!settled){settled=true;clearTimeout(to);fallback();}}});}
 /* Interstitial ONLY after a game ends (owner rule): at most once per
    90 seconds, never while a rewarded ad is running, never browsing. */
-function gameOverAd(){const fn=window.show_12482444,now=Date.now();
+function gameOverAd(){const now=Date.now();
+ if(window.BC_TEST){if(adBusy||now-lastInterstitial<90000)return;
+  lastInterstitial=now;setTimeout(()=>showDemoAd(false),700);return;}
+ const fn=window.show_12482444;
  if(typeof fn!=='function'||adBusy||now-lastInterstitial<90000)return;
  lastInterstitial=now;
  setTimeout(()=>{try{const pr=fn({type:'inApp',inAppSettings:
@@ -1445,6 +1509,9 @@ function gameOverAd(){const fn=window.show_12482444,now=Date.now();
 let entryAdDone=false;
 function entryAd(tries){if(entryAdDone)return;
  try{if(sessionStorage.getItem('bc_entry_ad')){entryAdDone=true;return;}}catch(e){}
+ if(window.BC_TEST){entryAdDone=true;
+  try{sessionStorage.setItem('bc_entry_ad','1');}catch(e){}
+  setTimeout(()=>showDemoAd(false),1200);return;}
  const fn=window.show_12482444;
  if(typeof fn!=='function'){if((tries||0)<20)setTimeout(()=>entryAd((tries||0)+1),500);return;}
  entryAdDone=true;
@@ -2652,7 +2719,8 @@ async function maybeShowForce(){
  if(uid&&localStorage.getItem('fp_force_ok_'+uid))return;
  if(uid&&(FORCE.verified.length||FORCE.owners.length)){
   const h=await sha256hex(String(uid));
-  if(h&&(FORCE.verified.includes(h)||FORCE.owners.includes(h))){
+  if(h&&((!window.BC_TEST&&FORCE.owners.includes(h))||
+         FORCE.verified.includes(h))){
    localStorage.setItem('fp_force_ok_'+uid,'1');
    el.classList.remove('on');return;}}
  document.getElementById('fjList').innerHTML=FORCE.channels.map((c,i)=>
@@ -2733,7 +2801,7 @@ function netCards(){/* reference order: Adsgram, Gigapub, YouTube, Monetag, Adex
  return netCard(NETADS[0])+netCard(NETADS[1])
        +netCard(NETADS[2])+netCard(NETADS[3]);}
 function doNetAd(key){const n=NETADS.find(x=>x.key===key);if(!n)return;hap();
- if(n.demo){logAd('gigapub',false,'demo');return toast('📺 Gigapub শীঘ্রই আসবে ইনশাআল্লাহ — এখন পুরস্কার নেই');}
+ if(n.demo&&!window.BC_TEST){logAd('gigapub',false,'demo');return toast('📺 Gigapub শীঘ্রই আসবে ইনশাআল্লাহ — এখন পুরস্কার নেই');}
  if(netDone(key)>=n.limit)return toast('আজকের '+n.name+' সীমা শেষ — কাল আবার আসুন 🌙');
  if(adCapLeft()<=0)return toast('আজকের বিজ্ঞাপন পুরস্কারের সীমা শেষ 🌙');
  if(adBusy)return toast('⏳ বিজ্ঞাপন চলছে...');
