@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ARIYAN CHAT - একটি সম্পূর্ণ WhatsApp-এর মতো আধুনিক ও প্রফেশনাল রিয়েল-টাইম চ্যাটিং ওয়েব অ্যাপ।">
+    <title>ARIYAN CHAT - আধুনিক রিয়েল-টাইম চ্যাটিং ওয়েব অ্যাপ</title>
+    <!-- Tailwind CSS Play CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        whatsapp: {
+                            light: '#00a884',
+                            dark: '#005c4b',
+                            bg: '#efeae2',
+                            darkbg: '#111b21',
+                            panel: '#f0f2f5',
+                            darkpanel: '#202c33',
+                            bubble: '#d9fdd3',
+                            darkbubble: '#005c4b'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap');
+        body {
+            font-family: 'Hind Siliguri', sans-serif;
+        }
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+        }
+        .dark .glass-nav {
+            background: rgba(17, 27, 33, 0.85);
+            backdrop-filter: blur(10px);
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .animate-float {
+            animation: float 4s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-whatsapp-darkbg dark:text-slate-100 transition-colors duration-300">
+
+    <!-- Sticky Navigation -->
+    <header class="fixed top-0 left-0 right-0 z-50 glass-nav border-b border-slate-200 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-full bg-gradient-to-tr from-whatsapp-light to-emerald-400 flex items-center justify-center text-white text-2xl shadow-lg shadow-emerald-500/30">
+                    💬
+                </div>
+                <div>
+                    <span class="text-2xl font-bold bg-gradient-to-r from-whatsapp-light to-emerald-600 bg-clip-text text-transparent">ARIYAN CHAT</span>
+                    <span class="block text-xs text-slate-500 dark:text-slate-400">প্রফেশনাল চ্যাট প্ল্যাটফর্ম</span>
+                </div>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-8 font-medium">
+                <a href="#features" class="hover:text-whatsapp-light transition">ফিচারসমূহ</a>
+                <a href="#demo" class="hover:text-whatsapp-light transition">লাইভ ডেমো</a>
+                <a href="#tech" class="hover:text-whatsapp-light transition">টেক স্ট্যাক</a>
+                <a href="#faq" class="hover:text-whatsapp-light transition">সাধারণ জিজ্ঞাসা</a>
+                <a href="#contact" class="hover:text-whatsapp-light transition">যোগাযোগ</a>
+            </nav>
+
+            <div class="flex items-center gap-4">
+                <button id="themeToggle" class="p-2.5 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-yellow-400 hover:scale-110 transition shadow-inner" aria-label="Toggle Dark Mode">
+                    🌙
+                </button>
+                <a href="#demo" class="hidden sm:inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-whatsapp-light text-white font-medium hover:bg-emerald-600 transition shadow-lg shadow-emerald-500/20">
+                    <span>অ্যাপ ওপেন করুন</span> 🚀
+                </a>
+                <button id="menuBtn" class="md:hidden p-2 text-2xl" aria-label="Menu">
+                    ☰
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden px-4 pt-2 pb-6 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-whatsapp-darkpanel">
+            <div class="flex flex-col gap-4">
+                <a href="#features" class="mobile-link py-2 font-medium">ফিচারসমূহ</a>
+                <a href="#demo" class="mobile-link py-2 font-medium">লাইভ ডেমো</a>
+                <a href="#tech" class="mobile-link py-2 font-medium">টেক স্ট্যাক</a>
+                <a href="#faq" class="mobile-link py-2 font-medium">সাধারণ জিজ্ঞাসা</a>
+                <a href="#contact" class="mobile-link py-2 font-medium">যোগাযোগ</a>
+                <a href="#demo" class="text-center py-3 rounded-xl bg-whatsapp-light text-white font-medium shadow">অ্যাপ ওপেন করুন 🚀</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="pt-32 pb-20 md:pt-40 md:pb-32 overflow-hidden relative">
+        <div class="absolute inset-0 -z-10 opacity-30 dark:opacity-10 bg-[radial-gradient(#00a884_1px,transparent_1px)] [background-size:16px_16px]"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-whatsapp-light text-sm font-semibold animate-pulse">
+                        <span>✨ আসসালামু আলাইকুম! স্বাগতম ARIYAN CHAT-এ</span>
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight">
+                        WhatsApp-এর মতো আধুনিক ও <span class="bg-gradient-to-r from-whatsapp-light to-emerald-500 bg-clip-text text-transparent">প্রফেশনাল চ্যাট অ্যাপ</span>
+                    </h1>
+                    <p class="text-lg text-slate-600 dark:text-slate-300 max-w-xl mx-auto lg:mx-0">
+                        এন্ড-টু-এন্ড সিকিউরড রিয়েল-টাইম মেসেজিং, ভয়েস কল, ভিডিও কল এবং গ্রুপ চ্যাটের আনন্দ নিন অ্যান্ড্রয়েড, আইফোন ও কম্পিউটারে।
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-4">
+                        <a href="#demo" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-whatsapp-light text-white font-semibold text-center hover:bg-emerald-600 transition shadow-xl shadow-emerald-500/25 flex items-center justify-center gap-3">
+                            <span>চ্যাট শুরু করুন</span> 💬
+                        </a>
+                        <a href="https://wa.me/8801700000000?text=আসসালামু আলাইকুম, ARIYAN CHAT সম্পর্কে জানতে চাই।" target="_blank" class="w-full sm:w-auto px-8 py-4 rounded-2xl border-2 border-slate-300 dark:border-slate-700 font-semibold text-center hover:border-whatsapp-light hover:text-whatsapp-light transition flex items-center justify-center gap-3">
+                            <span>হোয়াটসঅ্যাপে যোগাযোগ</span> 📱
+                        </a>
+                    </div>
+                </div>
+
+                <!-- App Mockup / Hero Graphic -->
+                <div class="relative flex justify-center">
+                    <div class="absolute -inset-1 bg-gradient-to-r from-whatsapp-light to-emerald-400 rounded-3xl blur-xl opacity-30 animate-pulse"></div>
+                    <div class="relative w-full max-w-sm bg-whatsapp-panel dark:bg-whatsapp-darkpanel rounded-3xl p-4 shadow-2xl border border-slate-200 dark:border-slate-700 animate-float">
+                        <!-- Chat Header -->
+                        <div class="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-700">
+                            <div class="flex items-center gap-3">
+                                <img src="https://picsum.photos/seed/ariyan/100/100" alt="Avatar" class="w-10 h-10 rounded-full object-cover border-2 border-whatsapp-light">
+                                <div>
+                                    <h4 class="font-bold text-sm">আরিয়ান আহমেদ</h4>
+                                    <span class="text-xs text-whatsapp-light flex items-center gap-1">● অনলাইন</span>
+                                </div>
+                            </div>
+                            <div class="flex gap-3 text-whatsapp-light text-xl">
+                                📞 📹
+                            </div>
+                        </div>
+                        <!-- Chat Messages -->
+                        <div class="py-6 space-y-4 h-64 overflow-y-auto text-sm">
+                            <div class="flex justify-start">
+                                <div class="bg-white dark:bg-slate-800 p-3 rounded-2xl rounded-tl-none shadow-sm max-w-[80%]">
+                                    আসসালামু আলাইকুম! কেমন আছেন? 👋
+                                </div>
+                            </div>
+                            <div class="flex justify-end">
+                                <div class="bg-whatsapp-bubble dark:bg-whatsapp-darkbubble text-slate-900 dark:text-white p-3 rounded-2xl rounded-tr-none shadow-sm max-w-[80%]">
+                                    ওয়ালাইকুম আসসালাম! আলহামদুলিল্লাহ ভালো আছি। ARIYAN CHAT অ্যাপটি দারুণ হয়েছে! 🔥
+                                </div>
+                            </div>
+                            <div class="flex justify-start">
+                                <div class="bg-white dark:bg-slate-800 p-3 rounded-2xl rounded-tl-none shadow-sm max-w-[80%] flex items-center gap-2">
+                                    <span>🎵 ভয়েস মেসেজ (০:১২)</span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Chat Input -->
+                        <div class="pt-2 flex items-center gap-2">
+                            <div class="flex-1 bg-white dark:bg-slate-800 rounded-full px-4 py-2.5 text-sm border border-slate-200 dark:border-slate-700 flex items-center justify-between">
+                                <span class="text-slate-400">একটি বার্তা লিখুন...</span>
+                                <span>📎</span>
+                            </div>
+                            <div class="w-10 h-10 rounded-full bg-whatsapp-light text-white flex items-center justify-center shadow-md">
+                                ➤
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-20 bg-slate-100 dark:bg-slate-900/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <span class="text-whatsapp-light font-semibold uppercase tracking-wider text-sm">প্রধান বৈশিষ্ট্যসমূহ</span>
+                <h2 class="text-3xl sm:text-4xl font-bold">যা যা থাকছে ARIYAN CHAT-এ</h2>
+                <p class="text-slate-600 dark:text-slate-400">আধুনিক যোগাযোগের সকল সুবিধা এক প্ল্যাটফর্মে।</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="bg-white dark:bg-whatsapp-darkpanel p-8 rounded-3xl shadow-lg border border-slate-200/60 dark:border-slate-800 hover:-translate-y-2 transition duration-300">
+                    <div class="w-14 h-14 rounded-2xl bg-emerald-100 dark:bg-emerald-900/50 text-whatsapp-light flex items-center justify-center text-3xl mb-6 shadow-inner">
+                        🔐
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">নিরাপদ ইউজার অথেন্টিকেশন</h3>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">Firebase Authentication-এর মাধ্যমে সম্পূর্ণ নিরাপদ রেজিস্ট্রেশন ও লগইন সিস্টেম।</p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="bg-white dark:bg-whatsapp-darkpanel p-8 rounded-3xl shadow-lg border border-slate-200/60 dark:border-slate-800 hover:-translate-y-2 transition duration-300">
+                    <div class="w-14 h-14 rounded-2xl bg-emerald-100 dark:bg-emerald-900/50 text-whatsapp-light flex items-center justify-center text-3xl mb-6 shadow-inner">
+                        ⚡
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">রিয়েল-টাইম প্রাইভেট মেসেজিং</h3>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">Cloud Firestore-এর সাহায্যে মুহূর্তের মধ্যে বার্তা আদান-প্রদান এবং সিঙ্ক্রোনাইজেশন।</p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="bg-white dark:bg-whatsapp-darkpanel p-8 rounded-3xl shadow-lg border border-slate-200/60 dark:border-slate-800 hover:-translate-y-2 transition duration-300">
+                    <div class="w-14 h-14 rounded-2xl bg-emerald-100 dark:bg-emerald-900/50 text-whatsapp-light flex items-center justify-center text-3xl mb-6 shadow-inner">
+                        🎙️
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">ভয়েস মেসেজ ও কল</h3>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">সহজে ভয়েস রেকর্ড করে পাঠান এবং WebRTC প্রযুক্তির মাধ্যমে ক্রিস্টাল ক্লিয়ার অডিও কল করুন।</p>
+                </div>
+
+                <!-- Feature 4 -->
+                <div class="bg-white dark:bg-whatsapp-darkpanel p-8 rounded-3xl shadow-lg border border-slate-200/60 dark:border-slate-800 hover:-translate-y-2 transition duration-300">
+                    <div class="w-14 h-14 rounded-2xl bg-emerald-100 dark:bg-emerald-900/50 text-whatsapp-light flex items-center justify-center text-3xl mb-6 shadow-inner">
+                        📹
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">ভিডিও কল ও মাল্টিমিডিয়া</h3>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">উচ্চমানের ভিডিও কলিং এবং ছবি, ভিডিও বা ফাইল আদান-প্রদানের সুব্যবস্থা।</p>
+                </div>
+
+                <!-- Feature 5 -->
+                <div class="bg-white dark:bg-whatsapp-darkpanel p-8 rounded-3xl shadow-lg border border-slate-200/60 dark:border-slate-800 hover:-translate-y-2 transition duration-300">
+                    <div class="w-14 h-14 rounded-2xl bg-emerald-100 dark:bg-emerald-900/50 text-whatsapp-light flex items-center justify-center text-3xl mb-6 shadow-inner">
+                        👥
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">গ্রুপ চ্যাট ও স্ট্যাটাস</h3>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">বন্ধুদের সাথে গ্রুপ চ্যাট, অনলাইন স্ট্যাটাস, এবং মেসেজ Sent, Delivered ও Read স্ট্যাটাস।</p>
+                </div>
+
+                <!-- Feature 6 -->
+                <div class="bg-white dark:bg-whatsapp-darkpanel p-8 rounded-3xl shadow-lg border border-slate-200/60 dark:border-slate-800 hover:-translate-y-2 transition duration-300">
+                    <div class="w-14 h-14 rounded-2xl bg-emerald-100 dark:bg-emerald-900/50 text-whatsapp-light flex items-center justify-center text-3xl mb-6 shadow-inner">
+                        🛡️
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">ব্লক ও রিপোর্ট সিস্টেম</h3>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">নিরাপত্তা ও প্রাইভেসি রক্ষায় শক্তিশালী ইউজার সার্চ, ব্লক এবং রিপোর্ট করার সুবিধা।</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Live Chat Simulator Section -->
+    <section id="demo" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <span class="text-whatsapp-light font-semibold uppercase tracking-wider text-sm">ইন্টারেক্টিভ ডেমো</span>
+                <h2 class="text-3xl sm:text-4xl font-bold">লাইভ চ্যাট ইন্টারফেস প্রিভিউ</h2>
+                <p class="text-slate-600 dark:text-slate-400">নিচে আপনি ARIYAN CHAT-এর কার্যকারিতা পরীক্ষা করে দেখতে পারেন।</p>
+            </div>
+
+            <div class="max-w-4xl mx-auto bg-whatsapp-panel dark:bg-whatsapp-darkpanel rounded-3xl shadow-2xl overflow-hidden border border-slate-300 dark:border-slate-700">
+                <!-- Chat Window Header -->
+                <div class="bg-white dark:bg-slate-900 px-6 py-4 flex items-center justify-between border-b border-slate-200 dark:border-slate-800">
+                    <div class="flex items-center gap-4">
+                        <div class="relative">
+                            <img src="https://picsum.photos/seed/support/120/120" alt="Bot" class="w-12 h-12 rounded-full object-cover">
+                            <span class="absolute bottom-0 right-0 w-3.5 h-3.5 bg-emerald-500 border-2 border-white dark:border-slate-900 rounded-full"></span>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg">ARIYAN AI অ্যাসিস্ট্যান্ট</h3>
+                            <span class="text-xs text-emerald-500 font-medium">সবসময় অনলাইনে আছি</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4 text-2xl text-whatsapp-light">
+                        <button title="Voice Call" onclick="alert('ভয়েস কলিং শুরু হচ্ছে...')">📞</button>
+                        <button title="Video Call" onclick="alert('ভিডিও কলিং শুরু হচ্ছে...')">📹</button>
+                    </div>
+                </div>
+
+                <!-- Chat Box Body -->
+                <div id="chatBox" class="p-6 h-96 overflow-y-auto space-y-4 bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] dark:bg-[radial-gradient(#1e293b_1px,transparent_1px)] [background-size:20px_20px]">
+                    <div class="flex justify-start">
+                        <div class="bg-white dark:bg-slate-800 px-4 py-3 rounded-2xl rounded-tl-none shadow max-w-[75%]">
+                            <p class="text-sm">আসসালামু আলাইকুম! আমি ARIYAN CHAT-এর কৃত্রিম বুদ্ধিমত্তা বট। আপনাকে কীভাবে সাহায্য করতে পারি?</p>
+                            <span class="block text-[10px] text-slate-400 mt-1 text-right">১০:৩০ এএম</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chat Input Footer -->
+                <div class="p-4 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 flex items-center gap-3">
+                    <button class="text-2xl text-slate-500 hover:text-whatsapp-light transition" onclick="alert('ফাইল সংযুক্তি')" title="Attach">📎</button>
+                    <input type="text" id="userInput" placeholder="আপনার বার্তা লিখুন..." class="flex-1 bg-slate-100 dark:bg-slate-800 px-5 py-3 rounded-full text-sm focus:outline-none focus:ring-2 focus:ring-whatsapp-light">
+                    <button id="sendBtn" class="bg-whatsapp-light hover:bg-emerald-600 text-white w-12 h-12 rounded-full flex items-center justify-center text-xl shadow-lg transition">
+                        ➤
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech Stack Section -->
+    <section id="tech" class="py-20 bg-slate-100 dark:bg-slate-900/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <span class="text-whatsapp-light font-semibold uppercase tracking-wider text-sm">প্রযুক্তিগত বৈশিষ্ট্য</span>
+                <h2 class="text-3xl sm:text-4xl font-bold">শক্তিশালী টেক স্ট্যাক ও ব্যাকএন্ড</h2>
+                <p class="text-slate-600 dark:text-slate-400">ভবিষ্যতে Flutter ব্যবহার করে Android APK ও iOS App তৈরি করার উপযোগী আর্কিটেকচার।</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white dark:bg-whatsapp-darkpanel p-6 rounded-3xl shadow border border-slate-200 dark:border-slate-800 text-center">
+                    <div class="text-4xl mb-4">🔥</div>
+                    <h3 class="font-bold text-lg mb-2">Firebase Auth</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">নিরাপদ ইউজার লগইন ও রেজিস্ট্রেশন ম্যানেজমেন্ট।</p>
+                </div>
+                <div class="bg-white dark:bg-whatsapp-darkpanel p-6 rounded-3xl shadow border border-slate-200 dark:border-slate-800 text-center">
+                    <div class="text-4xl mb-4">☁️</div>
+                    <h3 class="font-bold text-lg mb-2">Cloud Firestore</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">রিয়েল-টাইম ডাটাবেস ও মেসেজ সিঙ্ক্রোনাইজেশন।</p>
+                </div>
+                <div class="bg-white dark:bg-whatsapp-darkpanel p-6 rounded-3xl shadow border border-slate-200 dark:border-slate-800 text-center">
+                    <div class="text-4xl mb-4">📞</div>
+                    <h3 class="font-bold text-lg mb-2">WebRTC Calling</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">উচ্চমানের ভয়েস ও ভিডিও कॉलिंग সাপোর্ট।</p>
+                </div>
+                <div class="bg-white dark:bg-whatsapp-darkpanel p-6 rounded-3xl shadow border border-slate-200 dark:border-slate-800 text-center">
+                    <div class="text-4xl mb-4">📱</div>
+                    <h3 class="font-bold text-lg mb-2">PWA Support</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">মোবাইল ও কম্পিউটারে অ্যাপের মতো ইনস্টল সুবিধা।</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-20">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 space-y-4">
+                <span class="text-whatsapp-light font-semibold uppercase tracking-wider text-sm">সাধারণ জিজ্ঞাসা</span>
+                <h2 class="text-3xl sm:text-4xl font-bold">আপনার প্রশ্ন ও উত্তর</h2>
+            </div>
+
+            <div class="space-y-4">
+                <div class="bg-white dark:bg-whatsapp-darkpanel rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
+                    <button class="faq-btn w-full px-6 py-4 text-left font-bold flex justify-between items-center">
+                        <span>ARIYAN CHAT কি সম্পূর্ণ নিরাপদ?</span>
+                        <span class="text-xl">+</span>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-4 text-sm text-slate-600 dark:text-slate-300">
+                        হ্যাঁ, এটি Firebase সিকিউরিটি রুলস এবং এন্ড-টু-এন্ড এনক্রিপশন নীতি মেনে তৈরি করা হয়েছে, ফলে আপনার চ্যাট সম্পূর্ণ নিরাপদ থাকে।
+                    </div>
+                </div>
+
+                <div class="bg-white dark:bg-whatsapp-darkpanel rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
+                    <button class="faq-btn w-full px-6 py-4 text-left font-bold flex justify-between items-center">
+                        <span>এটি কি মোবাইল এবং কম্পিউটারে ব্যবহার করা যাবে?</span>
+                        <span class="text-xl">+</span>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-4 text-sm text-slate-600 dark:text-slate-300">
+                        অবশ্যই! এটি Android, iPhone, iPad এবং যেকোনো কম্পিউটারের ব্রাউজারে সম্পূর্ণ রেসপন্সিভ এবং PWA সাপোর্টেড।
+                    </div>
+                </div>
+
+                <div class="bg-white dark:bg-whatsapp-darkpanel rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
+                    <button class="faq-btn w-full px-6 py-4 text-left font-bold flex justify-between items-center">
+                        <span>ভবিষ্যতে কি এর মোবাইল অ্যাপ পাওয়া যাবে?</span>
+                        <span class="text-xl">+</span>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-4 text-sm text-slate-600 dark:text-slate-300">
+                        হ্যাঁ, এর কোড স্ট্রাকচার এমনভাবে ডিজাইন করা হয়েছে যাতে খুব সহজেই Flutter ব্যবহার করে Android APK ও iOS App তৈরি করা যায়।
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Footer Section -->
+    <footer id="contact" class="bg-slate-900 text-slate-300 pt-16 pb-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-10 pb-12 border-b border-slate-800">
+                <div class="space-y-4 md:col-span-2">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-whatsapp-light flex items-center justify-center text-white text-xl">
+                            💬
+                        </div>
+                        <span class="text-2xl font-bold text-white">ARIYAN CHAT</span>
+                    </div>
+                    <p class="text-sm text-slate-400 max-w-sm">
+                        আসসালামু আলাইকুম! আধুনিক প্রযুক্তিতে তৈরি আপনার বিশ্বস্ত রিয়েল-টাইম চ্যাটিং প্ল্যাটফর্ম।
+                    </p>
+                    <div class="flex gap-4 pt-2">
+                        <a href="https://wa.me/8801700000000" target="_blank" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-whatsapp-light hover:text-white transition">📱</a>
+                        <a href="mailto:support@ariyanchat.com" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-whatsapp-light hover:text-white transition">✉️</a>
+                        <a href="tel:+8801700000000" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-whatsapp-light hover:text-white transition">📞</a>
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    <h4 class="text-white font-bold text-lg">দ্রুত লিংক</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#features" class="hover:text-whatsapp-light transition">ফিচারসমূহ</a></li>
+                        <li><a href="#demo" class="hover:text-whatsapp-light transition">লাইভ ডেমো</a></li>
+                        <li><a href="#tech" class="hover:text-whatsapp-light transition">টেক স্ট্যাক</a></li>
+                        <li><a href="#faq" class="hover:text-whatsapp-light transition">প্রশ্নোত্তর</a></li>
+                    </ul>
+                </div>
+
+                <div class="space-y-4">
+                    <h4 class="text-white font-bold text-lg">যোগাযোগ করুন</h4>
+                    <ul class="space-y-2 text-sm text-slate-400">
+                        <li>WhatsApp: <a href="https://wa.me/8801700000000" target="_blank" class="text-whatsapp-light font-medium hover:underline">+880 1700-000000</a></li>
+                        <li>Email: <a href="mailto:support@ariyanchat.com" class="text-whatsapp-light font-medium hover:underline">support@ariyanchat.com</a></li>
+                        <li>Call: <a href="tel:+8801700000000" class="text-whatsapp-light font-medium hover:underline">+880 1700-000000</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500">
+                <p>&copy; ২০২৪ ARIYAN CHAT. সর্বস্বত্ব সংরক্ষিত।</p>
+                <p class="mt-2 sm:mt-0">Live Hosting Link: <a href="#" class="text-whatsapp-light font-medium hover:underline">https://ariyan-chat.web.app</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Inline JavaScript -->
+    <script>
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Dark Mode Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const htmlElement = document.documentElement;
+
+        // Check stored theme or system preference
+        if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            htmlElement.classList.add('dark');
+            themeToggle.textContent = '☀️';
+        } else {
+            htmlElement.classList.remove('dark');
+            themeToggle.textContent = '🌙';
+        }
+
+        themeToggle.addEventListener('click', () => {
+            if (htmlElement.classList.contains('dark')) {
+                htmlElement.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+                themeToggle.textContent = '🌙';
+            } else {
+                htmlElement.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+                themeToggle.textContent = '☀️';
+            }
+        });
+
+        // FAQ Accordion
+        const faqBtns = document.querySelectorAll('.faq-btn');
+        faqBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const content = btn.nextElementSibling;
+                const icon = btn.querySelector('span:last-child');
+                
+                content.classList.toggle('hidden');
+                if (content.classList.contains('hidden')) {
+                    icon.textContent = '+';
+                } else {
+                    icon.textContent = '-';
+                }
+            });
+        });
+
+        // Interactive Live Chat Simulator Logic
+        const chatBox = document.getElementById('chatBox');
+        const userInput = document.getElementById('userInput');
+        const sendBtn = document.getElementById('sendBtn');
+
+        function appendMessage(text, sender) {
+            const time = new Date().toLocaleTimeString('bn-BD', { hour: '2-digit', minute: '2-digit' });
+            const div = document.createElement('div');
+            if (sender === 'user') {
+                div.className = 'flex justify-end';
+                div.innerHTML = `
+                    <div class="bg-whatsapp-bubble dark:bg-whatsapp-darkbubble text-slate-900 dark:text-white px-4 py-3 rounded-2xl rounded-tr-none shadow max-w-[75%]">
+                        <p class="text-sm">${text}</p>
+                        <span class="block text-[10px] text-slate-500 dark:text-slate-300 mt-1 text-right">${time} ✔✔</span>
+                    </div>
+                `;
+            } else {
+                div.className = 'flex justify-start';
+                div.innerHTML = `
+                    <div class="bg-white dark:bg-slate-800 px-4 py-3 rounded-2xl rounded-tl-none shadow max-w-[75%]">
+                        <p class="text-sm">${text}</p>
+                        <span class="block text-[10px] text-slate-400 mt-1 text-right">${time}</span>
+                    </div>
+                `;
+            }
+            chatBox.appendChild(div);
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        function handleSend() {
+            const text = userInput.value.trim();
+            if (!text) return;
+            appendMessage(text, 'user');
+            userInput.value = '';
+
+            // Automated Bot Reply simulating real-time chat
+            setTimeout(() => {
+                const replies = [
+                    "ধন্যবাদ আপনার বার্তার জন্য! ARIYAN CHAT-এর রিয়েল-টাইম সিস্টেম খুব দ্রুত কাজ করে।",
+                    "আপনার কথাটি নোট করা হলো। আসসালামু আলাইকুম!",
+                    "অসাধারণ! আপনি খুব চমৎকার একটি বিষয় নিয়ে চ্যাট করছেন।",
+                    "এটি ক্লাউড ফায়ারস্টোর ডাটাবেসের মাধ্যমে তাৎক্ষণিকভাবে সিঙ্ক্রোনাইজ হচ্ছে।"
+                ];
+                const randomReply = replies[Math.floor(Math.random() * replies.length)];
+                appendMessage(randomReply, 'bot');
+            }, 1000);
+        }
+
+        sendBtn.addEventListener('click', handleSend);
+        userInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                handleSend();
+            }
+        });
+    </script>
+</body>
+</html>
