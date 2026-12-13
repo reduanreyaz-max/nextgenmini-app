@@ -60,8 +60,10 @@ header{display:flex;align-items:center;gap:11px}
 .mascot{width:122px;height:122px;filter:drop-shadow(0 16px 24px rgba(0,0,0,.8));animation:bob 2.4s infinite ease-in-out}
 @keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(2.5deg)}}
 /* sunglasses move like reference */
-.shades{transform-origin:60px 68px;animation:shadesMove 2.4s ease-in-out infinite}
-@keyframes shadesMove{0%,100%{transform:translateY(0) rotate(-2.4deg)}25%{transform:translateY(-2.6px) rotate(1.6deg)}50%{transform:translateY(1.2px) rotate(3deg)}75%{transform:translateY(-1.6px) rotate(-.6deg)}}
+.shades{transform-origin:60px 68px;animation:shadesPlay 7s ease-in-out infinite}
+@keyframes shadesPlay{0%,48%{transform:translateY(0) rotate(-2deg)}56%,79%{transform:translateY(-21px) rotate(5deg)}87%{transform:translateY(2.5px) rotate(-3deg)}93%,100%{transform:translateY(0) rotate(-2deg)}}
+.winkeye{transform-origin:86px 66px;animation:wink 7s ease-in-out infinite}
+@keyframes wink{0%,63%,76%,100%{transform:scaleY(1)}68%,71%{transform:scaleY(.12)}}
 .lensshine{animation:lensSweep 2.4s ease-in-out infinite}
 @keyframes lensSweep{0%,35%{transform:translateX(-46px);opacity:0}55%{opacity:.95}80%,100%{transform:translateX(52px);opacity:0}}
 .leaf{transform-origin:88px 14px;animation:leafWave 2.4s ease-in-out infinite}
@@ -315,8 +317,8 @@ function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a
    Obstacle types: block (jump or dodge), overhead (duck or dodge), wall (must dodge). */
 function RunnerGame(diff,seed){
  const rng=mulberry32(seed||12345);
- const g={lane:1,x:1,y:0,vy:0,duck:0,speed:9+diff*2,distance:0,cherries:0,score:0,
-  obstacles:[],pickups:[],alive:true,spawnT:2.2,runPhase:0,events:[],invuln:0};
+ const g={lane:1,x:1,y:0,vy:0,duck:0,speed:10.5+diff*2.5,distance:0,cherries:0,score:0,
+  obstacles:[],pickups:[],alive:true,spawnT:1.6,trainT:1.1,trains:0,runPhase:0,events:[],invuln:0};
  g.step=function(dt,inp){
   if(!g.alive)return g; inp=inp||{};
   if(inp.move)g.lane=Math.max(0,Math.min(2,g.lane+inp.move));
@@ -326,29 +328,49 @@ function RunnerGame(diff,seed){
   if(g.duck>0)g.duck-=dt;
   if(g.invuln>0)g.invuln-=dt;
   if(g.y>0||g.vy>0){g.y+=g.vy*dt;g.vy-=17*dt;if(g.y<=0){g.y=0;g.vy=0;g.events.push('land');}}
-  g.speed=Math.min(25,9+diff*2+g.distance*0.011); /* noticeable ramp like reference */
+  g.speed=Math.min(29,10.5+diff*2.5+g.distance*0.017); /* harder: faster start + quicker ramp */
   g.distance+=g.speed*dt; g.runPhase+=g.speed*dt*1.12;
   g.score=Math.floor(g.distance)+g.cherries*10;
+  /* dedicated TRAIN spawner: a train every ~2s, sometimes 2 lanes, escape lane always free */
+  g.trainT-=dt;
+  if(g.trainT<=0){
+   g.trainT=1.7+rng()*0.7;
+   const blocked=new Set(g.obstacles.filter(o=>o.z>64&&o.z<96).map(o=>o.lane));
+   const free=[0,1,2].filter(l=>!blocked.has(l));
+   if(free.length>=2){
+    const tl=free[Math.floor(rng()*free.length)];
+    g.obstacles.push({lane:tl,z:82,type:'wall',passed:false});g.trains++;
+    g.events.push('train');
+    if(free.length===3&&rng()<0.42){const l2=[0,1,2].find(l=>l!==tl&&rng()<0.9);
+     if(l2!==undefined){g.obstacles.push({lane:l2,z:82,type:'wall',passed:false});g.trains++;}}
+    const esc=[0,1,2].find(l=>!g.obstacles.some(o=>o.z===82&&o.lane===l));
+    if(esc!==undefined)for(let i=0;i<3;i++)g.pickups.push({lane:esc,z:78+i*3.4,taken:false});
+   }else g.trainT=0.45;
+  }
+  const wallAll=lane=>{const bl=new Set(g.obstacles.filter(o=>o.type==='wall'&&o.z>62&&o.z<98).map(o=>o.lane));
+   bl.add(lane);return bl.size>=3;};
   g.spawnT-=dt;
   if(g.spawnT<=0){
-   g.spawnT=Math.max(1.25,36/g.speed)*(0.92+rng()*0.38);
+   g.spawnT=Math.max(0.95,29/g.speed)*(0.9+rng()*0.3); /* harder: denser obstacles */
    const r=rng();
    if(r<0.30){ /* TRAIN (frequent, like reference) — dodge lane */
     const tl=Math.floor(rng()*3);
-    g.obstacles.push({lane:tl,z:80,type:'wall',passed:false});
+    g.obstacles.push({lane:tl,z:80,type:wallAll(tl)?'block':'wall',passed:false});
     if(rng()<0.35){const l2=(tl+1+Math.floor(rng()*2))%3;
-     g.obstacles.push({lane:l2,z:80,type:rng()<0.6?'wall':'block',passed:false});}
+     g.obstacles.push({lane:l2,z:80,type:(rng()<0.6&&!wallAll(l2))?'wall':'block',passed:false});}
     const cl=[0,1,2].find(l=>!g.obstacles.some(o=>o.z===80&&o.lane===l));
     if(cl!==undefined)for(let i=0;i<3;i++)g.pickups.push({lane:cl,z:76+i*3.4,taken:false});
-   }else if(r<0.37){ /* full-width low barrier — MUST jump */
+   }else if(r<0.40){ /* full-width low barrier — MUST jump */
     for(let l=0;l<3;l++)g.obstacles.push({lane:l,z:80,type:'block',passed:false});
     for(let i=0;i<3;i++)g.pickups.push({lane:1,z:60+i*3.4,taken:false});
-   }else if(r<0.43){ /* full-width overhead bar — MUST duck */
+   }else if(r<0.48){ /* full-width overhead bar — MUST duck */
     for(let l=0;l<3;l++)g.obstacles.push({lane:l,z:80,type:'overhead',passed:false});
    }else if(r<0.86){ /* obstacle row: never block all 3 lanes with walls */
     const lanes=[0,1,2].sort(()=>rng()-0.5);
-    const n=rng()<0.30?2:1;
-    for(let i=0;i<n;i++){const tr=rng();g.obstacles.push({lane:lanes[i],z:80,type:tr<0.55?'wall':tr<0.8?'block':'overhead',passed:false});}
+    const n=rng()<0.48?2:1; /* harder: two-lane rows often */
+    for(let i=0;i<n;i++){const tr=rng();let ty=tr<0.55?'wall':tr<0.8?'block':'overhead';
+     if(ty==='wall'&&wallAll(lanes[i]))ty='block';
+     g.obstacles.push({lane:lanes[i],z:80,type:ty,passed:false});}
     if(rng()<0.45){const cl=lanes[n]!==undefined?lanes[n]:Math.floor(rng()*3);
      for(let i=0;i<3;i++)g.pickups.push({lane:cl,z:80+i*3.4,taken:false});}
    }else{const cl=Math.floor(rng()*3);
@@ -432,13 +454,13 @@ function mascotSVG(){const n=++mascotN;return `<svg viewBox="0 0 120 120" xmlns=
 <linearGradient id="lens${n}" x1="0" y1="0" x2="1" y2="1">
 <stop offset="0%" stop-color="#4a4e58"/><stop offset="45%" stop-color="#08080a"/><stop offset="100%" stop-color="#2c2e35"/></linearGradient>
 <clipPath id="lc${n}"><rect x="14" y="56" width="40" height="24" rx="11"/><rect x="66" y="56" width="40" height="24" rx="11"/></clipPath></defs>
-<path d="M62 34 Q70 12 92 8" stroke="#eef0f4" stroke-width="5" fill="none" stroke-linecap="round"/>
-<g class="leaf"><path d="M92 8 Q106 1 110 12 Q99 21 90 15 Z" fill="#f6f7f9"/>
-<path d="M93 13 Q101 8 108 11" stroke="#9ba0aa" stroke-width="1.6" fill="none"/></g>
+<ellipse cx="60" cy="31" rx="7" ry="3" fill="rgba(255,255,255,.35)"/>
 <circle cx="60" cy="72" r="42" fill="url(#cg${n})" stroke="rgba(255,255,255,.45)" stroke-width="1.5"/>
 <ellipse cx="41" cy="49" rx="14" ry="8" fill="rgba(255,255,255,.55)" transform="rotate(-28 41 49)"/>
 <ellipse cx="82" cy="102" rx="16" ry="6" fill="rgba(255,255,255,.14)" transform="rotate(-18 82 102)"/>
-<g class="shades"><rect x="14" y="56" width="40" height="24" rx="11" fill="url(#lens${n})" stroke="#fff" stroke-width="3.5"/>
+<g><ellipse cx="34" cy="66" rx="8" ry="10" fill="#fff"/><ellipse cx="34" cy="67" rx="4" ry="5.4" fill="#060607"/><circle cx="35.6" cy="64.4" r="1.5" fill="#fff"/></g>
+<g class="winkeye"><ellipse cx="86" cy="66" rx="8" ry="10" fill="#fff"/><ellipse cx="86" cy="67" rx="4" ry="5.4" fill="#060607"/><circle cx="87.6" cy="64.4" r="1.5" fill="#fff"/></g>
+<g class="shades"><rect x="10" y="52.5" width="100" height="5" rx="2.5" fill="#f4f5f8"/><rect x="14" y="56" width="40" height="24" rx="11" fill="url(#lens${n})" stroke="#fff" stroke-width="3.5"/>
 <rect x="66" y="56" width="40" height="24" rx="11" fill="url(#lens${n})" stroke="#fff" stroke-width="3.5"/>
 <path d="M54 62 Q60 57 66 62" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/>
 <path d="M14 60 L4 54 M106 60 L116 54" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
@@ -592,23 +614,29 @@ function drawCherry(x,y,s,duck,phase,jumping){
  ctx.strokeStyle='rgba(255,255,255,.9)';ctx.lineWidth=2.6*s;ctx.stroke();
  ctx.fillStyle='rgba(255,255,255,.20)';
  ctx.beginPath();ctx.ellipse(0,r*0.52,r*0.62,r*0.34,0,0,Math.PI);ctx.fill();
- /* stem + big silver leaf */
- ctx.strokeStyle='#f2f3f6';ctx.lineWidth=4.6*s;ctx.lineCap='round';
- ctx.beginPath();ctx.moveTo(1*s,-r+2*s);ctx.quadraticCurveTo(8*s,-r-17*s,22*s,-r-20*s);ctx.stroke();
- const lg=ctx.createLinearGradient(12*s,-r-28*s,42*s,-r-8*s);
- lg.addColorStop(0,'#ffffff');lg.addColorStop(1,'#7d828d');
- ctx.fillStyle=lg;ctx.beginPath();
- ctx.moveTo(19*s,-r-19*s);ctx.quadraticCurveTo(34*s,-r-31*s,45*s,-r-24*s);
- ctx.quadraticCurveTo(36*s,-r-10*s,20*s,-r-13*s);ctx.closePath();ctx.fill();
- ctx.strokeStyle='rgba(0,0,0,.45)';ctx.lineWidth=1.6*s;
- ctx.beginPath();ctx.moveTo(21*s,-r-17*s);ctx.quadraticCurveTo(33*s,-r-21*s,43*s,-r-23*s);ctx.stroke();
+ /* NO stem/leaf — just round glossy cherry, tiny dimple */
+ ctx.fillStyle='rgba(255,255,255,.35)';ctx.beginPath();
+ ctx.ellipse(0,-r+3*s,6*s,2.6*s,0,0,7);ctx.fill();
  /* big shine + cheeks */
  ctx.fillStyle='rgba(255,255,255,.75)';ctx.beginPath();
  ctx.ellipse(-15*s,-17*s,10*s,5.5*s,-0.55,0,7);ctx.fill();
  ctx.fillStyle='rgba(255,255,255,.28)';
  ctx.beginPath();ctx.arc(-22*s,11*s,6.5*s,0,7);ctx.arc(22*s,11*s,6.5*s,0,7);ctx.fill();
- /* big animated sunglasses */
- const tilt=Math.sin(phase*0.55)*0.08,bobY=Math.sin(phase*0.9)*2*s;
+ /* cute eyes under shades + playful slide-up/wink (same 7s cycle as 3D) */
+ const cyc2=(performance.now()/1000)%7,sm2=t=>t<=0?0:t>=1?1:t*t*(3-2*t);
+ let up2=0;
+ if(cyc2>3.6&&cyc2<=4.15)up2=sm2((cyc2-3.6)/0.55);
+ else if(cyc2>4.15&&cyc2<=5.7)up2=1;
+ else if(cyc2>5.7&&cyc2<=6.25)up2=1-sm2((cyc2-5.7)/0.55);
+ for(const ex of[-14*s,14*s]){
+  ctx.fillStyle='#fff';ctx.beginPath();
+  ctx.ellipse(ex,-6*s,7.5*s,(cyc2>4.55&&cyc2<5.15&&ex>0)?1.2*s:9*s,0,0,7);ctx.fill();
+  if(!(cyc2>4.55&&cyc2<5.15&&ex>0)){ctx.fillStyle='#060607';ctx.beginPath();
+   ctx.ellipse(ex+Math.sin(performance.now()/620)*1.8*s,-5*s,3.6*s,4.6*s,0,0,7);ctx.fill();
+   ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(ex+1.4*s,-7.4*s,1.3*s,0,7);ctx.fill();}}
+ /* cooler wraparound sunglasses, slides up to reveal eyes */
+ const tilt=Math.sin(phase*0.55)*0.08+up2*Math.sin(performance.now()/140)*0.10,
+  bobY=Math.sin(phase*0.9)*2*s-up2*21*s;
  ctx.save();ctx.translate(0,-6*s+bobY);ctx.rotate(tilt);
  ctx.strokeStyle='#fff';ctx.lineWidth=4*s;
  ctx.beginPath();ctx.moveTo(-31*s,-6*s);ctx.lineTo(-25*s,-4*s);
@@ -620,6 +648,9 @@ function drawCherry(x,y,s,duck,phase,jumping){
   ctx.beginPath();ctx.roundRect(sx,-12*s,24*s,17*s,7*s);ctx.fill();ctx.stroke();}
  ctx.strokeStyle='#fff';ctx.lineWidth=3.6*s;
  ctx.beginPath();ctx.moveTo(-3*s,-6*s);ctx.quadraticCurveTo(0,-9*s,3*s,-6*s);ctx.stroke();
+ ctx.fillStyle='#f4f5f8';ctx.beginPath();ctx.roundRect(-29*s,-14.5*s,58*s,3.4*s,1.7*s);ctx.fill();
+ ctx.fillStyle='#fff';ctx.font='800 '+(9*s)+'px sans-serif';ctx.textAlign='center';
+ ctx.fillText('✦',-29*s,-11*s);ctx.fillText('✦',29*s,-11*s);
  ctx.save();ctx.beginPath();ctx.roundRect(-27*s,-12*s,54*s,17*s,7*s);ctx.clip();
  ctx.strokeStyle='rgba(255,255,255,.9)';ctx.lineWidth=3.4*s;
  const sh=((phase*30)%64-32)*s;
@@ -1284,27 +1315,48 @@ function run3d(THREE){
  const hl3=new THREE.Mesh(new THREE.SphereGeometry(0.11,16,12),
   new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0.95}));
  hl3.position.set(-0.42,1.74,0.78);body.add(hl3);
- /* stem + silver leaf */
- {const curve=new THREE.QuadraticBezierCurve3(
-   new THREE.Vector3(0,1.98,0),new THREE.Vector3(0.16,2.5,0),new THREE.Vector3(0.52,2.62,0));
-  body.add(new THREE.Mesh(new THREE.TubeGeometry(curve,12,0.05,8),M(0xf2f3f6,0.5)));
-  const leaf=new THREE.Mesh(new THREE.SphereGeometry(0.34,20,14),M(0xe8eaee,0.35,0.35));
-  leaf.scale.set(1.5,0.42,0.75);leaf.position.set(0.72,2.66,0);leaf.rotation.z=-0.35;body.add(leaf);}
- /* sunglasses (white frame, black lenses, shine) */
+ /* NO long stem/leaf (user: cut it) — just a round glossy cherry, tiny dimple */
+ {const dimple=new THREE.Mesh(new THREE.SphereGeometry(0.13,16,12),
+   new THREE.MeshStandardMaterial({color:0x2c2d33,roughness:0.35}));
+  dimple.scale.set(1,0.45,1);dimple.position.set(0,2.03,0);body.add(dimple);}
+ /* cute eyes UNDER the shades — revealed when shades playfully slide up */
+ const eyes=[];
+ for(const sx of[-0.34,0.34]){
+  const eye=new THREE.Group();eye.position.set(sx,1.36,0.80);body.add(eye);
+  const sclera=new THREE.Mesh(new THREE.SphereGeometry(0.17,22,16),
+   new THREE.MeshBasicMaterial({color:0xffffff}));
+  sclera.scale.set(0.92,1.18,0.45);eye.add(sclera);
+  const pupil=new THREE.Mesh(new THREE.SphereGeometry(0.085,18,14),
+   new THREE.MeshBasicMaterial({color:0x060607}));
+  pupil.scale.set(1,1.25,0.5);pupil.position.z=0.07;eye.add(pupil);
+  const spark=new THREE.Mesh(new THREE.SphereGeometry(0.032,10,8),
+   new THREE.MeshBasicMaterial({color:0xffffff}));
+  spark.position.set(0.035,0.05,0.13);eye.add(spark);
+  eyes.push(eye);}
+ /* COOLER sunglasses: sleek wraparound, silver top-bar, star sparkles */
  const shades=new THREE.Group();shades.position.set(0,1.34,0.8);body.add(shades);
  for(const sx of[-0.36,0.36]){
-  const frame=new THREE.Mesh(new THREE.BoxGeometry(0.62,0.44,0.1),M(0xffffff,0.35));
-  frame.position.x=sx;shades.add(frame);
-  const lens=new THREE.Mesh(new THREE.BoxGeometry(0.52,0.34,0.12),
-   new THREE.MeshPhysicalMaterial({color:0x050506,roughness:0.03,metalness:0.2,clearcoat:1}));
-  lens.position.set(sx,0,0.02);shades.add(lens);
-  const shine=new THREE.Mesh(new THREE.PlaneGeometry(0.13,0.4),
-   new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0.75}));
-  shine.position.set(sx-0.1,0,0.09);shine.rotation.z=0.5;shades.add(shine);
-  const temple=new THREE.Mesh(new THREE.BoxGeometry(0.07,0.07,0.85),M(0xffffff,0.35));
-  temple.position.set(sx+(sx<0?-0.34:0.34),0.1,-0.42);shades.add(temple);}
- const bridge=new THREE.Mesh(new THREE.BoxGeometry(0.18,0.08,0.09),M(0xffffff,0.35));
- bridge.position.y=0.08;shades.add(bridge);
+  const lens=new THREE.Mesh(new THREE.SphereGeometry(0.34,28,20),
+   new THREE.MeshPhysicalMaterial({color:0x050506,roughness:0.02,metalness:0.25,clearcoat:1,clearcoatRoughness:0.03}));
+  lens.scale.set(1.02,0.72,0.42);lens.position.set(sx,0,0.03);lens.rotation.y=sx*0.35;shades.add(lens);
+  const rimT=new THREE.Mesh(new THREE.TorusGeometry(0.335,0.028,10,36),
+   new THREE.MeshStandardMaterial({color:0xffffff,roughness:0.25,metalness:0.6}));
+  rimT.scale.set(1.02,0.72,1);rimT.position.set(sx,0,0.10);rimT.rotation.y=sx*0.35;shades.add(rimT);
+  const shine=new THREE.Mesh(new THREE.PlaneGeometry(0.11,0.38),
+   new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0.85}));
+  shine.position.set(sx-0.11,0.02,0.19);shine.rotation.z=0.55;shades.add(shine);
+  const star=new THREE.Mesh(new THREE.OctahedronGeometry(0.055),
+   new THREE.MeshBasicMaterial({color:0xffffff}));
+  star.scale.set(1,1.7,0.35);star.position.set(sx+(sx<0?-0.30:0.30),0.20,0.14);shades.add(star);
+  const temple=new THREE.Mesh(new THREE.BoxGeometry(0.06,0.06,0.85),
+   new THREE.MeshStandardMaterial({color:0xe8eaee,roughness:0.3,metalness:0.6}));
+  temple.position.set(sx+(sx<0?-0.36:0.36),0.13,-0.40);shades.add(temple);}
+ const topBar=new THREE.Mesh(new THREE.BoxGeometry(1.42,0.07,0.07),
+  new THREE.MeshStandardMaterial({color:0xf4f5f8,roughness:0.22,metalness:0.7}));
+ topBar.position.set(0,0.26,0.10);shades.add(topBar);
+ const bridge=new THREE.Mesh(new THREE.BoxGeometry(0.16,0.06,0.08),
+  new THREE.MeshStandardMaterial({color:0xf4f5f8,roughness:0.22,metalness:0.7}));
+ bridge.position.set(0,0.10,0.12);shades.add(bridge);
  /* smile + cheeks */
  const smile=new THREE.Mesh(new THREE.TorusGeometry(0.30,0.055,10,28,Math.PI),
    new THREE.MeshBasicMaterial({color:0xffffff}));
@@ -1442,8 +1494,23 @@ function run3d(THREE){
   armR.rotation.z=-0.5-Math.sin(g.runPhase*0.9)*0.08;
   /* invincibility blink after losing a heart */
   body.visible=g.invuln>0?(Math.floor(now/110)%2===0):true;
-  shades.rotation.z=Math.sin(g.runPhase*0.5)*0.06;
-  shades.position.y=1.34+Math.sin(g.runPhase*0.9)*0.025;
+  /* playful shades: every ~7s they slide UP, eyes wink, then drop back with a bounce */
+  {const cyc=(now/1000)%7;const sm=t=>t<=0?0:t>=1?1:t*t*(3-2*t);
+   let up=0;
+   if(cyc>3.6&&cyc<=4.15)up=sm((cyc-3.6)/0.55);
+   else if(cyc>4.15&&cyc<=5.7)up=1;
+   else if(cyc>5.7&&cyc<=6.25)up=1-sm((cyc-5.7)/0.55);
+   const bounce=cyc>6.25&&cyc<6.7?Math.sin((cyc-6.25)/0.45*Math.PI)*0.05:0;
+   shades.position.y=1.34+Math.sin(g.runPhase*0.9)*0.025+up*0.52-bounce;
+   shades.position.z=0.8-up*0.16;
+   shades.rotation.x=-up*0.55;
+   shades.rotation.z=Math.sin(g.runPhase*0.5)*0.06+up*Math.sin(now/140)*0.10;
+   /* eyes: look around, right eye WINKS while shades are up */
+   const look=Math.sin(now/620)*0.045;
+   eyes[0].position.x=-0.34+look;eyes[1].position.x=0.34+look;
+   const wink=(cyc>4.55&&cyc<5.15)?0.12:1;
+   eyes[1].scale.y=wink;eyes[0].scale.y=cyc>4.55&&cyc<5.15?1.12:1;
+   if(up>0.6)smile.scale.x*=1.25;}
   /* face expressions: grin pulses, cheeks glow, sweat when danger near */
   const grin=1+Math.sin(g.runPhase*1.3)*0.16;
   smile.scale.set(grin,0.85+Math.sin(g.runPhase*1.3)*0.22,1);
