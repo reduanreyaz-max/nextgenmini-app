@@ -1,4 +1,11 @@
 {
- "updated": "2026-12-13T13:10:16.208642+06:00",
- "channels": []
+ "updated": "2026-12-13T13:24:33.056590+06:00",
+ "channels": [],
+ "withdraw": {
+  "rate_bdt": 120,
+  "usdt_min": 2000,
+  "usdt_fee": 200,
+  "bdt_min": 2500,
+  "bdt_fee": 417
+ }
 }
