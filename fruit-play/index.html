@@ -1516,7 +1516,7 @@ function adLogSummary(){try{
   out[k]=(out[k]||0)+1;
   if(!e.ok&&e.reason){const rk='reason_'+e.reason;out[rk]=(out[rk]||0)+1;}});
  return out;}catch(e){return{};}}
-/* ===== Adsgram rewarded ads (Block 65292, Platform 61068) =====
+/* ===== Adsgram rewarded ads (Block 65457, Platform 61068) =====
    Waterfall fallback: Monetag first, Adsgram if Monetag has no fill /
    SDK missing / promise rejects. Reward ONLY on Adsgram promise
    resolve with done=true (ad watched till the end). */
@@ -1540,7 +1540,7 @@ function _showAdsgramAd(){return new Promise(res=>{
   if(!window.Adsgram||typeof window.Adsgram.init!=='function'){
    lastAdReason='no_sdk';return res(false);}
   if(!adsgramCtrl){
-   adsgramCtrl=window.Adsgram.init({blockId:'65292',debug:false});
+   adsgramCtrl=window.Adsgram.init({blockId:'65457',debug:false});
    try{
     adsgramCtrl.addEventListener('onError',e=>{sweepAdsgramErrorModal();
      if(/not active/i.test(String((e&&e.message)||e||'')))lastAdReason='block_inactive';});
