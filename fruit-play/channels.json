@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T07:49:32.421145+06:00",
+ "updated": "2026-12-14T08:19:18.179971+06:00",
  "channels": [
   {
    "id": 2,
@@ -7,7 +7,8 @@
    "link": "https://t.me/TheNextGenAIofficial",
    "reward": 1000,
    "type": "tg_join",
-   "watch_secs": 30
+   "watch_secs": 30,
+   "auto_verify": false
   },
   {
    "id": 3,
@@ -15,7 +16,17 @@
    "link": "https://t.me/LUCKY_INCOME_OFFICIAL_BD",
    "reward": 420,
    "type": "tg_join",
-   "watch_secs": 30
+   "watch_secs": 30,
+   "auto_verify": true
+  },
+  {
+   "id": 5,
+   "title": "CASH X INCOME TIPS",
+   "link": "https://t.me/mahimddss",
+   "reward": 420,
+   "type": "tg_join",
+   "watch_secs": 30,
+   "auto_verify": false
   },
   {
    "id": 4,
@@ -23,7 +34,8 @@
    "link": "https://www.youtube.com/@TheNextGenAIBot?sub_confirmation=1",
    "reward": 420,
    "type": "yt_sub",
-   "watch_secs": 30
+   "watch_secs": 30,
+   "auto_verify": false
   }
  ],
  "bio_verified": [],
@@ -34,7 +46,8 @@
    "link": "https://t.me/TheNextGenAIofficial",
    "reward": 1000,
    "type": "tg_join",
-   "watch_secs": 30
+   "watch_secs": 30,
+   "auto_verify": false
   },
   {
    "id": 3,
@@ -42,7 +55,8 @@
    "link": "https://t.me/LUCKY_INCOME_OFFICIAL_BD",
    "reward": 420,
    "type": "tg_join",
-   "watch_secs": 30
+   "watch_secs": 30,
+   "auto_verify": true
   }
  ],
  "force_verified": [
