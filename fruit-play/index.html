@@ -701,6 +701,7 @@ body.fs #sodaFx{display:none}
  <input id="wdAddr" placeholder="বিকাশ নম্বর (01XXXXXXXXX)">
  <div class="wdConv" id="wdConv"></div>
  <button class="btn" style="width:100%;margin-top:12px" onclick="withdraw()">উইথড্র রিকোয়েস্ট পাঠান</button>
+  <p style="color:var(--mut);font-size:12px;margin-top:8px">🛡️ উইথড্রর আগে বট পুরো অ্যাকাউন্ট চেক করবে — সব চ্যানেলে জয়েন, ক্যাপচা, ২টা গেম আর ডিভাইস যাচাই ঠিক থাকলেই রিকোয়েস্ট যাবে। কোনো সমস্যা থাকলে উইথড্র স্থগিত থাকবে আর বটে কারণ জানিয়ে দেওয়া হবে।</p>
  <p style="color:var(--mut);font-size:12px;margin-top:8px" id="wdRate">রেট: 100,000 🍒 = ৳120 = 1 USDT · 💚 USDT: পাবেন সর্বনিম্ন 0.20 USDT (20,000 🍒) + ফি 0.02 USDT (2,000 🍒) = মোট 22,000 🍒 · 🩷 বিকাশ/নগদ: পাবেন সর্বনিম্ন ৳30 (25,000 🍒) + ফি ৳5 (4,167 🍒) = মোট 29,167 🍒 · মালিক Approve করলে পেমেন্ট পাঠানো হবে ইনশাআল্লাহ।</p>
  <div id="wdList"></div></div>
  <div class="card glass"><h3>🛡️ অ্যাকাউন্ট যাচাই</h3><p style="color:var(--mut);font-size:14px;margin-top:6px">এক ডিভাইসে একটাই অ্যাকাউন্ট — ভুয়া/মাল্টি অ্যাকাউন্ট ঠেকাতে যাচাই করুন। ক্যাপচা + অ্যাপে ঢোকা + ২টা গেম খেলার পর এখানে যাচাই চাপলেই রেফারেল গণনা হবে ইনশাআল্লাহ।</p><button class="btn" style="width:100%;margin-top:10px" onclick="verifyDevice()">🛡️ এখনই যাচাই করুন</button></div>
@@ -2922,8 +2923,9 @@ function renderWdList(){const reqs=JSON.parse(localStorage.getItem('fp_wdreq')||
   `<div class="wdReq"><div class="wic2" style="background:${PAY[r.method].bg}">${PAY[r.method].icon}</div>
    <div><b>${PAY[r.method].name} · পাবেন ${r.value}${r.fee!=null?' · ফি '+r.fee.toLocaleString()+' 🍒 · মোট '+r.amount.toLocaleString()+' 🍒':' · '+r.amount.toLocaleString()+' 🍒'}</b>
    <small>${r.account} · ${r.date}</small></div>
-   <span class="pend">⏳ Approve-এর অপেক্ষায়</span></div>`).join(''):'';}
+   <span class="pend">${r.status==='checking'?'🛡️ যাচাই চলছে — বটে দেখুন':'⏳ Approve-এর অপেক্ষায়'}</span></div>`).join(''):'';}
 function withdraw(){const amt=Math.floor(+$('wdAmt').value),addr=$('wdAddr').value.trim(),m=payMethod;
+ if(gamesPlayed<2)return toast('🛡️ আগে অন্তত ২টা গেম খেলুন ('+gamesPlayed+'/2) — তারপর উইথড্র');
  const r=wdRule(m),totalMin=r.min+r.fee,pay=amt-r.fee;
  if(!amt||pay<r.min)return toast('সর্বনিম্ন মোট '+totalMin.toLocaleString()+' 🍒 লাগবে (পাবেন '+wdValue(m,r.min)+' + ফি '+wdValue(m,r.fee)+')');
  if(amt>bal)return toast('ব্যালেন্স কম আছে');
@@ -2931,11 +2933,14 @@ function withdraw(){const amt=Math.floor(+$('wdAmt').value),addr=$('wdAddr').val
  else if(!/^01[3-9]\d{8}$/.test(addr))return toast('সঠিক '+PAY[m].name+' নম্বর দিন (01XXXXXXXXX)');
  localStorage.setItem(PAY[m].key,addr);
  const req={method:m,amount:amt,fee:r.fee,payout:pay,value:wdValue(m,pay),account:addr,
-  date:new Date().toLocaleString('bn-BD',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}),status:'pending'};
+  date:new Date().toLocaleString('bn-BD',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}),status:'checking'};
  const reqs=JSON.parse(localStorage.getItem('fp_wdreq')||'[]');reqs.push(req);
  localStorage.setItem('fp_wdreq',JSON.stringify(reqs));
- bal-=amt;save();renderPayRows();renderWdList();confetti();hap('heavy');
- $('wdModalTxt').textContent=PAY[m].name+'-এ পাবেন '+req.value+' (ফি '+r.fee.toLocaleString()+' 🍒, মোট কাটা '+amt.toLocaleString()+' 🍒) ইনশাআল্লাহ। মালিক Approve করলে পেমেন্ট পাঠানো হবে।';
+ /* No local deduction yet: the bot runs the full-account gate first
+    (channels/captcha/games/device). If suspended, nothing is cut and
+    the bot explains why in chat; bot DB balance is the source of truth. */
+ renderPayRows();renderWdList();hap('heavy');
+ $('wdModalTxt').textContent='🛡️ বট এখন পুরো অ্যাকাউন্ট চেক করবে (চ্যানেল জয়েন, ক্যাপচা, গেম, ডিভাইস)। সব ঠিক থাকলে '+PAY[m].name+'-এ পাবেন '+req.value+' (ফি '+r.fee.toLocaleString()+' 🍒, মোট কাটা '+amt.toLocaleString()+' 🍒) ইনশাআল্লাহ। কোনো সমস্যা থাকলে উইথড্র স্থগিত থাকবে, চেরি কাটা হবে না — বটের চ্যাটে কারণ দেখুন।';
  $('wdModal').classList.add('on');
  tg?.sendData(JSON.stringify({type:'withdraw',method:m,amount:amt,fee:r.fee,payout:pay,value:req.value,account:addr,device:bcDevice,fp:bcFp,games:gamesPlayed,ad_log:adLogSummary()}));}
 pickPay(payMethod);renderPayRows();renderWdList();
