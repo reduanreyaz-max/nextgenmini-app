@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="My Photo Shop - প্রিমিয়াম ফটোগ্রাফি ফ্রেম ও কাস্টম ছবির অসাধারণ সংগ্রহ। আসসালামু আলাইকুম, আজই আপনার পছন্দের ছবিটি অর্ডার করুন।">
+    <title>My Photo Shop | প্রিমিয়াম ফটো কালেকশন</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#172554',
+                        secondary: '#2563eb',
+                        accent: '#00864a',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap');
+        body {
+            font-family: 'Hind Siliguri', sans-serif;
+        }
+        .glass-nav {
+            background: rgba(23, 37, 84, 0.95);
+            backdrop-filter: blur(10px);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 antialiased selection:bg-blue-500 selection:text-white">
+
+    <!-- Sticky Navigation -->
+    <nav class="glass-nav text-white sticky top-0 z-50 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center space-x-2">
+                    <span class="text-2xl">📸</span>
+                    <a href="#" class="font-bold text-xl tracking-wide bg-gradient-to-r from-blue-400 to-emerald-400 bg-clip-text text-transparent">MY PHOTO SHOP</a>
+                </div>
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-6 font-medium">
+                    <a href="#home" class="hover:text-blue-300 transition">হোম</a>
+                    <a href="#features" class="hover:text-blue-300 transition">বিশেষত্ব</a>
+                    <a href="#products" class="hover:text-blue-300 transition">পণ্যসমূহ</a>
+                    <a href="#faq" class="hover:text-blue-300 transition">প্রশ্নোত্তর</a>
+                    <a href="#contact" class="hover:text-blue-300 transition">যোগাযোগ</a>
+                </div>
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button id="menu-btn" class="focus:outline-none p-2 text-white hover:text-blue-300" aria-label="Menu">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-primary px-4 pt-2 pb-4 space-y-2 border-t border-blue-900">
+            <a href="#home" class="block py-2 hover:bg-blue-900 rounded px-2 transition">হোম</a>
+            <a href="#features" class="block py-2 hover:bg-blue-900 rounded px-2 transition">বিশেষত্ব</a>
+            <a href="#products" class="block py-2 hover:bg-blue-900 rounded px-2 transition">পণ্যসমূহ</a>
+            <a href="#faq" class="block py-2 hover:bg-blue-900 rounded px-2 transition">প্রশ্নোত্তর</a>
+            <a href="#contact" class="block py-2 hover:bg-blue-900 rounded px-2 transition">যোগাযোগ</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="home" class="relative bg-gradient-to-br from-primary via-blue-900 to-indigo-950 text-white py-20 px-4 overflow-hidden">
+        <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+        <div class="max-w-4xl mx-auto text-center relative z-10">
+            <span class="inline-block bg-blue-600/40 border border-blue-400/30 text-blue-200 px-4 py-1.5 rounded-full text-sm font-medium mb-4 backdrop-blur-sm">
+                ✨ আসসালামু আলাইকুম, স্বাগতম আমাদের শপে!
+            </span>
+            <h1 class="text-4xl md:text-6xl font-extrabold mb-6 tracking-tight">স্মৃতির পাতা থেকে সেরা ফ্রেম</h1>
+            <p class="text-lg md:text-xl text-gray-300 mb-8 max-w-2xl mx-auto">আপনার জীবনের সুন্দর মুহূর্তগুলোকে স্থায়ী রূপ দিতে আজই বেছে নিন আমাদের প্রিমিয়াম ফটো কালেকশন।</p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#products" class="bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-semibold px-8 py-3.5 rounded-xl shadow-lg transition transform hover:-translate-y-0.5">
+                    পণ্য দেখুন 🛍️
+                </a>
+                <a href="https://wa.me/8801700000000" target="_blank" rel="noopener noreferrer" class="bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold px-8 py-3.5 rounded-xl backdrop-blur-sm transition">
+                    হোয়াটসঅ্যাপে কথা বলুন 💬
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-6xl mx-auto px-4 py-12 space-y-20">
+
+        <!-- Features / About Section -->
+        <section id="features" class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition text-center group">
+                <div class="w-14 h-14 bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center text-2xl mx-auto mb-4 group-hover:scale-110 transition">💎</div>
+                <h3 class="text-xl font-bold mb-2">প্রিমিয়াম কোয়ালিটি</h3>
+                <p class="text-gray-600 text-sm">সর্বোচ্চ মানের পেপার ও টেকসই প্রিন্টিং ম্যাটেরিয়াল ব্যবহার করা হয়।</p>
+            </div>
+            <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition text-center group">
+                <div class="w-14 h-14 bg-emerald-50 text-emerald-600 rounded-2xl flex items-center justify-center text-2xl mx-auto mb-4 group-hover:scale-110 transition">⚡</div>
+                <h3 class="text-xl font-bold mb-2">দ্রুত ডেলিভারি</h3>
+                <p class="text-gray-600 text-sm">অর্ডার করার পর খুব দ্রুত সময়ের মধ্যে আপনার ঠিকানায় পৌঁছে দেওয়া হয়।</p>
+            </div>
+            <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition text-center group">
+                <div class="w-14 h-14 bg-amber-50 text-amber-600 rounded-2xl flex items-center justify-center text-2xl mx-auto mb-4 group-hover:scale-110 transition">🤝</div>
+                <h3 class="text-xl font-bold mb-2">বিশ্বস্ত সেবা</h3>
+                <p class="text-gray-600 text-sm">হাজারো সন্তুষ্ট গ্রাহকের আস্থায় আমরা প্রতিজ্ঞাবদ্ধ।</p>
+            </div>
+        </section>
+
+        <!-- Products Section -->
+        <section id="products">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold mb-3 text-primary">আমাদের এক্সক্লুসিভ কালেকশন</h2>
+                <p class="text-gray-600">আপনার পছন্দের ফ্রেমটি সিলেক্ট করে নিচের ফর্মের মাধ্যমে অর্ডার সম্পন্ন করুন</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-8 max-w-3xl mx-auto">
+                <!-- Product 1 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 hover:shadow-xl transition flex flex-col group">
+                    <div class="overflow-hidden relative">
+                        <img src="https://picsum.photos/seed/shimu/800/600" alt="শিমু শেখ" class="w-full h-72 object-cover group-hover:scale-105 transition duration-500">
+                        <span class="absolute top-3 right-3 bg-primary text-white text-xs px-3 py-1 rounded-full font-medium">জনপ্রিয়</span>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow text-center">
+                        <h3 class="text-xl font-bold mb-2">শিমু শেখ</h3>
+                        <p class="text-accent text-2xl font-extrabold mb-4">৳ ১,৪৮৯</p>
+                        <button onclick="selectProduct('শিমু শেখ', 1489)" class="mt-auto bg-primary hover:bg-secondary text-white py-3 px-6 rounded-xl font-medium transition shadow">
+                            অর্ডার করুন 🛒
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 hover:shadow-xl transition flex flex-col group">
+                    <div class="overflow-hidden relative">
+                        <img src="https://picsum.photos/seed/mithun/800/600" alt="কসা মিথুন খন্দকার" class="w-full h-72 object-cover group-hover:scale-105 transition duration-500">
+                        <span class="absolute top-3 right-3 bg-primary text-white text-xs px-3 py-1 rounded-full font-medium">নতুন</span>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow text-center">
+                        <h3 class="text-xl font-bold mb-2">কসা মিথুন খন্দকার</h3>
+                        <p class="text-accent text-2xl font-extrabold mb-4">৳ ১,৯৭৯</p>
+                        <button onclick="selectProduct('কসা মিথুন খন্দকার', 1979)" class="mt-auto bg-primary hover:bg-secondary text-white py-3 px-6 rounded-xl font-medium transition shadow">
+                            অর্ডার করুন 🛒
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Order Form Section -->
+        <section id="order" class="bg-white p-8 md:p-12 rounded-3xl shadow-sm border border-gray-100 max-w-2xl mx-auto">
+            <div class="text-center mb-8">
+                <h2 class="text-2xl md:text-3xl font-bold text-primary mb-2">অর্ডার ফর্ম 📝</h2>
+                <p class="text-gray-500 text-sm">আপনার সঠিক তথ্য দিয়ে নিচের ফরমটি পূরণ করুন</p>
+            </div>
+
+            <form onsubmit="submitOrder(event)" class="space-y-5">
+                <div>
+                    <label class="block font-medium text-gray-700 mb-1 text-sm">পণ্যের নাম</label>
+                    <input id="product" readonly required class="w-full bg-gray-50 border border-gray-300 rounded-xl px-4 py-3 text-gray-700 focus:outline-none">
+                </div>
+
+                <div>
+                    <label class="block font-medium text-gray-700 mb-1 text-sm">পণ্যের দাম</label>
+                    <input id="price" readonly required class="w-full bg-gray-50 border border-gray-300 rounded-xl px-4 py-3 text-gray-700 focus:outline-none">
+                </div>
+
+                <div>
+                    <label class="block font-medium text-gray-700 mb-1 text-sm">আপনার নাম</label>
+                    <input id="customer" placeholder="আপনার নাম লিখুন" required class="w-full bg-white border border-gray-300 rounded-xl px-4 py-3 focus:ring-2 focus:ring-blue-500 focus:outline-none transition">
+                </div>
+
+                <div>
+                    <label class="block font-medium text-gray-700 mb-1 text-sm">মোবাইল নম্বর</label>
+                    <input id="phone" placeholder="01XXXXXXXXX" required class="w-full bg-white border border-gray-300 rounded-xl px-4 py-3 focus:ring-2 focus:ring-blue-500 focus:outline-none transition">
+                </div>
+
+                <div>
+                    <label class="block font-medium text-gray-700 mb-1 text-sm">সম্পূর্ণ ঠিকানা</label>
+                    <textarea id="address" rows="3" placeholder="আপনার সম্পূর্ণ ঠিকানা লিখুন (বাসা/রোড, এলাকা, থানা, জেলা)" required class="w-full bg-white border border-gray-300 rounded-xl px-4 py-3 focus:ring-2 focus:ring-blue-500 focus:outline-none transition"></textarea>
+                </div>
+
+                <button type="submit" class="w-full bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-semibold py-4 rounded-xl shadow-lg transition transform hover:-translate-y-0.5">
+                    অর্ডার নিশ্চিত করুন ✨
+                </button>
+            </form>
+
+            <div id="result" class="mt-6 text-center text-sm font-medium"></div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section id="faq" class="max-w-2xl mx-auto">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-bold text-primary mb-2">সাধারণ জিজ্ঞাসা ❓</h2>
+                <p class="text-gray-600">আপনার মনে থাকা কিছু সাধারণ প্রশ্নের উত্তর</p>
+            </div>
+            <div class="space-y-4">
+                <div class="bg-white border border-gray-200 rounded-2xl p-6 shadow-sm">
+                    <h3 class="font-bold text-lg mb-2 text-primary">ডেলিভারি পেতে কতদিন সময় লাগে?</h3>
+                    <p class="text-gray-600 text-sm">সাধারণত অর্ডার নিশ্চিত করার পর ৩ থেকে ৫ কার্যদিবসের মধ্যে বাংলাদেশের যেকোনো প্রান্তে ডেলিভারি পৌঁছে দেওয়া হয়।</p>
+                </div>
+                <div class="bg-white border border-gray-200 rounded-2xl p-6 shadow-sm">
+                    <h3 class="font-bold text-lg mb-2 text-primary">পেমেন্ট সিস্টেম কেমন?</h3>
+                    <p class="text-gray-600 text-sm">আমরা ক্যাশ অন ডেলিভারি (Cash on Delivery) সুবিধা প্রদান করে থাকি। পণ্য হাতে পেয়ে মূল্য পরিশোধ করতে পারবেন।</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="bg-gradient-to-r from-primary to-blue-900 rounded-3xl p-8 md:p-12 text-white text-center shadow-lg">
+            <h2 class="text-3xl font-bold mb-4">আমাদের সাথে যোগাযোগ করুন 📞</h2>
+            <p class="text-blue-200 mb-8 max-w-xl mx-auto">যেকোনো প্রয়োজনে সরাসরি আমাদের সাথে যোগাযোগ করতে পারেন নিচের মাধ্যমে:</p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="https://wa.me/8801700000000" target="_blank" rel="noopener noreferrer" class="bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-3 rounded-xl font-medium transition flex items-center gap-2">
+                    💬 WhatsApp চ্যাট
+                </a>
+                <a href="tel:+8801700000000" class="bg-white/10 hover:bg-white/20 border border-white/20 text-white px-6 py-3 rounded-xl font-medium transition flex items-center gap-2">
+                    ☎️ কল করুন
+                </a>
+                <a href="mailto:support@myphotoshop.example" class="bg-white/10 hover:bg-white/20 border border-white/20 text-white px-6 py-3 rounded-xl font-medium transition flex items-center gap-2">
+                    📧 ইমেইল পাঠান
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-primary text-white text-center py-8 mt-16 border-t border-blue-900">
+        <div class="max-w-7xl mx-auto px-4">
+            <p class="text-sm text-blue-200">© 2026 MY PHOTO SHOP | সর্বস্বত্ব সংরক্ষিত</p>
+        </div>
+    </footer>
+
+    <!-- Inline JavaScript -->
+    <script>
+        // Mobile menu toggle
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu on click link
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Select Product and scroll to order form
+        function selectProduct(name, price) {
+            document.getElementById("product").value = name;
+            document.getElementById("price").value = price + " টাকা";
+
+            document.getElementById("order").scrollIntoView({
+                behavior: "smooth"
+            });
+        }
+
+        // Submit Order handler
+        function submitOrder(event) {
+            event.preventDefault();
+
+            let name = document.getElementById("customer").value;
+            let phone = document.getElementById("phone").value;
+            let product = document.getElementById("product").value;
+            let price = document.getElementById("price").value;
+            let address = document.getElementById("address").value;
+
+            let resultEl = document.getElementById("result");
+            resultEl.className = "mt-6 text-center text-sm font-medium p-4 bg-emerald-50 text-emerald-800 rounded-xl border border-emerald-200";
+            resultEl.innerText = "ধন্যবাদ, " + name + "! আপনার অর্ডারটি সফলভাবে গ্রহণ করা হয়েছে। অর্ডার বিবরণ: " + product + " (" + price + "), ঠিকানা: " + address + "। (এটি ডেমো সিস্টেম, কোনো সার্ভারে পাঠানো হয়নি)";
+        }
+    </script>
+</body>
+</html>
