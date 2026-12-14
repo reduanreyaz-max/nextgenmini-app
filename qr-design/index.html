@@ -2393,17 +2393,41 @@ function colorAt(st,u,v){
 }
 function darkCol(css){var m=css.match(/\d+/g).map(Number);var lum=0.299*m[0]+0.587*m[1]+0.114*m[2];var f=lum>105?105/lum:1;return'rgb('+m.slice(0,3).map(function(v){return Math.round(v*f);}).join(',')+')';}
 function hash2(x,y){var h=Math.sin(x*127.1+y*311.7)*43758.5453;return h-Math.floor(h);}
-function inHeart(x,y){ // x,y in -1.25..1.25, y down
- var yy=-y;var a=x*x+yy*yy-1;return a*a*a-x*x*yy*yy*yy<=0;
+var HEART_PTS=null;
+function heartPts(){
+ if(HEART_PTS)return HEART_PTS;
+ var seg=[[[0,-0.20],[-0.07,-0.35],[-0.17,-0.44],[-0.28,-0.44]],
+ [[-0.28,-0.44],[-0.43,-0.44],[-0.50,-0.31],[-0.50,-0.16]],
+ [[-0.50,-0.16],[-0.50,0.08],[-0.30,0.28],[0,0.48]],
+ [[0,0.48],[0.30,0.28],[0.50,0.08],[0.50,-0.16]],
+ [[0.50,-0.16],[0.50,-0.31],[0.43,-0.44],[0.28,-0.44]],
+ [[0.28,-0.44],[0.17,-0.44],[0.07,-0.35],[0,-0.20]]];
+ var pts=[];
+ seg.forEach(function(g){for(var i=0;i<24;i++){var t=i/24,u=1-t;
+  pts.push([u*u*u*g[0][0]+3*u*u*t*g[1][0]+3*u*t*t*g[2][0]+t*t*t*g[3][0],
+            u*u*u*g[0][1]+3*u*u*t*g[1][1]+3*u*t*t*g[2][1]+t*t*t*g[3][1]]);}});
+ HEART_PTS=pts;return pts;
+}
+function inHeartXY(px,py,cx,cy,w){
+ var x=(px-cx)/w,y=(py-cy)/w,pts=heartPts(),inside=false;
+ for(var i=0,j=pts.length-1;i<pts.length;j=i++){
+  var xi=pts[i][0],yi=pts[i][1],xj=pts[j][0],yj=pts[j][1];
+  if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))inside=!inside;}
+ return inside;
 }
 function heartPath(ctx,cx,cy,w){
- var s=w/2.5;ctx.beginPath();
- for(var i=0;i<=90;i++){var t=i/90*Math.PI*2;
-  var x=16*Math.pow(Math.sin(t),3);
-  var y=13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t);
-  var px=cx+x*s/16,py=cy-y*s/16;
-  if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);}
+ var pts=heartPts();ctx.beginPath();
+ pts.forEach(function(pt,i){var px=cx+pt[0]*w,py=cy+pt[1]*w;
+  if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);});
  ctx.closePath();
+}
+function heartSilhouette(ctx,style,cx,S){
+ ctx.save();ctx.globalAlpha=0.10;ctx.fillStyle=colorAt(style,.5,.35);
+ heartPath(ctx,cx,S*0.47,S*0.88);ctx.fill();ctx.restore();
+}
+function heartOutline(ctx,style,cx,S){
+ ctx.save();ctx.globalAlpha=0.55;ctx.strokeStyle=colorAt(style,.5,.35);
+ ctx.lineWidth=Math.max(1.2,S*0.003);heartPath(ctx,cx,S*0.47,S*0.88);ctx.stroke();ctx.restore();
 }
 function rr(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.lineTo(x+w-r,y);ctx.quadraticCurveTo(x+w,y,x+w,y+r);ctx.lineTo(x+w,y+h-r);ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);ctx.lineTo(x+r,y+h);ctx.quadraticCurveTo(x,y+h,x,y+h-r);ctx.lineTo(x,y+r);ctx.quadraticCurveTo(x,y,x+r,y);ctx.closePath();}
 function circle(ctx,x,y,r){ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();}
@@ -2428,7 +2452,7 @@ function drawStyledQR(ctx,text,style,size){
  ctx.fillStyle='#ffffff';ctx.fillRect(0,0,S,S);
  if(!qr)return false;
  var n=qr.getModuleCount();
- var coreFrac=(style.kind==='leaf'||style.kind==='leafWreath')?0.52:((style.kind==='circle'||style.kind==='roundDark'||style.kind==='circleFull')?0.54:((style.kind==='diamondHeart')?0.40:((style.kind==='heart'||style.kind==='heartSolid'||style.kind==='heartFull')?(style.shape==='dot'?0.55:0.50):0.575)));
+ var coreFrac=(style.kind==='leaf'||style.kind==='leafWreath')?0.52:((style.kind==='circle'||style.kind==='roundDark'||style.kind==='circleFull')?0.54:((style.kind==='diamondHeart')?0.40:((style.kind==='heart'||style.kind==='heartSolid'||style.kind==='heartFull')?(style.shape==='dot'?0.55:0.60):0.575)));
  if(n>=45){coreFrac=Math.max(coreFrac,(style.kind==='diamondHeart')?0.50:((style.kind==='leaf'||style.kind==='leafWreath')?0.58:0.66));}
  var core=S*coreFrac,cell=core/n;
  var cx=S/2,cy=(style.kind==='heart'||style.kind==='heartSolid'||style.kind==='heartFull')?S*0.44:((style.kind==='diamondHeart')?S*0.45:S/2);
@@ -2436,20 +2460,22 @@ function drawStyledQR(ctx,text,style,size){
  var quiet=cell*((style.shape==='dot')?2.6:2);
  // ---- decoration behind core ----
  if(style.kind==='heart'){
-   var step=cell,ext=Math.ceil(S/step);
-   for(var gy=0;gy<ext;gy++)for(var gx=0;gx<ext;gx++){
-     var px=gx*step+step/2,py=gy*step+step/2;
-     if(px>x0-quiet-cell*0.6&&px<x0+core+quiet+cell*0.6&&py>y0-quiet-cell*0.6&&py<y0+core+quiet+cell*0.6)continue;
-     var hx=(px-cx)/(S*0.415),hy=(py-S*0.485)/(S*0.47);
-     if(!inHeart(hx,hy*1.02))continue;
-     if(hash2(gx,gy)<0.30)continue;
+   heartSilhouette(ctx,style,cx,S);
+   ctx.save();heartPath(ctx,cx,S*0.47,S*0.88);ctx.clip();
+   var step=cell,ext=Math.ceil(S/step)+2;
+   for(var gy=-ext;gy<ext;gy++)for(var gx=-ext;gx<ext;gx++){
+     var px=x0+gx*step+step/2,py=y0+gy*step+step/2;
+     if(px>x0&&px<x0+core&&py>y0&&py<y0+core)continue;
+     if(!inHeartXY(px,py,cx,S*0.47,S*0.88))continue;
+     if(hash2(gx,gy)<0.52)continue;
      ctx.fillStyle=colorAt(style,px/S,py/S);
      if(style.shape==='dot')circle(ctx,px,py,step*0.34);
-     else ctx.fillRect(px-step*0.36,py-step*0.36,step*0.72,step*0.72);
+     else ctx.fillRect(px-step*0.42,py-step*0.42,step*0.84,step*0.84);
    }
+   ctx.restore();heartOutline(ctx,style,cx,S);
  }else if(style.kind==='heartSolid'){
-   ctx.fillStyle=colorAt(style,.5,.35);heartPath(ctx,cx,S*0.47,S*1.04);ctx.fill();
-   ctx.fillStyle='rgba(255,255,255,0.16)';heartPath(ctx,cx,S*0.47,S*0.95);ctx.fill();
+   ctx.fillStyle=colorAt(style,.5,.35);heartPath(ctx,cx,S*0.47,S*0.94);ctx.fill();
+   ctx.fillStyle='rgba(255,255,255,0.16)';heartPath(ctx,cx,S*0.47,S*0.86);ctx.fill();
  }else if(style.kind==='circle'){
    var step2=cell,ext2=Math.ceil(S/step2);
    ctx.fillStyle=colorAt(style,.5,.2);
@@ -2476,21 +2502,22 @@ function drawStyledQR(ctx,text,style,size){
      circle(ctx,px3,py3,step3*0.25);
    }
  }else if(style.kind==='heartFull'||(style.kind==='diamondHeart'&&!style.solid)){
-   var stepF=cell,extF=Math.ceil(S/stepF);
-   for(var gyF=0;gyF<extF;gyF++)for(var gxF=0;gxF<extF;gxF++){
-     var pxF=gxF*stepF+stepF/2,pyF=gyF*stepF+stepF/2;
-     if(style.kind==='heartFull'&&pxF>x0-quiet-cell*0.6&&pxF<x0+core+quiet+cell*0.6&&pyF>y0-quiet-cell*0.6&&pyF<y0+core+quiet+cell*0.6)continue;
-     var hxF=(pxF-cx)/(S*0.415),hyF=(pyF-S*0.485)/(S*0.47);
-     if(!inHeart(hxF,hyF*1.02))continue;
-     if(hash2(gxF,gyF)<0.10)continue;
+   if(style.kind==='heartFull'){heartSilhouette(ctx,style,cx,S);ctx.save();heartPath(ctx,cx,S*0.47,S*0.88);ctx.clip();}
+   var stepF=cell,extF=Math.ceil(S/stepF)+2;
+   for(var gyF=-extF;gyF<extF;gyF++)for(var gxF=-extF;gxF<extF;gxF++){
+     var pxF=x0+gxF*stepF+stepF/2,pyF=y0+gyF*stepF+stepF/2;
+     if(style.kind==='heartFull'&&pxF>x0&&pxF<x0+core&&pyF>y0&&pyF<y0+core)continue;
+     if(!inHeartXY(pxF,pyF,cx,S*0.47,S*0.88))continue;
+     if(hash2(gxF,gyF)<0.48)continue;
      ctx.fillStyle=colorAt(style,pxF/S,pyF/S);
      if(style.shape==='dot')circle(ctx,pxF,pyF,stepF*0.40);
      else ctx.fillRect(pxF-stepF*0.46,pyF-stepF*0.46,stepF*0.92,stepF*0.92);
      if(style.glitter&&hash2(gxF+31,gyF+17)>0.72){ctx.fillStyle=hash2(gxF,gyF+5)>0.5?'rgba(255,255,255,0.95)':'rgba(253,224,71,0.95)';circle(ctx,pxF+(hash2(gxF+3,gyF)-0.5)*stepF,pyF+(hash2(gxF,gyF+3)-0.5)*stepF,stepF*0.13);}
    }
+   if(style.kind==='heartFull'){ctx.restore();heartOutline(ctx,style,cx,S);}
  }else if(style.kind==='diamondHeart'&&style.solid){
-   ctx.fillStyle=colorAt(style,.5,.3);heartPath(ctx,cx,S*0.47,S*1.04);ctx.fill();
-   ctx.strokeStyle='rgba(255,255,255,0.9)';ctx.lineWidth=S*0.012;heartPath(ctx,cx,S*0.47,S*0.97);ctx.stroke();
+   ctx.fillStyle=colorAt(style,.5,.3);heartPath(ctx,cx,S*0.47,S*0.94);ctx.fill();
+   ctx.strokeStyle='rgba(255,255,255,0.9)';ctx.lineWidth=S*0.010;heartPath(ctx,cx,S*0.47,S*0.87);ctx.stroke();
  }else if(style.kind==='circleFull'){
    var stepC=cell,extC=Math.ceil(S/stepC);
    ctx.fillStyle=colorAt(style,.5,.2);
@@ -2553,11 +2580,13 @@ function drawStyledQR(ctx,text,style,size){
    ctx.restore();
    return true;
  }
- // ---- white plate (quiet zone) ----
- ctx.fillStyle='#ffffff';
- rr(ctx,x0-quiet,y0-quiet,core+quiet*2,core+quiet*2,cell*1.2);ctx.fill();
+ // ---- white plate (quiet zone; heart styles stay continuous like v4) ----
+ if(!((style.kind==='heart'||style.kind==='heartFull')&&style.shape!=='dot')){
+  ctx.fillStyle='#ffffff';
+  rr(ctx,x0-quiet,y0-quiet,core+quiet*2,core+quiet*2,cell*1.2);ctx.fill();
+ }
  // ---- core modules ----
- var round=(style.shape==='dot');
+ var round=(style.shape==='dot'||style.kind==='heart'||style.kind==='heartSolid'||style.kind==='heartFull');
  for(var r=0;r<n;r++)for(var c=0;c<n;c++){
    if(!qr.isDark(r,c))continue;
    var inFinder=(r<7&&c<7)||(r<7&&c>=n-7)||(r>=n-7&&c<7);
