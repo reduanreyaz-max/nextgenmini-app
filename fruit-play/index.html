@@ -770,6 +770,13 @@ body.fs #sodaFx{display:none}
  <button class="btn ghost" style="width:100%;margin-top:9px" onclick="copyRef()">🔗 লিংক কপি করুন</button>
  <button class="btn ghost" style="width:100%;margin-top:9px" onclick="closeM('refModal')">পরে করব</button></div></div>
 
+<div class="modal" id="refVerifyModal"><div class="sheet"><button class="x" type="button" aria-label="বন্ধ করুন" onclick="closeM('refVerifyModal')">✕</button>
+ <div style="font-size:52px;text-align:center">🎉</div>
+ <h2 style="font-family:Outfit;text-align:center;margin-top:6px">শর্ত পূরণ হয়েছে!</h2>
+ <p class="sub" style="text-align:center">১টা গেম + ২টা বিজ্ঞাপন শেষ ✅ এখন এক চাপে যাচাই করলেই রেফারেল গণনা হবে আর বন্ধু <b>1,667 🍒 (≈ ৳2)</b> বোনাস পাবেন ইনশাআল্লাহ।</p>
+ <button class="btn" style="width:100%" onclick="confirmReferralVerify()">🛡️ এখনই যাচাই করুন</button>
+ <button class="btn ghost" style="width:100%;margin-top:9px" onclick="closeM('refVerifyModal')">পরে করব</button></div></div>
+
 <div class="modal" id="winModal"><div class="sheet"><button class="x" type="button" aria-label="বন্ধ করুন" onclick="closeM('winModal')">✕</button><div class="heroMascot mascot-slot"></div>
  <h2 id="winAmt" style="font-family:Outfit;margin-top:8px">+150 🍒</h2><p class="sub">অভিনন্দন! পুরস্কার জিতেছেন 🎉</p>
  <button class="btn" style="width:100%" onclick="closeM('winModal')">নিন</button></div></div>
@@ -1275,6 +1282,30 @@ function verifyDevice(){const g=+localStorage.getItem('fp_games')||0;const link=
  if(tg?.openTelegramLink){tg.openTelegramLink(link);}else{window.open(link,'_blank');}
  toast('বটে গিয়ে Start চাপ দিলেই যাচাই হবে 🛡️');}
 
+/* Auto referral-verify prompt (owner approved 2026-12-14): games/ads live
+   in localStorage; bot learns them only via verify/sync/withdraw, so when
+   1 game + 2 completed ads are met, prompt one-tap verify (max 1/day).
+   Bot still re-checks captcha/app/games/ads/device before paying. */
+function maybePromptReferralVerify(){
+  try{
+    if(localStorage.getItem('fp_ref_verify_sent'))return;
+    const g=+localStorage.getItem('fp_games')||0;
+    if(g<1||adsWatchedTotal()<2)return;
+    const last=+localStorage.getItem('fp_ref_verify_prompt')||0;
+    if(Date.now()-last<864e5)return;
+    if(document.querySelector('.modal.on')){setTimeout(maybePromptReferralVerify,3000);return;}
+    localStorage.setItem('fp_ref_verify_prompt',String(Date.now()));
+    const m=document.getElementById('refVerifyModal');
+    if(m)m.classList.add('on');
+    else toast('🎉 শর্ত পূরণ! প্রোফাইলে 🛡️ যাচাই চাপলেই রেফারেল গণনা হবে');
+  }catch(e){}
+}
+function confirmReferralVerify(){
+  localStorage.setItem('fp_ref_verify_sent','1');
+  document.getElementById('refVerifyModal')?.classList.remove('on');
+  verifyDevice();
+}
+
 const hap=t=>{try{tg?.HapticFeedback?.impactOccurred(t||'light');}catch(e){}
  try{if(navigator.vibrate)navigator.vibrate(t==='heavy'?45:t==='medium'?28:14);}catch(e){}};
 let lastCollectHap=0;
@@ -1456,7 +1487,7 @@ function adsWatchedTotal(){try{const t=+localStorage.getItem('fp_ads_total')||0;
  const logged=a.filter(e=>e.ok).length;return Math.max(t,logged);}catch(e){return +localStorage.getItem('fp_ads_total')||0;}}
 function countCompletedAd(){const n=adsToday()+1;
  localStorage.setItem('fp_ads_day',JSON.stringify({d:todayKey(),n}));
- localStorage.setItem('fp_ads_total',adsWatchedTotal()+1);return n;}
+ localStorage.setItem('fp_ads_total',adsWatchedTotal()+1);setTimeout(maybePromptReferralVerify,1500);return n;}
 function adCapLeft(){return Math.max(0,AD_DAILY_CAP-adsToday());}
 /* Owner rule: reward ONLY on verified success callback.
    Log every attempt (network, success/fail, context) locally;
@@ -1813,7 +1844,7 @@ function endGame(pts,msg){gamesPlayed++;localStorage.setItem('fp_games',gamesPla
  $('playBtn').textContent='🔁 আবার খেলুন';
  $('overlayTxt').textContent='🔁 আবার খেলতে চাপুন';
  $('startOverlay').style.display='flex';setGameGate(true);gameOverAd();
- if(gamesPlayed===1)setTimeout(()=>toast('🎉 ১টা গেম শেষ! ২টা বিজ্ঞাপন পুরো দেখে প্রোফাইলে 🛡️ যাচাই চাপলেই রেফারেল গণনা হবে'),600);}
+ if(gamesPlayed===1&&adsWatchedTotal()<2)setTimeout(()=>toast('🎉 ১টা গেম শেষ! ২টা বিজ্ঞাপন পুরো দেখলেই যাচাইয়ের পপআপ আসবে ইনশাআল্লাহ'),600);setTimeout(maybePromptReferralVerify,1800);}
 let unlockAds=0,unlockAmt=0,unlockNeed=1,reviveCb=null,reviveEndCb=null,gameBase=0;
 /* Game-ad gate (owner 2026-12-14): first game of the day free; after a
    game ends, the NEXT game needs ONE rewarded ad (+150 credited) —
@@ -3034,6 +3065,7 @@ function copyRef(){navigator.clipboard?.writeText($('refLink').value);toast('ল
 setTimeout(()=>{try{if(sessionStorage.getItem('bc_ref_pop'))return;sessionStorage.setItem('bc_ref_pop','1');}catch(e){}
  const inp=$('refLinkPop');if(inp)inp.value=$('refLink')?.value||myRefLink();
  $('refModal')?.classList.add('on');},3500);
+setTimeout(maybePromptReferralVerify,6000);
 function shareRef(){const u='https://t.me/share/url?url='+encodeURIComponent($('refLink').value)+
  '&text='+encodeURIComponent('🖤🍒 Black Cherry — গেম খেলে আয় করুন! আমার লিংকে জয়েন করুন');
  tg?tg.openTelegramLink(u):window.open(u);}
