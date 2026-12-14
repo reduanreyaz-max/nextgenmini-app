@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>QR ডিজাইন — হার্ট ও গোল QR কোড</title>
-<meta name="description" content="লিংক দিলেই হার্ট, গোল ডট, পাতার ফ্রেমসহ সুন্দর QR কোড ডিজাইন">
+<title>QRLove — হার্ট QR ডিজাইন</title>
+<meta name="description" content="QRLove: লিংক দিলেই হার্ট, ডায়মন্ড, গোল ডট, পাতার মালাসহ সুন্দর QR কোড ডিজাইন">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Bengali",sans-serif;background:radial-gradient(900px 600px at 15% -5%,#5b21b6 0,transparent 55%),radial-gradient(800px 600px at 95% 10%,#be123c 0,transparent 50%),linear-gradient(160deg,#160a2e,#2a0a3a 55%,#12071f);color:#fff;min-height:100vh;overflow-x:hidden}
@@ -46,20 +46,34 @@ h2{font-size:19px;margin:4px 0 12px}
 .note{margin-top:18px;font-size:13.5px;line-height:1.65;opacity:.88;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:13px 15px}
 #msg{min-height:22px;text-align:center;font-weight:700;margin-top:10px;color:#6ee7b7}
 footer{text-align:center;opacity:.65;font-size:13px;margin-top:26px}
+.hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.hearts span{position:absolute;font-size:26px;opacity:.35;animation:rise 11s linear infinite;filter:drop-shadow(0 8px 14px rgba(0,0,0,.45))}
+.hearts span:nth-child(1){left:6%;bottom:-40px}.hearts span:nth-child(2){left:16%;bottom:-60px;animation-delay:-3s;font-size:20px}
+.hearts span:nth-child(3){left:30%;bottom:-50px;animation-delay:-7s}.hearts span:nth-child(4){left:48%;bottom:-40px;animation-delay:-2s;font-size:18px}
+.hearts span:nth-child(5){left:63%;bottom:-60px;animation-delay:-5s}.hearts span:nth-child(6){left:78%;bottom:-45px;animation-delay:-8s;font-size:21px}
+.hearts span:nth-child(7){left:88%;bottom:-55px;animation-delay:-4s}.hearts span:nth-child(8){left:95%;bottom:-40px;animation-delay:-9s;font-size:17px}
+@keyframes rise{0%{transform:translateY(0) rotate(-8deg) scale(.85)}50%{transform:translateY(-55vh) rotate(10deg) scale(1.05)}100%{transform:translateY(-112vh) rotate(-6deg) scale(.9)}}
+.wrap{z-index:1}
+.tpl{transform-style:preserve-3d;box-shadow:0 16px 34px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.28)}
+.tpl:hover{transform:translateY(-6px) rotateX(7deg) rotateY(-7deg) scale(1.03)}
+.tpl.sel{transform:translateY(-4px) scale(1.02)}
+.panel{transform-style:preserve-3d}
+h1{filter:drop-shadow(0 10px 22px rgba(236,72,153,.45))}
+
 </style>
 </head>
 <body>
-<div class="orb a"></div><div class="orb b"></div>
+<div class="orb a"></div><div class="orb b"></div><div class="hearts" aria-hidden="true"><span>❤️</span><span>💜</span><span>💖</span><span>💛</span><span>🩷</span><span>💎</span><span>❤️</span><span>💖</span></div>
 <div class="wrap">
 <header>
-<span class="badge">✨ ডেমো ভার্সন</span>
-<h1>💖 QR ডিজাইন</h1>
-<p class="sub">লিংক বা লেখা দাও — হার্ট, গোল ডট, পাতার ফ্রেমে সুন্দর QR তৈরি!</p>
+<span class="badge">✨ প্রিভিউ — টেমপ্লেট পছন্দ করুন</span>
+<h1>💖 QRLove</h1>
+<p class="sub">লিংক বা লেখা দাও — হার্ট, ডায়মন্ড, গোল ডট, পাতার মালায় গিফটের QR তৈরি!</p>
 </header>
 
 <div class="panel">
 <div class="row">
-<input id="txt" value="https://nextgenmini-app.netlify.app/fruit-play/" placeholder="এখানে লিংক বা লেখা লিখুন…" autocomplete="off">
+<input id="txt" value="https://reduanreyaz-max.github.io/nextgenmini-app/fruit-play/" placeholder="এখানে লিংক বা লেখা লিখুন…" autocomplete="off">
 <button id="gen">🎨 তৈরি করুন</button>
 <button id="rand" class="ghost">🎲 অন্য ডিজাইন</button>
 </div>
@@ -82,7 +96,7 @@ footer{text-align:center;opacity:.65;font-size:13px;margin-top:26px}
 </div>
 </div>
 </div>
-<footer>QR ডিজাইন ডেমো · পছন্দ হলে ফুল ভার্সনে আরও ডিজাইন আসবে ইনশাআল্লাহ</footer>
+<footer>QRLove প্রিভিউ · পছন্দের টেমপ্লেট বললেই ফাইনাল হবে ইনশাআল্লাহ</footer>
 </div>
 
 <script>
@@ -2336,7 +2350,16 @@ var STYLES=[
  {id:'circle-green',name:'🟢 সবুজ গোল ডট',kind:'circle',shape:'dot',cols:['#14532d','#16a34a','#65a30d']},
  {id:'leaf',name:'🌿 পাতার ফ্রেম',kind:'leaf',shape:'square',cols:['#3f6212','#4d7c0f']},
  {id:'round-navy',name:'🔵 রঙিন গোল',kind:'roundDark',shape:'dot',cols:['#1e3a8a','#0e7490']},
- {id:'heart-pink',name:'🩷 গোলাপি হার্ট',kind:'heart',shape:'square',cols:['#9d174d','#db2777','#f472b6']}
+ {id:'heart-pink',name:'🩷 গোলাপি হার্ট',kind:'heart',shape:'square',cols:['#9d174d','#db2777','#f472b6']},
+ {id:'heart-black-full',name:'🖤 কালো হার্ট ফুল',kind:'heartFull',shape:'square',cols:['#111111','#000000']},
+ {id:'heart-red-full',name:'❤️ লাল হার্ট ফুল',kind:'heartFull',shape:'square',cols:['#dc2626','#b91c1c']},
+ {id:'heart-gold-glitter',name:'✨ সোনালি গ্লিটার হার্ট',kind:'heartFull',shape:'square',glitter:true,cols:['#a16207','#ca8a04','#eab308']},
+ {id:'heart-rainbow-full',name:'🌈 রঙধনু হার্ট ফুল',kind:'heartFull',shape:'square',rainbow:true},
+ {id:'heart-dotted-maroon',name:'🍷 মেরুন ডট হার্ট',kind:'heartFull',shape:'dot',cols:['#7f1d2d','#881337']},
+ {id:'diamond-purple',name:'💜 বেগুনি ডায়মন্ড হার্ট',kind:'diamondHeart',shape:'square',solid:true,cols:['#6d28d9','#9333ea']},
+ {id:'diamond-red',name:'💎 লাল ডায়মন্ড হার্ট',kind:'diamondHeart',shape:'square',cols:['#dc2626','#b91c1c']},
+ {id:'leaf-wreath',name:'🌿 পাতার মালা',kind:'leafWreath',shape:'square',cols:['#3f6212','#4d7c0f']},
+ {id:'circle-dotted-green',name:'🟢 সবুজ ডট গোল ফুল',kind:'circleFull',shape:'dot',cols:['#14532d','#16a34a','#65a30d']}
 ];
 function hexRgb(h){return[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];}
 function mix(a,b,t){var A=hexRgb(a),B=hexRgb(b);return'rgb('+A.map(function(v,i){return Math.round(v+(B[i]-v)*t);}).join(',')+')';}
@@ -2362,7 +2385,7 @@ function heartPath(ctx,cx,cy,w){
 function rr(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.lineTo(x+w-r,y);ctx.quadraticCurveTo(x+w,y,x+w,y+r);ctx.lineTo(x+w,y+h-r);ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);ctx.lineTo(x+r,y+h);ctx.quadraticCurveTo(x,y+h,x,y+h-r);ctx.lineTo(x,y+r);ctx.quadraticCurveTo(x,y,x+r,y);ctx.closePath();}
 function circle(ctx,x,y,r){ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();}
 function makeQR(text,dot){
- var levels=dot?['L','M','H']:['H','M','L'];
+ var levels=['H','M','L'];
  for(var i=0;i<levels.length;i++){try{var qr=qrcode(0,levels[i]);qr.addData(text);qr.make();return qr;}catch(e){}}
  return null;
 }
@@ -2378,13 +2401,13 @@ function drawFinder(ctx,x,y,cell,col,round){
  else{ctx.fillRect(x+cell*2,y+cell*2,cell*3,cell*3);}
 }
 function drawStyledQR(ctx,text,style,size){
- var S=size||1000,qr=makeQR(text,style.shape==='dot');
+ var S=size||1000,qr=makeQR(text,style.shape==='dot'&&style.kind!=='heartFull');
  ctx.fillStyle='#ffffff';ctx.fillRect(0,0,S,S);
  if(!qr)return false;
  var n=qr.getModuleCount();
- var coreFrac=(style.kind==='leaf')?0.54:((style.kind==='circle'||style.kind==='roundDark')?0.54:((style.kind==='heart'||style.kind==='heartSolid')?(style.shape==='dot'?0.55:0.50):0.575));
+ var coreFrac=(style.kind==='leaf'||style.kind==='leafWreath')?0.52:((style.kind==='circle'||style.kind==='roundDark'||style.kind==='circleFull')?0.54:((style.kind==='diamondHeart')?0.40:((style.kind==='heart'||style.kind==='heartSolid'||style.kind==='heartFull')?(style.shape==='dot'?0.55:0.50):0.575)));
  var core=S*coreFrac,cell=core/n;
- var cx=S/2,cy=(style.kind==='heart'||style.kind==='heartSolid')?S*0.44:S/2;
+ var cx=S/2,cy=(style.kind==='heart'||style.kind==='heartSolid'||style.kind==='heartFull')?S*0.44:((style.kind==='diamondHeart')?S*0.45:S/2);
  var x0=cx-core/2,y0=cy-core/2;
  var quiet=cell*((style.shape==='dot')?2.6:2);
  // ---- decoration behind core ----
@@ -2428,6 +2451,50 @@ function drawStyledQR(ctx,text,style,size){
      ctx.fillStyle=(hash2(gx3,gy3+3)>0.5)?'rgba(125,211,252,0.85)':'rgba(45,212,191,0.8)';
      circle(ctx,px3,py3,step3*0.25);
    }
+ }else if(style.kind==='heartFull'||(style.kind==='diamondHeart'&&!style.solid)){
+   var stepF=cell,extF=Math.ceil(S/stepF);
+   for(var gyF=0;gyF<extF;gyF++)for(var gxF=0;gxF<extF;gxF++){
+     var pxF=gxF*stepF+stepF/2,pyF=gyF*stepF+stepF/2;
+     if(style.kind==='heartFull'&&pxF>x0-quiet-cell*0.6&&pxF<x0+core+quiet+cell*0.6&&pyF>y0-quiet-cell*0.6&&pyF<y0+core+quiet+cell*0.6)continue;
+     var hxF=(pxF-cx)/(S*0.415),hyF=(pyF-S*0.485)/(S*0.47);
+     if(!inHeart(hxF,hyF*1.02))continue;
+     if(hash2(gxF,gyF)<0.10)continue;
+     ctx.fillStyle=colorAt(style,pxF/S,pyF/S);
+     if(style.shape==='dot')circle(ctx,pxF,pyF,stepF*0.40);
+     else ctx.fillRect(pxF-stepF*0.46,pyF-stepF*0.46,stepF*0.92,stepF*0.92);
+     if(style.glitter&&hash2(gxF+31,gyF+17)>0.72){ctx.fillStyle=hash2(gxF,gyF+5)>0.5?'rgba(255,255,255,0.95)':'rgba(253,224,71,0.95)';circle(ctx,pxF+(hash2(gxF+3,gyF)-0.5)*stepF,pyF+(hash2(gxF,gyF+3)-0.5)*stepF,stepF*0.13);}
+   }
+ }else if(style.kind==='diamondHeart'&&style.solid){
+   ctx.fillStyle=colorAt(style,.5,.3);heartPath(ctx,cx,S*0.47,S*1.04);ctx.fill();
+   ctx.strokeStyle='rgba(255,255,255,0.9)';ctx.lineWidth=S*0.012;heartPath(ctx,cx,S*0.47,S*0.97);ctx.stroke();
+ }else if(style.kind==='circleFull'){
+   var stepC=cell,extC=Math.ceil(S/stepC);
+   ctx.fillStyle=colorAt(style,.5,.2);
+   ctx.beginPath();ctx.arc(cx,cy,S*0.485,0,Math.PI*2);ctx.arc(cx,cy,S*0.462,0,Math.PI*2,true);ctx.fill();
+   for(var gyC=0;gyC<extC;gyC++)for(var gxC=0;gxC<extC;gxC++){
+     var pxC=gxC*stepC+stepC/2,pyC=gyC*stepC+stepC/2;
+     if(pxC>x0-quiet&&pxC<x0+core+quiet&&pyC>y0-quiet&&pyC<y0+core+quiet)continue;
+     var dxC=pxC-cx,dyC=pyC-cy;if(dxC*dxC+dyC*dyC>Math.pow(S*0.45,2))continue;
+     if(hash2(gxC+40,gyC+9)<0.22)continue;
+     ctx.fillStyle=colorAt(style,pxC/S,pyC/S);
+     circle(ctx,pxC,pyC,stepC*0.36);
+   }
+   ctx.fillStyle=colorAt(style,.5,.5);circle(ctx,cx,cy,cell*1.1);
+ }else if(style.kind==='leafWreath'){
+   ctx.fillStyle='#b45309';ctx.beginPath();ctx.arc(cx,cy,S*0.40,0,Math.PI*2);ctx.arc(cx,cy,S*0.386,0,Math.PI*2,true);ctx.fill();
+   for(var layer=0;layer<2;layer++)for(var i2=0;i2<40;i2++){
+     var ang2=(i2+layer*0.5)/40*Math.PI*2,rad2=S*(layer?0.455:0.42);
+     var lx2=cx+Math.cos(ang2)*rad2,ly2=cy+Math.sin(ang2)*rad2;
+     var len2=S*(0.10+hash2(i2,layer+3)*0.06),wid2=len2*0.36;
+     ctx.save();ctx.translate(lx2,ly2);ctx.rotate(ang2+Math.PI/2+(hash2(i2,8)-0.5)*0.8);
+     ctx.fillStyle=['#14532d','#166534','#15803d','#65a30d','#3f6212'][(i2+layer)%5];
+     ctx.beginPath();ctx.moveTo(0,-len2/2);
+     ctx.quadraticCurveTo(wid2,0,0,len2/2);
+     ctx.quadraticCurveTo(-wid2,0,0,-len2/2);ctx.closePath();ctx.fill();
+     ctx.strokeStyle='rgba(20,83,45,0.55)';ctx.lineWidth=Math.max(1,S*0.002);
+     ctx.beginPath();ctx.moveTo(0,-len2/2);ctx.lineTo(0,len2/2);ctx.stroke();
+     ctx.restore();
+   }
  }else if(style.kind==='leaf'){
    // gold ring
    ctx.fillStyle='#b45309';ctx.beginPath();ctx.arc(cx,cy,S*0.405,0,Math.PI*2);ctx.arc(cx,cy,S*0.392,0,Math.PI*2,true);ctx.fill();
@@ -2443,6 +2510,24 @@ function drawStyledQR(ctx,text,style,size){
      ctx.quadraticCurveTo(-wid,0,0,-len/2);ctx.closePath();ctx.fill();
      ctx.restore();
    }
+ }
+ // ---- diamond-rotated core (heart outline styles) ----
+ if(style.kind==='diamondHeart'){
+   ctx.save();ctx.translate(cx,cy);ctx.rotate(Math.PI/4);
+   ctx.fillStyle='#ffffff';
+   rr(ctx,-core/2-quiet,-core/2-quiet,core+quiet*2,core+quiet*2,cell*1.2);ctx.fill();
+   for(var rd=0;rd<n;rd++)for(var cd=0;cd<n;cd++){
+     if(!qr.isDark(rd,cd))continue;
+     var inFd=(rd<7&&cd<7)||(rd<7&&cd>=n-7)||(rd>=n-7&&cd<7);
+     if(inFd)continue;
+     ctx.fillStyle=darkCol(colorAt(style,0.5,0.5));
+     ctx.fillRect(-core/2+cd*cell+cell*0.04,-core/2+rd*cell+cell*0.04,cell*0.92,cell*0.92);
+   }
+   drawFinder(ctx,-core/2,-core/2,cell,darkCol(colorAt(style,0.5,0.3)),false);
+   drawFinder(ctx,-core/2+(n-7)*cell,-core/2,cell,darkCol(colorAt(style,0.5,0.3)),false);
+   drawFinder(ctx,-core/2,-core/2+(n-7)*cell,cell,darkCol(colorAt(style,0.5,0.7)),false);
+   ctx.restore();
+   return true;
  }
  // ---- white plate (quiet zone) ----
  ctx.fillStyle='#ffffff';
@@ -2462,7 +2547,7 @@ function drawStyledQR(ctx,text,style,size){
  drawFinder(ctx,x0+(n-7)*cell,y0,cell,darkCol(colorAt(style,0.75,0.2)),round);
  drawFinder(ctx,x0,y0+(n-7)*cell,cell,darkCol(colorAt(style,0.25,0.8)),round);
  // tiny heart center for heart styles (error correction H tolerates)
- if(style.kind==='heart'||style.kind==='heartSolid'){
+ if(style.kind==='heart'||style.kind==='heartSolid'||style.kind==='heartFull'){
    ctx.fillStyle='#ffffff';circle(ctx,cx,cy,cell*1.55);
    ctx.fillStyle=colorAt(style,.5,.5);heartPath(ctx,cx,cy,cell*2.7);ctx.fill();
  }
@@ -2473,7 +2558,7 @@ function drawStyledQR(ctx,text,style,size){
 <script>
 var cur=0,preview=document.getElementById('preview'),txt=document.getElementById('txt'),msg=document.getElementById('msg'),cap=document.getElementById('cap'),grid=document.getElementById('grid');
 function render(){
- var t=txt.value.trim()||'https://nextgenmini-app.netlify.app/fruit-play/';
+ var t=txt.value.trim()||'https://reduanreyaz-max.github.io/nextgenmini-app/fruit-play/';
  var ok=drawStyledQR(preview.getContext('2d'),t,STYLES[cur],1000);
  cap.textContent=STYLES[cur].name;
  msg.textContent=ok?'✅ তৈরি! ক্যামেরা দিয়ে স্ক্যান করে দেখুন':'❌ লেখা বেশি লম্বা, ছোট করুন';
