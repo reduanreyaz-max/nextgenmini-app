@@ -169,6 +169,11 @@ canvas.game{width:100%;border-radius:20px;background:linear-gradient(180deg,#171
  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
 .diff button.sel{border-color:#fff;background:var(--btn);color:var(--btnink);box-shadow:0 12px 28px rgba(255,255,255,.20),inset 0 1px 0 #fff}
 .lbrow{display:flex;gap:10px;padding:11px 4px;border-bottom:1px solid rgba(255,255,255,.09)}
+.histrow{display:flex;align-items:center;gap:11px;padding:11px 2px;border-bottom:1px solid rgba(255,255,255,.09)}
+.histrow .hic{width:40px;height:40px;border-radius:13px;flex:none;display:flex;align-items:center;justify-content:center;font-size:19px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16)}
+.histrow small{color:var(--mut);display:block;font-size:12px;margin-top:2px}
+.histrow .hamt{margin-left:auto;text-align:right;flex:none;font-family:Outfit}
+.histrow .hamt small{font-family:inherit}
 .confetti{position:fixed;inset:0;pointer-events:none;z-index:200;overflow:hidden}
 .confetti i{position:absolute;top:-20px;width:10px;height:16px;animation:fall 2.4s ease-in forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
@@ -644,7 +649,7 @@ body.fs #sodaFx{display:none}
  <div class="tiles">
   <div class="tile glass" onclick="go('friends',document.querySelector('[data-pg=friends]'))"><div class="tic">👥</div><b>আমন্ত্রণ</b></div>
   <div class="tile glass" onclick="go('games',document.querySelector('nav .center'))"><div class="tic">🎮</div><b>গেম</b></div>
-  <div class="tile glass" onclick="go('profile',document.querySelector('[data-pg=profile]'))"><div class="tic">🧾</div><b>ইতিহাস</b></div>
+  <div class="tile glass" onclick="openHistory()"><div class="tic">🧾</div><b>ইতিহাস</b></div>
   <div class="tile glass" onclick="go('profile',document.querySelector('[data-pg=profile]'))"><div class="tic">🏅</div><b>ব্যাজ</b></div></div>
  <div class="promorow glass"><b>🎟️ প্রোমো কোড</b>
   <div class="prow" style="margin-top:11px"><input id="promoIn" placeholder="কোড লিখুন (যেমন BLACKCHERRY)">
@@ -705,6 +710,11 @@ body.fs #sodaFx{display:none}
  <p style="color:var(--mut);font-size:12px;margin-top:8px" id="wdRate">রেট: 100,000 🍒 = ৳120 = 1 USDT · 💚 USDT: পাবেন সর্বনিম্ন 0.20 USDT (20,000 🍒) + ফি 0.02 USDT (2,000 🍒) = মোট 22,000 🍒 · 🩷 বিকাশ/নগদ: পাবেন সর্বনিম্ন ৳30 (25,000 🍒) + ফি ৳5 (4,167 🍒) = মোট 29,167 🍒 · মালিক Approve করলে পেমেন্ট পাঠানো হবে ইনশাআল্লাহ।</p>
  <div id="wdList"></div></div>
  <div class="card glass"><h3>🛡️ অ্যাকাউন্ট যাচাই</h3><p style="color:var(--mut);font-size:14px;margin-top:6px">এক ডিভাইসে একটাই অ্যাকাউন্ট — ভুয়া/মাল্টি অ্যাকাউন্ট ঠেকাতে যাচাই করুন। ক্যাপচা + অ্যাপে ঢোকা + ২টা গেম খেলার পর এখানে যাচাই চাপলেই রেফারেল গণনা হবে ইনশাআল্লাহ।</p><button class="btn" style="width:100%;margin-top:10px" onclick="verifyDevice()">🛡️ এখনই যাচাই করুন</button></div>
+ <div class="card glass" id="histCard"><h3>🧾 আয়ের ইতিহাস</h3>
+ <p style="color:var(--mut);font-size:13.5px;margin-top:6px" id="histTotals"></p>
+ <div id="histList"></div>
+ <button class="btn ghost" style="width:100%;margin-top:12px" onclick="syncHistoryToBot()">🤖 বটে ইতিহাস সিঙ্ক করুন</button>
+ <p style="color:var(--mut);font-size:12px;margin-top:8px">📺 বিজ্ঞাপন পুরো দেখলেই রিওয়ার্ড অটোমেটিক ব্যালেন্সে যোগ হয় আর এখানে এন্ট্রি আসে। বিজ্ঞাপনে ক্লিক করলে বাড়তি রিওয়ার্ড নেই — ক্লিকের জন্য পুরস্কার দিলে অ্যাড অ্যাকাউন্ট ব্যান হতে পারে, তাই শুধু পুরো দেখলেই রিওয়ার্ড। সিঙ্ক চাপলে অ্যাপ বন্ধ হয়ে বটে ইতিহাস দেখাবে।</p></div>
  <div class="card glass"><h3>🧾 পেআউট প্রমাণ</h3>
  <p style="color:var(--mut);font-size:14px;margin-top:6px">প্রথম পেআউট হলেই এখানে প্রমাণ (TxID) দেখানো হবে ইনশাআল্লাহ।</p></div>
  <div class="statgrid">
@@ -1311,6 +1321,7 @@ function render(){
  const lvl=document.querySelector('.avatar .lvl');
  if(lvl)lvl.textContent=Math.min(99,1+Math.floor(earned/5000));
  if(window.renderLb)renderLb();
+ if(window.renderHistory)renderHistory();
  const ach=[gamesPlayed>0,streak.best>0,spins<4,false,adsToday()>0,false];
  document.querySelectorAll('#pg-profile .ach').forEach((el,i)=>
   el.classList.toggle('lock',!ach[i]));
@@ -1339,9 +1350,53 @@ function confetti(){const c=document.createElement('div');c.className='confetti'
  for(let i=0;i<70;i++){const p=document.createElement('i');p.style.left=Math.random()*100+'%';
  p.style.background=cols[i%5];p.style.animationDelay=(Math.random()*.5)+'s';c.appendChild(p);}
  document.body.appendChild(c);setTimeout(()=>c.remove(),3200);}
-function add(n){bal+=n;if(n>0){todayEarn.amt+=n;earned+=n;
+/* ===== Earnings history (owner 2026-12-14) =====
+   Every credit is recorded with time/amount/balance-after so the
+   user can SEE each ad/game/task reward land. Ad reward is credited
+   automatically the moment the SDK confirms a FULL watch (e.g. a
+   15s ad finishing) — no click needed, and no extra reward for
+   clicking (ad-network policy: click incentives = account ban). */
+let hist=(()=>{try{const a=JSON.parse(localStorage.getItem('fp_history')||'[]');
+ return Array.isArray(a)?a:[];}catch(e){return[];}})();
+if(!hist.length&&localStorage.getItem('fp_bal')===null){
+ hist=[{ts:Date.now(),kind:'welcome',label:'ওয়েলকাম বোনাস',
+        amt:bal,bal:bal}];
+ localStorage.setItem('fp_history',JSON.stringify(hist));}
+function recordHist(kind,label,amt){
+ hist.push({ts:Date.now(),kind:kind||'earn',label:label||'আয়',
+            amt:amt,bal:bal});
+ hist=hist.slice(-200);
+ localStorage.setItem('fp_history',JSON.stringify(hist));
+ if(window.renderHistory)renderHistory();}
+function add(n,kind,label){bal+=n;if(n>0){todayEarn.amt+=n;earned+=n;
  localStorage.setItem('fp_today',JSON.stringify(todayEarn));
- localStorage.setItem('fp_earned',earned);}save();}
+ localStorage.setItem('fp_earned',earned);}
+ if(n!==0)recordHist(kind,label,n);save();}
+const HIST_ICON={ad:'📺',task:'📋',game:'🎮',referral:'🎁',welcome:'🎉',
+ streak:'🔥',wheel:'🎡',withdraw:'💸',earn:'🍒'};
+function renderHistory(){const list=$('histList');if(!list)return;
+ const tot=$('histTotals');
+ if(tot)tot.innerHTML='🏆 মোট আয়: <b>'+earned.toLocaleString()+
+  ' 🍒</b> (≈ ৳'+takaOf(earned).toFixed(2)+') · 📅 আজ: <b>+'+
+  todayEarn.amt.toLocaleString()+' 🍒</b> · 🍒 ব্যালেন্স: <b>'+
+  bal.toLocaleString()+' 🍒</b>';
+ if(!hist.length){list.innerHTML='<p style="color:var(--mut);font-size:14px;margin-top:10px">এখনো কোনো আয়ের এন্ট্রি নেই — বিজ্ঞাপন/গেম/টাস্ক শেষ হলেই এখানে সময়সহ দেখাবে 🍒'+
+  (earned>0?'<br>আগের মোট আয়: '+earned.toLocaleString()+' 🍒 (আগের এন্ট্রিগুলো সংরক্ষিত ছিল না)':'')+'</p>';return;}
+ list.innerHTML=hist.slice(-30).reverse().map(e=>{
+  const d=new Date(e.ts).toLocaleString('bn-BD',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
+  return '<div class="histrow"><div class="hic">'+(HIST_ICON[e.kind]||'🍒')+
+   '</div><div><b>'+escH(e.label)+'</b><small>🕐 '+d+'</small></div>'+
+   '<div class="hamt"><b>'+(e.amt>=0?'+':'')+(+e.amt).toLocaleString()+
+   ' 🍒</b><small>ব্যালেন্স '+(+e.bal).toLocaleString()+'</small></div></div>';
+ }).join('');}
+function openHistory(){go('profile',document.querySelector('[data-pg=profile]'));
+ renderHistory();
+ setTimeout(()=>$('histCard')?.scrollIntoView({behavior:'smooth'}),120);}
+function syncHistoryToBot(){hap('medium');
+ toast('🤖 বটে সিঙ্ক হচ্ছে — অ্যাপ বন্ধ হয়ে বটে ইতিহাস খুলবে');
+ tg?.sendData(JSON.stringify({type:'sync',device:bcDevice,fp:bcFp,
+  games:gamesPlayed,app_balance:bal,app_earned:earned,
+  app_hist:hist.slice(-60),ad_log:adLogSummary()}));}
 function go(pg,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
  $('pg-'+pg).classList.add('on');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('on'));
  if(btn)btn.classList.add('on');window.scrollTo(0,0);hap();}
@@ -1368,7 +1423,7 @@ function doClaimDaily(){if(streak.last===todayKey())return toast('আজকে�
  streak.n=(streak.last===yest&&streak.n<7)?streak.n+1:1;
  streak.best=Math.max(streak.best,streak.n);streak.last=todayKey();
  localStorage.setItem('fp_streak',JSON.stringify(streak));
- const amt=STREAK_R[streak.n-1];add(amt);confetti();hap('medium');
+ const amt=STREAK_R[streak.n-1];add(amt,'streak','দৈনিক স্ট্রিক বোনাস');confetti();hap('medium');
  $('winAmt').textContent='+'+amt+' 🍒';$('winModal').classList.add('on');render();}
 /* ===== Monetag rewarded ads (zone 12482444) =====
    Reward ONLY when the SDK promise resolves (ad actually watched).
@@ -1548,7 +1603,9 @@ function watchAd(){if(adCapLeft()<=0)return toast('আজকের বিজ্�
  showRewardAd().then(ok=>{
  if(!ok)return toast('⚠️ বিজ্ঞাপন শেষ হয়নি — পুরস্কার পাওয়া যাবে না, আবার চেষ্টা করুন');
  countCompletedAd();
- add(ECON.ad_reward);confetti();$('winAmt').textContent='+'+ECON.ad_reward.toLocaleString()+' 🍒';
+ add(ECON.ad_reward,'ad','বিজ্ঞাপন পুরো দেখা');confetti();hap('medium');
+ toast('✅ +'+ECON.ad_reward.toLocaleString()+' 🍒 যোগ হয়েছে · ব্যালেন্স '+bal.toLocaleString()+' 🍒');
+ $('winAmt').textContent='+'+ECON.ad_reward.toLocaleString()+' 🍒';
  $('winModal').classList.add('on');});}
 /* Wheel — 4 free spins/day, prizes 0..300 max (never above 300).
    Economy: claim needs 2 successful ads (~46 paisa owner income est.)
@@ -1610,7 +1667,8 @@ async function claimWheel(){if(wheelClaiming||wheelPending.prize<=0)return;
    countCompletedAd();wheelPending.ads++;saveWheelPending();renderWheelClaim();}
   const prize=Math.min(300,wheelPending.prize);
   wheelPending={prize:0,ads:0};saveWheelPending();
-  add(prize);confetti();hap('heavy');
+  add(prize,'wheel','লাকি হুইল পুরস্কার');confetti();hap('heavy');
+  toast('✅ +'+prize.toLocaleString()+' 🍒 যোগ হয়েছে · ব্যালেন্স '+bal.toLocaleString()+' 🍒');
   $('winAmt').textContent='+'+prize.toLocaleString()+' 🍒';
   closeM('wheelModal');$('winModal').classList.add('on');
  }finally{wheelClaiming=false;renderWheelClaim();}}
@@ -1712,7 +1770,8 @@ function unlockAd(){if(adBusy)return;
   countCompletedAd();unlockAds++;
   $('unlockProg').textContent=unlockNeed+'-এর মধ্যে '+unlockAds+' বিজ্ঞাপন দেখা হয়েছে';
   if(unlockAds>=unlockNeed){
-   add(unlockAmt);usePaidTurn();gameBase=0;confetti();hap('heavy');
+   add(unlockAmt,'game','গেম পুরস্কার'+(cur?' — '+cur.name:''));usePaidTurn();gameBase=0;confetti();hap('heavy');
+   toast('✅ +'+unlockAmt.toLocaleString()+' 🍒 যোগ হয়েছে · ব্যালেন্স '+bal.toLocaleString()+' 🍒');
    $('unlockSub').textContent='✅ ব্যালেন্সে যোগ হয়েছে! মোট +'+unlockAmt+' 🍒';
    $('unlockAdBtn').textContent='✅ নেওয়া হয়েছে';
    $('claimBtn').textContent='🎁 পুরস্কার ক্লেইম করুন 🍒 +'+diffReward[diff]+' · '+diffAds[diff]+' বিজ্ঞাপন';
@@ -2843,8 +2902,8 @@ function doNetAd(key){const n=NETADS.find(x=>x.key===key);if(!n)return;hap();
   taskProg=loadTaskProg();
   taskProg['net_'+key]=Math.min(n.limit,(taskProg['net_'+key]||0)+1);
   saveTaskProg();countCompletedAd();
-  add(ECON.ad_reward);confetti();hap('medium');
-  toast('+'+ECON.ad_reward.toLocaleString()+' 🍒 যোগ হয়েছে');
+  add(ECON.ad_reward,'ad',n.name+' বিজ্ঞাপন পুরো দেখা');confetti();hap('medium');
+  toast('✅ +'+ECON.ad_reward.toLocaleString()+' 🍒 যোগ হয়েছে · ব্যালেন্স '+bal.toLocaleString()+' 🍒');
   renderTasks();});}
 function taskTab(tab,btn){curTab=tab;
  document.querySelectorAll('#taskTabs button').forEach(b=>b.classList.remove('sel'));
@@ -2871,7 +2930,7 @@ function doAdTask(tab,i){const t=ADTASKS[tab][i],k=tab+i;hap();
  toast('📺 এই টাস্ক শীঘ্রই আসবে ইনশাআল্লাহ — এখন পুরস্কার নেই');}
 renderTasks();loadChannels();
 function doTask(i,amt){const b=$('task'+i);if(b.disabled)return;b.disabled=true;b.textContent='✅ সম্পন্ন';
- add(amt);confetti();hap('medium');toast('+'+amt+' 🍒 যোগ হয়েছে');}
+ add(amt,'task','টাস্ক পুরস্কার');confetti();hap('medium');toast('✅ +'+amt+' 🍒 যোগ হয়েছে · ব্যালেন্স '+bal.toLocaleString()+' 🍒');}
 const uid=user?.id||'guest';
 $('refLink').value='https://t.me/BlackCherryPlayBot?start=ref_'+uid;
 function copyRef(){navigator.clipboard?.writeText($('refLink').value);toast('লিংক কপি হয়েছে ✅');}
@@ -2942,7 +3001,7 @@ function withdraw(){const amt=Math.floor(+$('wdAmt').value),addr=$('wdAddr').val
  renderPayRows();renderWdList();hap('heavy');
  $('wdModalTxt').textContent='🛡️ বট এখন পুরো অ্যাকাউন্ট চেক করবে (চ্যানেল জয়েন, ক্যাপচা, গেম, ডিভাইস)। সব ঠিক থাকলে '+PAY[m].name+'-এ পাবেন '+req.value+' (ফি '+r.fee.toLocaleString()+' 🍒, মোট কাটা '+amt.toLocaleString()+' 🍒) ইনশাআল্লাহ। কোনো সমস্যা থাকলে উইথড্র স্থগিত থাকবে, চেরি কাটা হবে না — বটের চ্যাটে কারণ দেখুন।';
  $('wdModal').classList.add('on');
- tg?.sendData(JSON.stringify({type:'withdraw',method:m,amount:amt,fee:r.fee,payout:pay,value:req.value,account:addr,device:bcDevice,fp:bcFp,games:gamesPlayed,ad_log:adLogSummary()}));}
+ tg?.sendData(JSON.stringify({type:'withdraw',method:m,amount:amt,fee:r.fee,payout:pay,value:req.value,account:addr,device:bcDevice,fp:bcFp,games:gamesPlayed,app_balance:bal,app_earned:earned,app_hist:hist.slice(-60),ad_log:adLogSummary()}));}
 pickPay(payMethod);renderPayRows();renderWdList();
 function renderLb(){$('lb').innerHTML=
  `<div class="lbrow"><span>🍒 আপনি</span><b style="margin-left:auto;font-family:Outfit">${bal.toLocaleString()} 🍒</b></div>
