@@ -60,13 +60,33 @@ footer{text-align:center;opacity:.65;font-size:13px;margin-top:26px}
 .panel{transform-style:preserve-3d}
 h1{filter:drop-shadow(0 10px 22px rgba(236,72,153,.45))}
 
+
+/* poster + filter polish 2026-12-15 */
+.poster{background:linear-gradient(165deg,#fff7fb,#ffe4f1 55%,#f3e8ff);border-radius:20px;padding:16px 16px 14px;box-shadow:inset 0 0 0 2px rgba(236,72,153,.25)}
+.poster-top{text-align:center;font-weight:900;font-size:clamp(19px,4.5vw,27px);letter-spacing:.5px;color:#9d174d;text-transform:uppercase;margin-bottom:12px;text-shadow:0 2px 0 rgba(255,255,255,.9)}
+.poster-foot{text-align:center;font-weight:900;font-size:clamp(15px,3.6vw,20px);color:#fff;background:linear-gradient(92deg,#ec4899,#8b5cf6);border-radius:12px;padding:10px;margin-top:12px;letter-spacing:1px;box-shadow:0 8px 20px rgba(236,72,153,.4)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.chip{padding:9px 15px;border-radius:99px;font-size:14px;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.28);box-shadow:none}
+.chip.on{background:linear-gradient(135deg,#ec4899,#8b5cf6);border-color:transparent;box-shadow:0 8px 20px rgba(236,72,153,.45)}
+.chip b{opacity:.75;font-weight:700}
+.tpl{padding:0;overflow:hidden;background:linear-gradient(170deg,#fff7fb,#ffe9f4)}
+.tpl .pname{display:block;background:linear-gradient(92deg,#ec4899,#8b5cf6);color:#fff;font-weight:900;font-size:12.5px;padding:8px 6px;letter-spacing:.4px;text-transform:uppercase}
+.tpl canvas{border-radius:0}
+.tpl .scanme{display:block;color:#9d174d;font-weight:900;font-size:11.5px;letter-spacing:1.5px;padding:7px 4px 9px}
+.variants{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;margin:4px 0 2px}
+.vlabel{font-weight:800;font-size:14px}
+.swatches{display:flex;gap:8px;flex-wrap:wrap}
+.sw{width:36px;height:36px;border-radius:50%;padding:0;border:2.5px solid rgba(255,255,255,.55);box-shadow:0 6px 14px rgba(0,0,0,.4),inset 0 2px 4px rgba(255,255,255,.5)}
+.sw.on{border-color:#fff;transform:scale(1.18);box-shadow:0 0 0 3px rgba(240,171,252,.65),0 8px 18px rgba(0,0,0,.45)}
+.sw.orig{width:auto;height:36px;border-radius:99px;padding:0 14px;font-size:13px;background:rgba(255,255,255,.14)}
+@media(max-width:520px){.grid{grid-template-columns:repeat(2,1fr);gap:10px}.chip{padding:8px 12px;font-size:13px}}
 </style>
 </head>
 <body>
 <div class="orb a"></div><div class="orb b"></div><div class="hearts" aria-hidden="true"><span>❤️</span><span>💜</span><span>💖</span><span>💛</span><span>🩷</span><span>💎</span><span>❤️</span><span>💖</span></div>
 <div class="wrap">
 <header>
-<span class="badge">✨ প্রিভিউ — টেমপ্লেট পছন্দ করুন</span>
+<span class="badge">✨ ১৭টা ডিজাইন · ফিল্টার দিয়ে বাছুন</span>
 <h1>💖 QRLove</h1>
 <p class="sub">লিংক বা লেখা দাও — হার্ট, ডায়মন্ড, গোল ডট, পাতার মালায় গিফটের QR তৈরি!</p>
 </header>
@@ -81,22 +101,25 @@ h1{filter:drop-shadow(0 10px 22px rgba(236,72,153,.45))}
 
 <div class="stage">
 <div class="tiltwrap">
-<div class="card" id="card"><canvas id="preview" width="1000" height="1000"></canvas></div>
+<div class="card" id="card"><div class="poster"><div class="poster-top" id="posterTitle">💖 QRLove</div><canvas id="preview" width="1000" height="1000"></canvas><div class="poster-foot">📷 SCAN ME · স্ক্যান করুন 💖</div></div></div>
 <p class="caption" id="cap"></p>
 <p class="hint">👆 কার্ডে আঙুল/মাউস ঘোরালে 3D-তে নড়বে · ফোনের ক্যামেরা দিয়ে স্ক্যান করে দেখুন</p>
+<div class="variants"><span class="vlabel">🎨 রঙ বদলান:</span><div class="swatches" id="swatches"></div></div>
 <div class="actions">
 <button id="dl" class="green">⬇️ PNG ডাউনলোড</button>
+<button id="dlposter">🖼️ পোস্টার ডাউনলোড</button>
 <button id="copy" class="ghost">🔗 লিংক কপি</button>
 </div>
 </div>
 <div>
 <h2>🎨 টেমপ্লেট বাছুন</h2>
+<div class="chips" id="chips"></div>
 <div class="grid" id="grid"></div>
 <div class="note">✅ <b>স্ক্যান হবে ইনশাআল্লাহ:</b> সাজের মাঝখানে আসল QR কোড পুরোপুরি অক্ষত রাখা হয়েছে, প্রতিটা ডিজাইন স্ক্যান-টেস্ট করা।<br>⚠️ খুব লম্বা লিংক দিলে QR ঘন হয়ে স্ক্যান কঠিন হতে পারে — ছোট লিংক সবচেয়ে ভালো।</div>
 </div>
 </div>
 </div>
-<footer>QRLove প্রিভিউ · পছন্দের টেমপ্লেট বললেই ফাইনাল হবে ইনশাআল্লাহ</footer>
+<footer>💖 QRLove · গিফটের জন্য সুন্দর QR, স্ক্যান হবে ইনশাআল্লাহ</footer>
 </div>
 
 <script>
@@ -2561,20 +2584,64 @@ function render(){
  var t=txt.value.trim()||'https://reduanreyaz-max.github.io/nextgenmini-app/fruit-play/';
  var ok=drawStyledQR(preview.getContext('2d'),t,STYLES[cur],1000);
  cap.textContent=STYLES[cur].name;
+ document.getElementById('posterTitle').textContent=STYLES[cur].name;
  msg.textContent=ok?'✅ তৈরি! ক্যামেরা দিয়ে স্ক্যান করে দেখুন':'❌ লেখা বেশি লম্বা, ছোট করুন';
  msg.style.color=ok?'#6ee7b7':'#fda4af';
  document.querySelectorAll('.tpl').forEach(function(el,i){el.classList.toggle('sel',i===cur);});
  // thumbnails
- grid.querySelectorAll('canvas').forEach(function(cv,i){drawStyledQR(cv.getContext('2d'),t,STYLES[i],320);});
+ grid.querySelectorAll('canvas').forEach(function(cv,i){if(cv.parentNode.style.display!=='none')drawStyledQR(cv.getContext('2d'),t,STYLES[i],320);});
+}
+var CATS=[['all','✨ সব'],['heart','❤️ হার্ট'],['round','⭕ গোল'],['diamond','💎 ডায়মন্ড'],['leaf','🌿 পাতা']];
+function catOf(st){if(st.kind==='diamondHeart')return'diamond';if(st.kind==='leaf'||st.kind==='leafWreath')return'leaf';if(st.kind==='circle'||st.kind==='roundDark'||st.kind==='circleFull')return'round';return'heart';}
+var curCat='all';
+var chipsEl=document.getElementById('chips');
+CATS.forEach(function(c){
+ var n=c[0]==='all'?STYLES.length:STYLES.filter(function(st){return catOf(st)===c[0];}).length;
+ var b=document.createElement('button');b.className='chip'+(c[0]==='all'?' on':'');
+ b.innerHTML=c[1]+' <b>'+n+'</b>';
+ b.onclick=function(){curCat=c[0];chipsEl.querySelectorAll('.chip').forEach(function(x){x.classList.remove('on');});b.classList.add('on');applyFilter();};
+ chipsEl.appendChild(b);
+});
+function applyFilter(){
+ grid.querySelectorAll('.tpl').forEach(function(el,i){el.style.display=(curCat==='all'||catOf(STYLES[i])===curCat)?'':'none';});
+ render();
 }
 STYLES.forEach(function(st,i){
  var d=document.createElement('div');d.className='tpl';
- d.innerHTML='<canvas width="320" height="320"></canvas><span>'+st.name+'</span>';
+ d.innerHTML='<span class="pname">'+st.name+'</span><canvas width="320" height="320"></canvas><span class="scanme">📷 SCAN ME</span>';
  d.onclick=function(){cur=i;render();};
  grid.appendChild(d);
 });
+var PALETTES=[['লাল',['#dc2626','#b91c1c']],['গোলাপি',['#9d174d','#db2777','#f472b6']],['বেগুনি',['#6d28d9','#9333ea']],['নীল',['#1e3a8a','#2563eb']],['সবুজ',['#14532d','#16a34a']],['কালো',['#111111','#000000']],['সোনালি',['#a16207','#ca8a04','#eab308']]];
+var swEl=document.getElementById('swatches');
+function markSw(active){swEl.querySelectorAll('.sw').forEach(function(x){x.classList.toggle('on',x===active);});}
+PALETTES.forEach(function(pal){
+ var b=document.createElement('button');b.className='sw';b.title=pal[0];
+ b.style.background='linear-gradient(135deg,'+pal[1].join(',')+')';
+ b.onclick=function(){var st=STYLES[cur];if(!st._orig)st._orig={cols:st.cols,rainbow:!!st.rainbow};st.cols=pal[1];st.rainbow=false;markSw(b);render();};
+ swEl.appendChild(b);
+});
+var origBtn=document.createElement('button');origBtn.className='sw orig on';origBtn.textContent='আসল রঙ';
+origBtn.onclick=function(){var st=STYLES[cur];if(st._orig){st.cols=st._orig.cols;st.rainbow=st._orig.rainbow;}markSw(origBtn);render();};
+swEl.appendChild(origBtn);
+document.getElementById('dlposter').onclick=function(){
+ var st=STYLES[cur],W=1080,H=1380,cv=document.createElement('canvas');cv.width=W;cv.height=H;
+ var x=cv.getContext('2d'),cols=st.rainbow?['#ec4899','#8b5cf6']:(st.cols||['#ec4899','#8b5cf6']);
+ var g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,cols[0]);g.addColorStop(1,cols[cols.length-1]);
+ x.fillStyle=g;x.fillRect(0,0,W,H);
+ x.fillStyle='rgba(255,255,255,.14)';for(var i=0;i<26;i++){x.beginPath();x.arc((i*197)%W,(i*311)%H,26+(i%5)*14,0,7);x.fill();}
+ x.textAlign='center';x.fillStyle='#fff';
+ x.font='900 64px system-ui,sans-serif';x.fillText(st.name.replace(/^[^\w\u0980-\u09FF]+/,'').toUpperCase(),W/2,120);
+ x.font='700 34px system-ui,sans-serif';x.fillText('💖 QRLove',W/2,178);
+ x.fillStyle='#fff';rr(x,90,220,W-180,W-180,44);x.fill();
+ x.drawImage(preview,110,240,W-220,W-220);
+ x.fillStyle='rgba(0,0,0,.28)';rr(x,190,H-150,W-380,86,43);x.fill();
+ x.fillStyle='#fff';x.font='900 44px system-ui,sans-serif';x.fillText('📷 SCAN ME',W/2,H-94);
+ var a=document.createElement('a');a.download='qrlove-poster-'+st.id+'.png';a.href=cv.toDataURL('image/png');a.click();
+ msg.textContent='🖼️ পোস্টার ডাউনলোড হয়ে গেছে ইনশাআল্লাহ';
+};
 document.getElementById('gen').onclick=render;
-document.getElementById('rand').onclick=function(){var n;do{n=Math.floor(Math.random()*STYLES.length);}while(n===cur);cur=n;render();};
+document.getElementById('rand').onclick=function(){var pool=STYLES.map(function(st,i){return i;}).filter(function(i){return curCat==='all'||catOf(STYLES[i])===curCat;});var n;do{n=pool[Math.floor(Math.random()*pool.length)];}while(pool.length>1&&n===cur);cur=n;markSw(origBtn);render();};
 txt.addEventListener('input',function(){clearTimeout(window._t);window._t=setTimeout(render,450);});
 document.getElementById('dl').onclick=function(){
  var a=document.createElement('a');a.download='qr-'+STYLES[cur].id+'.png';a.href=preview.toDataURL('image/png');a.click();
