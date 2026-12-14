@@ -2774,7 +2774,7 @@ function channelCards(){
    :`<button class="btn ghost" disabled>✅ সম্পন্ন করেছি</button>`;
   return `<div class="adcard glass"><div class="aic">${CH_ICON[c.type]||'📢'}</div>
    <div><b>${escH(c.title)}</b><small class="rew">+${(+c.reward||0).toLocaleString()} 🍒</small>
-   <small>${CH_HINT[c.type]||''}</small></div>
+   <small>${c.type==='tg_join'?(c.auto_verify?'জয়েন করে ✅ চাপ দিলে অটো-যাচাই হবে':'জয়েন করে ✅ চাপুন — বট অ্যাডমিন না থাকলে স্ক্রিনশট লাগতে পারে'):(CH_HINT[c.type]||'')}</small></div>
    <div style="margin-left:auto;display:flex;flex-direction:column;gap:8px;flex:none">
    <button class="btn" onclick="openChLink(${i})">${CH_ACT[c.type]||'খুলুন'}</button>${claim}</div></div>`;}).join('');}
 /* ===== Ad-network task cards (reference style, owner 2026-12-13) =====
