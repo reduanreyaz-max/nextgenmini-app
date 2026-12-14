@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- v20261214adsgramfix --><html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<!-- v20261214adnets --><html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Black Cherry 🖤🍒</title><script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script>/* Adsgram raw-error guard (2026-12-14): the SDK pops its own
    English "AdsgramError / Block ... is not active" alert via
@@ -770,13 +770,6 @@ body.fs #sodaFx{display:none}
  <button class="btn ghost" style="width:100%;margin-top:9px" onclick="copyRef()">🔗 লিংক কপি করুন</button>
  <button class="btn ghost" style="width:100%;margin-top:9px" onclick="closeM('refModal')">পরে করব</button></div></div>
 
-<div class="modal" id="refVerifyModal"><div class="sheet"><button class="x" type="button" aria-label="বন্ধ করুন" onclick="closeM('refVerifyModal')">✕</button>
- <div style="font-size:52px;text-align:center">🎉</div>
- <h2 style="font-family:Outfit;text-align:center;margin-top:6px">শর্ত পূরণ হয়েছে!</h2>
- <p class="sub" style="text-align:center">১টা গেম + ২টা বিজ্ঞাপন শেষ ✅ এখন এক চাপে যাচাই করলেই রেফারেল গণনা হবে আর বন্ধু <b>1,667 🍒 (≈ ৳2)</b> বোনাস পাবেন ইনশাআল্লাহ।</p>
- <button class="btn" style="width:100%" onclick="confirmReferralVerify()">🛡️ এখনই যাচাই করুন</button>
- <button class="btn ghost" style="width:100%;margin-top:9px" onclick="closeM('refVerifyModal')">পরে করব</button></div></div>
-
 <div class="modal" id="winModal"><div class="sheet"><button class="x" type="button" aria-label="বন্ধ করুন" onclick="closeM('winModal')">✕</button><div class="heroMascot mascot-slot"></div>
  <h2 id="winAmt" style="font-family:Outfit;margin-top:8px">+150 🍒</h2><p class="sub">অভিনন্দন! পুরস্কার জিতেছেন 🎉</p>
  <button class="btn" style="width:100%" onclick="closeM('winModal')">নিন</button></div></div>
@@ -1282,30 +1275,6 @@ function verifyDevice(){const g=+localStorage.getItem('fp_games')||0;const link=
  if(tg?.openTelegramLink){tg.openTelegramLink(link);}else{window.open(link,'_blank');}
  toast('বটে গিয়ে Start চাপ দিলেই যাচাই হবে 🛡️');}
 
-/* Auto referral-verify prompt (owner approved 2026-12-14): games/ads live
-   in localStorage; bot learns them only via verify/sync/withdraw, so when
-   1 game + 2 completed ads are met, prompt one-tap verify (max 1/day).
-   Bot still re-checks captcha/app/games/ads/device before paying. */
-function maybePromptReferralVerify(){
-  try{
-    if(localStorage.getItem('fp_ref_verify_sent'))return;
-    const g=+localStorage.getItem('fp_games')||0;
-    if(g<1||adsWatchedTotal()<2)return;
-    const last=+localStorage.getItem('fp_ref_verify_prompt')||0;
-    if(Date.now()-last<864e5)return;
-    if(document.querySelector('.modal.on')){setTimeout(maybePromptReferralVerify,3000);return;}
-    localStorage.setItem('fp_ref_verify_prompt',String(Date.now()));
-    const m=document.getElementById('refVerifyModal');
-    if(m)m.classList.add('on');
-    else toast('🎉 শর্ত পূরণ! প্রোফাইলে 🛡️ যাচাই চাপলেই রেফারেল গণনা হবে');
-  }catch(e){}
-}
-function confirmReferralVerify(){
-  localStorage.setItem('fp_ref_verify_sent','1');
-  document.getElementById('refVerifyModal')?.classList.remove('on');
-  verifyDevice();
-}
-
 const hap=t=>{try{tg?.HapticFeedback?.impactOccurred(t||'light');}catch(e){}
  try{if(navigator.vibrate)navigator.vibrate(t==='heavy'?45:t==='medium'?28:14);}catch(e){}};
 let lastCollectHap=0;
@@ -1487,7 +1456,7 @@ function adsWatchedTotal(){try{const t=+localStorage.getItem('fp_ads_total')||0;
  const logged=a.filter(e=>e.ok).length;return Math.max(t,logged);}catch(e){return +localStorage.getItem('fp_ads_total')||0;}}
 function countCompletedAd(){const n=adsToday()+1;
  localStorage.setItem('fp_ads_day',JSON.stringify({d:todayKey(),n}));
- localStorage.setItem('fp_ads_total',adsWatchedTotal()+1);setTimeout(maybePromptReferralVerify,1500);return n;}
+ localStorage.setItem('fp_ads_total',adsWatchedTotal()+1);return n;}
 function adCapLeft(){return Math.max(0,AD_DAILY_CAP-adsToday());}
 /* Owner rule: reward ONLY on verified success callback.
    Log every attempt (network, success/fail, context) locally;
@@ -1501,6 +1470,32 @@ function logAd(net,ok,ctx,reason){try{
 /* Every verified completed standalone ad credits immediately:
    +ad_reward, history entry with the ACTUAL network, toast, counter. */
 const NET_NAME={monetag:'Monetag',adsgram:'Adsgram',adexium:'Adexium',demo:'ডেমো'};
+/* Ad-network health (2026-12-14): remember each network's last result
+   so the task page can show honest status (no silent fail) and generic
+   chains can skip a known-inactive Adsgram block for 10 minutes
+   instead of popping its error every time. Explicit Adsgram card tap
+   still tries Adsgram first (owner can test activation). */
+function adHealth(){try{return JSON.parse(localStorage.getItem('bc_ad_health')||'{}');}catch(e){return{};}}
+function setAdHealth(net,ok,reason){try{const h=adHealth();
+ h[net]={ok:ok?1:0,reason:reason||(ok?'completed':''),ts:Date.now()};
+ localStorage.setItem('bc_ad_health',JSON.stringify(h));}catch(e){}}
+function adsgramBlocked(){const h=adHealth().adsgram;
+ return !!(h&&!h.ok&&h.reason==='block_inactive'&&Date.now()-h.ts<600000);}
+function adSdkOk(net){return net==='monetag'?typeof window.show_12482444==='function'
+ :net==='adsgram'?!!(window.Adsgram&&typeof window.Adsgram.init==='function')
+ :typeof window.AdexiumWidget==='function';}
+function adStatusHtml(){const h=adHealth();
+ const one=(net,name)=>{let t;
+  if(!adSdkOk(net))t='❌ লোড হয়নি';
+  else if(h[net]&&h[net].ok)t='✅ চলছে';
+  else if(h[net]&&h[net].reason==='block_inactive')t='⏳ ব্লক চালু হয়নি';
+  else if(h[net]&&h[net].reason==='no_fill')t='⚠️ এখন বিজ্ঞাপন নেই';
+  else if(h[net]&&!h[net].ok)t='⚠️ সমস্যা হয়েছে';
+  else t='✅ প্রস্তুত';
+  return name+' '+t;};
+ return '<div class="taskhead" style="font-size:13px">📺 '
+  +one('monetag','Monetag')+' · '+one('adsgram','Adsgram')
+  +' · '+one('adexium','Adexium')+'</div>';}
 function creditAdReward(net,ctx){
  if(adCapLeft()<=0){logAd(net,false,ctx,'daily_cap');
   toast('আজকের বিজ্ঞাপন পুরস্কারের সীমা শেষ — কাল আবার আসুন 🌙');return false;}
@@ -1510,7 +1505,8 @@ function creditAdReward(net,ctx){
  toast('✅ +'+ECON.ad_reward.toLocaleString()+' 🍒 যোগ হয়েছে · ব্যালেন্স '+bal.toLocaleString()+' 🍒');
  return true;}
 function adFailToast(){const r=lastAdReason;
- toast(r==='busy'?'⏳ বিজ্ঞাপন চলছে — শেষ হলে আবার চাপুন'
+ toast(r==='block_inactive'?'⏳ Adsgram ব্লক এখনো চালু হয়নি — Monetag বিজ্ঞাপন দেখুন'
+  :r==='busy'?'⏳ বিজ্ঞাপন চলছে — শেষ হলে আবার চাপুন'
   :r==='early_close'?'⚠️ বিজ্ঞাপন আগেই বন্ধ হয়েছে — পুরো দেখলেই +'+ECON.ad_reward+' 🍒'
   :r==='timeout'?'⚠️ বিজ্ঞাপন আটকে গেছে — আবার চেষ্টা করুন'
   :AD_UNAVAILABLE_MSG);}
@@ -1546,7 +1542,8 @@ function _showAdsgramAd(){return new Promise(res=>{
   if(!adsgramCtrl){
    adsgramCtrl=window.Adsgram.init({blockId:'65292',debug:false});
    try{
-    adsgramCtrl.addEventListener('onError',sweepAdsgramErrorModal);
+    adsgramCtrl.addEventListener('onError',e=>{sweepAdsgramErrorModal();
+     if(/not active/i.test(String((e&&e.message)||e||'')))lastAdReason='block_inactive';});
     adsgramCtrl.addEventListener('onBannerNotFound',sweepAdsgramErrorModal);
     adsgramCtrl.addEventListener('onReward',()=>{
      if(adsgramRewardCb)adsgramRewardCb();});
@@ -1568,8 +1565,11 @@ function _showAdsgramAd(){return new Promise(res=>{
        before declaring early-close, so a watched ad never loses pay. */
     setTimeout(()=>{lastAdReason=rewarded?'completed':'early_close';
      fin(rewarded);},1500);})
-   .catch(()=>{clearTimeout(to);
-    setTimeout(()=>{lastAdReason=rewarded?'completed':'no_fill';
+   .catch(err=>{clearTimeout(to);
+    if(/not active/i.test(String((err&&err.message)||err||'')))
+     lastAdReason='block_inactive';
+    setTimeout(()=>{if(rewarded)lastAdReason='completed';
+     else if(lastAdReason!=='block_inactive')lastAdReason='no_fill';
      fin(rewarded);},800);});
  }catch(e){sweepAdsgramErrorModal();lastAdReason='error';res(false);}});}
 /* ===== Adexium rewarded ads (Placement #15585, Interstitial TMA) =====
@@ -1600,7 +1600,7 @@ function _showAdexiumAd(){return new Promise(res=>{
   const onClosed=()=>{if(shown)setTimeout(()=>{
      if(!done)lastAdReason='early_close';fin(false);},2500);
     else{lastAdReason='no_fill';fin(false);}};
-  const to=setTimeout(()=>{if(!shown){lastAdReason='timeout';fin(false);}},25000);
+  const to=setTimeout(()=>{if(!shown){lastAdReason='no_fill';fin(false);}},15000);
   const to2=setTimeout(()=>{lastAdReason='timeout';fin(false);},150000);
   adexiumAds.on('adReceived',onRecv);
   adexiumAds.on('noAdFound',onNone);
@@ -1608,7 +1608,14 @@ function _showAdexiumAd(){return new Promise(res=>{
   adexiumAds.on('adPlaybackCompleted',onDone);
   adexiumAds.on('adClosed',onClosed);
   const pr=adexiumAds.requestRewardedAd('interstitial');
-  if(pr&&pr.catch)pr.catch(()=>{});
+  /* Promise result too (docs: Promise<AdexiumAd[]>): display if the
+     event was missed, fail fast on rejection instead of hanging
+     until the no-show timeout, then Monetag fallback runs at once. */
+  if(pr&&pr.then)pr.then(ads=>{
+    if(done||shown)return;
+    if(ads&&ads.length)onRecv(ads);
+    else setTimeout(()=>{if(!done&&!shown){lastAdReason='no_fill';fin(false);}},6000);
+   }).catch(()=>{if(!done&&!shown){lastAdReason='no_fill';fin(false);}});
  }catch(e){lastAdReason='error';res(false);}});}
 function _showMonetagAd(){return new Promise(res=>{
  const fn=window.show_12482444;
@@ -1625,13 +1632,46 @@ function _showMonetagAd(){return new Promise(res=>{
 
 function showAdsgramAd(){if(window.BC_TEST){lastAdNet='demo';return showDemoAd(true).then(v=>{lastAdReason=v?'completed':'early_close';logAd('demo',v,'adsgram-card',lastAdReason);return v;});}
  return _showAdsgramAd().then(ok=>{if(ok)lastAdNet='adsgram';
+  setAdHealth('adsgram',ok,lastAdReason);
   logAd('adsgram',ok,'',lastAdReason);return ok;});}
 function showAdexiumAd(){if(window.BC_TEST){lastAdNet='demo';return showDemoAd(true).then(v=>{lastAdReason=v?'completed':'early_close';logAd('demo',v,'adexium-card',lastAdReason);return v;});}
  return _showAdexiumAd().then(ok=>{if(ok)lastAdNet='adexium';
+  setAdHealth('adexium',ok,lastAdReason);
   logAd('adexium',ok,'',lastAdReason);return ok;});}
 function showMonetagAd(){if(window.BC_TEST){lastAdNet='demo';return showDemoAd(true).then(v=>{lastAdReason=v?'completed':'early_close';logAd('demo',v,'monetag-card',lastAdReason);return v;});}
  return _showMonetagAd().then(ok=>{if(ok)lastAdNet='monetag';
+  setAdHealth('monetag',ok,lastAdReason);
   logAd('monetag',ok,'',lastAdReason);return ok;});}
+/* Waterfall chains (2026-12-14): every chain ENDS with a Monetag
+   attempt, so a rewarded ad is available whenever Monetag has fill.
+   Generic reward ads rotate the starting network (Monetag first
+   always starved Adsgram/Adexium — owner saw only Monetag).
+   Early close stops the chain: the user chose to close, do not
+   auto-open another network's ad on top of that choice. */
+const AD_FN={monetag:showMonetagAd,adsgram:showAdsgramAd,adexium:showAdexiumAd};
+function adChain(preferred){
+ let order;
+ if(preferred==='adsgram')order=['adsgram','monetag','adexium','monetag'];
+ else if(preferred==='adexium')order=['adexium','monetag','adsgram','monetag'];
+ else if(preferred==='monetag')order=['monetag','adexium','adsgram','monetag'];
+ else{order=[['monetag','adsgram','adexium'],
+              ['adsgram','adexium','monetag'],
+              ['adexium','monetag','adsgram']][adsToday()%3].concat('monetag');
+  if(adsgramBlocked())order=order.filter(n=>n!=='adsgram');}
+ return order.map(n=>({net:n,fn:AD_FN[n]}));}
+function adFallbackToast(net){
+ toast(lastAdReason==='block_inactive'
+  ?'⏳ Adsgram ব্লক এখনো চালু হয়নি — অন্য বিজ্ঞাপন দেখানো হচ্ছে'
+  :(NET_NAME[net]||net)+' এখন বিজ্ঞাপন নেই — অন্য বিজ্ঞাপন দেখানো হচ্ছে');}
+function runAdChain(chain){
+ const attempt=i=>chain[i].fn().then(ok=>{
+  if(ok)return true;
+  if(lastAdReason==='early_close')return false;
+  if(i+1<chain.length){adFallbackToast(chain[i].net);
+   return new Promise(r=>setTimeout(r,900)).then(()=>{
+    toast('📺 বিজ্ঞাপন লোড হচ্ছে...');return attempt(i+1);});}
+  return false;});
+ return attempt(0);}
 /* adBusy watchdog: a hung SDK promise must never lock ads forever. */
 let adBusySince=0;
 function adBusyCheck(){if(adBusy&&Date.now()-adBusySince>150000){
@@ -1648,21 +1688,7 @@ function showRewardAd(kind){if(window.BC_TEST){
  return new Promise(res=>{
  if(adBusyCheck()){lastAdReason='busy';logAd('app',false,kind||'reward','busy');return res(false);}
  adBusySet(true);toast('📺 বিজ্ঞাপন লোড হচ্ছে...');
- const fin=v=>{adBusySet(false);res(v);};
- const fallback=()=>{showAdsgramAd().then(ok=>{
-   if(ok)fin(true);else showAdexiumAd().then(fin);});};
- const fn=window.show_12482444;
- if(typeof fn!=='function'){logAd('monetag',false,kind||'reward','no_sdk');fallback();return;}
- let settled=false;
- /* 120s: never fire a fallback ad on top of a still-open ad —
-    that double-ad was eating verified completions. */
- const to=setTimeout(()=>{if(settled)return;settled=true;
-  logAd('monetag',false,kind||'reward','timeout');fallback();},120000);
- try{const pr=fn();
-  if(pr&&pr.then)pr.then(()=>{if(settled)return;settled=true;clearTimeout(to);lastAdNet='monetag';lastAdReason='completed';logAd('monetag',true,kind||'reward','completed');fin(true);})
-                    .catch(()=>{if(settled)return;settled=true;clearTimeout(to);logAd('monetag',false,kind||'reward','no_fill');fallback();});
-  else{settled=true;clearTimeout(to);logAd('monetag',false,kind||'reward','error');fallback();}
- }catch(e){if(!settled){settled=true;clearTimeout(to);logAd('monetag',false,kind||'reward','error');fallback();}}});}
+ runAdChain(adChain(null)).then(ok=>{adBusySet(false);res(ok);});});}
 /* Interstitial ONLY after a game ends (owner rule): at most once per
    90 seconds, never while a rewarded ad is running, never browsing. */
 function gameOverAd(){/* Owner fix 2026-12-14: NO silent non-rewarded
@@ -1681,6 +1707,18 @@ function gameOverAd(){/* Owner fix 2026-12-14: NO silent non-rewarded
    fires (Adsgram done!==true, Adexium no adPlaybackCompleted,
    Monetag promise rejects) = NO reward. */
 let entryAdDone=false;
+function entryFallback(){
+ /* Monetag entry had no fill / SDK missing: try the other networks
+    (rewarded), Monetag last — never a silent watched-but-unpaid or
+    silently-missing entry ad. */
+ const chain=[{net:'adexium',fn:showAdexiumAd},
+             {net:'adsgram',fn:showAdsgramAd},
+             {net:'monetag',fn:showMonetagAd}]
+  .filter(c=>c.net!=='adsgram'||!adsgramBlocked());
+ runAdChain(chain)
+ .then(ok=>{adBusySet(false);
+  if(ok)creditAdReward(lastAdNet||'monetag','entry');
+  else adFailToast();});}
 function entryAd(tries){if(entryAdDone)return;
  if(window.BC_TEST){entryAdDone=true;
   setTimeout(()=>showDemoAd(true).then(ok=>{
@@ -1688,17 +1726,26 @@ function entryAd(tries){if(entryAdDone)return;
    else{logAd('demo',false,'entry','early_close');adFailToast();}}),1200);return;}
  try{if(sessionStorage.getItem('bc_entry_ad')){entryAdDone=true;return;}}catch(e){}
  const fn=window.show_12482444;
- if(typeof fn!=='function'){if((tries||0)<20)setTimeout(()=>entryAd((tries||0)+1),500);return;}
+ if(typeof fn!=='function'){
+  if((tries||0)<20){setTimeout(()=>entryAd((tries||0)+1),500);return;}
+  entryAdDone=true;
+  try{sessionStorage.setItem('bc_entry_ad','1');}catch(e){}
+  logAd('monetag',false,'entry','no_sdk');
+  if(!adBusyCheck()){adBusySet(true);entryFallback();}
+  return;}
  entryAdDone=true;
  try{sessionStorage.setItem('bc_entry_ad','1');}catch(e){}
- setTimeout(()=>{try{const pr=fn({type:'inApp',inAppSettings:
+ setTimeout(()=>{if(adBusyCheck())return;adBusySet(true);
+  try{const pr=fn({type:'inApp',inAppSettings:
    {frequency:1,capping:0.1,interval:30,timeout:5,everyPage:false}});
-  /* Entry ad now credits +150 when it finishes/closes, same as any
-     other completed ad — no more watched-but-unpaid ads. */
-  if(pr&&pr.then)pr.then(()=>{logAd('monetag',true,'entry','completed');
+  if(pr&&pr.then)pr.then(()=>{adBusySet(false);
+    setAdHealth('monetag',true,'completed');
+    logAd('monetag',true,'entry','completed');
     creditAdReward('monetag','entry');})
-   .catch(()=>logAd('monetag',false,'entry','no_fill'));
- }catch(e){logAd('monetag',false,'entry','error');}},1200);}
+   .catch(()=>{setAdHealth('monetag',false,'no_fill');
+    logAd('monetag',false,'entry','no_fill');entryFallback();});
+  else{logAd('monetag',false,'entry','error');entryFallback();}
+ }catch(e){logAd('monetag',false,'entry','error');entryFallback();}},1200);}
 if(document.readyState==='loading')
  document.addEventListener('DOMContentLoaded',()=>entryAd(0));
 else entryAd(0);
@@ -1844,7 +1891,7 @@ function endGame(pts,msg){gamesPlayed++;localStorage.setItem('fp_games',gamesPla
  $('playBtn').textContent='🔁 আবার খেলুন';
  $('overlayTxt').textContent='🔁 আবার খেলতে চাপুন';
  $('startOverlay').style.display='flex';setGameGate(true);gameOverAd();
- if(gamesPlayed===1&&adsWatchedTotal()<2)setTimeout(()=>toast('🎉 ১টা গেম শেষ! ২টা বিজ্ঞাপন পুরো দেখলেই যাচাইয়ের পপআপ আসবে ইনশাআল্লাহ'),600);setTimeout(maybePromptReferralVerify,1800);}
+ if(gamesPlayed===1)setTimeout(()=>toast('🎉 ১টা গেম শেষ! ২টা বিজ্ঞাপন পুরো দেখে প্রোফাইলে 🛡️ যাচাই চাপলেই রেফারেল গণনা হবে'),600);}
 let unlockAds=0,unlockAmt=0,unlockNeed=1,reviveCb=null,reviveEndCb=null,gameBase=0;
 /* Game-ad gate (owner 2026-12-14): first game of the day free; after a
    game ends, the NEXT game needs ONE rewarded ad (+150 credited) —
@@ -3015,15 +3062,7 @@ function doNetAd(key){const n=NETADS.find(x=>x.key===key);if(!n)return;hap();
  adBusySet(true);toast('📺 বিজ্ঞাপন লোড হচ্ছে...');
  /* Adsgram inactive/no-fill -> friendly note + automatic fallback
     Monetag, then Adexium. Reward only on a completed ad. */
- const chain=key==='adsgram'?[showAdsgramAd,showMonetagAd,showAdexiumAd]
-            :key==='adexium'?[showAdexiumAd,showMonetagAd]
-            :[showMonetagAd,showAdexiumAd];
- const attempt=i=>chain[i]().then(ok=>{
-  if(!ok&&i+1<chain.length){toast(AD_UNAVAILABLE_MSG);
-   return new Promise(r=>setTimeout(r,900)).then(()=>{
-    toast('📺 বিজ্ঞাপন লোড হচ্ছে...');return attempt(i+1);});}
-  return ok;});
- attempt(0).then(ok=>{adBusySet(false);
+ runAdChain(adChain(key)).then(ok=>{adBusySet(false);
   if(!ok){adFailToast();return;}
   taskProg=loadTaskProg();
   taskProg['net_'+key]=Math.min(n.limit,(taskProg['net_'+key]||0)+1);
@@ -3039,12 +3078,12 @@ function renderTasks(){taskProg=loadTaskProg();
  if(curTab==='social'){$('taskList').innerHTML=
   /* Owner 2026-12-14: channel join tasks FIRST, ad cards below. */
   '<div class="taskhead" id="chTasks">📢 চ্যানেল টাস্ক</div>'+channelCards()
-  +'<div class="taskhead">📺 বিজ্ঞাপন টাস্ক</div>'+netCards()
+  +'<div class="taskhead">📺 বিজ্ঞাপন টাস্ক</div>'+adStatusHtml()+netCards()
   +TASKS.map((t,i)=>
   `<div class="adcard glass"><div class="aic">${t[0]}</div>
    <div><b>${t[1]}</b><small class="rew">+${t[2]} 🍒</small></div>
    <button class="btn" id="task${i}" onclick="doTask(${i},${t[2]})">করুন</button></div>`).join('');return;}
- if(curTab==='daily'){$('taskList').innerHTML=netCards();return;}
+ if(curTab==='daily'){$('taskList').innerHTML=adStatusHtml()+netCards();return;}
  $('taskList').innerHTML=ADTASKS[curTab].map((t,i)=>{const k=curTab+i;
   const done=Math.min(t[3],taskProg[k]||0);
   return `<div class="adcard glass"><div class="aic">${t[0]}</div>
@@ -3065,7 +3104,6 @@ function copyRef(){navigator.clipboard?.writeText($('refLink').value);toast('ল
 setTimeout(()=>{try{if(sessionStorage.getItem('bc_ref_pop'))return;sessionStorage.setItem('bc_ref_pop','1');}catch(e){}
  const inp=$('refLinkPop');if(inp)inp.value=$('refLink')?.value||myRefLink();
  $('refModal')?.classList.add('on');},3500);
-setTimeout(maybePromptReferralVerify,6000);
 function shareRef(){const u='https://t.me/share/url?url='+encodeURIComponent($('refLink').value)+
  '&text='+encodeURIComponent('🖤🍒 Black Cherry — গেম খেলে আয় করুন! আমার লিংকে জয়েন করুন');
  tg?tg.openTelegramLink(u):window.open(u);}
