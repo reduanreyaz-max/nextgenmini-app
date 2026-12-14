@@ -93,7 +93,7 @@ h1{filter:drop-shadow(0 10px 22px rgba(236,72,153,.45))}
 
 <div class="panel">
 <div class="row">
-<input id="txt" value="https://reduanreyaz-max.github.io/nextgenmini-app/fruit-play/" placeholder="এখানে লিংক বা লেখা লিখুন…" autocomplete="off">
+<input id="txt" value="https://t.me/BlackCherryPlayBot" placeholder="এখানে লিংক বা লেখা লিখুন…" autocomplete="off">
 <button id="gen">🎨 তৈরি করুন</button>
 <button id="rand" class="ghost">🎲 অন্য ডিজাইন</button>
 </div>
@@ -149,7 +149,7 @@ h1{filter:drop-shadow(0 10px 22px rgba(236,72,153,.45))}
  * @param typeNumber 1 to 40
  * @param errorCorrectionLevel 'L','M','Q','H'
  */
-export const qrcode = function(typeNumber, errorCorrectionLevel) {
+var qrcode = function(typeNumber, errorCorrectionLevel) {
 
   const PAD0 = 0xEC;
   const PAD1 = 0x11;
@@ -2408,7 +2408,7 @@ function heartPath(ctx,cx,cy,w){
 function rr(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.lineTo(x+w-r,y);ctx.quadraticCurveTo(x+w,y,x+w,y+r);ctx.lineTo(x+w,y+h-r);ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);ctx.lineTo(x+r,y+h);ctx.quadraticCurveTo(x,y+h,x,y+h-r);ctx.lineTo(x,y+r);ctx.quadraticCurveTo(x,y,x+r,y);ctx.closePath();}
 function circle(ctx,x,y,r){ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();}
 function makeQR(text,dot){
- var levels=['H','M','L'];
+ var levels=['H','Q','M','L'];
  for(var i=0;i<levels.length;i++){try{var qr=qrcode(0,levels[i]);qr.addData(text);qr.make();return qr;}catch(e){}}
  return null;
 }
@@ -2429,6 +2429,7 @@ function drawStyledQR(ctx,text,style,size){
  if(!qr)return false;
  var n=qr.getModuleCount();
  var coreFrac=(style.kind==='leaf'||style.kind==='leafWreath')?0.52:((style.kind==='circle'||style.kind==='roundDark'||style.kind==='circleFull')?0.54:((style.kind==='diamondHeart')?0.40:((style.kind==='heart'||style.kind==='heartSolid'||style.kind==='heartFull')?(style.shape==='dot'?0.55:0.50):0.575)));
+ if(n>=45){coreFrac=Math.max(coreFrac,(style.kind==='diamondHeart')?0.50:((style.kind==='leaf'||style.kind==='leafWreath')?0.58:0.66));}
  var core=S*coreFrac,cell=core/n;
  var cx=S/2,cy=(style.kind==='heart'||style.kind==='heartSolid'||style.kind==='heartFull')?S*0.44:((style.kind==='diamondHeart')?S*0.45:S/2);
  var x0=cx-core/2,y0=cy-core/2;
@@ -2570,7 +2571,7 @@ function drawStyledQR(ctx,text,style,size){
  drawFinder(ctx,x0+(n-7)*cell,y0,cell,darkCol(colorAt(style,0.75,0.2)),round);
  drawFinder(ctx,x0,y0+(n-7)*cell,cell,darkCol(colorAt(style,0.25,0.8)),round);
  // tiny heart center for heart styles (error correction H tolerates)
- if(style.kind==='heart'||style.kind==='heartSolid'||style.kind==='heartFull'){
+ if(n<=45&&(style.kind==='heart'||style.kind==='heartSolid'||style.kind==='heartFull')){
    ctx.fillStyle='#ffffff';circle(ctx,cx,cy,cell*1.55);
    ctx.fillStyle=colorAt(style,.5,.5);heartPath(ctx,cx,cy,cell*2.7);ctx.fill();
  }
@@ -2580,16 +2581,18 @@ function drawStyledQR(ctx,text,style,size){
 </script>
 <script>
 var cur=0,preview=document.getElementById('preview'),txt=document.getElementById('txt'),msg=document.getElementById('msg'),cap=document.getElementById('cap'),grid=document.getElementById('grid');
+var SAMPLE='https://t.me/BlackCherryPlayBot';
 function render(){
- var t=txt.value.trim()||'https://reduanreyaz-max.github.io/nextgenmini-app/fruit-play/';
+ var t=txt.value.trim()||SAMPLE;
  var ok=drawStyledQR(preview.getContext('2d'),t,STYLES[cur],1000);
+ if(!ok)drawStyledQR(preview.getContext('2d'),SAMPLE,STYLES[cur],1000);
  cap.textContent=STYLES[cur].name;
  document.getElementById('posterTitle').textContent=STYLES[cur].name;
- msg.textContent=ok?'✅ তৈরি! ক্যামেরা দিয়ে স্ক্যান করে দেখুন':'❌ লেখা বেশি লম্বা, ছোট করুন';
- msg.style.color=ok?'#6ee7b7':'#fda4af';
+ msg.textContent=ok?'✅ তৈরি! ক্যামেরা দিয়ে স্ক্যান করে দেখুন':'⚠️ লেখা অনেক বেশি লম্বা — নমুনা QR দেখাচ্ছি, লেখা একটু ছোট করুন';
+ msg.style.color=ok?'#6ee7b7':'#fcd34d';
  document.querySelectorAll('.tpl').forEach(function(el,i){el.classList.toggle('sel',i===cur);});
- // thumbnails
- grid.querySelectorAll('canvas').forEach(function(cv,i){if(cv.parentNode.style.display!=='none')drawStyledQR(cv.getContext('2d'),t,STYLES[i],320);});
+ // thumbnails: never blank — fall back to sample if content too long
+ grid.querySelectorAll('canvas').forEach(function(cv,i){if(cv.parentNode.style.display!=='none'){if(!drawStyledQR(cv.getContext('2d'),t,STYLES[i],320))drawStyledQR(cv.getContext('2d'),SAMPLE,STYLES[i],320);}});
 }
 var CATS=[['all','✨ সব'],['heart','❤️ হার্ট'],['round','⭕ গোল'],['diamond','💎 ডায়মন্ড'],['leaf','🌿 পাতা']];
 function catOf(st){if(st.kind==='diamondHeart')return'diamond';if(st.kind==='leaf'||st.kind==='leafWreath')return'leaf';if(st.kind==='circle'||st.kind==='roundDark'||st.kind==='circleFull')return'round';return'heart';}
