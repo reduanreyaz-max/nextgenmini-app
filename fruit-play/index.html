@@ -677,7 +677,8 @@ body.fs #sodaFx{display:none}
  <div id="taskList"></div></div>
 <div class="page" id="pg-games"><h2 class="sec">🎮 সব গেম</h2><div class="games" id="gameCards2" style="flex-wrap:wrap;overflow:visible"></div></div>
 <div class="page" id="pg-friends"><h2 class="sec">👥 বন্ধুদের আমন্ত্রণ করুন</h2>
- <div class="card glass"><p>প্রতি বন্ধুর জন্য <b id="refBonusTxt">833 🍒</b> বোনাস (প্রায় <span id="refBonusTk">৳1.00</span>)!</p>
+ <div class="card glass"><p>প্রতি বন্ধুর জন্য <b id="refBonusTxt">1,667 🍒</b> বোনাস (প্রায় <span id="refBonusTk">৳2.00</span>)!</p>
+ <p style="color:var(--mut);font-size:13.5px;margin-top:6px">বন্ধু ক্যাপচা যাচাই করে অ্যাপে ঢুকে অন্তত <b>১টা গেম</b> খেলে <b>২টা বিজ্ঞাপন</b> পুরো দেখলেই রেফারেল গণনা হবে আর বোনাস আসবে ইনশাআল্লাহ।</p>
  <input id="refLink" readonly><button class="btn" style="width:100%" onclick="copyRef()">🔗 লিংক কপি করুন</button>
  <button class="btn ghost" style="width:100%;margin-top:10px" onclick="shareRef()">📤 Telegram-এ শেয়ার করুন</button></div></div>
 <div class="page" id="pg-profile"><h2 class="sec">👤 প্রোফাইল</h2>
@@ -709,7 +710,7 @@ body.fs #sodaFx{display:none}
   <p style="color:var(--mut);font-size:12px;margin-top:8px">🛡️ উইথড্রর আগে বট পুরো অ্যাকাউন্ট চেক করবে — সব চ্যানেলে জয়েন, ক্যাপচা, ২টা গেম আর ডিভাইস যাচাই ঠিক থাকলেই রিকোয়েস্ট যাবে। কোনো সমস্যা থাকলে উইথড্র স্থগিত থাকবে আর বটে কারণ জানিয়ে দেওয়া হবে।</p>
  <p style="color:var(--mut);font-size:12px;margin-top:8px" id="wdRate">রেট: 100,000 🍒 = ৳120 = 1 USDT · 💚 USDT: পাবেন সর্বনিম্ন 0.20 USDT (20,000 🍒) + ফি 0.02 USDT (2,000 🍒) = মোট 22,000 🍒 · 🩷 বিকাশ/নগদ: পাবেন সর্বনিম্ন ৳30 (25,000 🍒) + ফি ৳5 (4,167 🍒) = মোট 29,167 🍒 · মালিক Approve করলে পেমেন্ট পাঠানো হবে ইনশাআল্লাহ।</p>
  <div id="wdList"></div></div>
- <div class="card glass"><h3>🛡️ অ্যাকাউন্ট যাচাই</h3><p style="color:var(--mut);font-size:14px;margin-top:6px">এক ডিভাইসে একটাই অ্যাকাউন্ট — ভুয়া/মাল্টি অ্যাকাউন্ট ঠেকাতে যাচাই করুন। ক্যাপচা + অ্যাপে ঢোকা + ২টা গেম খেলার পর এখানে যাচাই চাপলেই রেফারেল গণনা হবে ইনশাআল্লাহ।</p><button class="btn" style="width:100%;margin-top:10px" onclick="verifyDevice()">🛡️ এখনই যাচাই করুন</button></div>
+ <div class="card glass"><h3>🛡️ অ্যাকাউন্ট যাচাই</h3><p style="color:var(--mut);font-size:14px;margin-top:6px">এক ডিভাইসে একটাই অ্যাকাউন্ট — ভুয়া/মাল্টি অ্যাকাউন্ট ঠেকাতে যাচাই করুন। ক্যাপচা + অ্যাপে ঢোকা + ১টা গেম + ২টা বিজ্ঞাপন পুরো দেখার পর এখানে যাচাই চাপলেই রেফারেল গণনা হবে ইনশাআল্লাহ।</p><button class="btn" style="width:100%;margin-top:10px" onclick="verifyDevice()">🛡️ এখনই যাচাই করুন</button></div>
  <div class="card glass" id="histCard"><h3>🧾 আয়ের ইতিহাস</h3>
  <p style="color:var(--mut);font-size:13.5px;margin-top:6px" id="histTotals"></p>
  <div id="histList"></div>
@@ -759,6 +760,15 @@ body.fs #sodaFx{display:none}
   <p class="sub" id="wheelClaimTxt" style="margin-bottom:9px"></p>
   <button class="btn" id="wheelClaimBtn" style="width:100%" onclick="claimWheel()">📺 ২ বিজ্ঞাপন দেখে পুরস্কার নিন</button>
   <button class="btn ghost" style="width:100%;margin-top:9px" onclick="forfeitWheel()">পুরস্কার বাদ দিন</button></div></div></div>
+
+<div class="modal" id="refModal"><div class="sheet"><button class="x" type="button" aria-label="বন্ধ করুন" onclick="closeM('refModal')">✕</button>
+ <div style="font-size:52px;text-align:center">🎁</div>
+ <h2 style="font-family:Outfit;text-align:center;margin-top:6px">বন্ধুকে রেফার করুন — প্রতি রেফারে ৳2!</h2>
+ <p class="sub" style="text-align:center">বন্ধু ক্যাপচা যাচাই করে অ্যাপে ঢুকে অন্তত <b>১টা গেম</b> খেলে <b>২টা বিজ্ঞাপন</b> পুরো দেখলেই পাবেন <b>1,667 🍒 (≈ ৳2)</b> ইনশাআল্লাহ।</p>
+ <input id="refLinkPop" readonly style="width:100%;margin:10px 0">
+ <button class="btn" style="width:100%" onclick="shareRef()">📤 বন্ধুকে শেয়ার করুন</button>
+ <button class="btn ghost" style="width:100%;margin-top:9px" onclick="copyRef()">🔗 লিংক কপি করুন</button>
+ <button class="btn ghost" style="width:100%;margin-top:9px" onclick="closeM('refModal')">পরে করব</button></div></div>
 
 <div class="modal" id="winModal"><div class="sheet"><button class="x" type="button" aria-label="বন্ধ করুন" onclick="closeM('winModal')">✕</button><div class="heroMascot mascot-slot"></div>
  <h2 id="winAmt" style="font-family:Outfit;margin-top:8px">+150 🍒</h2><p class="sub">অভিনন্দন! পুরস্কার জিতেছেন 🎉</p>
@@ -1261,7 +1271,7 @@ function bcHash(str){let h1=0xdeadbeef,h2=0x41c6ce57;for(let i=0;i<str.length;i+
 let bcDevice=localStorage.getItem('bc_device_id');
 if(!bcDevice||!/^[0-9a-f]{32}$/.test(bcDevice)){bcDevice='';const a=new Uint8Array(16);if(window.crypto&&crypto.getRandomValues){crypto.getRandomValues(a);}else{a.forEach((_,i)=>a[i]=Math.floor(Math.random()*256));}a.forEach(b=>bcDevice+=b.toString(16).padStart(2,'0'));localStorage.setItem('bc_device_id',bcDevice);}
 const bcFp=bcHash([navigator.userAgent,screen.width+'x'+screen.height+'x'+screen.colorDepth,Intl.DateTimeFormat().resolvedOptions().timeZone||'',navigator.language||'',navigator.platform||'',navigator.hardwareConcurrency||'',navigator.maxTouchPoints||'',window.devicePixelRatio||''].join('|'));
-function verifyDevice(){const g=+localStorage.getItem('fp_games')||0;const link='https://t.me/BlackCherryPlayBot?start=dev_'+bcDevice+'_'+bcFp+'_'+g;
+function verifyDevice(){const g=+localStorage.getItem('fp_games')||0;const link='https://t.me/BlackCherryPlayBot?start=dev_'+bcDevice+'_'+bcFp+'_'+g+'_'+adsWatchedTotal();
  if(tg?.openTelegramLink){tg.openTelegramLink(link);}else{window.open(link,'_blank');}
  toast('বটে গিয়ে Start চাপ দিলেই যাচাই হবে 🛡️');}
 
@@ -1281,7 +1291,7 @@ if(localStorage.getItem('fp_bal')!==null&&!localStorage.getItem('fp_econ_v2')){
  localStorage.setItem('fp_econ_v2','1');}
 /* Economy: owner price panel (💰 দাম ঠিক করুন) -> channels.json economy.
    Defaults below; loadChannels() overwrites from the bot's settings. */
-let ECON={rate_cherries:100000,rate_bdt:120,ad_reward:150,refer_bonus:833,
+let ECON={rate_cherries:100000,rate_bdt:120,ad_reward:150,refer_bonus:1667,
  welcome_bonus:833,task_defaults:{tg_join:1000,tg_group_msg:1000,yt_sub:420,
  yt_watch:1200,tt_follow:420,tt_watch:600,fb_follow:420,fb_like:420}};
 const takaOf=c=>c*ECON.rate_bdt/ECON.rate_cherries;
@@ -1395,7 +1405,7 @@ function openHistory(){go('profile',document.querySelector('[data-pg=profile]'))
 function syncHistoryToBot(){hap('medium');
  toast('🤖 বটে সিঙ্ক হচ্ছে — অ্যাপ বন্ধ হয়ে বটে ইতিহাস খুলবে');
  tg?.sendData(JSON.stringify({type:'sync',device:bcDevice,fp:bcFp,
-  games:gamesPlayed,app_balance:bal,app_earned:earned,
+  games:gamesPlayed,ads:adsWatchedTotal(),app_balance:bal,app_earned:earned,
   app_hist:hist.slice(-60),ad_log:adLogSummary()}));}
 function go(pg,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
  $('pg-'+pg).classList.add('on');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('on'));
@@ -1441,8 +1451,12 @@ let adBusy=false,lastInterstitial=0;
 const AD_DAILY_CAP=40;
 function adsToday(){try{const d=JSON.parse(localStorage.getItem('fp_ads_day')||'{}');
  return d.d===todayKey()?+d.n||0:0;}catch(e){return 0;}}
+function adsWatchedTotal(){try{const t=+localStorage.getItem('fp_ads_total')||0;
+ const a=JSON.parse(localStorage.getItem('fp_ad_log')||'[]');
+ const logged=a.filter(e=>e.ok).length;return Math.max(t,logged);}catch(e){return +localStorage.getItem('fp_ads_total')||0;}}
 function countCompletedAd(){const n=adsToday()+1;
- localStorage.setItem('fp_ads_day',JSON.stringify({d:todayKey(),n}));return n;}
+ localStorage.setItem('fp_ads_day',JSON.stringify({d:todayKey(),n}));
+ localStorage.setItem('fp_ads_total',adsWatchedTotal()+1);return n;}
 function adCapLeft(){return Math.max(0,AD_DAILY_CAP-adsToday());}
 /* Owner rule: reward ONLY on verified success callback.
    Log every attempt (network, success/fail, context) locally;
@@ -1799,7 +1813,7 @@ function endGame(pts,msg){gamesPlayed++;localStorage.setItem('fp_games',gamesPla
  $('playBtn').textContent='🔁 আবার খেলুন';
  $('overlayTxt').textContent='🔁 আবার খেলতে চাপুন';
  $('startOverlay').style.display='flex';setGameGate(true);gameOverAd();
- if(gamesPlayed===2)setTimeout(()=>toast('🎉 ২টা গেম শেষ! প্রোফাইলে 🛡️ যাচাই চাপলেই রেফারেল গণনা হবে'),600);}
+ if(gamesPlayed===1)setTimeout(()=>toast('🎉 ১টা গেম শেষ! ২টা বিজ্ঞাপন পুরো দেখে প্রোফাইলে 🛡️ যাচাই চাপলেই রেফারেল গণনা হবে'),600);}
 let unlockAds=0,unlockAmt=0,unlockNeed=1,reviveCb=null,reviveEndCb=null,gameBase=0;
 /* Game-ad gate (owner 2026-12-14): first game of the day free; after a
    game ends, the NEXT game needs ONE rewarded ad (+150 credited) —
@@ -3016,6 +3030,10 @@ function doTask(i,amt){const b=$('task'+i);if(b.disabled)return;b.disabled=true;
 const uid=user?.id||'guest';
 $('refLink').value='https://t.me/BlackCherryPlayBot?start=ref_'+uid;
 function copyRef(){navigator.clipboard?.writeText($('refLink').value);toast('লিংক কপি হয়েছে ✅');}
+/* Entry refer popup (owner 2026-12-14): once per session, closeable. */
+setTimeout(()=>{try{if(sessionStorage.getItem('bc_ref_pop'))return;sessionStorage.setItem('bc_ref_pop','1');}catch(e){}
+ const inp=$('refLinkPop');if(inp)inp.value=$('refLink')?.value||myRefLink();
+ $('refModal')?.classList.add('on');},3500);
 function shareRef(){const u='https://t.me/share/url?url='+encodeURIComponent($('refLink').value)+
  '&text='+encodeURIComponent('🖤🍒 Black Cherry — গেম খেলে আয় করুন! আমার লিংকে জয়েন করুন');
  tg?tg.openTelegramLink(u):window.open(u);}
@@ -3083,7 +3101,7 @@ function withdraw(){const amt=Math.floor(+$('wdAmt').value),addr=$('wdAddr').val
  renderPayRows();renderWdList();hap('heavy');
  $('wdModalTxt').textContent='🛡️ বট এখন পুরো অ্যাকাউন্ট চেক করবে (চ্যানেল জয়েন, ক্যাপচা, গেম, ডিভাইস)। সব ঠিক থাকলে '+PAY[m].name+'-এ পাবেন '+req.value+' (ফি '+r.fee.toLocaleString()+' 🍒, মোট কাটা '+amt.toLocaleString()+' 🍒) ইনশাআল্লাহ। কোনো সমস্যা থাকলে উইথড্র স্থগিত থাকবে, চেরি কাটা হবে না — বটের চ্যাটে কারণ দেখুন।';
  $('wdModal').classList.add('on');
- tg?.sendData(JSON.stringify({type:'withdraw',method:m,amount:amt,fee:r.fee,payout:pay,value:req.value,account:addr,device:bcDevice,fp:bcFp,games:gamesPlayed,app_balance:bal,app_earned:earned,app_hist:hist.slice(-60),ad_log:adLogSummary()}));}
+ tg?.sendData(JSON.stringify({type:'withdraw',method:m,amount:amt,fee:r.fee,payout:pay,value:req.value,account:addr,device:bcDevice,fp:bcFp,games:gamesPlayed,ads:adsWatchedTotal(),app_balance:bal,app_earned:earned,app_hist:hist.slice(-60),ad_log:adLogSummary()}));}
 pickPay(payMethod);renderPayRows();renderWdList();
 function renderLb(){$('lb').innerHTML=
  `<div class="lbrow"><span>🍒 আপনি</span><b style="margin-left:auto;font-family:Outfit">${bal.toLocaleString()} 🍒</b></div>
