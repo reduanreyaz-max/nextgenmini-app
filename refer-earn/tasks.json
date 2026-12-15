@@ -1,5 +1,5 @@
 {
- "updated": 1797347784,
+ "updated": 1797347818,
  "bot_name": "Refer & Earn",
  "bot_username": "Usdt_auto_pay24hbot",
  "currency": "cents",
@@ -16,5 +16,12 @@
    "refs": 0
   }
  ],
- "tasks": []
+ "tasks": [
+  {
+   "id": 2,
+   "title": "The Next Gen Earning Hub",
+   "link": "https://t.me/TheNextGenAIofficial",
+   "reward": 0.1
+  }
+ ]
 }
