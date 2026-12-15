@@ -1,5 +1,5 @@
 {
- "updated": 1797344909,
+ "updated": 1797345236,
  "bot_name": "Refer & Earn",
  "bot_username": "Usdt_auto_pay24hbot",
  "currency": "cents",
@@ -9,6 +9,12 @@
  "refer_bonus": 2.0,
  "task_reward": 2.0,
  "min_withdraw": 100.0,
- "leaderboard": [],
+ "leaderboard": [
+  {
+   "name": "𝐑𝐀𝐇𝐀𝐓 ╎ 𝐁𝐇𝐀𝐈",
+   "earned": 2.0,
+   "refs": 1
+  }
+ ],
  "tasks": []
 }
