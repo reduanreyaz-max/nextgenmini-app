@@ -154,15 +154,31 @@ function toast(t){const e=document.getElementById('toast');e.textContent=t;e.sty
   setTimeout(()=>e.style.opacity=0,2600);}
 async function fingerprint(){
   try{
-    const c=document.createElement('canvas');c.width=220;c.height=60;
-    const x=c.getContext('2d');x.textBaseline='top';x.font='16px Arial';
-    x.fillStyle='#f60';x.fillRect(10,10,90,30);x.fillStyle='#069';
-    x.fillText('ReferEarn🌸',12,14);x.fillStyle='rgba(120,40,200,.7)';
-    x.fillText('ReferEarn🌸',14,16);
-    const parts=[c.toDataURL(),screen.width+'x'+screen.height+'x'+screen.colorDepth,
-      Intl.DateTimeFormat().resolvedOptions().timeZone,navigator.language,
-      navigator.hardwareConcurrency||'',navigator.platform||'',
-      (navigator.maxTouchPoints||0)].join('|');
+    const c=document.createElement('canvas');c.width=280;c.height=70;
+    const x=c.getContext('2d');x.textBaseline='top';
+    x.font='16px Arial';x.fillStyle='#f60';x.fillRect(10,10,110,34);
+    x.fillStyle='#069';x.fillText('ReferEarn🌸',12,14);
+    x.font='15px Georgia';x.fillStyle='rgba(120,40,200,.75)';
+    x.fillText('ReferEarn🌸',14,32);
+    x.globalCompositeOperation='multiply';x.fillStyle='rgb(255,0,255)';
+    x.beginPath();x.arc(60,35,22,0,Math.PI*2);x.fill();
+    x.fillStyle='rgb(0,255,255)';x.beginPath();x.arc(85,35,22,0,Math.PI*2);x.fill();
+    let gl='';
+    try{const g=document.createElement('canvas').getContext('webgl');
+      const ext=g&&g.getExtension('WEBGL_debug_renderer_info');
+      if(g&&ext)gl=g.getParameter(ext.UNMASKED_VENDOR_WEBGL)+'~'+g.getParameter(ext.UNMASKED_RENDERER_WEBGL);
+      else if(g)gl=g.getParameter(g.VERSION)+'~'+g.getParameter(g.SHADING_LANGUAGE_VERSION);
+    }catch(e){}
+    const fonts=['Arial','Georgia','Verdana','Courier New','Times New Roman','Noto Sans Bengali'];
+    const fc=document.createElement('canvas').getContext('2d');
+    const fmeas=fonts.map(f=>{fc.font='16px '+f;return Math.round(fc.measureText('mmmmmmmmmmlli🌸').width*100)/100;}).join(',');
+    const ua=(navigator.userAgent||'').replace(/\d+(\.\d+)+/g,'#');
+    const parts=[c.toDataURL(),gl,fmeas,
+      screen.width+'x'+screen.height+'x'+screen.availWidth+'x'+screen.availHeight+'x'+screen.colorDepth+'x'+(window.devicePixelRatio||1),
+      Intl.DateTimeFormat().resolvedOptions().timeZone,new Date().getTimezoneOffset(),
+      (navigator.languages||[navigator.language]).join(','),
+      navigator.hardwareConcurrency||'',navigator.deviceMemory||'',
+      navigator.platform||'',(navigator.maxTouchPoints||0),ua].join('|');
     const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(parts));
     return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
   }catch(e){ return ''; }
@@ -255,15 +271,27 @@ async function capPick(btn,v,ans,round){
   gateDone();
 }
 async function gateDone(){
-  gateCard.innerHTML='<div class="ring"></div><h1>ভেরিফিকেশন সম্পন্ন হচ্ছে…</h1>'+
-  '<p class="gatesub">একটু অপেক্ষা করুন 🌸</p><div class="progress"><i style="width:100%"></i></div>';
+  gateCard.innerHTML='<div class="ring"></div><h1>সার্ভারে যাচাই হচ্ছে…</h1>'+
+  '<p class="gatesub">ডিভাইস তথ্য বটে পাঠানো হচ্ছে 🌸<br>বটের উত্তরের অপেক্ষা করুন।</p><div class="progress"><i style="width:100%"></i></div>';
   const uid=myUid();
-  try{ if(uid) localStorage.setItem('re_device_owner',uid); }catch(e){}
-  await sleep(1100);
-  gateCard.innerHTML='<div class="shield">✅</div><h1>আলহামদুলিল্লাহ!</h1>'+
-  '<p class="gatesub">ভেরিফিকেশন সম্পন্ন হয়েছে 🌸<br>এখন টাস্ক শুরু করুন ইনশাআল্লাহ।</p>';
-  await sleep(1000);
-  gate.classList.add('hide');
+  if(!FP) FP=await fingerprint();
+  try{ if(uid){localStorage.setItem('re_device_owner',uid);
+    localStorage.setItem('re_verified_uid',uid);} }catch(e){}
+  await sleep(600);
+  if(tg && tg.sendData){
+    tg.sendData(JSON.stringify({action:'verify',fp:FP}));
+    // sendData closes the app and the bot replies verified/blocked.
+    // If still open after 1.2s, it was opened from the menu button
+    // (sendData unsupported there) -> direct user to the IP button.
+    await sleep(1200);
+    gateCard.innerHTML='<div class="shield">🛡</div><h1>এক ধাপ বাকি</h1>'+
+    '<p class="gatesub">বটের চ্যাটে ফিরে <b>"🛡 আগে IP চেক সম্পূর্ণ করুন"</b><br>বাটন দিয়ে আবার খুলুন 🌸<br>তাহলেই সার্ভার যাচাই সম্পন্ন হবে।</p>'+
+    '<button class="btn wide verify" onclick="tg&&tg.close()">বটে ফিরুন</button>';
+    try{localStorage.removeItem('re_verified_uid');}catch(e){}
+    return;
+  }
+  gateCard.innerHTML='<div class="shield">🛡</div><h1>বট থেকে খুলুন</h1>'+
+  '<p class="gatesub">ভেরিফিকেশন শুধু বটের ভেতর থেকে হয় 🌸</p>';
 }
 function gateBlocked(){
   gateCard.innerHTML='<div class="blocked-ic">⛔</div><h1>অ্যাকাউন্ট ব্লক</h1>'+
@@ -271,7 +299,10 @@ function gateBlocked(){
   'এক ফোনে শুধু একটাই অ্যাকাউন্ট চলবে।<br>আগের অ্যাকাউন্ট দিয়ে লগইন করুন 🌸</p>';
   if(tg&&tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('error');
 }
-gateStart();
+(function(){const uid=myUid();let v='';
+  try{v=localStorage.getItem('re_verified_uid')||'';}catch(e){}
+  if(uid&&v===uid){gate.classList.add('hide');}else{gateStart();}
+})();
 (async function(){
   FP=await fingerprint();
   try{
