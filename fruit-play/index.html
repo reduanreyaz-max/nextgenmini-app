@@ -677,7 +677,7 @@ body.fs #sodaFx{display:none}
  <div id="taskList"></div></div>
 <div class="page" id="pg-games"><h2 class="sec">🎮 সব গেম</h2><div class="games" id="gameCards2" style="flex-wrap:wrap;overflow:visible"></div></div>
 <div class="page" id="pg-friends"><h2 class="sec">👥 বন্ধুদের আমন্ত্রণ করুন</h2>
- <div class="card glass"><p>প্রতি বন্ধুর জন্য <b id="refBonusTxt">1,667 🍒</b> বোনাস (প্রায় <span id="refBonusTk">৳2.00</span>)!</p>
+ <div class="card glass"><p>প্রতি বন্ধুর জন্য <b id="refBonusTxt">2,500 🍒</b> বোনাস (প্রায় <span id="refBonusTk">৳3.00</span>)!</p>
  <p style="color:var(--mut);font-size:13.5px;margin-top:6px">বন্ধু ক্যাপচা যাচাই করে অ্যাপে ঢুকে অন্তত <b>১টা গেম</b> খেলে <b>২টা বিজ্ঞাপন</b> পুরো দেখলেই রেফারেল গণনা হবে আর বোনাস আসবে ইনশাআল্লাহ।</p>
  <input id="refLink" readonly><button class="btn" style="width:100%" onclick="copyRef()">🔗 লিংক কপি করুন</button>
  <button class="btn ghost" style="width:100%;margin-top:10px" onclick="shareRef()">📤 Telegram-এ শেয়ার করুন</button></div></div>
@@ -763,8 +763,8 @@ body.fs #sodaFx{display:none}
 
 <div class="modal" id="refModal"><div class="sheet"><button class="x" type="button" aria-label="বন্ধ করুন" onclick="closeM('refModal')">✕</button>
  <div style="font-size:52px;text-align:center">🎁</div>
- <h2 style="font-family:Outfit;text-align:center;margin-top:6px">বন্ধুকে রেফার করুন — প্রতি রেফারে ৳2!</h2>
- <p class="sub" style="text-align:center">বন্ধু ক্যাপচা যাচাই করে অ্যাপে ঢুকে অন্তত <b>১টা গেম</b> খেলে <b>২টা বিজ্ঞাপন</b> পুরো দেখলেই পাবেন <b>1,667 🍒 (≈ ৳2)</b> ইনশাআল্লাহ।</p>
+ <h2 style="font-family:Outfit;text-align:center;margin-top:6px">বন্ধুকে রেফার করুন — প্রতি রেফারে ৳3!</h2>
+ <p class="sub" style="text-align:center">বন্ধু ক্যাপচা যাচাই করে অ্যাপে ঢুকে অন্তত <b>১টা গেম</b> খেলে <b>২টা বিজ্ঞাপন</b> পুরো দেখলেই পাবেন <b>2,500 🍒 (≈ ৳3)</b> ইনশাআল্লাহ।</p>
  <input id="refLinkPop" readonly style="width:100%;margin:10px 0">
  <button class="btn" style="width:100%" onclick="shareRef()">📤 বন্ধুকে শেয়ার করুন</button>
  <button class="btn ghost" style="width:100%;margin-top:9px" onclick="copyRef()">🔗 লিংক কপি করুন</button>
@@ -1291,7 +1291,7 @@ if(localStorage.getItem('fp_bal')!==null&&!localStorage.getItem('fp_econ_v2')){
  localStorage.setItem('fp_econ_v2','1');}
 /* Economy: owner price panel (💰 দাম ঠিক করুন) -> channels.json economy.
    Defaults below; loadChannels() overwrites from the bot's settings. */
-let ECON={rate_cherries:100000,rate_bdt:120,ad_reward:150,refer_bonus:1667,
+let ECON={rate_cherries:100000,rate_bdt:120,ad_reward:150,refer_bonus:2500,
  welcome_bonus:833,task_defaults:{tg_join:1000,tg_group_msg:1000,yt_sub:420,
  yt_watch:1200,tt_follow:420,tt_watch:600,fb_follow:420,fb_like:420}};
 const takaOf=c=>c*ECON.rate_bdt/ECON.rate_cherries;
