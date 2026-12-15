@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T17:48:08.781596+06:00",
+ "updated": "2026-12-15T17:51:55.234251+06:00",
  "channels": [
   {
    "id": 2,
@@ -23,6 +23,15 @@
    "id": 5,
    "title": "CASH X INCOME TIPS",
    "link": "https://t.me/mahimddss",
+   "reward": 420,
+   "type": "tg_join",
+   "watch_secs": 30,
+   "auto_verify": false
+  },
+  {
+   "id": 6,
+   "title": "4X BIG COMMUNITY",
+   "link": "https://t.me/BIG_4X_COMMUNITY",
    "reward": 420,
    "type": "tg_join",
    "watch_secs": 30,
