@@ -1,14 +1,13 @@
 {
- "updated": 1797343095,
+ "updated": 1797343668,
  "bot_name": "Refer & Earn",
- "bot_username": "",
+ "bot_username": "Usdt_auto_pay24hbot",
  "currency": "cents",
  "withdraw": [
-  "Binance UID",
-  "USDT-BEP20"
+  "Binance UID"
  ],
- "refer_bonus": 2,
- "min_withdraw": 100,
+ "refer_bonus": 2.0,
+ "min_withdraw": 100.0,
  "leaderboard": [],
  "tasks": []
 }
