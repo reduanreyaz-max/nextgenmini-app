@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="HGNICE - The Next Gen AI Bot Platform for Smart Analytics & Signal Generation">
+    <title>HGNICE | The Next Gen AI Bot</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#fff0f3',
+                            100: '#ffe3e9',
+                            500: '#ed174c',
+                            600: '#d10f40',
+                            700: '#b00b34',
+                            900: '#7a001f',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom smooth scroll & glassmorphism enhancements */
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #310413 100%);
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .glass-nav {
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        /* Lightbox modal animation */
+        #lightbox {
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-brand-500 selection:text-white">
+
+    <!-- Sticky Navigation -->
+    <nav class="glass-nav fixed top-0 left-0 w-full z-50 border-b border-white/10 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="#hero" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-500 to-pink-500 flex items-center justify-center text-white font-black text-xl shadow-lg shadow-brand-500/30 group-hover:scale-105 transition-transform">
+                        🤖
+                    </div>
+                    <span class="text-2xl font-black tracking-wider bg-gradient-to-r from-white via-pink-200 to-brand-500 bg-clip-text text-transparent">
+                        HGNICE
+                    </span>
+                </a>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center gap-8 font-medium text-sm text-slate-300">
+                    <a href="#hero" class="hover:text-brand-500 transition-colors">হোম</a>
+                    <a href="#features" class="hover:text-brand-500 transition-colors">বৈশিষ্ট্যসমূহ</a>
+                    <a href="#services" class="hover:text-brand-500 transition-colors">সার্ভিসসমূহ</a>
+                    <a href="#gallery" class="hover:text-brand-500 transition-colors">গ্যালারি</a>
+                    <a href="#faq" class="hover:text-brand-500 transition-colors">প্রশ্নোত্তর</a>
+                    <a href="#contact" class="hover:text-brand-500 transition-colors">যোগাযোগ</a>
+                </div>
+
+                <!-- CTA Button -->
+                <div class="hidden md:block">
+                    <a href="https://wa.me/8801700000000?text=আসসালামু আলাইকুম, HGNICE সম্পর্কে জানতে চাই।" target="_blank" class="px-5 py-2.5 rounded-full bg-gradient-to-r from-brand-500 to-pink-600 text-white font-bold text-sm shadow-lg shadow-brand-500/30 hover:opacity-90 transition-opacity flex items-center gap-2">
+                        <span>💬</span> হোয়াটসঅ্যাপে চ্যাট
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="menu-btn" class="md:hidden text-slate-300 hover:text-white focus:outline-none p-2" aria-label="Toggle Menu">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden glass-card border-t border-white/10 px-4 pt-2 pb-6 space-y-3">
+            <a href="#hero" class="block py-2 text-slate-300 hover:text-brand-500 font-medium">হোম</a>
+            <a href="#features" class="block py-2 text-slate-300 hover:text-brand-500 font-medium">বৈশিষ্ট্যসমূহ</a>
+            <a href="#services" class="block py-2 text-slate-300 hover:text-brand-500 font-medium">সার্ভিসসমূহ</a>
+            <a href="#gallery" class="block py-2 text-slate-300 hover:text-brand-500 font-medium">গ্যালারি</a>
+            <a href="#faq" class="block py-2 text-slate-300 hover:text-brand-500 font-medium">প্রশ্নোত্তর</a>
+            <a href="#contact" class="block py-2 text-slate-300 hover:text-brand-500 font-medium">যোগাযোগ</a>
+            <div class="pt-2">
+                <a href="https://wa.me/8801700000000?text=আসসালামু আলাইকুম, HGNICE সম্পর্কে জানতে চাই।" target="_blank" class="w-full text-center block px-5 py-3 rounded-xl bg-brand-500 text-white font-bold text-sm shadow-lg">
+                    💬 হোয়াটসঅ্যাপে চ্যাট
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="pt-32 pb-20 md:pt-44 md:pb-32 px-4 relative overflow-hidden">
+        <!-- Glowing background blobs -->
+        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-96 h-96 bg-brand-500/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-10 right-10 w-80 h-80 bg-blue-600/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center relative z-10">
+            <div class="space-y-6 text-center lg:text-left">
+                <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-500/10 border border-brand-500/30 text-brand-400 text-xs md:text-sm font-semibold tracking-wide uppercase">
+                    ✨ দ্য নেক্সট জেনারেশন এআই বট
+                </span>
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-tight">
+                    ভবিষ্যতের <span class="bg-gradient-to-r from-brand-500 via-pink-400 to-purple-400 bg-clip-text text-transparent">কৃত্রিম বুদ্ধিমত্তা</span> এখন আপনার হাতে
+                </h1>
+                <p class="text-slate-300 text-base sm:text-lg max-w-xl mx-auto lg:mx-0 font-normal leading-relaxed">
+                    আসসালামু আলাইকুম! HGNICE প্ল্যাটফর্মে আপনাকে স্বাগতম। আধুনিক এআই প্রযুক্তি ও স্বয়ংক্রিয় এনালাইটিক্স দিয়ে আপনার কাজকে করুন আরও সহজ ও গতিশীল।
+                </p>
+                <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-4">
+                    <a href="#services" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-brand-500 to-pink-600 text-white font-bold text-base shadow-xl shadow-brand-500/30 hover:scale-105 transition-transform text-center">
+                        সার্ভিসসমূহ দেখুন 🚀
+                    </a>
+                    <a href="tel:+8801700000000" class="w-full sm:w-auto px-8 py-4 rounded-xl glass-card hover:bg-white/10 text-white font-bold text-base transition-colors text-center border border-white/20">
+                        📞 কল করুন
+                    </a>
+                </div>
+            </div>
+            
+            <div class="relative group">
+                <div class="absolute -inset-1 bg-gradient-to-r from-brand-500 to-purple-600 rounded-3xl blur-xl opacity-30 group-hover:opacity-50 transition duration-1000"></div>
+                <div class="relative rounded-3xl overflow-hidden glass-card border border-white/20 p-2 shadow-2xl">
+                    <img src="https://picsum.photos/seed/hgniceai/800/600" alt="HGNICE AI Bot Dashboard" class="w-full h-auto rounded-2xl object-cover transform hover:scale-105 transition-transform duration-500">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-20 px-4 relative">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center space-y-4 mb-16">
+                <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">আমাদের প্রধান বৈশিষ্ট্যসমূহ</h2>
+                <p class="text-slate-400 max-w-2xl mx-auto text-sm sm:text-base">কেন HGNICE আপনার ডিজিটাল সলিউশনের জন্য সেরা পছন্দ, তা এক নজরে দেখে নিন।</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="glass-card p-8 rounded-3xl relative group hover:border-brand-500/50 transition-all duration-300">
+                    <div class="w-14 h-14 rounded-2xl bg-brand-500/20 text-brand-400 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        ⚡
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-white">অত্যন্ত দ্রুত গতি</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        সর্বাধুনিক ক্লাউড সার্ভার প্রযুক্তির সাহায্যে আমাদের বট মিলিিসেকেন্ডের মধ্যে রিয়েল-টাইম ডাটা প্রসেস করতে সক্ষম।
+                    </p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="glass-card p-8 rounded-3xl relative group hover:border-brand-500/50 transition-all duration-300">
+                    <div class="w-14 h-14 rounded-2xl bg-pink-500/20 text-pink-400 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        🛡️
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-white">সম্পূর্ণ নিরাপদ ও সিকিউরড</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        আপনার গোপনীয়তা এবং ডাটা সুরক্ষায় আমরা শতভাগ এনক্রিপশন ও আধুনিক সিকিউরিটি প্রোটোকল ব্যবহার করে থাকি।
+                    </p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="glass-card p-8 rounded-3xl relative group hover:border-brand-500/50 transition-all duration-300">
+                    <div class="w-14 h-14 rounded-2xl bg-purple-500/20 text-purple-400 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        💡
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-white">স্মার্ট এআই অটোমেশন</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        আমাদের নিজস্ব ট্রেইন্ড মেশিন লার্নিং অ্যালগরিদম নিখুঁত এবং নির্ভরযোগ্য এনালাইটিক্স প্রদানে অত্যন্ত পারদর্শী।
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services / Products Section -->
+    <section id="services" class="py-20 px-4 relative bg-slate-900/40">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center space-y-4 mb-16">
+                <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">আমাদের সার্ভিসসমূহ</h2>
+                <p class="text-slate-400 max-w-2xl mx-auto text-sm sm:text-base">আপনার প্রয়োজনীয় সেবাটি বেছে নিন এবং আজই যুক্ত হোন আমাদের সাথে।</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="glass-card rounded-3xl overflow-hidden flex flex-col justify-between group hover:border-brand-500/50 transition-all duration-300">
+                    <div>
+                        <div class="h-48 overflow-hidden relative">
+                            <img src="https://picsum.photos/seed/ai-service1/800/600" alt="Bot Analytics" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute top-4 right-4 bg-brand-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow">জনপ্রিয়</div>
+                        </div>
+                        <div class="p-6 space-y-3">
+                            <h3 class="text-xl font-bold text-white">এআই বট কনফিগারেশন</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed">
+                                আপনার প্রজেক্ট বা প্লাটফর্মের জন্য সম্পূর্ণ কাস্টমাইজড এবং অটোমেটেড বট তৈরি ও সেটআপ সেবা।
+                            </p>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0">
+                        <a href="https://wa.me/8801700000000?text=আসসালামু আলাইকুম, এআই বট কনফিগারেশন সার্ভিস সম্পর্কে বিস্তারিত জানতে চাই।" target="_blank" class="w-full py-3 rounded-xl bg-white/10 hover:bg-brand-500 text-white font-bold text-sm transition-colors block text-center border border-white/10">
+                            বুক করুন ➔
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="glass-card rounded-3xl overflow-hidden flex flex-col justify-between group hover:border-brand-500/50 transition-all duration-300">
+                    <div>
+                        <div class="h-48 overflow-hidden relative">
+                            <img src="https://picsum.photos/seed/ai-service2/800/600" alt="Data Analytics" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute top-4 right-4 bg-pink-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow">বিশেষ</div>
+                        </div>
+                        <div class="p-6 space-y-3">
+                            <h3 class="text-xl font-bold text-white">স্মার্ট এনালাইটিক্স রিপোর্ট</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed">
+                                রিয়েল-টাইম ডাটা ট্র্যাক করে নিখুঁত পূর্বাভাস এবং বিজনেস ইনসাইটস তৈরি করার পেশাদার সেবা।
+                            </p>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0">
+                        <a href="https://wa.me/8801700000000?text=আসসালামু আলাইকুম, স্মার্ট এনালাইটিক্স রিপোর্ট সার্ভিস সম্পর্কে বিস্তারিত জানতে চাই।" target="_blank" class="w-full py-3 rounded-xl bg-white/10 hover:bg-brand-500 text-white font-bold text-sm transition-colors block text-center border border-white/10">
+                            বুক করুন ➔
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="glass-card rounded-3xl overflow-hidden flex flex-col justify-between group hover:border-brand-500/50 transition-all duration-300">
+                    <div>
+                        <div class="h-48 overflow-hidden relative">
+                            <img src="https://picsum.photos/seed/ai-service3/800/600" alt="24/7 Support" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute top-4 right-4 bg-purple-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow">২৪/৭</div>
+                        </div>
+                        <div class="p-6 space-y-3">
+                            <h3 class="text-xl font-bold text-white">২৪/৭ টেকনিক্যাল সাপোর্ট</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed">
+                                যে কোনো প্রয়োজনে আমাদের এক্সপার্ট টিম সবসময় আপনার পাশে প্রস্তুত রয়েছে যেকোনো সমস্যা সমাধান করতে।
+                            </p>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0">
+                        <a href="https://wa.me/8801700000000?text=আসসালামু আলাইকুম, ২৪/৭ টেকনিক্যাল সাপোর্ট সম্পর্কে বিস্তারিত জানতে চাই।" target="_blank" class="w-full py-3 rounded-xl bg-white/10 hover:bg-brand-500 text-white font-bold text-sm transition-colors block text-center border border-white/10">
+                            বুক করুন ➔
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section with Lightbox -->
+    <section id="gallery" class="py-20 px-4 relative">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center space-y-4 mb-16">
+                <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">প্রজেক্ট গ্যালারি</h2>
+                <p class="text-slate-400 max-w-2xl mx-auto text-sm sm:text-base">আমাদের কাজের কিছু সুন্দর মুহূর্ত এবং ড্যাশবোর্ড প্রিভিউ।</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Gallery Item 1 -->
+                <div class="glass-card rounded-2xl overflow-hidden cursor-pointer group relative" onclick="openLightbox('https://picsum.photos/seed/gallery1/1200/900', 'ড্যাশবোর্ড ওভারভিউ ১')">
+                    <img src="https://picsum.photos/seed/gallery1/800/600" alt="Gallery 1" class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
+                        <span class="text-white font-bold text-sm">🔍 বড় করে দেখুন</span>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 2 -->
+                <div class="glass-card rounded-2xl overflow-hidden cursor-pointer group relative" onclick="openLightbox('https://picsum.photos/seed/gallery2/1200/900', 'এআই অ্যানালাইসিস স্ক্রিন')">
+                    <img src="https://picsum.photos/seed/gallery2/800/600" alt="Gallery 2" class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
+                        <span class="text-white font-bold text-sm">🔍 বড় করে দেখুন</span>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 3 -->
+                <div class="glass-card rounded-2xl overflow-hidden cursor-pointer group relative" onclick="openLightbox('https://picsum.photos/seed/gallery3/1200/900', 'অটোমেশন সিস্টেম ভিউ')">
+                    <img src="https://picsum.photos/seed/gallery3/800/600" alt="Gallery 3" class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
+                        <span class="text-white font-bold text-sm">🔍 বড় করে দেখুন</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ / Accordion Section -->
+    <section id="faq" class="py-20 px-4 relative bg-slate-900/40">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center space-y-4 mb-16">
+                <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">সাধারণ জিজ্ঞাসা (FAQ)</h2>
+                <p class="text-slate-400 text-sm sm:text-base">আপনার মনে থাকা বিভিন্ন প্রশ্নের উত্তর এখানে পেয়ে যাবেন।</p>
+            </div>
+
+            <div class="space-y-4">
+                <!-- FAQ Item 1 -->
+                <div class="glass-card rounded-2xl overflow-hidden border border-white/10">
+                    <button class="faq-btn w-full px-6 py-5 text-left font-bold text-base sm:text-lg flex justify-between items-center text-white focus:outline-none">
+                        <span>১. HGNICE প্ল্যাটফর্মটি কীভাবে ব্যবহার শুরু করব?</span>
+                        <span class="transform transition-transform duration-300 text-brand-500 text-xl font-black">+</span>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-5 text-slate-300 text-sm sm:text-base leading-relaxed border-t border-white/5 pt-3">
+                        হোয়াটসঅ্যাপ বা আমাদের কন্টাক্ট লিংকের মাধ্যমে সরাসরি যোগাযোগ করে আপনি খুব সহজেই আমাদের সার্ভিস সম্পর্কে বিস্তারিত জেনে শুরু করতে পারেন।
+                    </div>
+                </div>
+
+                <!-- FAQ Item 2 -->
+                <div class="glass-card rounded-2xl overflow-hidden border border-white/10">
+                    <button class="faq-btn w-full px-6 py-5 text-left font-bold text-base sm:text-lg flex justify-between items-center text-white focus:outline-none">
+                        <span>২. এখানে কি ২৪/৭ সাপোর্ট পাওয়া যায়?</span>
+                        <span class="transform transition-transform duration-300 text-brand-500 text-xl font-black">+</span>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-5 text-slate-300 text-sm sm:text-base leading-relaxed border-t border-white/5 pt-3">
+                        হ্যাঁ, আমাদের ডেডিকেটেড সাপোর্ট টিম যেকোনো প্রয়োজনে ২৪ ঘণ্টা আপনার সেবায় প্রস্তুত রয়েছে।
+                    </div>
+                </div>
+
+                <!-- FAQ Item 3 -->
+                <div class="glass-card rounded-2xl overflow-hidden border border-white/10">
+                    <button class="faq-btn w-full px-6 py-5 text-left font-bold text-base sm:text-lg flex justify-between items-center text-white focus:outline-none">
+                        <span>৩. যোগাযোগ করার মাধ্যমগুলো কী কী?</span>
+                        <span class="transform transition-transform duration-300 text-brand-500 text-xl font-black">+</span>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-5 text-slate-300 text-sm sm:text-base leading-relaxed border-t border-white/5 pt-3">
+                        আপনি সরাসরি আমাদের হোয়াটসঅ্যাপ (`wa.me`), মোবাইল কল (`tel:`) কিংবা ইমেইলের (`mailto:`) মাধ্যমে যোগাযোগ করতে পারবেন।
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 px-4 relative">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center space-y-4 mb-16">
+                <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">যোগাযোগ করুন</h2>
+                <p class="text-slate-400 text-sm sm:text-base">যেকোনো তথ্যের জন্য নিচের মাধ্যমে আমাদের সাথে সরাসরি যোগাযোগ করুন।</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- WhatsApp Action -->
+                <a href="https://wa.me/8801700000000?text=আসসালামু আলাইকুম, আমি যোগাযোগ করতে চাই।" target="_blank" class="glass-card p-8 rounded-3xl text-center space-y-4 hover:border-brand-500 transition-all duration-300 group">
+                    <div class="w-16 h-16 bg-green-500/20 text-green-400 rounded-2xl flex items-center justify-center mx-auto text-3xl group-hover:scale-110 transition-transform">
+                        💬
+                    </div>
+                    <h3 class="text-lg font-bold text-white">হোয়াটসঅ্যাপ</h3>
+                    <p class="text-slate-400 text-sm">মেসেজ পাঠান</p>
+                </a>
+
+                <!-- Phone Action -->
+                <a href="tel:+8801700000000" class="glass-card p-8 rounded-3xl text-center space-y-4 hover:border-brand-500 transition-all duration-300 group">
+                    <div class="w-16 h-16 bg-blue-500/20 text-blue-400 rounded-2xl flex items-center justify-center mx-auto text-3xl group-hover:scale-110 transition-transform">
+                        📞
+                    </div>
+                    <h3 class="text-lg font-bold text-white">ফোন কল</h3>
+                    <p class="text-slate-400 text-sm">সরাসরি কথা বলুন</p>
+                </a>
+
+                <!-- Email Action -->
+                <a href="mailto:support@hgnice.ai" class="glass-card p-8 rounded-3xl text-center space-y-4 hover:border-brand-500 transition-all duration-300 group">
+                    <div class="w-16 h-16 bg-pink-500/20 text-pink-400 rounded-2xl flex items-center justify-center mx-auto text-3xl group-hover:scale-110 transition-transform">
+                        ✉️
+                    </div>
+                    <h3 class="text-lg font-bold text-white">ইমেইল</h3>
+                    <p class="text-slate-400 text-sm">ইমেইল করুন</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/10 py-10 px-4 text-center text-slate-400 text-sm bg-slate-950/60">
+        <div class="max-w-7xl mx-auto space-y-4">
+            <div class="flex items-center justify-center gap-2">
+                <span class="text-xl font-black text-white">HGNICE</span>
+                <span class="text-brand-500 font-bold">|</span>
+                <span>The Next Gen AI Bot Platform</span>
+            </div>
+            <p>© ২০২৬ HGNICE. সর্বস্বত্ব সংরক্ষিত।</p>
+        </div>
+    </footer>
+
+    <!-- Lightbox Modal Container -->
+    <div id="lightbox" class="fixed inset-0 z-50 bg-black/90 hidden items-center justify-center p-4 opacity-0">
+        <div class="relative max-w-4xl w-full">
+            <button onclick="closeLightbox()" class="absolute -top-12 right-0 text-white text-2xl font-bold bg-white/10 hover:bg-brand-500 w-10 h-10 rounded-full flex items-center justify-center transition-colors">✕</button>
+            <img id="lightbox-img" src="" alt="Lightbox Preview" class="w-full max-h-[80vh] object-contain rounded-2xl border border-white/20">
+            <p id="lightbox-caption" class="text-center text-white mt-4 font-semibold text-lg"></p>
+        </div>
+    </div>
+
+    <!-- Inline JavaScript -->
+    <script>
+        // Mobile menu toggle
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu on link click
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // FAQ Accordion functionality
+        const faqBtns = document.querySelectorAll('.faq-btn');
+        faqBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const content = btn.nextElementSibling;
+                const icon = btn.querySelector('span:last-child');
+                
+                // Toggle current
+                content.classList.toggle('hidden');
+                if(content.classList.contains('hidden')) {
+                    icon.style.transform = 'rotate(0deg)';
+                } else {
+                    icon.style.transform = 'rotate(45deg)';
+                }
+            });
+        });
+
+        // Lightbox functionality
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxCaption = document.getElementById('lightbox-caption');
+
+        function openLightbox(src, caption) {
+            lightboxImg.src = src;
+            lightboxCaption.innerText = caption;
+            lightbox.classList.remove('hidden');
+            setTimeout(() => {
+                lightbox.classList.remove('opacity-0');
+            }, 10);
+        }
+
+        function closeLightbox() {
+            lightbox.classList.add('opacity-0');
+            setTimeout(() => {
+                lightbox.classList.add('hidden');
+            }, 300);
+        }
+
+        // Close lightbox on outside click
+        lightbox.addEventListener('click', (e) => {
+            if(e.target === lightbox) {
+                closeLightbox();
+            }
+        });
+    </script>
+</body>
+</html>
