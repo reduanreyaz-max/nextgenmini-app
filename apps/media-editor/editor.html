@@ -65,6 +65,13 @@
   #tabbar button .ic{ font-size:20px; }
   #tabbar button.on{ color:#fff; background:linear-gradient(135deg,rgba(37,99,235,.9),rgba(124,58,237,.9)); box-shadow:0 6px 16px rgba(99,102,241,.45); }
   .hint{ font-size:11px; color:#7e93bd; line-height:1.5; }
+  .tplGrid{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+  .tplCard{ border-radius:16px; overflow:hidden; border:2px solid transparent; background:var(--card2); text-align:left; color:#fff; padding:0; }
+  .tplCard.on{ border-color:#fff; box-shadow:0 0 0 2px var(--blue); }
+  .tplPrev{ height:104px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; }
+  .tplPrev .e{ font-size:34px; } .tplPrev .t{ font-size:11px; font-weight:900; text-shadow:0 2px 6px rgba(0,0,0,.7); padding:0 6px; text-align:center; }
+  .tplMeta{ padding:7px 8px 9px; } .tplMeta b{ font-size:12px; display:block; } .tplMeta span{ font-size:10px; color:var(--mut); }
+  .useBtn{ width:100%; margin-top:6px; background:linear-gradient(135deg,#2563eb,#7c3aed); color:#fff; border:none; border-radius:99px; padding:7px; font-weight:900; font-size:11px; }
 </style>
 </head>
 <body>
@@ -208,8 +215,8 @@ $('dupBtn').onclick = () => { snapshot(); clips.splice(selClip + 1, 0, { ...clip
 $('delBtn').onclick = () => { if (clips.length <= 1) return; snapshot(); clips.splice(selClip, 1); selClip = Math.max(0, selClip - 1); renderAll(); };
 $('leftBtn').onclick = () => { if (!selClip) return; snapshot(); [clips[selClip-1], clips[selClip]] = [clips[selClip], clips[selClip-1]]; selClip--; renderAll(); };
 $('rightBtn').onclick = () => { if (selClip >= clips.length - 1) return; snapshot(); [clips[selClip+1], clips[selClip]] = [clips[selClip], clips[selClip+1]]; selClip++; renderAll(); };
-const TABS = [ ['edit','✂️','Edit'], ['text','🔤','Text'], ['sticker','😀','Sticker'], ['filter','🎨','Filter'], ['adjust','🎚️','Adjust'], ['audio','🎵','Audio'], ['frame','🖼️','Frame'], ['export','⚙️','Export'] ];
-let tab = 'edit';
+const TABS = [ ['template','🎞️','Template'], ['edit','✂️','Edit'], ['text','🔤','Text'], ['sticker','😀','Sticker'], ['filter','🎨','Filter'], ['adjust','🎚️','Adjust'], ['audio','🎵','Audio'], ['frame','🖼️','Frame'], ['export','⚙️','Export'] ];
+let tab = 'template';
 const tabbar = $('tabbar');
 TABS.forEach(([id, ic, lb]) => { const b = document.createElement('button'); b.id = 'tab-' + id; b.innerHTML = `<span class="ic">${ic}</span>${lb}`; b.onclick = () => { tab = id; renderPanel(); }; tabbar.appendChild(b); });
 function chipRow(label, opts, cur) {
@@ -218,7 +225,34 @@ function chipRow(label, opts, cur) {
 function renderPanel() {
   TABS.forEach(([id]) => $('tab-' + id).classList.toggle('on', id === tab));
   const p = $('panel'), c = clips[selClip];
-  if (tab === 'edit') {
+  if (tab === 'template') {
+    const TPLS = [
+      ['mg_neon','নিয়ন গ্রিড','🎞️','মোশন','linear-gradient(135deg,#0f172a,#7c3aed)','neon','zoom'],
+      ['mg_gradient','গ্রেডিয়েন্ট','🌈','মোশন','linear-gradient(135deg,#2563eb,#ec4899)','vivid','fade'],
+      ['mg_particles','পার্টিকল','✨','মোশন','linear-gradient(135deg,#111827,#f59e0b)','golden','zoom'],
+      ['mg_shapes','শেপ','🔷','মোশন','linear-gradient(135deg,#0f766e,#2563eb)','cool','slide'],
+      ['mg_temple','মন্দির রাত','🌙','মোশন','linear-gradient(135deg,#1e1b4b,#b45309)','cinema','fade'],
+      ['mg_sylva','সবুজ বিশ্ব','🌿','মোশন','linear-gradient(135deg,#052e16,#22c55e)','warm','fade'],
+      ['mg_shelf','বইয়ের তাক','📚','মোশন','linear-gradient(135deg,#451a03,#d97706)','vintage','slide'],
+      ['mg_warp','ওয়ার্প','🌀','মোশন','linear-gradient(135deg,#312e81,#06b6d4)','neon','zoom'],
+      ['mg_dotmatrix','ডট ম্যাট্রিক্স','🔴','মোশন','linear-gradient(135deg,#111827,#dc2626)','mono','fade'],
+      ['mg_constellation','নক্ষত্র','⭐','মোশন','linear-gradient(135deg,#020617,#4338ca)','cool','fade'],
+      ['mg_liquid','লিকুইড মেটাল','💧','মোশন','linear-gradient(135deg,#334155,#e2e8f0)','cinema','zoom'],
+      ['mg_koi','কই পুকুর','🐠','মোশন','linear-gradient(135deg,#164e63,#f97316)','warm','fade'],
+      ['dark','Dark Pro','🖤','ফ্রেম','linear-gradient(135deg,#000,#1f2937)','cinema','fade'],
+      ['neon','Neon','💜','ফ্রেম','linear-gradient(135deg,#4c1d95,#ec4899)','neon','zoom'],
+      ['sunset','Sunset','🌅','ফ্রেম','linear-gradient(135deg,#7c2d12,#f59e0b)','golden','fade'],
+      ['ocean','Ocean','🌊','ফ্রেম','linear-gradient(135deg,#082f49,#06b6d4)','cool','slide'],
+      ['royal','Royal','👑','ফ্রেম','linear-gradient(135deg,#3b0764,#facc15)','golden','zoom'],
+      ['rose','Rose','🌸','ফ্রেম','linear-gradient(135deg,#831843,#f9a8d4)','warm','fade'],
+    ];
+    p.innerHTML = `<div class="prow"><span class="plbl">🎞️ টেমপ্লেট — দেখে পছন্দ করে Use চাপুন (CapCut স্টাইল)</span></div>
+      <div class="tplGrid">` + TPLS.map(([v,n,e,cat,g,grade,tr]) =>
+      `<div class="tplCard ${S.tpl===v?'on':''}"><div class="tplPrev" style="background:${g}"><div class="e">${e}</div><div class="t">${n}</div></div>
+       <div class="tplMeta"><b>${n}</b><span>${cat} টেমপ্লেট</span><button class="useBtn" data-tpl="${v}" data-grade="${grade}" data-tr="${tr}">${S.tpl===v?'✅ ব্যবহৃত হচ্ছে':'▶ Use করুন'}</button></div></div>`).join('') + `</div>
+      <p class="hint" style="margin-top:10px">Use চাপলেই ফ্রেম/মোশন + কালার + ট্রানজিশন বসে যাবে। তারপর Frame ট্যাবে শিরোনাম লিখে Export করুন ইনশাআল্লাহ।</p>`;
+    p.querySelectorAll('[data-tpl]').forEach(b => b.onclick = () => { snapshot(); S.tpl=b.dataset.tpl; S.grade=b.dataset.grade; S.trans=b.dataset.tr; renderAll(); });
+  } else if (tab === 'edit') {
     p.innerHTML = `<div class="prow"><span class="plbl">ক্লিপ ${selClip + 1} — স্পিড</span>` +
       [0.25, 0.5, 1, 1.5, 2, 4].map(v => `<button class="chip ${c.sp === v ? 'on' : ''}" data-v="${v}">${v}x</button>`).join('') + `</div>
       <div class="prow"><span class="plbl">ট্রিম (সেকেন্ড)</span><input type="range" id="trimS" min="0" max="${c.dur}" step="0.1" value="${c.s}"><span>${c.s.toFixed(1)}</span></div>
