@@ -103,7 +103,7 @@ let texts = [], stickers = [], selClip = 0, selOvl = null, playT = 0, playing = 
 let S = { filter: 'none', grade: 'none', adj: { brightness: 0, contrast: 0, saturation: 0, sharpness: 0 },
   trans: 'none', vol: 100, fin: false, fout: false, blurbg: false, enh: false, mute: false,
   asp: '916', q: 1080, tpl: 'none', tpltext: '', cap: false, layout: 'none', ltext: '', slots: 1 };
-const FILTER_CSS = { none: '', bw: 'grayscale(1)', sepia: 'sepia(.7)', vintage: 'sepia(.4) contrast(1.1) brightness(.95)', vivid: 'saturate(1.6) contrast(1.1)', bright: 'brightness(1.2)', hd: 'saturate(1.75) contrast(1.2) brightness(1.05)' };
+const FILTER_CSS = { none: '', bw: 'grayscale(1)', sepia: 'sepia(.7)', vintage: 'sepia(.4) contrast(1.1) brightness(.95)', vivid: 'saturate(1.6) contrast(1.1)', bright: 'brightness(1.2)', hd: 'saturate(1.75) contrast(1.2) brightness(1.05)', portrait: 'saturate(1.2) contrast(1.08) brightness(1.05)' };
 const GRADE_CSS = { none: '', warm: 'sepia(.25) saturate(1.2)', cool: 'hue-rotate(15deg) saturate(1.1)', cinema: 'contrast(1.2) saturate(.85)', neon: 'saturate(1.8) hue-rotate(-10deg)', mono: 'grayscale(1) contrast(1.15)', golden: 'sepia(.45) brightness(1.05)', hd: 'saturate(1.8) contrast(1.22) brightness(1.06)' };
 const $ = id => document.getElementById(id);
 const stage = $('stage'), scene = $('scene'), tl = $('tl');
@@ -301,8 +301,8 @@ function renderPanel() {
     if (st) { $('stkSize').oninput = e => { st.size = parseInt(e.target.value); renderStage(); };
       $('delStk').onclick = () => { snapshot(); stickers.splice(+selOvl.slice(1), 1); selOvl = null; renderAll(); }; }
   } else if (tab === 'filter') {
-    p.innerHTML = chipRow('ফিল্টার', [['hd','🌸 HD ঝকঝকে'],['none','None'],['bw','B&W'],['sepia','Sepia'],['vintage','Vintage'],['vivid','Vivid'],['bright','Bright']], S.filter) +
-      chipRow('কালার গ্রেড', [['hd','🌸 HD ঝকঝকে'],['none','None'],['warm','Warm'],['cool','Cool'],['cinema','Cinema'],['neon','Neon'],['mono','Mono'],['golden','Golden']], S.grade);
+    p.innerHTML = chipRow('ফিল্টার', [['portrait','📸 পোর্ট্রেট ব্লার'],['hd','🌸 HD ঝকঝকে'],['none','None'],['bw','B&W'],['sepia','Sepia'],['vintage','Vintage'],['vivid','Vivid'],['bright','Bright']], S.filter) +
+      chipRow('কালার গ্রেড', [['portrait','📸 পোর্ট্রেট ব্লার'],['hd','🌸 HD ঝকঝকে'],['none','None'],['warm','Warm'],['cool','Cool'],['cinema','Cinema'],['neon','Neon'],['mono','Mono'],['golden','Golden']], S.grade);
     const rows = p.querySelectorAll('.prow');
     rows[0].querySelectorAll('.chip').forEach(b => b.onclick = () => { snapshot(); S.filter = b.dataset.v; renderAll(); });
     rows[1].querySelectorAll('.chip').forEach(b => b.onclick = () => { snapshot(); S.grade = b.dataset.v; renderAll(); });
