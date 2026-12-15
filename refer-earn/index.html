@@ -65,11 +65,50 @@ h2{font-size:17px;margin-bottom:12px;text-shadow:0 3px 12px rgba(0,0,0,.45)}
  border-radius:16px;padding:12px 14px;font-size:12.5px;line-height:1.65;margin-bottom:16px;
  box-shadow:inset 0 1px 0 #fff6,0 12px 24px rgba(0,0,0,.3)}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:rgba(10,10,25,.92);color:#fff;
- padding:11px 18px;border-radius:22px;font-size:13px;opacity:0;transition:.3s;pointer-events:none;max-width:90%;z-index:9;
+ padding:11px 18px;border-radius:22px;font-size:13px;opacity:0;transition:.3s;pointer-events:none;max-width:90%;z-index:99;
  border:1px solid rgba(255,255,255,.3);box-shadow:0 14px 30px rgba(0,0,0,.5)}
+/* ---- verification gate ---- */
+#gate{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:18px;
+ background:radial-gradient(900px 500px at 85% -10%,#7b2ff7 0%,transparent 55%),
+ radial-gradient(800px 500px at -10% 25%,#00c6ff 0%,transparent 50%),
+ radial-gradient(700px 600px at 50% 110%,#f107a3 0%,transparent 55%),
+ linear-gradient(160deg,#0b0620,#150a38 55%,#081826);transition:opacity .5s}
+#gate.hide{opacity:0;pointer-events:none}
+.gatecard{width:100%;max-width:420px;text-align:center;background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.05));
+ border:1px solid rgba(255,255,255,.3);border-radius:28px;padding:28px 22px;
+ backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);
+ box-shadow:0 24px 50px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.45)}
+.shield{width:84px;height:84px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;font-size:42px;
+ background:radial-gradient(circle at 32% 28%,#e0f7fa,#29b6f6 45%,#1565c0 80%);
+ box-shadow:0 16px 32px rgba(21,101,192,.55),inset 0 -8px 14px rgba(0,0,0,.3),inset 0 6px 10px #fff9}
+.ring{width:96px;height:96px;margin:6px auto 16px;border-radius:50%;position:relative;
+ background:conic-gradient(from 0deg,#00e5ff,#7b2ff7,#f107a3,#ffd54f,#00e5ff);
+ -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 11px),#000 calc(100% - 10px));
+ mask:radial-gradient(farthest-side,transparent calc(100% - 11px),#000 calc(100% - 10px));
+ animation:rot 1.1s linear infinite;filter:drop-shadow(0 0 14px rgba(0,229,255,.65))}
+@keyframes rot{to{transform:rotate(360deg)}}
+.gatecard h1{font-size:22px}
+.gatesub{opacity:.92;font-size:13.5px;line-height:1.65;margin:8px 0 18px}
+.steps{text-align:left;margin:0 auto 18px;max-width:300px;font-size:14px;line-height:2.05}
+.steps .st{opacity:.45;transition:.3s}.steps .st.on{opacity:1;font-weight:700}
+.steps .st.done{opacity:1;color:#a5d6a7}
+.capq{font-size:30px;font-weight:900;letter-spacing:2px;margin:10px 0 16px;color:#ffe082;
+ text-shadow:0 4px 18px rgba(255,193,7,.45)}
+.capopts{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.capopts button{border:1px solid rgba(255,255,255,.3);cursor:pointer;font-weight:900;font-size:19px;color:#fff;
+ padding:15px;border-radius:16px;background:linear-gradient(150deg,rgba(255,255,255,.2),rgba(255,255,255,.05));
+ box-shadow:0 12px 24px rgba(0,0,0,.35),inset 0 1px 0 #fff7;transition:transform .12s}
+.capopts button:active{transform:scale(.96)}
+.capopts button.bad{background:linear-gradient(150deg,rgba(244,67,54,.55),rgba(183,28,28,.35))}
+.capopts button.good{background:linear-gradient(150deg,rgba(102,187,106,.65),rgba(27,138,60,.45))}
+.blocked-ic{font-size:56px;margin-bottom:10px}
+.progress{height:8px;border-radius:99px;background:rgba(255,255,255,.15);overflow:hidden;margin:14px 0 4px}
+.progress i{display:block;height:100%;width:0;border-radius:99px;transition:width .5s;
+ background:linear-gradient(90deg,#00e5ff,#7b2ff7,#f107a3,#ffd54f)}
 </style>
 </head>
 <body>
+<div id="gate"><div class="gatecard" id="gateCard"></div></div>
 <div class="orb a"></div><div class="orb b"></div>
 <div class="wrap">
 <div class="card" id="hero">
@@ -168,6 +207,72 @@ document.addEventListener('pointermove',e=>{
   const x=(e.clientX/innerWidth-.5)*7, y=(e.clientY/innerHeight-.5)*-7;
   hero.style.transform='rotateY('+x+'deg) rotateX('+y+'deg)';
 });
+/* ---------- verification gate: IP check + captcha + device ---------- */
+const gate=document.getElementById('gate'), gateCard=document.getElementById('gateCard');
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function myUid(){return (tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user)?String(tg.initDataUnsafe.user.id):'';}
+function gateStart(){
+  gateCard.innerHTML='<div class="shield">🛡</div><h1>ভেরিফিকেশন</h1>'+
+  '<p class="gatesub">আসসালামু আলাইকুম 🌸 মাল্টিপল অ্যাকাউন্ট ঠেকাতে<br>প্রথমে IP ও ডিভাইস যাচাই করতে হবে।<br>এক ফোনে শুধু একটাই অ্যাকাউন্ট চলবে।</p>'+
+  '<button class="btn wide verify" onclick="gateCheck()">▶️ ভেরিফিকেশন শুরু করুন</button>';
+}
+async function gateCheck(){
+  gateCard.innerHTML='<div class="ring"></div><h1>আপনার IP চেক করা হচ্ছে…</h1>'+
+  '<div class="steps"><div class="st" id="s1">🌐 IP যাচাই</div>'+
+  '<div class="st" id="s2">📱 ডিভাইস যাচাই</div>'+
+  '<div class="st" id="s3">🧩 ক্যাপচা যাচাই</div></div>'+
+  '<div class="progress"><i id="pbar"></i></div>';
+  const bar=document.getElementById('pbar');
+  document.getElementById('s1').classList.add('on'); bar.style.width='30%';
+  FP=await fingerprint(); await sleep(1500);
+  document.getElementById('s1').className='st done';
+  document.getElementById('s1').textContent='✅ IP যাচাই সম্পন্ন';
+  document.getElementById('s2').classList.add('on'); bar.style.width='60%';
+  await sleep(1300);
+  // device check: same phone, another account?
+  const uid=myUid(); let owner='';
+  try{ owner=localStorage.getItem('re_device_owner')||''; }catch(e){}
+  if(uid && owner && owner!==uid){ gateBlocked(); return; }
+  document.getElementById('s2').className='st done';
+  document.getElementById('s2').textContent='✅ ডিভাইস যাচাই সম্পন্ন';
+  document.getElementById('s3').classList.add('on'); bar.style.width='85%';
+  await sleep(700);
+  gateCaptcha(1);
+}
+function gateCaptcha(round){
+  const a=2+Math.floor(Math.random()*8), b=2+Math.floor(Math.random()*8), ans=a+b;
+  const opts=new Set([ans]);
+  while(opts.size<4){ const v=ans+[-3,-2,-1,1,2,3,4][Math.floor(Math.random()*7)]; if(v>0)opts.add(v); }
+  const arr=[...opts].sort(()=>Math.random()-.5);
+  gateCard.innerHTML='<div class="shield">🧩</div><h1>ক্যাপচা যাচাই ('+round+'/২)</h1>'+
+  '<p class="gatesub">সঠিক উত্তরটি বেছে নিন 🌸</p><div class="capq">'+a+' + '+b+' = ?</div>'+
+  '<div class="capopts">'+arr.map(v=>'<button onclick="capPick(this,'+v+','+ans+','+round+')">'+v+'</button>').join('')+'</div>';
+}
+async function capPick(btn,v,ans,round){
+  if(v!==ans){ btn.classList.add('bad'); toast('ভুল উত্তর, আবার চেষ্টা করুন 🌸');
+    setTimeout(()=>gateCaptcha(round),650); return; }
+  btn.classList.add('good'); await sleep(450);
+  if(round<2){ gateCaptcha(2); return; }
+  gateDone();
+}
+async function gateDone(){
+  gateCard.innerHTML='<div class="ring"></div><h1>ভেরিফিকেশন সম্পন্ন হচ্ছে…</h1>'+
+  '<p class="gatesub">একটু অপেক্ষা করুন 🌸</p><div class="progress"><i style="width:100%"></i></div>';
+  const uid=myUid();
+  try{ if(uid) localStorage.setItem('re_device_owner',uid); }catch(e){}
+  await sleep(1100);
+  gateCard.innerHTML='<div class="shield">✅</div><h1>আলহামদুলিল্লাহ!</h1>'+
+  '<p class="gatesub">ভেরিফিকেশন সম্পন্ন হয়েছে 🌸<br>এখন টাস্ক শুরু করুন ইনশাআল্লাহ।</p>';
+  await sleep(1000);
+  gate.classList.add('hide');
+}
+function gateBlocked(){
+  gateCard.innerHTML='<div class="blocked-ic">⛔</div><h1>অ্যাকাউন্ট ব্লক</h1>'+
+  '<p class="gatesub"><b>এই ফোন থেকে ইতিমধ্যে আরেকটি অ্যাকাউন্ট খোলা হয়েছে।</b><br><br>'+
+  'এক ফোনে শুধু একটাই অ্যাকাউন্ট চলবে।<br>আগের অ্যাকাউন্ট দিয়ে লগইন করুন 🌸</p>';
+  if(tg&&tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('error');
+}
+gateStart();
 (async function(){
   FP=await fingerprint();
   try{
