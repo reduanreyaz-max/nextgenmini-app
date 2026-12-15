@@ -1,8 +1,11 @@
 {
- "updated": 0,
+ "updated": 1797342181,
  "bot_name": "Refer & Earn",
  "bot_username": "",
- "refer_bonus": 5,
- "min_withdraw": 50,
+ "currency": "cents",
+ "withdraw": "USDT-BEP20",
+ "refer_bonus": 2.0,
+ "min_withdraw": 100.0,
+ "leaderboard": [],
  "tasks": []
 }
