@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QR Love Gift 🎁 প্রিয়জনের জন্য হার্ট QR গিফট | NextGen Gift</title>
+<meta name="description" content="প্রিয়জনের জন্য সুন্দর হার্ট-আকৃতির QR কোড গিফট বানান ফ্রিতে — স্ক্যান করলেই খুলবে আপনার ভালোবাসার বার্তা। জন্মদিন, ঈদ, ভালোবাসা দিবসের সেরা সারপ্রাইজ।">
+<meta property="og:title" content="QR Love Gift 🎁 হার্ট QR গিফট বানান ফ্রিতে">
+<meta property="og:description" content="স্ক্যান করলেই খুলবে আপনার গোপন ভালোবাসার বার্তা 💖 এখনই বানান NextGen Gift বটে।">
+<meta property="og:type" content="website">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--pink:#ff4d8d;--pink2:#ff7eb3;--purple:#8b5cf6;--gold:#fbbf24;--bg:#160a24;--card:rgba(255,255,255,.07)}
+body{font-family:'Hind Siliguri','Noto Sans Bengali',system-ui,sans-serif;background:radial-gradient(1000px 600px at 80% -10%,#5b21b6 0%,transparent 60%),radial-gradient(900px 500px at 0% 30%,#9d174d 0%,transparent 55%),var(--bg);color:#fff;overflow-x:hidden;min-height:100vh}
+.hearts{position:fixed;inset:0;pointer-events:none;z-index:0}
+.hearts span{position:absolute;bottom:-40px;animation:rise linear infinite;opacity:.55}
+@keyframes rise{to{transform:translateY(-115vh) rotate(40deg)}}
+.wrap{position:relative;z-index:1;max-width:1060px;margin:0 auto;padding:28px 20px 70px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:6px 0 26px}
+.logo{font-weight:800;font-size:22px}.logo b{background:linear-gradient(90deg,var(--pink),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.navbtn{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);color:#fff;padding:9px 18px;border-radius:99px;text-decoration:none;font-weight:700;font-size:14px}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center;padding:26px 0 44px}
+@media(max-width:820px){.hero{grid-template-columns:1fr;text-align:center}}
+.badge{display:inline-block;background:rgba(255,77,141,.18);border:1px solid rgba(255,77,141,.5);color:#ffb3cd;padding:6px 16px;border-radius:99px;font-size:14px;font-weight:700;margin-bottom:18px}
+h1{font-size:clamp(36px,6vw,60px);line-height:1.22;font-weight:800}
+h1 .grad{background:linear-gradient(90deg,var(--pink),var(--pink2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{margin:18px 0 28px;font-size:18px;line-height:1.75;color:#e9d5ff}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+@media(max-width:820px){.cta{justify-content:center}}
+.btn{display:inline-block;padding:16px 30px;border-radius:16px;font-weight:800;font-size:17px;text-decoration:none;transition:transform .15s}
+.btn:hover{transform:translateY(-3px)}
+.btn-main{background:linear-gradient(135deg,var(--pink),var(--purple));color:#fff;box-shadow:0 12px 34px rgba(255,77,141,.45)}
+.btn-ghost{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.3);color:#fff}
+.note{margin-top:16px;font-size:14px;color:#c4b5fd}
+.qrcard{background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.22);border-radius:30px;padding:30px;text-align:center;box-shadow:0 30px 70px rgba(0,0,0,.45);animation:float 4s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.qrbox{background:#fff;border-radius:24px;padding:22px;display:inline-block}
+.qrgrid{display:grid;grid-template-columns:repeat(9,20px);gap:3px}
+.qrgrid i{width:20px;height:20px;border-radius:5px;background:#f3e8ff}
+.qrgrid i.on{background:#2e1065}
+.qrgrid i.heart{background:var(--pink);border-radius:50% 50% 50% 0;transform:rotate(-45deg) scale(.82)}
+.qrcard h3{margin:18px 0 6px;font-size:21px}
+.qrcard p{color:#e9d5ff;font-size:15px;line-height:1.6}
+.sec{padding:38px 0 6px}
+.sec h2{text-align:center;font-size:clamp(26px,4vw,38px);margin-bottom:10px}
+.sec .lead{text-align:center;color:#d8b4fe;margin-bottom:30px;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:26px 22px}
+.card .ic{font-size:36px;margin-bottom:12px}
+.card h3{font-size:19px;margin-bottom:8px}
+.card p{color:#e9d5ff;line-height:1.7;font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;counter-reset:s}
+.step{background:var(--card);border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:26px 22px;text-align:center}
+.step b{display:inline-flex;width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--pink),var(--purple));align-items:center;justify-content:center;font-size:20px;margin-bottom:14px}
+.step h3{margin-bottom:8px}.step p{color:#e9d5ff;line-height:1.7;font-size:15px}
+.final{margin-top:52px;text-align:center;background:linear-gradient(135deg,rgba(255,77,141,.22),rgba(139,92,246,.22));border:1px solid rgba(255,126,179,.45);border-radius:30px;padding:46px 26px}
+.final h2{font-size:clamp(26px,4.5vw,40px);margin-bottom:14px}
+.final p{color:#f5d0fe;font-size:17px;line-height:1.75;margin-bottom:26px}
+footer{text-align:center;color:#a78bfa;font-size:14px;padding-top:40px;line-height:1.9}
+footer a{color:#f9a8d4;text-decoration:none;font-weight:700}
+</style>
+</head>
+<body>
+<div class="hearts" id="hearts"></div>
+<div class="wrap">
+<nav>
+<div class="logo">🎁 NextGen <b>Gift</b></div>
+<a class="navbtn" href="https://t.me/NextGenGiftBot">বট খুলুন →</a>
+</nav>
+
+<section class="hero">
+<div>
+<span class="badge">💖 একদম ফ্রি • কোনো বিজ্ঞাপন নেই</span>
+<h1>প্রিয়জনের জন্য<br><span class="grad">হার্ট QR গিফট</span><br>বানান মিনিটেই 🎁</h1>
+<p class="sub">আসসালামু আলাইকুম 🌸 সুন্দর হার্ট-আকৃতির QR কোড বানান, প্রিয়জন স্ক্যান করলেই খুলবে আপনার গোপন ভালোবাসার বার্তা, জন্মদিনের শুভেচ্ছা আর সারপ্রাইজ পেজ ইনশাআল্লাহ।</p>
+<div class="cta">
+<a class="btn btn-main" href="https://t.me/NextGenGiftBot">🎁 এখনই গিফট বানান</a>
+<a class="btn btn-ghost" href="https://reduanreyaz-max.github.io/nextgenmini-app/qr-design/">💝 QR ডিজাইন দেখুন</a>
+</div>
+<p class="note">✅ ফ্রি &nbsp;•&nbsp; ✅ গোপন কোড সুরক্ষিত &nbsp;•&nbsp; ✅ স্ক্যানেই সারপ্রাইজ</p>
+</div>
+<div class="qrcard">
+<div class="qrbox"><div class="qrgrid" id="qr"></div></div>
+<h3>💖 স্ক্যান করলেই ভালোবাসা</h3>
+<p>হার্ট QR স্ক্যান করলেই খুলবে<br>আপনার মিষ্টি বার্তা ✨</p>
+</div>
+</section>
+
+<section class="sec">
+<h2>কেন সবাই পছন্দ করে? 🌸</h2>
+<p class="lead">জন্মদিন, ঈদ, ভালোবাসা দিবস কিংবা এমনিই — সারপ্রাইজ দেওয়ার সবচেয়ে মিষ্টি উপায়</p>
+<div class="grid">
+<div class="card"><div class="ic">💖</div><h3>হার্ট ডিজাইন QR</h3><p>গোল, হার্টসহ অনেক সুন্দর ডিজাইন — দেখলেই মন ভালো হয়ে যাবে মাশাআল্লাহ।</p></div>
+<div class="card"><div class="ic">🔐</div><h3>গোপন কোড</h3><p>শুধু আপনার প্রিয়জনই কোড দিয়ে গিফট খুলতে পারবে, অন্য কেউ না।</p></div>
+<div class="card"><div class="ic">🎂</div><h3>জন্মদিন সারপ্রাইজ</h3><p>নাম, ছবি আর শুভেচ্ছা বার্তাসহ সুন্দর জন্মদিন পেজ তৈরি করুন।</p></div>
+<div class="card"><div class="ic">📱</div><h3>সহজে শেয়ার</h3><p>লিংক বা QR ছবি পাঠিয়ে দিন WhatsApp, Facebook, Telegram — যেকোনো জায়গায়।</p></div>
+</div>
+</section>
+
+<section class="sec">
+<h2>কীভাবে বানাবেন? ✨</h2>
+<p class="lead">মাত্র ৩ ধাপে, এক মিনিটেই ইনশাআল্লাহ</p>
+<div class="steps">
+<div class="step"><b>১</b><h3>বট খুলুন</h3><p>@NextGenGiftBot-এ /start দিন আর গিফটের ধরন বেছে নিন।</p></div>
+<div class="step"><b>২</b><h3>বার্তা লিখুন</h3><p>প্রিয়জনের নাম আর আপনার মিষ্টি বার্তাটা লিখে দিন।</p></div>
+<div class="step"><b>৩</b><h3>QR পাঠান</h3><p>হার্ট QR তৈরি! প্রিয়জনকে পাঠিয়ে সারপ্রাইজ দিন 🎁</p></div>
+</div>
+</section>
+
+<section class="final">
+<h2>আজই প্রিয়জনকে সারপ্রাইজ দিন 💝</h2>
+<p>একটা ছোট্ট QR, আর তার ভেতরে লুকানো আপনার সব ভালোবাসা।<br>আল্লাহ আপনার সম্পর্কে বরকত দিন 🤲</p>
+<a class="btn btn-main" href="https://t.me/NextGenGiftBot">🎁 ফ্রিতে গিফট বানান</a>
+</section>
+
+<footer>
+🎁 <a href="https://t.me/NextGenGiftBot">@NextGenGiftBot</a> &nbsp;•&nbsp; 💝 <a href="https://reduanreyaz-max.github.io/nextgenmini-app/qr-design/">QR ডিজাইন সাইট</a><br>
+The Next Gen Earning Hub • ভালোবাসা দিয়ে বানানো 🌸
+</footer>
+</div>
+<script>
+var qr=document.getElementById('qr'),seed=7;
+function rnd(){seed=(seed*1103515245+12345)%2147483648;return seed/2147483648}
+for(var i=0;i<81;i++){var c=document.createElement('i');var x=i%9,y=(i/9)|0;
+var corner=(x<3&&y<3)||(x>5&&y<3)||(x<3&&y>5);
+if(x>=3&&x<=5&&y>=3&&y<=5&&!(x===4&&y===4))c.className='heart';
+else if(corner)c.className=(x===0||x===8||y===0||y===8||(x===1&&y===1)||(x===7&&y===1)||(x===1&&y===7))?'on':'';
+else if(rnd()>.52)c.className='on';
+qr.appendChild(c)}
+var h=document.getElementById('hearts'),emo=['💖','💗','🌸','✨','🎁'];
+for(var j=0;j<22;j++){var s=document.createElement('span');s.textContent=emo[j%emo.length];
+s.style.left=(Math.random()*100)+'%';s.style.fontSize=(14+Math.random()*22)+'px';
+s.style.animationDuration=(9+Math.random()*12)+'s';s.style.animationDelay=(-Math.random()*14)+'s';
+h.appendChild(s)}
+</script>
+</body>
+</html>
