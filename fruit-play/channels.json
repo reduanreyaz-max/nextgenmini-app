@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T18:37:18.468441+06:00",
+ "updated": "2026-12-15T22:21:32.293097+06:00",
  "channels": [
   {
    "id": 2,
@@ -27,15 +27,6 @@
    "type": "tg_join",
    "watch_secs": 30,
    "auto_verify": false
-  },
-  {
-   "id": 6,
-   "title": "4X BIG COMMUNITY",
-   "link": "https://t.me/BIG_4X_COMMUNITY",
-   "reward": 420,
-   "type": "tg_join",
-   "watch_secs": 30,
-   "auto_verify": true
   },
   {
    "id": 7,
