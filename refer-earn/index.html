@@ -323,6 +323,11 @@ async function gateDone(){
   try{ if(uid){localStorage.setItem('re_device_owner',uid);
     localStorage.setItem('re_verified_uid',uid);} }catch(e){}
   await sleep(600);
+  if(new URLSearchParams(location.search).get('inline')==='1' && tg && tg.openTelegramLink){
+    // Inline-button launch: sendData unavailable, return via deep link.
+    tg.openTelegramLink('https://t.me/'+(CFG.bot_username||'')+'?start=v_'+(FP||'').slice(0,48));
+    return;
+  }
   if(tg && tg.sendData){
     tg.sendData(JSON.stringify({action:'verify',fp:FP}));
     // sendData closes the app and the bot replies verified/blocked.
