@@ -4,7 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <title>Refer &amp; Earn — টাস্ক পেজ</title>
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="https://telegram.org/js/telegram-web-app.js"></script><script>
+/* theme: stable per user — hash of Telegram uid, fallback stored random */
+(function(){try{
+  var uid=(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initDataUnsafe&&Telegram.WebApp.initDataUnsafe.user)?String(Telegram.WebApp.initDataUnsafe.user.id):'';
+  var theme='';
+  if(uid){var h=0;for(var i=0;i<uid.length;i++){h=((h<<5)-h+uid.charCodeAt(i))|0;}theme=(Math.abs(h)%2===0)?'gold':'neon';}
+  else{theme=localStorage.getItem('re_theme')||(Math.random()<0.5?'gold':'neon');localStorage.setItem('re_theme',theme);}
+  document.documentElement.setAttribute('data-theme',theme);
+  window.__RE_THEME=theme;
+  document.addEventListener('DOMContentLoaded',function(){var b=document.getElementById('themeBadge');if(b)b.textContent=(theme==='gold'?'👑 GOLD LUXURY':'⚡ NEON CYBER');});
+}catch(e){document.documentElement.setAttribute('data-theme','gold');}})();
+</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,'Noto Sans Bengali',sans-serif;-webkit-tap-highlight-color:transparent}
 body{min-height:100vh;color:#fff;padding:18px 16px 30px;overflow-x:hidden;
@@ -105,6 +116,39 @@ h2{font-size:17px;margin-bottom:12px;text-shadow:0 3px 12px rgba(0,0,0,.45)}
 .progress{height:8px;border-radius:99px;background:rgba(255,255,255,.15);overflow:hidden;margin:14px 0 4px}
 .progress i{display:block;height:100%;width:0;border-radius:99px;transition:width .5s;
  background:linear-gradient(90deg,#00e5ff,#7b2ff7,#f107a3,#ffd54f)}
+
+/* ---- dual theme: Gold Luxury / Neon Cyber (stable per user) ---- */
+:root{--accent:#ffd54f;--accent2:#f39c12;--glow:rgba(255,193,7,.55);--ink:#3e2723}
+html[data-theme="gold"] body{background:radial-gradient(900px 520px at 88% -12%,rgba(255,193,7,.38),transparent 55%),radial-gradient(800px 520px at -12% 28%,rgba(255,143,0,.28),transparent 52%),radial-gradient(760px 620px at 50% 112%,rgba(255,213,79,.24),transparent 55%),linear-gradient(160deg,#171006,#2a1a05 55%,#120c03)}
+html[data-theme="gold"] #gate{background:radial-gradient(900px 520px at 88% -12%,rgba(255,193,7,.38),transparent 55%),radial-gradient(800px 520px at -12% 28%,rgba(255,143,0,.28),transparent 52%),linear-gradient(160deg,#171006,#2a1a05 55%,#120c03)}
+html[data-theme="gold"] .card,html[data-theme="gold"] .gatecard{border-color:rgba(255,213,79,.45);box-shadow:0 24px 50px rgba(0,0,0,.55),0 0 32px rgba(255,193,7,.16),inset 0 1px 0 rgba(255,240,190,.6)}
+html[data-theme="gold"] .orb.a{background:radial-gradient(circle at 32% 30%,#fffbe6,#ffd54f99 45%,#f39c1222)}
+html[data-theme="gold"] .orb.b{background:radial-gradient(circle at 32% 30%,#fff3c4,#ffb30088 45%,#e6510022)}
+html[data-theme="gold"] .task .ic{background:linear-gradient(145deg,#ffe082,#f9a825);box-shadow:0 8px 18px rgba(249,168,37,.55),inset 0 2px 3px #fff8}
+html[data-theme="gold"] .join{background:linear-gradient(160deg,#ffe082,#fb8c00)}
+html[data-theme="gold"] .verify{background:linear-gradient(160deg,#ffd54f,#ef6c00);color:#3e2723}
+html[data-theme="gold"] .ref{background:linear-gradient(160deg,#ffecb3,#f9a825);color:#3e2723}
+html[data-theme="gold"] .wd{background:linear-gradient(160deg,#ffe082,#e65100);color:#fff8e1}
+html[data-theme="gold"] .shield{background:radial-gradient(circle at 32% 28%,#fff8d6,#ffd54f 45%,#b9770e 85%);box-shadow:0 16px 34px rgba(255,193,7,.5),inset 0 -8px 14px rgba(122,77,0,.4),inset 0 6px 10px #fff9}
+html[data-theme="gold"] .ring{background:conic-gradient(from 0deg,#fff3c4,#ffd54f,#fb8c00,#ffe082,#fff3c4);filter:drop-shadow(0 0 16px rgba(255,193,7,.75))}
+html[data-theme="gold"] .progress i{background:linear-gradient(90deg,#ffe082,#ffd54f,#fb8c00)}
+html[data-theme="neon"]{--accent:#00ffd0;--accent2:#ff2fb3;--glow:rgba(0,255,208,.55)}
+html[data-theme="neon"] body{background:radial-gradient(900px 520px at 88% -12%,rgba(0,255,208,.30),transparent 55%),radial-gradient(800px 520px at -12% 28%,rgba(255,47,179,.26),transparent 52%),radial-gradient(760px 620px at 50% 112%,rgba(0,229,255,.22),transparent 55%),linear-gradient(160deg,#02141a,#04222b 55%,#0a0520)}
+html[data-theme="neon"] #gate{background:radial-gradient(900px 520px at 88% -12%,rgba(0,255,208,.30),transparent 55%),radial-gradient(800px 520px at -12% 28%,rgba(255,47,179,.26),transparent 52%),linear-gradient(160deg,#02141a,#04222b 55%,#0a0520)}
+html[data-theme="neon"] .card,html[data-theme="neon"] .gatecard{border-color:rgba(0,255,208,.42);box-shadow:0 24px 50px rgba(0,0,0,.55),0 0 32px rgba(0,255,208,.15),inset 0 1px 0 rgba(190,255,244,.55)}
+html[data-theme="neon"] .orb.a{background:radial-gradient(circle at 32% 30%,#eafffa,#00ffd099 45%,#00bfa522)}
+html[data-theme="neon"] .orb.b{background:radial-gradient(circle at 32% 30%,#ffe6f7,#ff2fb388 45%,#aa00ff22)}
+html[data-theme="neon"] .coin{color:#00332a;background:radial-gradient(circle at 32% 28%,#eafffa,#00ffd0 42%,#00bfa5 78%,#00695c);box-shadow:0 16px 34px rgba(0,255,208,.45),inset 0 -8px 14px rgba(0,60,50,.45),inset 0 6px 10px #fff9}
+html[data-theme="neon"] .stats b,html[data-theme="neon"] .task .tt span,html[data-theme="neon"] .lbrow .amt,html[data-theme="neon"] .capq{color:#5cffe0;text-shadow:0 2px 12px rgba(0,255,208,.55)}
+html[data-theme="neon"] .task .ic{background:linear-gradient(145deg,#ff4fd8,#aa00ff);box-shadow:0 8px 18px rgba(255,47,179,.5),inset 0 2px 3px #fff8}
+html[data-theme="neon"] .join{background:linear-gradient(160deg,#00ffd0,#00bfa5);color:#00332a}
+html[data-theme="neon"] .verify{background:linear-gradient(160deg,#ff4fd8,#c2188f)}
+html[data-theme="neon"] .ref{background:linear-gradient(160deg,#00e5ff,#0277bd)}
+html[data-theme="neon"] .wd{background:linear-gradient(160deg,#00ffd0,#00897b);color:#00332a}
+html[data-theme="neon"] .shield{background:radial-gradient(circle at 32% 28%,#eafffa,#00ffd0 45%,#00695c 85%);box-shadow:0 16px 34px rgba(0,255,208,.5),inset 0 -8px 14px rgba(0,60,50,.4),inset 0 6px 10px #fff9}
+html[data-theme="neon"] .ring{background:conic-gradient(from 0deg,#00ffd0,#00e5ff,#ff2fb3,#7b2ff7,#00ffd0);filter:drop-shadow(0 0 16px rgba(0,255,208,.75))}
+html[data-theme="neon"] .progress i{background:linear-gradient(90deg,#00ffd0,#00e5ff,#ff2fb3)}
+.theme-badge{display:inline-block;margin-top:9px;padding:4px 12px;border-radius:99px;font-size:11px;font-weight:800;letter-spacing:.6px;border:1px solid var(--accent);color:var(--accent);box-shadow:0 0 14px var(--glow)}
 </style>
 </head>
 <body>
@@ -115,6 +159,7 @@ h2{font-size:17px;margin-bottom:12px;text-shadow:0 3px 12px rgba(0,0,0,.45)}
   <div class="coin">$</div>
   <h1><span id="botName">Refer &amp; Earn</span></h1>
   <p class="sub">আসসালামু আলাইকুম 🌸 টাস্ক শেষ করুন, সেন্টে আয় করুন,<br>Binance UID-তে উইথড্র নিন ইনশাআল্লাহ</p>
+  <div style="text-align:center"><span class="theme-badge" id="themeBadge">✨</span></div>
   <div class="stats">
     <div><b id="referBonus">2¢</b><span>রেফার বোনাস</span></div>
     <div><b id="minWd">100¢</b><span>মিনিমাম উইথড্র</span></div>
