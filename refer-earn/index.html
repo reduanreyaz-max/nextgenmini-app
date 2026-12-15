@@ -6,43 +6,85 @@
 <title>Refer &amp; Earn — টাস্ক পেজ</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,'Noto Sans Bengali',sans-serif}
-body{background:linear-gradient(160deg,#0f2027,#203a43,#2c5364);color:#fff;min-height:100vh;padding:16px}
-.card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:18px;padding:18px;margin-bottom:14px;backdrop-filter:blur(6px)}
-h1{font-size:22px;text-align:center}
-.sub{text-align:center;opacity:.85;font-size:13px;margin-top:4px}
-.bonus{display:flex;gap:10px;margin-top:14px}
-.bonus div{flex:1;background:rgba(0,0,0,.25);border-radius:12px;padding:10px;text-align:center}
-.bonus b{display:block;font-size:18px;color:#ffd54f}
-.bonus span{font-size:11px;opacity:.85}
-h2{font-size:16px;margin-bottom:10px}
-.task{display:flex;align-items:center;gap:10px;background:rgba(0,0,0,.25);border-radius:14px;padding:12px;margin-bottom:10px}
-.task .ic{font-size:26px}
-.task .tt{flex:1;min-width:0}
-.task .tt b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.task .tt span{font-size:12px;color:#ffd54f}
-.btn{border:0;border-radius:10px;padding:9px 13px;font-weight:700;font-size:13px;cursor:pointer}
-.join{background:#ffd54f;color:#222}
-.verify{background:#2ecc71;color:#fff}
-.wide{width:100%;padding:13px;font-size:15px;border-radius:12px}
-.ref{background:#229ed9;color:#fff}
-.wd{background:#e67e22;color:#fff}
-.empty{text-align:center;opacity:.8;padding:18px 0;font-size:14px}
-.note{font-size:11px;opacity:.75;text-align:center;line-height:1.6}
-#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#111;color:#fff;
- padding:10px 16px;border-radius:20px;font-size:13px;opacity:0;transition:.3s;pointer-events:none;max-width:90%}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,'Noto Sans Bengali',sans-serif;-webkit-tap-highlight-color:transparent}
+body{min-height:100vh;color:#fff;padding:18px 16px 30px;overflow-x:hidden;
+ background:radial-gradient(900px 500px at 85% -10%,#7b2ff7 0%,transparent 55%),
+ radial-gradient(800px 500px at -10% 25%,#00c6ff 0%,transparent 50%),
+ radial-gradient(700px 600px at 50% 110%,#f107a3 0%,transparent 55%),
+ linear-gradient(160deg,#0b0620,#150a38 55%,#081826)}
+.orb{position:fixed;border-radius:50%;filter:blur(2px);opacity:.55;pointer-events:none;animation:float 7s ease-in-out infinite}
+.orb.a{width:130px;height:130px;left:-40px;top:12%;background:radial-gradient(circle at 32% 30%,#fff9,#00e5ff88 45%,#0077ff22)}
+.orb.b{width:90px;height:90px;right:-25px;top:42%;background:radial-gradient(circle at 32% 30%,#fff9,#ff5fd288 45%,#f107a322);animation-delay:-3s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
+.wrap{position:relative;max-width:480px;margin:0 auto;perspective:900px}
+.card{background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.05));
+ border:1px solid rgba(255,255,255,.28);border-radius:24px;padding:20px;margin-bottom:16px;
+ backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);
+ box-shadow:0 24px 50px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -12px 24px rgba(255,255,255,.05);
+ transform-style:preserve-3d;transition:transform .35s ease}
+.coin{width:76px;height:76px;margin:2px auto 10px;border-radius:50%;display:grid;place-items:center;
+ font-size:38px;font-weight:900;color:#7a4d00;transform:translateZ(38px);
+ background:radial-gradient(circle at 32% 28%,#fff8d6,#ffd54f 42%,#f39c12 78%,#b9770e);
+ box-shadow:0 16px 32px rgba(243,156,18,.45),inset 0 -8px 14px rgba(122,77,0,.45),inset 0 6px 10px #fff9;
+ animation:spin 5s ease-in-out infinite}
+@keyframes spin{0%,100%{transform:translateZ(38px) rotateY(-16deg)}50%{transform:translateZ(38px) rotateY(16deg)}}
+h1{font-size:25px;text-align:center;letter-spacing:.3px;text-shadow:0 4px 18px rgba(0,0,0,.5);transform:translateZ(26px)}
+.sub{text-align:center;opacity:.92;font-size:13.5px;margin-top:6px;line-height:1.55}
+.stats{display:flex;gap:10px;margin-top:16px;transform:translateZ(20px)}
+.stats div{flex:1;text-align:center;padding:12px 4px;border-radius:16px;
+ background:linear-gradient(160deg,rgba(255,255,255,.20),rgba(255,255,255,.05));
+ border:1px solid rgba(255,255,255,.25);box-shadow:inset 0 1px 0 #fff7,0 10px 20px rgba(0,0,0,.25)}
+.stats b{display:block;font-size:17px;color:#ffe082;text-shadow:0 2px 10px rgba(255,193,7,.5)}
+.stats span{font-size:10.5px;opacity:.9}
+h2{font-size:17px;margin-bottom:12px;text-shadow:0 3px 12px rgba(0,0,0,.45)}
+.task{display:flex;align-items:center;gap:11px;padding:13px;margin-bottom:11px;border-radius:18px;
+ background:linear-gradient(150deg,rgba(255,255,255,.17),rgba(255,255,255,.04));
+ border:1px solid rgba(255,255,255,.24);box-shadow:0 14px 28px rgba(0,0,0,.32),inset 0 1px 0 #fff6;
+ transform:translateZ(14px)}
+.task .ic{width:46px;height:46px;flex:0 0 46px;border-radius:14px;display:grid;place-items:center;font-size:23px;
+ background:linear-gradient(145deg,#29b6f6,#1565c0);box-shadow:0 8px 16px rgba(21,101,192,.5),inset 0 2px 3px #fff8}
+.task .tt{flex:1;min-width:0}.task .tt b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.task .tt span{font-size:12.5px;color:#ffe082;font-weight:700}
+.btn{border:0;cursor:pointer;font-weight:800;font-size:13px;color:#fff;padding:10px 13px;border-radius:13px;
+ box-shadow:0 8px 18px rgba(0,0,0,.35),inset 0 2px 3px #fff9,inset 0 -4px 7px rgba(0,0,0,.28);transition:transform .12s}
+.btn:active{transform:translateY(2px) scale(.97)}
+.join{background:linear-gradient(160deg,#ffca28,#f57f17);color:#3e2723}
+.verify{background:linear-gradient(160deg,#66bb6a,#1b8a3c)}
+.wide{width:100%;padding:15px;font-size:15.5px;border-radius:16px}
+.ref{background:linear-gradient(160deg,#4fc3f7,#0277bd)}
+.wd{background:linear-gradient(160deg,#26d0a5,#00897b)}
+.lbrow{display:flex;align-items:center;gap:11px;padding:10px 12px;margin-bottom:8px;border-radius:15px;
+ background:linear-gradient(150deg,rgba(255,255,255,.15),rgba(255,255,255,.04));
+ border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1px 0 #fff5}
+.lbrow .rank{font-size:19px;width:30px;text-align:center}
+.lbrow .nm{flex:1;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lbrow .amt{color:#ffe082;font-weight:800;font-size:13.5px}
+.empty{text-align:center;opacity:.88;padding:16px 0;font-size:14px}
+.note{font-size:11.5px;opacity:.85;text-align:center;line-height:1.7}
+.warn{border:1px solid rgba(255,213,79,.55);background:linear-gradient(150deg,rgba(255,193,7,.20),rgba(255,87,34,.10));
+ border-radius:16px;padding:12px 14px;font-size:12.5px;line-height:1.65;margin-bottom:16px;
+ box-shadow:inset 0 1px 0 #fff6,0 12px 24px rgba(0,0,0,.3)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:rgba(10,10,25,.92);color:#fff;
+ padding:11px 18px;border-radius:22px;font-size:13px;opacity:0;transition:.3s;pointer-events:none;max-width:90%;z-index:9;
+ border:1px solid rgba(255,255,255,.3);box-shadow:0 14px 30px rgba(0,0,0,.5)}
 </style>
 </head>
 <body>
-<div class="card">
-  <h1>🪙 <span id="botName">Refer &amp; Earn</span></h1>
-  <p class="sub">আসসালামু আলাইকুম 🌸 টাস্ক শেষ করুন, টাকা পান ইনশাআল্লাহ</p>
-  <div class="bonus">
-    <div><b id="referBonus">৳5</b><span>রেফার বোনাস</span></div>
-    <div><b id="minWd">৳50</b><span>মিনিমাম উইথড্র</span></div>
-    <div><b>বিকাশ/নগদ</b><span>পেমেন্ট মাধ্যম</span></div>
+<div class="orb a"></div><div class="orb b"></div>
+<div class="wrap">
+<div class="card" id="hero">
+  <div class="coin">$</div>
+  <h1><span id="botName">Refer &amp; Earn</span></h1>
+  <p class="sub">আসসালামু আলাইকুম 🌸 টাস্ক শেষ করুন, সেন্টে আয় করুন,<br>USDT-তে উইথড্র নিন ইনশাআল্লাহ</p>
+  <div class="stats">
+    <div><b id="referBonus">2¢</b><span>রেফার বোনাস</span></div>
+    <div><b id="minWd">100¢</b><span>মিনিমাম উইথড্র</span></div>
+    <div><b>USDT</b><span>BEP20 নেটওয়ার্ক</span></div>
   </div>
 </div>
+
+<div class="warn">⚠️ <b>উইথড্র সতর্কতা:</b> পেমেন্ট শুধু <b>USDT — BEP20 (BSC)</b> নেটওয়ার্কে।
+TRC20 বা অন্য নেটওয়ার্কের ঠিকানা দিলে টাকা হারিয়ে যাবে।</div>
 
 <div class="card">
   <h2>📋 আজকের টাস্ক</h2>
@@ -50,24 +92,28 @@ h2{font-size:16px;margin-bottom:10px}
 </div>
 
 <div class="card">
-  <button class="btn wide ref" onclick="copyRefer()">👥 রেফার লিংক কপি করুন</button>
-  <div style="height:10px"></div>
-  <button class="btn wide wd" onclick="sendAction('withdraw')">💸 উইথড্র করুন</button>
+  <h2>🏆 লিডারবোর্ড — সেরা আয়কারী</h2>
+  <div id="leaderboard"><p class="empty">লোড হচ্ছে…</p></div>
 </div>
-<p class="note">⚠️ এক ফোনে শুধু একটাই অ্যাকাউন্ট চলবে (ডিভাইস যাচাই চালু)।<br>
-জয়েন করার পর “যাচাই” চাপলেই ব্যালেন্সে টাকা যোগ হবে।</p>
+
+<div class="card">
+  <button class="btn wide ref" onclick="copyRefer()">👥 রেফার লিংক কপি করুন</button>
+  <div style="height:11px"></div>
+  <button class="btn wide wd" onclick="sendAction('withdraw')">💸 USDT (BEP20) উইথড্র করুন</button>
+</div>
+<p class="note">🛡 এক ফোনে শুধু একটাই অ্যাকাউন্ট চলবে (ডিভাইস যাচাই চালু)।<br>
+জয়েন করার পর “যাচাই” চাপলেই ব্যালেন্সে সেন্ট যোগ হবে।</p>
+</div>
 <div id="toast"></div>
 
 <script>
 const tg = window.Telegram && window.Telegram.WebApp;
 if (tg) { tg.ready(); tg.expand(); }
-let CFG = {tasks:[], refer_bonus:5, min_withdraw:50, bot_username:"", bot_name:"Refer & Earn"};
+let CFG = {tasks:[], leaderboard:[], refer_bonus:2, min_withdraw:100, bot_username:"", bot_name:"Refer & Earn"};
 let FP = "";
-
+function cents(x){ x=Number(x)||0; return x+'¢ ($'+(x/100).toFixed(2)+')'; }
 function toast(t){const e=document.getElementById('toast');e.textContent=t;e.style.opacity=1;
   setTimeout(()=>e.style.opacity=0,2600);}
-
-// Device fingerprint (IP-checker equivalent): stable per phone/browser profile
 async function fingerprint(){
   try{
     const c=document.createElement('canvas');c.width=220;c.height=60;
@@ -83,43 +129,50 @@ async function fingerprint(){
     return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
   }catch(e){ return ''; }
 }
-
 function sendAction(action, taskId){
   const payload={action:action, task_id:taskId||0, fp:FP};
   if(tg && tg.sendData){ tg.sendData(JSON.stringify(payload)); }
   else toast('বটের ভেতর থেকে খুলুন 🌸');
 }
-
 function copyRefer(){
   const uid=(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user)?tg.initDataUnsafe.user.id:'';
   const link='https://t.me/'+(CFG.bot_username||'')+'?start=ref_'+uid;
   if(navigator.clipboard) navigator.clipboard.writeText(link);
   toast('রেফার লিংক কপি হয়েছে ✅');
 }
-
-function render(){
-  document.getElementById('botName').textContent=CFG.bot_name||'Refer & Earn';
-  document.getElementById('referBonus').textContent='৳'+CFG.refer_bonus;
-  document.getElementById('minWd').textContent='৳'+CFG.min_withdraw;
-  const box=document.getElementById('tasks');
-  if(!CFG.tasks.length){box.innerHTML='<p class="empty">এখন কোনো টাস্ক নেই, পরে আবার দেখুন 🌸</p>';return;}
-  box.innerHTML=CFG.tasks.map(t=>
-    '<div class="task"><div class="ic">📣</div><div class="tt"><b>'+escapeHtml(t.title)+
-    '</b><span>+৳'+t.reward+'</span></div>'+
-    '<button class="btn join" onclick="openLink(\''+escapeHtml(t.link)+'\')">জয়েন</button>'+
-    '<button class="btn verify" onclick="sendAction(\'claim\','+t.id+')">যাচাই</button></div>'
-  ).join('');
-}
 function escapeHtml(s){return String(s||'').replace(/[&<>"']/g,
   m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));}
 function openLink(u){ if(tg&&tg.openTelegramLink&&u.includes('t.me')) tg.openTelegramLink(u);
   else window.open(u,'_blank'); }
-
+function render(){
+  document.getElementById('botName').textContent=CFG.bot_name||'Refer & Earn';
+  document.getElementById('referBonus').textContent=cents(CFG.refer_bonus);
+  document.getElementById('minWd').textContent=cents(CFG.min_withdraw);
+  const box=document.getElementById('tasks');
+  box.innerHTML = CFG.tasks.length ? CFG.tasks.map(t=>
+    '<div class="task"><div class="ic">📣</div><div class="tt"><b>'+escapeHtml(t.title)+
+    '</b><span>+'+cents(t.reward)+'</span></div>'+
+    '<button class="btn join" onclick="openLink(\''+escapeHtml(t.link)+'\')">জয়েন</button>'+
+    '<button class="btn verify" onclick="sendAction(\'claim\','+t.id+')">যাচাই</button></div>'
+  ).join('') : '<p class="empty">এখন কোনো টাস্ক নেই, পরে আবার দেখুন 🌸</p>';
+  const lb=document.getElementById('leaderboard'), medals=['🥇','🥈','🥉'];
+  lb.innerHTML = (CFG.leaderboard&&CFG.leaderboard.length) ? CFG.leaderboard.map((r,i)=>
+    '<div class="lbrow"><div class="rank">'+(medals[i]||(i+1)+'.')+'</div>'+
+    '<div class="nm">'+escapeHtml(r.name)+'</div>'+
+    '<div class="amt">'+cents(r.earned)+' · রেফার '+(r.refs||0)+'</div></div>'
+  ).join('') : '<p class="empty">এখনো কেউ আয় করেনি — প্রথম হোন ইনশাআল্লাহ 🌸</p>';
+}
+// gentle 3D tilt on hero
+const hero=document.getElementById('hero');
+document.addEventListener('pointermove',e=>{
+  const x=(e.clientX/innerWidth-.5)*7, y=(e.clientY/innerHeight-.5)*-7;
+  hero.style.transform='rotateY('+x+'deg) rotateX('+y+'deg)';
+});
 (async function(){
   FP=await fingerprint();
   try{
     const r=await fetch('tasks.json?v='+Date.now());
-    if(r.ok) CFG=await r.json();
+    if(r.ok) CFG=Object.assign(CFG, await r.json());
   }catch(e){}
   render();
 })();
