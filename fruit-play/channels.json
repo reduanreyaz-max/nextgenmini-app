@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T20:28:39.010965+06:00",
+ "updated": "2026-12-16T20:31:14.725527+06:00",
  "channels": [
   {
    "id": 2,
@@ -52,6 +52,24 @@
    "link": "https://www.youtube.com/@TheNextGenAIBot?sub_confirmation=1",
    "reward": 420,
    "type": "yt_sub",
+   "watch_secs": 30,
+   "auto_verify": false
+  },
+  {
+   "id": 10,
+   "title": "Crypto by Riyaz — TikTok ফলো 🎵",
+   "link": "https://www.tiktok.com/@cryptobyriyaz",
+   "reward": 420,
+   "type": "tt_follow",
+   "watch_secs": 30,
+   "auto_verify": false
+  },
+  {
+   "id": 11,
+   "title": "The Next Gen AI Bot — Facebook পেজ ফলো 📘",
+   "link": "https://www.facebook.com/profile.php?id=61597555853645",
+   "reward": 420,
+   "type": "fb_follow",
    "watch_secs": 30,
    "auto_verify": false
   }
