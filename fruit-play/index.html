@@ -1,7 +1,6 @@
 <!DOCTYPE html>
-<!-- v20261215miniads --><html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<!-- v20261214adnets --><html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Black Cherry 🖤🍒</title><script src="https://telegram.org/js/telegram-web-app.js"></script>
-<script src="https://app.miniempire.app/mads/sdk.js"></script>
 <script>/* Adsgram raw-error guard (2026-12-14): the SDK pops its own
    English "AdsgramError / Block ... is not active" alert via
    Telegram showAlert/showPopup or window.alert. Users must NEVER see
@@ -316,7 +315,6 @@ body[data-theme="purple"] .balcard,body[data-theme="pink"] .balcard,body[data-th
 .netic.gigapub{background:#101408;color:#a3e635;font-size:13px;line-height:1.05;text-align:center;letter-spacing:.5px}
 .netic.gigapub span{color:#fff}
 .netic.monetag{background:linear-gradient(145deg,#bef264,#84cc16);color:#1a2e05;font-size:12.5px}
-.netic.miniads{background:linear-gradient(145deg,#0ea5e9,#1d4ed8);color:#fff;font-size:12.5px;line-height:1.05;text-align:center}
 .netic.adexium{background:linear-gradient(145deg,#ffffff,#dbeafe);color:#0284c7;font-size:32px}
 .netic.yt{background:linear-gradient(145deg,#fb7185,#dc2626);color:#fff;font-size:27px}
 .netmid{flex:1;min-width:0}.netmid b{font-size:18px;display:block}
@@ -604,10 +602,10 @@ canvas.game{border-color:var(--t-line)}
 #sodaFx{position:fixed;inset:0;width:100%;height:100%;z-index:150;pointer-events:none}
 body.fs #sodaFx{display:none}
 /* Force-join entry gate (join + react, then verify; no X/later) */
-#forceJoin,#ipCheck{position:fixed;inset:0;z-index:300;display:none;align-items:center;
+#forceJoin{position:fixed;inset:0;z-index:300;display:none;align-items:center;
  justify-content:center;padding:20px 16px 84px;background:rgba(0,0,0,.72);
  backdrop-filter:blur(6px)}
-#forceJoin.on,#ipCheck.on{display:flex}
+#forceJoin.on{display:flex}
 .fjcard{position:relative;width:100%;max-width:400px;border-radius:26px;
  padding:26px 20px 20px;text-align:center}
 .fjcard h2{font-size:23px;margin:6px 0 8px}
@@ -632,14 +630,6 @@ body.fs #sodaFx{display:none}
   <button class="fjbtn verify" onclick="forceVerify()">✅ জয়েন + রিঅ্যাক্ট করেছি — যাচাই করুন</button>
   <button class="fjbtn later" onclick="loadChannels();toast('🔄 যাচাই চেক হচ্ছে...')">🔄 যাচাই শেষ — আবার চেক করুন</button>
   <div class="fjnote">বট আপনার চ্যানেল জয়েন অটো-যাচাই করবে। রিঅ্যাক্ট Telegram-এর নিয়মে অটো-যাচাই করা যায় না — তবু পোস্টে রিঅ্যাক্ট দিয়ে আসুন। যাচাই শেষ হলে এই পপআপ আর আসবে না।</div>
- </div>
-</div>
-<div id="ipCheck" role="dialog" aria-label="IP চেক">
- <div class="fjcard glass">
-  <div style="font-size:44px">🛡️🖤🍒</div>
-  <h2 id="ipTitle">IP/ডিভাইস চেক হচ্ছে…</h2>
-  <p id="ipText">আসসালামু আলাইকুম! এক ফোনে একটাই অ্যাকাউন্ট — চেকটা অটোমেটিক হচ্ছে, কোনো বাটন চাপতে হবে না। চেক শেষ হলেই 🎁 ওয়েলকাম বোনাস <b>833 🍒</b> পাবেন ইনশাআল্লাহ।</p>
-  <div class="fjnote">একটু অপেক্ষা করুন…</div>
  </div>
 </div>
 <div class="wrap">
@@ -687,8 +677,8 @@ body.fs #sodaFx{display:none}
  <div id="taskList"></div></div>
 <div class="page" id="pg-games"><h2 class="sec">🎮 সব গেম</h2><div class="games" id="gameCards2" style="flex-wrap:wrap;overflow:visible"></div></div>
 <div class="page" id="pg-friends"><h2 class="sec">👥 বন্ধুদের আমন্ত্রণ করুন</h2>
- <div class="card glass"><p>প্রতি বন্ধুর জন্য <b id="refBonusTxt">2,500 🍒</b> বোনাস (প্রায় <span id="refBonusTk">৳3.00</span>)!</p>
- <p style="color:var(--mut);font-size:13.5px;margin-top:6px">বন্ধু অ্যাপে ঢুকলেই অটোমেটিক IP/ডিভাইস চেক হবে, তারপর ওয়েলকাম বোনাস পেলেই রেফারেল গণনা হবে আর বোনাস আসবে ইনশাআল্লাহ।</p>
+ <div class="card glass"><p>প্রতি বন্ধুর জন্য <b id="refBonusTxt">1,667 🍒</b> বোনাস (প্রায় <span id="refBonusTk">৳2.00</span>)!</p>
+ <p style="color:var(--mut);font-size:13.5px;margin-top:6px">বন্ধু ক্যাপচা যাচাই করে অ্যাপে ঢুকে অন্তত <b>১টা গেম</b> খেলে <b>২টা বিজ্ঞাপন</b> পুরো দেখলেই রেফারেল গণনা হবে আর বোনাস আসবে ইনশাআল্লাহ।</p>
  <input id="refLink" readonly><button class="btn" style="width:100%" onclick="copyRef()">🔗 লিংক কপি করুন</button>
  <button class="btn ghost" style="width:100%;margin-top:10px" onclick="shareRef()">📤 Telegram-এ শেয়ার করুন</button></div></div>
 <div class="page" id="pg-profile"><h2 class="sec">👤 প্রোফাইল</h2>
@@ -718,9 +708,9 @@ body.fs #sodaFx{display:none}
  <div class="wdConv" id="wdConv"></div>
  <button class="btn" style="width:100%;margin-top:12px" onclick="withdraw()">উইথড্র রিকোয়েস্ট পাঠান</button>
   <p style="color:var(--mut);font-size:12px;margin-top:8px">🛡️ উইথড্রর আগে বট পুরো অ্যাকাউন্ট চেক করবে — সব চ্যানেলে জয়েন, ক্যাপচা, ২টা গেম আর ডিভাইস যাচাই ঠিক থাকলেই রিকোয়েস্ট যাবে। কোনো সমস্যা থাকলে উইথড্র স্থগিত থাকবে আর বটে কারণ জানিয়ে দেওয়া হবে।</p>
- <p style="color:var(--mut);font-size:12px;margin-top:8px" id="wdRate">রেট: 100,000 🍒 = ৳120 = 1 USDT · 💚 USDT: পাবেন সর্বনিম্ন 0.20 USDT (20,000 🍒) + ফি 0.02 USDT (2,000 🍒) = মোট 22,000 🍒 · 🩷 বিকাশ/নগদ: পাবেন সর্বনিম্ন ৳30 (25,000 🍒) + ফি ৳5 (4,167 🍒) = মোট 29,167 🍒 · মালিক Approve করলে পেমেন্ট পাঠানো হবে ইনশাআল্লাহ।</p>
+ <p style="color:var(--mut);font-size:12px;margin-top:8px" id="wdRate">রেট: 100,000 🍒 = ৳120 = 1 USDT · 💚 USDT: পাবেন সর্বনিম্ন 0.10 USDT / 10 cent (10,000 🍒) + ফি 0.01 USDT / 1 cent (1,000 🍒) = মোট 11,000 🍒 · 🩷 বিকাশ/নগদ: পাবেন সর্বনিম্ন ৳20 (16,667 🍒) + ফি ৳5 (4,167 🍒) = মোট 20,834 🍒 · মালিক Approve করলে পেমেন্ট পাঠানো হবে ইনশাআল্লাহ।</p>
  <div id="wdList"></div></div>
- <div class="card glass"><h3>🛡️ IP/ডিভাইস চেক</h3><p style="color:var(--mut);font-size:14px;margin-top:6px">এক ডিভাইসে একটাই অ্যাকাউন্ট — অ্যাপে ঢুকলেই IP/ডিভাইস চেক অটোমেটিক হয়ে যায়, কোনো বাটন চাপতে হয় না। চেক শেষে ওয়েলকাম বোনাস পেলেই রেফারেল গণনা হয় ইনশাআল্লাহ।</p></div>
+ <div class="card glass"><h3>🛡️ অ্যাকাউন্ট যাচাই</h3><p style="color:var(--mut);font-size:14px;margin-top:6px">এক ডিভাইসে একটাই অ্যাকাউন্ট — ভুয়া/মাল্টি অ্যাকাউন্ট ঠেকাতে যাচাই করুন। ক্যাপচা + অ্যাপে ঢোকা + ১টা গেম + ২টা বিজ্ঞাপন পুরো দেখার পর এখানে যাচাই চাপলেই রেফারেল গণনা হবে ইনশাআল্লাহ।</p><button class="btn" style="width:100%;margin-top:10px" onclick="verifyDevice()">🛡️ এখনই যাচাই করুন</button></div>
  <div class="card glass" id="histCard"><h3>🧾 আয়ের ইতিহাস</h3>
  <p style="color:var(--mut);font-size:13.5px;margin-top:6px" id="histTotals"></p>
  <div id="histList"></div>
@@ -773,8 +763,8 @@ body.fs #sodaFx{display:none}
 
 <div class="modal" id="refModal"><div class="sheet"><button class="x" type="button" aria-label="বন্ধ করুন" onclick="closeM('refModal')">✕</button>
  <div style="font-size:52px;text-align:center">🎁</div>
- <h2 style="font-family:Outfit;text-align:center;margin-top:6px">বন্ধুকে রেফার করুন — প্রতি রেফারে ৳3!</h2>
- <p class="sub" style="text-align:center">বন্ধু অ্যাপে ঢুকে অটোমেটিক IP/ডিভাইস চেক শেষ করে ওয়েলকাম বোনাস পেলেই পাবেন <b>2,500 🍒 (≈ ৳3)</b> ইনশাআল্লাহ।</p>
+ <h2 style="font-family:Outfit;text-align:center;margin-top:6px">বন্ধুকে রেফার করুন — প্রতি রেফারে ৳2!</h2>
+ <p class="sub" style="text-align:center">বন্ধু ক্যাপচা যাচাই করে অ্যাপে ঢুকে অন্তত <b>১টা গেম</b> খেলে <b>২টা বিজ্ঞাপন</b> পুরো দেখলেই পাবেন <b>1,667 🍒 (≈ ৳2)</b> ইনশাআল্লাহ।</p>
  <input id="refLinkPop" readonly style="width:100%;margin:10px 0">
  <button class="btn" style="width:100%" onclick="shareRef()">📤 বন্ধুকে শেয়ার করুন</button>
  <button class="btn ghost" style="width:100%;margin-top:9px" onclick="copyRef()">🔗 লিংক কপি করুন</button>
@@ -1301,12 +1291,11 @@ if(localStorage.getItem('fp_bal')!==null&&!localStorage.getItem('fp_econ_v2')){
  localStorage.setItem('fp_econ_v2','1');}
 /* Economy: owner price panel (💰 দাম ঠিক করুন) -> channels.json economy.
    Defaults below; loadChannels() overwrites from the bot's settings. */
-let ECON={rate_cherries:100000,rate_bdt:120,ad_reward:150,refer_bonus:2500,
+let ECON={rate_cherries:100000,rate_bdt:120,ad_reward:150,refer_bonus:1667,
  welcome_bonus:833,task_defaults:{tg_join:1000,tg_group_msg:1000,yt_sub:420,
  yt_watch:1200,tt_follow:420,tt_watch:600,fb_follow:420,fb_like:420}};
 const takaOf=c=>c*ECON.rate_bdt/ECON.rate_cherries;
-let bal=localStorage.getItem('fp_bal')===null?0:+localStorage.getItem('fp_bal');
-if(localStorage.getItem('fp_bal')!==null&&!localStorage.getItem('fp_welcome_local'))localStorage.setItem('fp_welcome_local','1');
+let bal=localStorage.getItem('fp_bal')===null?ECON.welcome_bonus:+localStorage.getItem('fp_bal');
 /* daily wheel spins: 4 free/day, reset each day.
    Migration: old cap was 2 remaining; grant the +2 difference once (v:2). */
 let spins=(()=>{try{const q=JSON.parse(localStorage.getItem('fp_spins_day')||'{}');
@@ -1335,7 +1324,7 @@ function render(){
  $('streakDays').innerHTML=STREAK_R.map((r,i)=>
   `<div class="sday ${i<streak.n?'done':i===streak.n?'next':''}"><div class="circ">${i<streak.n?'✓':'+'+r}</div><small>Day ${i+1}</small></div>`).join('');
  $('streakBtn').textContent=streak.last===todayKey()?'✅ আজকের Claim নেওয়া হয়েছে':'🎁 Claim +'+STREAK_R[Math.min(6,streak.n)]+' 🍒';
- $('wdProg').style.width=Math.min(100,bal/Math.max(1,(window.WD_RULE?WD_RULE.usdt.min+WD_RULE.usdt.fee:22000))*100)+'%';
+ $('wdProg').style.width=Math.min(100,bal/Math.max(1,(window.WD_RULE?WD_RULE.usdt.min+WD_RULE.usdt.fee:11000))*100)+'%';
  $('stEarn').textContent=earned.toLocaleString()+' 🍒';$('stGames').textContent=gamesPlayed;
  $('stStreak').textContent=streak.best+' দিন';
  const w=localStorage.getItem('fp_wallet');if(w)$('walletTxt').textContent=w;
@@ -1379,7 +1368,7 @@ function confetti(){const c=document.createElement('div');c.className='confetti'
    clicking (ad-network policy: click incentives = account ban). */
 let hist=(()=>{try{const a=JSON.parse(localStorage.getItem('fp_history')||'[]');
  return Array.isArray(a)?a:[];}catch(e){return[];}})();
-if(!hist.length&&localStorage.getItem('fp_bal')!==null&&bal>0){
+if(!hist.length&&localStorage.getItem('fp_bal')===null){
  hist=[{ts:Date.now(),kind:'welcome',label:'ওয়েলকাম বোনাস',
         amt:bal,bal:bal}];
  localStorage.setItem('fp_history',JSON.stringify(hist));}
@@ -1480,7 +1469,7 @@ function logAd(net,ok,ctx,reason){try{
  localStorage.setItem('fp_ad_log',JSON.stringify(a.slice(-200)));}catch(e){}}
 /* Every verified completed standalone ad credits immediately:
    +ad_reward, history entry with the ACTUAL network, toast, counter. */
-const NET_NAME={monetag:'Monetag',adsgram:'Adsgram',adexium:'Adexium',miniads:'Mini Ads',demo:'ডেমো'};
+const NET_NAME={monetag:'Monetag',adsgram:'Adsgram',adexium:'Adexium',demo:'ডেমো'};
 /* Ad-network health (2026-12-14): remember each network's last result
    so the task page can show honest status (no silent fail) and generic
    chains can skip a known-inactive Adsgram block for 10 minutes
@@ -1494,7 +1483,6 @@ function adsgramBlocked(){const h=adHealth().adsgram;
  return !!(h&&!h.ok&&h.reason==='block_inactive'&&Date.now()-h.ts<600000);}
 function adSdkOk(net){return net==='monetag'?typeof window.show_12482444==='function'
  :net==='adsgram'?!!(window.Adsgram&&typeof window.Adsgram.init==='function')
- :net==='miniads'?!!(window.MiniAds&&typeof window.MiniAds.init==='function')
  :typeof window.AdexiumWidget==='function';}
 function adStatusHtml(){const h=adHealth();
  const one=(net,name)=>{let t;
@@ -1507,7 +1495,7 @@ function adStatusHtml(){const h=adHealth();
   return name+' '+t;};
  return '<div class="taskhead" style="font-size:13px">📺 '
   +one('monetag','Monetag')+' · '+one('adsgram','Adsgram')
-  +' · '+one('adexium','Adexium')+' · '+one('miniads','Mini Ads')+'</div>';}
+  +' · '+one('adexium','Adexium')+'</div>';}
 function creditAdReward(net,ctx){
  if(adCapLeft()<=0){logAd(net,false,ctx,'daily_cap');
   toast('আজকের বিজ্ঞাপন পুরস্কারের সীমা শেষ — কাল আবার আসুন 🌙');return false;}
@@ -1642,34 +1630,6 @@ function _showMonetagAd(){return new Promise(res=>{
   else{clearTimeout(to);lastAdReason='error';fin(false);}
  }catch(e){clearTimeout(to);lastAdReason='error';fin(false);}});}
 
-/* ===== Mini Ads (Mini Empire, block mb-f7536fd7cd, 2026-12-15) =====
-   Init ONCE on load: starts panel-configured auto interstitials
-   (every 3 min of use). First auto ad comes minutes in, so it never
-   doubles the 1.2s entry ad. Rewarded: reward ONLY if r.done===true;
-   rejects map to no_fill / busy / error. Until Mini Ads review
-   passes, ads are test ads (r.test===true). */
-let miniAdsCtrl=null;
-function miniAdsInit(){if(miniAdsCtrl)return miniAdsCtrl;
- if(window.BC_TEST)return null;
- if(!window.MiniAds||typeof window.MiniAds.init!=='function')return null;
- try{miniAdsCtrl=window.MiniAds.init({blockId:'mb-f7536fd7cd',botId:'9275898105'});}
- catch(e){miniAdsCtrl=null;}
- return miniAdsCtrl;}
-function _showMiniAdsAd(){return new Promise(res=>{
- const ad=miniAdsInit();
- if(!ad||typeof ad.show!=='function'){lastAdReason='no_sdk';return res(false);}
- let done=false;const fin=v=>{if(done)return;done=true;clearTimeout(to);res(v);};
- const to=setTimeout(()=>{lastAdReason='timeout';fin(false);},120000);
- try{ad.show().then(r=>{if(r&&r.done===true){lastAdReason='completed';fin(true);}
-   else{lastAdReason='early_close';fin(false);}})
-  .catch(r=>{const st=(r&&r.state)||'';
-   lastAdReason=st==='no_fill'?'no_fill':st==='busy'?'busy':'error';fin(false);});}
- catch(e){lastAdReason='error';fin(false);}});}
-function showMiniAdsAd(){if(window.BC_TEST){lastAdNet='demo';return showDemoAd(true).then(v=>{lastAdReason=v?'completed':'early_close';logAd('demo',v,'miniads-card',lastAdReason);return v;});}
- return _showMiniAdsAd().then(ok=>{if(ok)lastAdNet='miniads';
-  setAdHealth('miniads',ok,lastAdReason);
-  logAd('miniads',ok,'',lastAdReason);return ok;});}
-miniAdsInit();
 function showAdsgramAd(){if(window.BC_TEST){lastAdNet='demo';return showDemoAd(true).then(v=>{lastAdReason=v?'completed':'early_close';logAd('demo',v,'adsgram-card',lastAdReason);return v;});}
  return _showAdsgramAd().then(ok=>{if(ok)lastAdNet='adsgram';
   setAdHealth('adsgram',ok,lastAdReason);
@@ -1688,16 +1648,15 @@ function showMonetagAd(){if(window.BC_TEST){lastAdNet='demo';return showDemoAd(t
    always starved Adsgram/Adexium — owner saw only Monetag).
    Early close stops the chain: the user chose to close, do not
    auto-open another network's ad on top of that choice. */
-const AD_FN={monetag:showMonetagAd,adsgram:showAdsgramAd,adexium:showAdexiumAd,miniads:showMiniAdsAd};
+const AD_FN={monetag:showMonetagAd,adsgram:showAdsgramAd,adexium:showAdexiumAd};
 function adChain(preferred){
  let order;
- if(preferred==='adsgram')order=['adsgram','monetag','miniads','monetag'];
- else if(preferred==='adexium')order=['adexium','monetag','miniads','monetag'];
- else if(preferred==='miniads')order=['miniads','monetag','adsgram','monetag'];
- else if(preferred==='monetag')order=['monetag','miniads','adsgram','monetag'];
- else{order=[['miniads','monetag','adsgram'],['monetag','adsgram','miniads'],
-              
-              ['adsgram','adexium','miniads'],['adexium','miniads','monetag']][adsToday()%4].concat('monetag');
+ if(preferred==='adsgram')order=['adsgram','monetag','adexium','monetag'];
+ else if(preferred==='adexium')order=['adexium','monetag','adsgram','monetag'];
+ else if(preferred==='monetag')order=['monetag','adexium','adsgram','monetag'];
+ else{order=[['monetag','adsgram','adexium'],
+              ['adsgram','adexium','monetag'],
+              ['adexium','monetag','adsgram']][adsToday()%3].concat('monetag');
   if(adsgramBlocked())order=order.filter(n=>n!=='adsgram');}
  return order.map(n=>({net:n,fn:AD_FN[n]}));}
 function adFallbackToast(net){
@@ -1752,8 +1711,7 @@ function entryFallback(){
  /* Monetag entry had no fill / SDK missing: try the other networks
     (rewarded), Monetag last — never a silent watched-but-unpaid or
     silently-missing entry ad. */
- const chain=[{net:'miniads',fn:showMiniAdsAd},
-             {net:'adexium',fn:showAdexiumAd},
+ const chain=[{net:'adexium',fn:showAdexiumAd},
              {net:'adsgram',fn:showAdsgramAd},
              {net:'monetag',fn:showMonetagAd}]
   .filter(c=>c.net!=='adsgram'||!adsgramBlocked());
@@ -1933,7 +1891,7 @@ function endGame(pts,msg){gamesPlayed++;localStorage.setItem('fp_games',gamesPla
  $('playBtn').textContent='🔁 আবার খেলুন';
  $('overlayTxt').textContent='🔁 আবার খেলতে চাপুন';
  $('startOverlay').style.display='flex';setGameGate(true);gameOverAd();
- if(gamesPlayed===1)setTimeout(()=>toast('🎉 ১টা গেম শেষ!'),600);}
+ if(gamesPlayed===1)setTimeout(()=>toast('🎉 ১টা গেম শেষ! ২টা বিজ্ঞাপন পুরো দেখে প্রোফাইলে 🛡️ যাচাই চাপলেই রেফারেল গণনা হবে'),600);}
 let unlockAds=0,unlockAmt=0,unlockNeed=1,reviveCb=null,reviveEndCb=null,gameBase=0;
 /* Game-ad gate (owner 2026-12-14): first game of the day free; after a
    game ends, the NEXT game needs ONE rewarded ad (+150 credited) —
@@ -2931,7 +2889,7 @@ function applyEconomy(e){try{
  if(+e.welcome_bonus>=0)ECON.welcome_bonus=+e.welcome_bonus;
  if(e.task_defaults)Object.assign(ECON.task_defaults,e.task_defaults);
  /* brand-new user who opened before config arrived: top welcome up/down */
- /* welcome credited only after automatic IP/device check */
+ if(localStorage.getItem('fp_bal')===null){bal=ECON.welcome_bonus;save();}
  const rb=document.getElementById('refBonusTxt');
  if(rb)rb.textContent=ECON.refer_bonus.toLocaleString()+' 🍒';
  const rt=document.getElementById('refBonusTk');
@@ -2962,7 +2920,6 @@ async function loadChannels(){
   maybeShowForce();
   if(best.economy)applyEconomy(best.economy);
   window.BIO_HASHES=Array.isArray(best.bio_verified)?best.bio_verified:[];
-  window.DEVICE_HASHES=Array.isArray(best.device_verified)?best.device_verified:[];
   if(best.withdraw&&window.applyWdConfig)applyWdConfig(best.withdraw);
   renderTasks();return;}
  CHANNELS=[];renderTasks();}
@@ -3013,67 +2970,17 @@ function forceVerify(){hap();
 async function maybeShowForce(){
  const el=document.getElementById('forceJoin');if(!el)return;
  const uid=user?.id;
- if(uid&&localStorage.getItem('fp_force_ok_'+uid)){maybeAutoIp();return;}
+ if(uid&&localStorage.getItem('fp_force_ok_'+uid))return;
  if(uid&&(FORCE.verified.length||FORCE.owners.length)){
   const h=await sha256hex(String(uid));
   if(h&&((!window.BC_TEST&&FORCE.owners.includes(h))||
          FORCE.verified.includes(h))){
    localStorage.setItem('fp_force_ok_'+uid,'1');
-   el.classList.remove('on');maybeAutoIp();return;}}
+   el.classList.remove('on');return;}}
  document.getElementById('fjList').innerHTML=FORCE.channels.map((c,i)=>
   `<button class="fjbtn" onclick="forceJoinOpen(${i})">📢 ${escH(c.title)} — জয়েন করুন</button>`).join('');
  el.classList.add('on');}
 setTimeout(maybeShowForce,900);
-/* ===== Automatic IP/device check on entry (owner 2026-12-16) =====
-   No IP-check button: entering the Mini App runs the check by itself,
-   then welcome 833 is paid by the bot and the referral counts.
-   Keyboard-button launch -> sendData to bot (app closes, bot replies).
-   Inline/menu launch -> automatic deep link back to the bot. */
-let ipAutoStarted=false;
-async function maybeAutoIp(){
- if(ipAutoStarted||window.BC_TEST||!user?.id)return;
- const uid=String(user.id);
- try{
-  if(localStorage.getItem('bc_ip_ok_'+uid))return;
-  if(sessionStorage.getItem('bc_ip_try_'+uid))return;
- }catch(e){}
- if(window.DEVICE_HASHES&&DEVICE_HASHES.length){
-  const h=await sha256hex(uid);
-  if(h&&DEVICE_HASHES.includes(h)){
-   try{localStorage.setItem('bc_ip_ok_'+uid,'1');}catch(e){} return;}}
- if(FORCE.owners&&FORCE.owners.length){
-  const h=await sha256hex(uid);
-  if(h&&FORCE.owners.includes(h))return;}
- ipAutoStarted=true;
- const el=document.getElementById('ipCheck');
- if(el)el.classList.add('on');
- await new Promise(r=>setTimeout(r,1400));
- let devOwner='';
- try{devOwner=localStorage.getItem('bc_device_owner')||'';}catch(e){}
- const sameDeviceOther=!!(devOwner&&devOwner!==uid);
- if(sameDeviceOther){
-  const t=document.getElementById('ipTitle'),x=document.getElementById('ipText');
-  if(t)t.textContent='⛔ এই ফোনে অন্য অ্যাকাউন্ট আছে';
-  if(x)x.innerHTML='এক ফোনে শুধু একটাই অ্যাকাউন্ট চলবে। বটে যাচাইয়ের খবর পাঠানো হচ্ছে…';
- }else{
-  try{localStorage.setItem('bc_device_owner',uid);}catch(e){}
-  if(!localStorage.getItem('fp_welcome_local')){
-   localStorage.setItem('fp_welcome_local','1');
-   add(ECON.welcome_bonus,'welcome','ওয়েলকাম বোনাস');}
- }
- const inline=new URLSearchParams(location.search).get('inline')==='1';
- if(!inline&&tg&&tg.sendData){
-  try{localStorage.setItem('bc_ip_ok_'+uid,'1');}catch(e){}
-  tg.sendData(JSON.stringify({type:'device',device:bcDevice,fp:bcFp,
-   games:gamesPlayed,ads:adsWatchedTotal()}));
-  await new Promise(r=>setTimeout(r,1500));
-  try{localStorage.removeItem('bc_ip_ok_'+uid);}catch(e){}
- }
- try{sessionStorage.setItem('bc_ip_try_'+uid,'1');}catch(e){}
- const link='https://t.me/BlackCherryPlayBot?start=dev_'+bcDevice+'_'+bcFp+'_'+gamesPlayed+'_'+adsWatchedTotal();
- if(tg&&tg.openTelegramLink)tg.openTelegramLink(link);
- else window.open(link,'_blank');
-}
 function channelCards(){
  if(CHANNELS===null)return '<div class="adcard glass"><div class="aic">⏳</div><div><b>চ্যানেল টাস্ক লোড হচ্ছে...</b></div></div>';
  if(!CHANNELS.length)return '<div class="adcard glass"><div class="aic">📢</div><div><b>শীঘ্রই নতুন চ্যানেল টাস্ক আসবে ইনশাআল্লাহ</b><small>মালিক চ্যানেল যোগ করলেই এখানে অটোমেটিক দেখাবে</small></div></div>';
@@ -3115,9 +3022,7 @@ const NETADS=[
  {key:'monetag',name:'Monetag',limit:12,ic:'monetag',glyph:'monetag',
   desc:'Watch an ad on monetag and earn cherries'},
  {key:'adexium',name:'Adexium',limit:10,ic:'adexium',glyph:'🕊',
-  desc:'Watch an ad on adexium and earn cherries'},
- {key:'miniads',name:'Mini Ads',limit:10,ic:'miniads',glyph:'MINI<br>ADS',
-  desc:'Watch a Mini Ads ad and earn cherries'}];
+  desc:'Watch an ad on adexium and earn cherries'}];
 const ADTASKS={
  daily:[],
  exclusive:[['🔗','Short Link সম্পূর্ণ করুন',150,20,'খুলুন']],
@@ -3146,7 +3051,9 @@ function openYtTasks(){hap();taskTab('social',
  setTimeout(()=>{const el=document.getElementById('chTasks');
   if(el)el.scrollIntoView({behavior:'smooth'});},80);
  toast('▶️ YouTube সাবস্ক্রাইব টাস্ক উপরের চ্যানেল টাস্কে পাবেন');}
-function netCards(){return NETADS.map(netCard).join('');}
+function netCards(){/* reference order: Adsgram, Gigapub, YouTube, Monetag, Adexium */
+ return netCard(NETADS[0])+netCard(NETADS[1])
+       +netCard(NETADS[2])+netCard(NETADS[3]);}
 function doNetAd(key){const n=NETADS.find(x=>x.key===key);if(!n)return;hap();
  if(n.demo&&!window.BC_TEST){logAd('gigapub',false,'demo');return toast('📺 Gigapub শীঘ্রই আসবে ইনশাআল্লাহ — এখন পুরস্কার নেই');}
  if(netDone(key)>=n.limit)return toast('আজকের '+n.name+' সীমা শেষ — কাল আবার আসুন 🌙');
@@ -3203,7 +3110,7 @@ function shareRef(){const u='https://t.me/share/url?url='+encodeURIComponent($('
 /* ===== PAYMENTS: bKash / Nagad / USDT BEP-20 =====
    Rate: 100,000 cherries = 1 USDT = ৳120.
    USDT: receive min 0.20 (20,000) + fee 0.02 (2,000) = total 22,000 cherries.
-   bKash/Nagad: receive min ৳30 (25,000) + fee ৳5 (4,167) = total 29,167.
+   bKash/Nagad: receive min ৳20 (16,667) + fee ৳5 (4,167) = total 20,834. USDT: receive min 0.10 (10,000) + fee 0.01 (1,000) = total 11,000.
    Amount entered = TOTAL cherries deducted incl. fee. */
 const PAY={
  bkash:{name:'বিকাশ',en:'bKash',icon:'b',bg:'linear-gradient(145deg,#f06292,#e2136e)',ph:'বিকাশ নম্বর (01XXXXXXXXX)',key:'fp_pay_bkash'},
@@ -3211,7 +3118,7 @@ const PAY={
  usdt:{name:'USDT',en:'USDT BEP-20',icon:'₮',bg:'linear-gradient(145deg,#3ecf9b,#26a17b)',ph:'BEP20 ওয়ালেট ঠিকানা (0x...)',key:'fp_wallet'}};
 let payMethod=localStorage.getItem('fp_pay_method')||'bkash';
 let WD_TAKA=120,RATE_CH=100000; /* 100,000 🍒 = ৳120 = 1 USDT */
-let WD_RULE={usdt:{min:20000,fee:2000},bkash:{min:25000,fee:4167},nagad:{min:25000,fee:4167}};
+let WD_RULE={usdt:{min:10000,fee:1000},bkash:{min:16667,fee:4167},nagad:{min:16667,fee:4167}};
 function wdRule(m){return WD_RULE[m]||WD_RULE.bkash;}
 window.applyWdConfig=function(w){try{
  if(+w.rate_bdt>0)WD_TAKA=+w.rate_bdt;
