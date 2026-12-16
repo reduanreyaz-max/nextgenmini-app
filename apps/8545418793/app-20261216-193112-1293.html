@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>The Next Gen AI Bot</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        :root {
+            --bg-color: #05081e;
+            --card-bg: rgba(20, 27, 61, 0.7);
+            --card-border: rgba(138, 43, 226, 0.3);
+            --primary: #8a2be2;
+            --accent: #00ffff;
+            --text-main: #ffffff;
+            --text-muted: #a0aec0;
+            --success: #00ff7f;
+            --warning: #ffaa00;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(138, 43, 226, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(0, 255, 255, 0.1) 0%, transparent 40%);
+        }
+
+        /* App Container */
+        .app-container {
+            flex: 1;
+            padding-bottom: 90px;
+            max-width: 600px;
+            width: 100%;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        /* Screens */
+        .screen {
+            display: none;
+            padding: 20px;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Header / Greeting */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            padding: 16px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .user-info h2 {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .user-info h1 {
+            font-size: 1.4rem;
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .user-badge {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            padding: 8px 12px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            color: #000;
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
+        }
+
+        /* Hero Card / Mining Preview */
+        .hero-card {
+            background: linear-gradient(135deg, rgba(138, 43, 226, 0.2), rgba(0, 255, 255, 0.1));
+            border: 1px solid var(--accent);
+            border-radius: 24px;
+            padding: 24px;
+            text-align: center;
+            margin-bottom: 24px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 70%);
+            transform: rotate(30deg);
+            pointer-events: none;
+        }
+
+        .hero-title {
+            font-size: 1rem;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        .hero-balance {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 16px;
+            text-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+        }
+
+        .btn {
+            background: linear-gradient(135deg, var(--primary), #6b11cb);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 14px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            box-shadow: 0 4px 15px rgba(138, 43, 226, 0.4);
+            transition: transform 0.1s ease, filter 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn:active {
+            transform: scale(0.97);
+        }
+
+        .btn-accent {
+            background: linear-gradient(135deg, var(--accent), #00bfff);
+            color: #05081e;
+            box-shadow: 0 4px 15px rgba(0, 255, 255, 0.4);
+        }
+
+        /* Feature Cards & Grid */
+        .section-title {
+            font-size: 1.2rem;
+            margin-bottom: 16px;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 20px;
+            backdrop-filter: blur(10px);
+            transition: border-color 0.2s;
+        }
+
+        .card:hover {
+            border-color: var(--accent);
+        }
+
+        /* Voting Screen Styles */
+        .vote-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 16px;
+        }
+
+        .vote-question {
+            font-size: 1.1rem;
+            margin-bottom: 16px;
+            font-weight: 600;
+        }
+
+        .vote-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .vote-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 12px 16px;
+            border-radius: 12px;
+            color: white;
+            text-align: left;
+            cursor: pointer;
+            font-size: 0.95rem;
+            transition: all 0.2s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .vote-btn.voted {
+            background: rgba(0, 255, 127, 0.15);
+            border-color: var(--success);
+            color: var(--success);
+        }
+
+        /* Packages / Wallet */
+        .package-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .package-info h3 {
+            font-size: 1.1rem;
+            margin-bottom: 4px;
+            color: var(--accent);
+        }
+
+        .package-info p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .package-price {
+            font-size: 1.1rem;
+            font-weight: bold;
+            background: rgba(138, 43, 226, 0.2);
+            padding: 8px 14px;
+            border-radius: 12px;
+            border: 1px solid var(--primary);
+        }
+
+        /* Mining Screen */
+        .mining-station {
+            text-align: center;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            padding: 30px 20px;
+            margin-bottom: 20px;
+        }
+
+        .mining-orb {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--accent) 0%, var(--primary) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.4);
+            animation: pulse 2s infinite ease-in-out;
+            cursor: pointer;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 20px rgba(0, 255, 255, 0.3); }
+            50% { transform: scale(1.05); box-shadow: 0 0 40px rgba(0, 255, 255, 0.7); }
+            100% { transform: scale(1.0, 1); box-shadow: 0 0 20px rgba(0, 255, 255, 0.3); }
+        }
+
+        .timer-display {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--warning);
+            margin-bottom: 16px;
+        }
+
+        /* Bottom Tab Bar */
+        .tab-bar {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 600px;
+            background: rgba(5, 8, 30, 0.9);
+            backdrop-filter: blur(15px);
+            border-top: 1px solid var(--card-border);
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            z-index: 1000;
+        }
+
+        .tab-item {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+            flex: 1;
+            transition: color 0.2s;
+        }
+
+        .tab-item .tab-icon {
+            font-size: 1.4rem;
+        }
+
+        .tab-item.active {
+            color: var(--accent);
+        }
+
+        /* Toast notification */
+        .toast {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-100px);
+            background: rgba(0, 255, 127, 0.9);
+            color: #000;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            transition: transform 0.3s ease;
+            z-index: 2000;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="toast" id="toastMessage">সফলভাবে সম্পন্ন হয়েছে! ✅</div>
+
+    <div class="app-container">
+        
+        <!-- HOME SCREEN -->
+        <div id="screen-home" class="screen active">
+            <div class="header">
+                <div class="user-info">
+                    <h2>আসসালামু আলাইকুম 🙏</h2>
+                    <h1 id="userNameDisplay">বন্ধু</h1>
+                </div>
+                <div class="user-badge">AI VIP</div>
+            </div>
+
+            <div class="hero-card">
+                <div class="hero-title">আপনার মোট ব্যালেন্স</div>
+                <div class="hero-balance" id="homeBalance">০.০০ AI</div>
+                <button class="btn btn-accent" data-action="go-mining">
+                    ⚡ মাইনিং শুরু করুন
+                </button>
+            </div>
+
+            <div class="section-title">🚀 দ্রুত ফিচারসমূহ</div>
+            <div class="grid-2">
+                <div class="card" style="cursor: pointer;" data-nav="vote">
+                    <div style="font-size: 2rem; margin-bottom: 8px;">🗳️</div>
+                    <h3 style="font-size: 1rem; margin-bottom: 4px;">ভোট দিন</h3>
+                    <p style="font-size: 0.8rem; color: var(--text-muted);">ভোট দিয়ে আয় করুন</p>
+                </div>
+                <div class="card" style="cursor: pointer;" data-nav="wallet">
+                    <div style="font-size: 2rem; margin-bottom: 8px;">💰</div>
+                    <h3 style="font-size: 1rem; margin-bottom: 4px;">ওয়ালেট</h3>
+                    <p style="font-size: 0.8rem; color: var(--text-muted);">আপনার সম্পদ দেখুন</p>
+                </div>
+            </div>
+
+            <div class="card" style="text-align: center; border-color: var(--primary);">
+                <h3 style="margin-bottom: 8px;">🤖 The Next Gen AI Bot</h3>
+                <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 16px;">আমাদের অফিসিয়াল টেলিগ্রাম বট যুক্ত হয়ে প্রতিদিন নতুন আপডেট নিন।</p>
+                <button class="btn" data-action="open-bot">বট ভিজিট করুন ↗</button>
+            </div>
+        </div>
+
+        <!-- VOTE SCREEN -->
+        <div id="screen-vote" class="screen">
+            <div class="header">
+                <div class="user-info">
+                    <h2>কম्युनिटी পোল</h2>
+                    <h1>ভোট প্রদান করুন</h1>
+                </div>
+            </div>
+
+            <div class="vote-card">
+                <div class="vote-question">প্রশ্ন ১: আপনি কি নেক্সট জেন এআই বট এর পারফরম্যান্সে সন্তুষ্ট?</div>
+                <div class="vote-options">
+                    <button class="vote-btn" data-vote="1" data-option="yes">হ্যাঁ, দারুণ কাজ করছে! <span>👍</span></button>
+                    <button class="vote-btn" data-vote="1" data-option="no">আরেকটু উন্নতি প্রয়োজন <span>💡</span></button>
+                </div>
+            </div>
+
+            <div class="vote-card">
+                <div class="vote-question">প্রশ্ন ২: আপনি কোন মাইনিং স্পিডটি বেশি পছন্দ করেন?</div>
+                <div class="vote-options">
+                    <button class="vote-btn" data-vote="2" data-option="fast">সুপার ফাস্ট (x2) <span>⚡</span></button>
+                    <button class="vote-btn" data-vote="2" data-option="normal">স্ট্যান্ডার্ড <span>🐢</span></button>
+                </div>
+            </div>
+        </div>
+
+        <!-- WALLET & PACKAGES SCREEN -->
+        <div id="screen-wallet" class="screen">
+            <div class="header">
+                <div class="user-info">
+                    <h2>আপনার ওয়ালেট</h2>
+                    <h1 id="walletBalance">০.০০ AI</h1>
+                </div>
+                <div class="user-badge">মেইন নেট</div>
+            </div>
+
+            <div class="section-title">📦 প্রিমিয়াম প্যাকেজ অপশন</div>
+
+            <div class="package-card">
+                <div class="package-info">
+                    <h3>স্টার্টার এআই প্যাকেট</h3>
+                    <p>দৈনিক আয়: ০.৫০ AI কয়েন</p>
+                </div>
+                <div class="package-price">ফ্রি</div>
+            </div>
+
+            <div class="package-card" style="border-color: var(--accent);">
+                <div class="package-info">
+                    <h3>ভিআইপি মাইনার প্রো</h3>
+                    <p>দৈনিক আয়: ৫.০০ AI কয়েন</p>
+                </div>
+                <button class="btn" style="width: auto; padding: 8px 16px; font-size: 0.85rem;" data-action="buy-pack" data-price="৫০">কিনুন</button>
+            </div>
+
+            <div class="package-card" style="border-color: var(--primary);">
+                <div class="package-info">
+                    <h3>আল্টিমেট মেগা বট</h3>
+                    <p>দৈনিক আয়: ১৫.০০ AI কয়েন</p>
+                </div>
+                <button class="btn" style="width: auto; padding: 8px 16px; font-size: 0.85rem;" data-action="buy-pack" data-price="১৫০">কিনুন</button>
+            </div>
+        </div>
+
+        <!-- MINING SCREEN -->
+        <div id="screen-mining" class="screen">
+            <div class="header">
+                <div class="user-info">
+                    <h2>এআই ক্লাউড</h2>
+                    <h1>মাইনিং সিস্টেম</h1>
+                </div>
+            </div>
+
+            <div class="mining-station">
+                <div class="mining-orb" id="miningOrb" data-action="tap-mine">
+                    💎
+                </div>
+                <div class="timer-display" id="miningStatus">মাইনিং সচল রয়েছে</div>
+                <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 20px;">গোল্ডেন অর্ব এ ট্যাপ করে আপনার রিওয়ার্ড ক্লেইম করুন!</p>
+                <button class="btn btn-accent" data-action="claim-mine">রিওয়ার্ড ক্লেইম করুন</button>
+            </div>
+
+            <div class="card">
+                <h3 style="margin-bottom: 8px; font-size: 1rem;">সক্রিয় স্পিড</h3>
+                <p style="color: var(--accent); font-weight: bold;">১.০x বেসিক স্পিড</p>
+            </div>
+        </div>
+
+        <!-- BOTTOM TAB BAR -->
+        <nav class="tab-bar">
+            <button class="tab-item active" data-tab="home">
+                <span class="tab-icon">🏠</span>
+                হোম
+            </button>
+            <button class="tab-item" data-tab="vote">
+                <span class="tab-icon">🗳️</span>
+                ভোট
+            </button>
+            <button class="tab-item" data-tab="wallet">
+                <span class="tab-icon">💰</span>
+                ওয়ালেট
+            </button>
+            <button class="tab-item" data-tab="mining">
+                <span class="tab-icon">⛏️</span>
+                মাইনিং
+            </button>
+        </nav>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Safe Telegram WebApp Initialization
+            let tg = window.Telegram?.WebApp;
+            try {
+                if (tg) {
+                    tg.ready();
+                    tg.expand();
+                }
+            } catch (e) {
+                console.error("Telegram WebApp init error:", e);
+            }
+
+            // Load User Info
+            let userName = "বন্ধু";
+            try {
+                if (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) {
+                    if (tg.initDataUnsafe.user.first_name) {
+                        userName = tg.initDataUnsafe.user.first_name;
+                    }
+                }
+            } catch (e) {
+                console.error("User data load error:", e);
+            }
+
+            const nameDisplay = document.getElementById('userNameDisplay');
+            if (nameDisplay) nameDisplay.textContent = userName;
+
+            // App State Management using localStorage
+            let state = {
+                balance: parseFloat(localStorage.getItem('ai_balance')) || 12.50,
+                voted: JSON.parse(localStorage.getItem('ai_voted')) || {}
+            };
+
+            function updateUI() {
+                const formattedBal = state.balance.toFixed(2) + " AI";
+                const homeBal = document.getElementById('homeBalance');
+                const walletBal = document.getElementById('walletBalance');
+                if (homeBal) homeBal.textContent = formattedBal;
+                if (walletBal) walletBal.textContent = formattedBal;
+
+                localStorage.setItem('ai_balance', state.balance);
+            }
+            updateUI();
+
+            // Haptic Feedback Helper
+            function triggerHaptic(style = 'medium') {
+                try {
+                    if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.HapticFeedback) {
+                        window.Telegram.WebApp.HapticFeedback.impactOccurred(style);
+                    }
+                } catch (e) {
+                    // Ignore if not supported
+                }
+            }
+
+            // Toast Notification Helper
+            function showToast(text) {
+                const toast = document.getElementById('toastMessage');
+                if (toast) {
+                    toast.textContent = text;
+                    toast.classList.add('show');
+                    setTimeout(() => {
+                        toast.classList.remove('show');
+                    }, 2500);
+                }
+            }
+
+            // Screen Navigation Handler
+            const screens = document.querySelectorAll('.screen');
+            const tabs = document.querySelectorAll('.tab-item');
+
+            function switchScreen(targetId) {
+                screens.forEach(s => s.classList.remove('active'));
+                tabs.forEach(t => t.classList.remove('active'));
+
+                const targetScreen = document.getElementById('screen-' + targetId);
+                const targetTab = document.querySelector(`.tab-item[data-tab="${targetId}"]`);
+
+                if (targetScreen) targetScreen.classList.add('active');
+                if (targetTab) targetTab.classList.add('active');
+
+                triggerHaptic('light');
+            }
+
+            // Tab Bar Taps
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const tabName = tab.getAttribute('data-tab');
+                    switchScreen(tabName);
+                });
+            });
+
+            // Quick Navigation via Cards
+            document.querySelectorAll('[data-nav]').forEach(el => {
+                el.addEventListener('click', () => {
+                    const navTarget = el.getAttribute('data-nav');
+                    switchScreen(navTarget);
+                });
+            });
+
+            // General Action Dispatcher via Delegation / Elements
+            document.body.addEventListener('click', (e) => {
+                const target = e.target.closest('[data-action]');
+                if (!target) return;
+
+                const action = target.getAttribute('data-action');
+                
+                if (action === 'go-mining') {
+                    switchScreen('mining');
+                } else if (action === 'open-bot') {
+                    triggerHaptic('medium');
+                    const botUrl = 'https://t.me/TheNextGenAIBot';
+                    try {
+                        if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.openTelegramLink) {
+                            window.Telegram.WebApp.openTelegramLink(botUrl);
+                        } else {
+                            window.open(botUrl, '_blank');
+                        }
+                    } catch (err) {
+                        window.open(botUrl, '_blank');
+                    }
+                } else if (action === 'tap-mine') {
+                    triggerHaptic('heavy');
+                    state.balance += 0.10;
+                    updateUI();
+                    showToast('০.১০ AI মাইন্ড হলো! 💎');
+                } else if (action === 'claim-mine') {
+                    triggerHaptic('heavy');
+                    state.balance += 2.50;
+                    updateUI();
+                    showToast('২.৫০ AI সফলভাবে ক্লেইম হলো! 🎉');
+                } else if (action === 'buy-pack') {
+                    triggerHaptic('heavy');
+                    showToast('প্যাকেজটি সফলভাবে একটিভ হয়েছে! 🚀');
+                }
+            });
+
+            // Voting System Interaction
+            document.querySelectorAll('.vote-btn').forEach(btn => {
+                const voteId = btn.getAttribute('data-vote');
+                const option = btn.getAttribute('data-option');
+
+                // Check if already voted
+                if (state.voted[voteId]) {
+                    if (state.voted[voteId] === option) {
+                        btn.classList.add('voted');
+                    }
+                }
+
+                btn.addEventListener('click', () => {
+                    if (state.voted[voteId]) {
+                        showToast('আপনি ইতিমধ্যেই এই পোলে ভোট দিয়েছেন!');
+                        return;
+                    }
+
+                    triggerHaptic('heavy');
+                    state.voted[voteId] = option;
+                    localStorage.setItem('ai_voted', JSON.stringify(state.voted));
+
+                    // Highlight selected
+                    document.querySelectorAll(`.vote-btn[data-vote="${voteId}"]`).forEach(b => {
+                        if(b.getAttribute('data-option') === option) {
+                            b.classList.add('voted');
+                        }
+                    });
+
+                    state.balance += 1.00;
+                    updateUI();
+                    showToast('ভোট সফল! ১ AI বোনাস দেওয়া হয়েছে 🗳️');
+                });
+            });
+
+        });
+    </script>
+</body>
+</html>
