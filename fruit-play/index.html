@@ -632,11 +632,11 @@ body.fs #sodaFx{display:none}
  <div class="fjcard glass">
   <div style="font-size:44px">📢🖤🍒</div>
   <h2>আমাদের চ্যানেলে জয়েন করুন</h2>
-  <p>আসসালামু আলাইকুম! খেলা শুরুর আগে নিচের চ্যানেলগুলোতে <b>জয়েন করুন</b> আর চ্যানেলের একটা পোস্টে <b>রিঅ্যাক্ট/লাইক ❤️👍</b> দিন। তারপর যাচাই করলেই অ্যাপ খুলবে ইনশাআল্লাহ।</p>
+  <p>আসসালামু আলাইকুম! খেলা শুরুর আগে নিচের চ্যানেলগুলোতে <b>জয়েন করুন</b> আর চ্যানেলের একটা পোস্টে <b>রিঅ্যাক্ট/লাইক ❤️👍</b> দিন। তারপর যাচাই করলেই অ্যাপ খুলবে ইনশাআল্লাহ। <b>সবগুলো চ্যানেলেই</b> জয়েন করতে হবে — একটা বাকি থাকলেও যাচাই সম্পন্ন হবে না।</p>
   <div id="fjList"></div>
   <button class="fjbtn verify" onclick="forceVerify()">✅ জয়েন + রিঅ্যাক্ট করেছি — যাচাই করুন</button>
   <button class="fjbtn later" onclick="loadChannels();toast('🔄 যাচাই চেক হচ্ছে...')">🔄 যাচাই শেষ — আবার চেক করুন</button>
-  <div class="fjnote">বট আপনার চ্যানেল জয়েন অটো-যাচাই করবে। রিঅ্যাক্ট Telegram-এর নিয়মে অটো-যাচাই করা যায় না — তবু পোস্টে রিঅ্যাক্ট দিয়ে আসুন। যাচাই শেষ হলে এই পপআপ আর আসবে না।</div>
+  <div class="fjnote">বট আপনার চ্যানেল জয়েন অটো-যাচাই করবে। রিঅ্যাক্ট Telegram-এর নিয়মে অটো-যাচাই করা যায় না — তবু পোস্টে রিঅ্যাক্ট দিয়ে আসুন। বটে যাচাই শেষ করে অ্যাপে ফিরলেই পপআপ নিজে নিজে বন্ধ হবে ইনশাআল্লাহ (সর্বোচ্চ ১–২ মিনিট লাগতে পারে; তখন «🔄 আবার চেক করুন» চাপুন)। যাচাই শেষ হলে এই পপআপ আর আসবে না।</div>
  </div>
 </div>
 <div id="ipCheck" role="dialog" aria-label="IP চেক">
@@ -3108,8 +3108,15 @@ function openChLink(i){const c=CHANNELS[i];if(!c)return;hap();
  toast('জয়েন করে ফিরে এসে ✅ সম্পন্ন করেছি চাপুন');}
 /* Returning from the channel re-renders tasks so verify state is fresh. */
 document.addEventListener('visibilitychange',()=>{
- if(!document.hidden&&window.renderTasks)renderTasks();});
-window.addEventListener('focus',()=>{if(window.renderTasks)renderTasks();});
+ if(document.hidden)return;
+ if(window.renderTasks)renderTasks();
+ /* Returning from a channel / the bot verify chat: re-fetch config
+    so a completed force-join verify closes the popup by itself. */
+ const fj=document.getElementById('forceJoin');
+ if(fj&&fj.classList.contains('on')&&window.loadChannels){loadChannels();if(window.startForcePoll)startForcePoll();}});
+window.addEventListener('focus',()=>{if(window.renderTasks)renderTasks();
+ const fj=document.getElementById('forceJoin');
+ if(fj&&fj.classList.contains('on')&&window.loadChannels)loadChannels();});
 function claimCh(i){const c=CHANNELS[i];if(!c)return;hap();
  /* Claim is verified by the bot (join auto-check / timer / screenshot);
     cherries land in the bot balance. */
@@ -3131,15 +3138,25 @@ async function sha256hex(t){try{
 function forceJoinOpen(i){const c=FORCE.channels[i];if(!c)return;hap();
  if(/t\.me\//.test(c.link)&&tg?.openTelegramLink)tg.openTelegramLink(c.link);
  else if(tg?.openLink)tg.openLink(c.link);else window.open(c.link,'_blank');}
+let forcePoll=null;
+function startForcePoll(){/* Bot verifies live, but the result reaches
+  the app via channels.json (GitHub Pages, up to ~1-2 min). Poll until
+  the popup closes instead of one 4s check that almost always missed,
+  leaving joined+verified users stuck behind the popup (2026-12-16). */
+ if(forcePoll)return;let n=0;
+ forcePoll=setInterval(()=>{n++;
+  const el=document.getElementById('forceJoin');
+  if(!el||!el.classList.contains('on')||n>40){clearInterval(forcePoll);forcePoll=null;return;}
+  loadChannels();},3000);}
 function forceVerify(){hap();
- toast('🤖 বটে ✅ যাচাই করুন চাপুন, তারপর অ্যাপে ফিরুন');
+ toast('🤖 বটে গিয়ে Start/✅ যাচাই চাপুন, তারপর অ্যাপে ফিরুন — পপআপ নিজে বন্ধ হবে');
  const u='https://t.me/BlackCherryPlayBot?start=force_verify';
  if(tg?.openTelegramLink)tg.openTelegramLink(u);else window.open(u,'_blank');
- setTimeout(loadChannels,4000);}
+ startForcePoll();}
 async function maybeShowForce(){
  const el=document.getElementById('forceJoin');if(!el)return;
  const uid=user?.id;
- if(uid&&localStorage.getItem('fp_force_ok_v2_'+uid)){maybeAutoIp();return;}
+ if(uid&&localStorage.getItem('fp_force_ok_v2_'+uid)){el.classList.remove('on');maybeAutoIp();return;}
  if(uid&&(FORCE.verified.length||FORCE.owners.length)){
   const h=await sha256hex(String(uid));
   if(h&&((!window.BC_TEST&&FORCE.owners.includes(h))||
