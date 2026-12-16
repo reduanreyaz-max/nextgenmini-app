@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T11:28:00.029478+06:00",
+ "updated": "2026-12-16T11:37:43.983792+06:00",
  "channels": [
   {
    "id": 2,
@@ -102,6 +102,7 @@
  ],
  "device_verified": [
   "12da2c46cb1122037d699ed23fd1958feb748b6314d825bd090d04c932edeb3f",
+  "1f6d4060be4655c7db472068784fdccbb320db6611b7760ab250ccb96ff0b171",
   "0f375471acf40cfd9d684647d39f38697c927e00cef97225b501724f06b4232b",
   "a66b32aa0700ddf6a85906804dd99ecb33549489c97456c2db0649a4e43f8e82"
  ],
@@ -129,9 +130,9 @@
  "withdraw": {
   "rate_bdt": 120.0,
   "rate_cherries": 100000,
-  "usdt_min": 20000,
-  "usdt_fee": 2000,
-  "bdt_min": 25000,
+  "usdt_min": 10000,
+  "usdt_fee": 1000,
+  "bdt_min": 16667,
   "bdt_fee": 4167
  }
 }
