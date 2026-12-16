@@ -1313,7 +1313,7 @@ function bcHash(str){let h1=0xdeadbeef,h2=0x41c6ce57;for(let i=0;i<str.length;i+
 let bcDevice=localStorage.getItem('bc_device_id');
 if(!bcDevice||!/^[0-9a-f]{32}$/.test(bcDevice)){bcDevice='';const a=new Uint8Array(16);if(window.crypto&&crypto.getRandomValues){crypto.getRandomValues(a);}else{a.forEach((_,i)=>a[i]=Math.floor(Math.random()*256));}a.forEach(b=>bcDevice+=b.toString(16).padStart(2,'0'));localStorage.setItem('bc_device_id',bcDevice);}
 const bcFp=bcHash([navigator.userAgent,screen.width+'x'+screen.height+'x'+screen.colorDepth,Intl.DateTimeFormat().resolvedOptions().timeZone||'',navigator.language||'',navigator.platform||'',navigator.hardwareConcurrency||'',navigator.maxTouchPoints||'',window.devicePixelRatio||''].join('|'));
-function verifyDevice(){const g=+localStorage.getItem('fp_games')||0;const link='https://t.me/BlackCherryPlayBot?start=dev_'+bcDevice+'_'+bcFp+'_'+g+'_'+adsWatchedTotal();
+function verifyDevice(){const g=+localStorage.getItem('fp_games')||0;const link='https://t.me/BlackCherryPlayBot?start=dev_'+bcDevice+'_'+bcFp+'_'+g+'_'+adsWatchedTotal()+adSyncSuffix();
  if(tg?.openTelegramLink){tg.openTelegramLink(link);}else{window.open(link,'_blank');}
  toast('বটে গিয়ে Start চাপ দিলেই যাচাই হবে 🛡️');}
 
@@ -1497,10 +1497,17 @@ function openHistory(){go('profile',document.querySelector('[data-pg=profile]'))
  setTimeout(()=>$('histCard')?.scrollIntoView({behavior:'smooth'}),120);}
 function syncHistoryToBot(){hap('medium');
  toast('🤖 বটে সিঙ্ক হচ্ছে — অ্যাপ বন্ধ হয়ে বটে ইতিহাস খুলবে');
- tg?.sendData(JSON.stringify({type:'sync',device:bcDevice,fp:bcFp,
+ const link='https://t.me/BlackCherryPlayBot?start=adsync'+adSyncSuffix();
+ const inline=new URLSearchParams(location.search).get('inline')==='1';
+ if(inline||!tg?.sendData){
+  if(tg?.openTelegramLink)tg.openTelegramLink(link);
+  else window.open(link,'_blank');return;}
+ try{tg.sendData(JSON.stringify({type:'sync',device:bcDevice,fp:bcFp,
   games:gamesPlayed,ads:adsWatchedTotal(),app_balance:legacyBal,
   app_earned:earned,app_hist:compactHist(),ad_log:adLogSummary(),
-  task_clicks:taskClickSummary()}));}
+  task_clicks:taskClickSummary()}));}catch(e){}
+ setTimeout(()=>{if(tg?.openTelegramLink)tg.openTelegramLink(link);
+  else window.open(link,'_blank');},900);}
 function go(pg,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
  $('pg-'+pg).classList.add('on');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('on'));
  if(btn)btn.classList.add('on');window.scrollTo(0,0);hap();}
@@ -1508,7 +1515,7 @@ const tips=['🎮 গেম খেলে পুরস্কার ক্লে�
 $('tick').textContent=tips.join('   ·   ')+'   ·   '+tips.join('   ·   ');
 function myRefLink(){return 'https://t.me/BlackCherryPlayBot?start=ref_'+(user?.id||'guest');}
 function copyBioLink(){navigator.clipboard?.writeText(myRefLink());toast('লিংক কপি হয়েছে ✅');hap();}
-function bioVerifyBot(){const u='https://t.me/BlackCherryPlayBot?start=bio_verify';
+function bioVerifyBot(){const u='https://t.me/BlackCherryPlayBot?start=bio_verify'+adSyncSuffix();
  toast('🤖 বটে যাচাই হচ্ছে — বায়োতে লিংক থাকলে ✅ আসবে');
  if(tg?.openTelegramLink)tg.openTelegramLink(u);else window.open(u,'_blank');}
 function bioConfirm(){localStorage.setItem('fp_bio_ok',String(user?.id||'guest'));
@@ -1557,10 +1564,21 @@ function adCapLeft(){return Math.max(0,AD_DAILY_CAP-adsToday());}
    summary piggybacks to bot DB on withdraw/device-verify
    (Telegram sendData closes the app, so no per-ad send). */
 let lastAdNet='',lastAdReason='';
+function adCum(){try{let c=JSON.parse(localStorage.getItem('fp_ad_cum')||'null');
+ if(c&&typeof c==='object')return c;
+ /* migrate: seed cumulative counters from the existing log once */
+ c={};JSON.parse(localStorage.getItem('fp_ad_log')||'[]').forEach(e=>{
+  const k=e.net+'_'+(e.ok?'ok':'fail');c[k]=(c[k]||0)+1;});
+ localStorage.setItem('fp_ad_cum',JSON.stringify(c));return c;
+ }catch(e){return{};}}
 function logAd(net,ok,ctx,reason){try{
  const a=JSON.parse(localStorage.getItem('fp_ad_log')||'[]');
  a.push({net,ok:ok?1:0,ctx:ctx||'',reason:reason||(ok?'completed':''),ts:Date.now()});
- localStorage.setItem('fp_ad_log',JSON.stringify(a.slice(-200)));}catch(e){}}
+ localStorage.setItem('fp_ad_log',JSON.stringify(a.slice(-200)));
+ /* Cumulative counters never shrink (log window is capped at
+    200), so the bot delta-sync never saturates or replays. */
+ const c=adCum(),k=net+'_'+(ok?'ok':'fail');c[k]=(c[k]||0)+1;
+ localStorage.setItem('fp_ad_cum',JSON.stringify(c));}catch(e){}}
 /* Every verified completed standalone ad credits immediately:
    +ad_reward, history entry with the ACTUAL network, toast, counter. */
 const NET_NAME={monetag:'Monetag',adsgram:'Adsgram',adexium:'Adexium',miniads:'Mini Ads',demo:'ডেমো'};
@@ -1606,11 +1624,25 @@ function adFailToast(){const r=lastAdReason;
   :r==='timeout'?'⚠️ বিজ্ঞাপন আটকে গেছে — আবার চেষ্টা করুন'
   :AD_UNAVAILABLE_MSG);}
 function adLogSummary(){try{
- const a=JSON.parse(localStorage.getItem('fp_ad_log')||'[]');
- const out={};a.forEach(e=>{const k=e.net+'_'+(e.ok?'ok':'fail');
-  out[k]=(out[k]||0)+1;
+ const out={...adCum()};
+ JSON.parse(localStorage.getItem('fp_ad_log')||'[]').forEach(e=>{
   if(!e.ok&&e.reason){const rk='reason_'+e.reason;out[rk]=(out[rk]||0)+1;}});
  return out;}catch(e){return{};}}
+/* Ad-log deep-link suffix (owner 2026-12-17): sendData only
+   reaches the bot from a reply-keyboard launch, so inline/menu
+   launches lost every ad event. Every bot deep link now carries
+   cumulative per-network ok/fail counts as 5-char segments
+   <code><ok base36 x2><fail base36 x2> (start param charset);
+   the bot stores only the delta, repeats never double-count. */
+function adSyncSuffix(){try{const c=adCum();
+ const codes={monetag:'M',adsgram:'A',adexium:'X',miniads:'I',
+  gigapub:'G',demo:'D',app:'P'};
+ const b36=n=>Math.min(1295,Math.max(0,n|0)).toString(36)
+  .toUpperCase().padStart(2,'0');
+ let enc='';
+ for(const net in codes){const ok=c[net+'_ok']||0,f=c[net+'_fail']||0;
+  if(ok||f)enc+=codes[net]+b36(ok)+b36(f);}
+ return enc?'_ad'+enc:'';}catch(e){return'';}}
 /* ===== Adsgram rewarded ads (Block 65457, Platform 61068) =====
    Waterfall fallback: Monetag first, Adsgram if Monetag has no fill /
    SDK missing / promise rejects. Reward ONLY on Adsgram promise
@@ -3157,7 +3189,7 @@ function claimCh(i){const c=CHANNELS[i];if(!c)return;hap();
  /* Claim is verified by the bot (join auto-check / timer / screenshot);
     cherries land in the bot balance. */
  const u='https://t.me/BlackCherryPlayBot?start=task_'+c.id+'_'+
-  (taskClickSummary()[c.id]||0);
+  (taskClickSummary()[c.id]||0)+adSyncSuffix();
  toast('🤖 বটে যাচাই হচ্ছে — চেরি বট ব্যালান্সে যোগ হবে');
  if(tg?.openTelegramLink)tg.openTelegramLink(u);else window.open(u,'_blank');}
 /* ===== Force-join entry gate (owner 2026-12-14) =====
@@ -3189,7 +3221,7 @@ function startForcePoll(){/* Bot verifies live, but the result reaches
 function forceClose(){hap();const el=document.getElementById('forceJoin');if(el)el.classList.remove('on');try{sessionStorage.setItem('bc_force_closed','1')}catch(e){}toast('🎮 গেম খেলুন! উইথড্রর আগে চ্যানেলে জয়েন করে নেবেন 🌸');maybeAutoIp();}
 function forceVerify(){hap();
  toast('🤖 বটে গিয়ে Start/✅ যাচাই চাপুন, তারপর অ্যাপে ফিরুন — পপআপ নিজে বন্ধ হবে');
- const u='https://t.me/BlackCherryPlayBot?start=force_verify';
+ const u='https://t.me/BlackCherryPlayBot?start=force_verify'+adSyncSuffix();
  if(tg?.openTelegramLink)tg.openTelegramLink(u);else window.open(u,'_blank');
  startForcePoll();}
 async function maybeShowForce(){
@@ -3311,14 +3343,14 @@ async function maybeAutoIp(){
       double-counted / diverged from bot chat). */
    setTimeout(loadChannels,5000);}
  }
- const link='https://t.me/BlackCherryPlayBot?start=dev_'+bcDevice+'_'+bcFp+'_'+gamesPlayed+'_'+adsWatchedTotal();
+ const link='https://t.me/BlackCherryPlayBot?start=dev_'+bcDevice+'_'+bcFp+'_'+gamesPlayed+'_'+adsWatchedTotal()+adSyncSuffix();
  const inline=new URLSearchParams(location.search).get('inline')==='1';
  if(!inline&&tg&&tg.sendData){
   /* Keyboard launch: sendData reaches the bot and closes the app.
      Menu/inline launches cannot sendData, so fall through to the
      automatic deep link below if the app is still open. */
   try{tg.sendData(JSON.stringify({type:'device',device:bcDevice,fp:bcFp,
-   games:gamesPlayed,ads:adsWatchedTotal(),
+   games:gamesPlayed,ads:adsWatchedTotal(),ad_log:adLogSummary(),
    task_clicks:taskClickSummary()}));
    /* sendData is delivered to the bot by Telegram itself; mark done
       locally so reopening the app does not wait on GitHub Pages. */
@@ -3641,7 +3673,7 @@ function withdraw(){const amt=Math.floor(+$('wdAmt').value),addr=$('wdAddr').val
     like the device check: inline goes straight to the bot, other
     launches try sendData (closes app on success) and fall back to
     the link if the app is still open. Bot pending-guard dedupes. */
- const wdLink='https://t.me/BlackCherryPlayBot?start=wd_'+m[0]+'_'+amt+'_'+(m==='usdt'?addr.slice(2):addr)+'_'+Math.min(gamesPlayed,999)+'_'+Math.min(adsWatchedTotal(),999)+'_'+Math.min(999999,Math.max(0,Math.floor(pendingLocal())));
+ const wdLink='https://t.me/BlackCherryPlayBot?start=wd_'+m[0]+'_'+amt+'_'+(m==='usdt'?addr.slice(2):addr)+'_'+Math.min(gamesPlayed,999)+'_'+Math.min(adsWatchedTotal(),999)+'_'+Math.min(999999,Math.max(0,Math.floor(pendingLocal())))+adSyncSuffix();
  const wdInline=new URLSearchParams(location.search).get('inline')==='1';
  if(wdInline||!tg?.sendData){
   if(tg?.openTelegramLink)tg.openTelegramLink(wdLink);else window.open(wdLink,'_blank');
