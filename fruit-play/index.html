@@ -3400,7 +3400,7 @@ function renderWdList(){const reqs=JSON.parse(localStorage.getItem('fp_wdreq')||
    <small>${r.account} · ${r.date}</small></div>
    <span class="pend">${r.status==='checking'?'🛡️ যাচাই চলছে — বটে দেখুন':'⏳ Approve-এর অপেক্ষায়'}</span></div>`).join(''):'';}
 function withdraw(){const amt=Math.floor(+$('wdAmt').value),addr=$('wdAddr').value.trim(),m=payMethod;
- if(gamesPlayed<2)return toast('🛡️ আগে অন্তত ২টা গেম খেলুন ('+gamesPlayed+'/2) — তারপর উইথড্র');
+ if(gamesPlayed<2)return toast('🎮 আপনার উইথড্র রিকোয়েস্ট হবে না — আগে ২টা গেম খেলুন ('+gamesPlayed+'/2), তারপর আবার রিকোয়েস্ট পাঠান');
  const r=wdRule(m),totalMin=r.min+r.fee,pay=amt-r.fee;
  if(!amt||pay<r.min)return toast('সর্বনিম্ন মোট '+totalMin.toLocaleString()+' 🍒 লাগবে (পাবেন '+wdValue(m,r.min)+' + ফি '+wdValue(m,r.fee)+')');
  if(amt>bal)return toast('ব্যালেন্স কম আছে');
