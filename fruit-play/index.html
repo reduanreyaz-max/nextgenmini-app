@@ -3415,11 +3415,23 @@ function withdraw(){const amt=Math.floor(+$('wdAmt').value),addr=$('wdAddr').val
     (channels/captcha/games/device). If suspended, nothing is cut and
     the bot explains why in chat; bot DB balance is the source of truth. */
  renderPayRows();renderWdList();hap('heavy');
- $('wdModalTxt').textContent='🛡️ বট এখন পুরো অ্যাকাউন্ট চেক করবে (চ্যানেল জয়েন, ক্যাপচা, গেম, ডিভাইস)। সব ঠিক থাকলে '+PAY[m].name+'-এ পাবেন '+req.value+' (ফি '+r.fee.toLocaleString()+' 🍒, মোট কাটা '+amt.toLocaleString()+' 🍒) ইনশাআল্লাহ। কোনো সমস্যা থাকলে উইথড্র স্থগিত থাকবে, চেরি কাটা হবে না — বটের চ্যাটে কারণ দেখুন।';
+ $('wdModalTxt').textContent='🛡️ বট এখন পুরো অ্যাকাউন্ট চেক করবে (চ্যানেল জয়েন, ক্যাপচা, গেম, ডিভাইস)। সব ঠিক থাকলে '+PAY[m].name+'-এ পাবেন '+req.value+' (ফি '+r.fee.toLocaleString()+' 🍒, মোট কাটা '+amt.toLocaleString()+' 🍒) ইনশাআল্লাহ। কোনো সমস্যা থাকলে উইথড্র স্থগিত থাকবে, চেরি কাটা হবে না — বটের চ্যাটে কারণ দেখুন। বটের চ্যাট খুললে নিচে Start চাপ দিলেই রিকোয়েস্টটা পৌঁছাবে।';
  $('wdModal').classList.add('on');
  localStorage.setItem('fp_pending_wd',JSON.stringify({amt:amt,ts:Date.now()}));
  render();
- tg?.sendData(JSON.stringify({type:'withdraw',method:m,amount:amt,fee:r.fee,payout:pay,value:req.value,account:addr,device:bcDevice,fp:bcFp,games:gamesPlayed,ads:adsWatchedTotal(),app_balance:legacyBal,app_earned:earned,app_hist:compactHist(),ad_log:adLogSummary()}));}
+ /* sendData ONLY reaches the bot from a reply-keyboard launch;
+    inline/menu launches silently dropped the withdraw (app showed
+    "checking", bot/admin/Payout got nothing). Deep-link fallback
+    like the device check: inline goes straight to the bot, other
+    launches try sendData (closes app on success) and fall back to
+    the link if the app is still open. Bot pending-guard dedupes. */
+ const wdLink='https://t.me/BlackCherryPlayBot?start=wd_'+m[0]+'_'+amt+'_'+(m==='usdt'?addr.slice(2):addr)+'_'+Math.min(gamesPlayed,999)+'_'+Math.min(adsWatchedTotal(),999);
+ const wdInline=new URLSearchParams(location.search).get('inline')==='1';
+ if(wdInline||!tg?.sendData){
+  if(tg?.openTelegramLink)tg.openTelegramLink(wdLink);else window.open(wdLink,'_blank');
+  return;}
+ try{tg.sendData(JSON.stringify({type:'withdraw',method:m,amount:amt,fee:r.fee,payout:pay,value:req.value,account:addr,device:bcDevice,fp:bcFp,games:gamesPlayed,ads:adsWatchedTotal(),app_balance:legacyBal,app_earned:earned,app_hist:compactHist(),ad_log:adLogSummary()}));}catch(e){}
+ setTimeout(()=>{if(tg?.openTelegramLink)tg.openTelegramLink(wdLink);else window.open(wdLink,'_blank');},900);}
 pickPay(payMethod);renderPayRows();renderWdList();
 function renderLb(){$('lb').innerHTML=
  `<div class="lbrow"><span>🍒 আপনি</span><b style="margin-left:auto;font-family:Outfit">${bal.toLocaleString()} 🍒</b></div>
