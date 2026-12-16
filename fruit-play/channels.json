@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T18:50:28.253451+06:00",
+ "updated": "2026-12-16T18:50:57.462086+06:00",
  "channels": [
   {
    "id": 2,
@@ -597,7 +597,10 @@
   "6fefcef6da074835f8fc738dc92711a35e8c752f079cc224a5684dc93f575a51",
   "e96e18fd3782816e477a8175c00c448469bb64fffe9e1562ca6a00aa76a46e51"
  ],
- "owner_hashes": [],
+ "owner_hashes": [
+  "0f375471acf40cfd9d684647d39f38697c927e00cef97225b501724f06b4232b",
+  "a9ee14f5db4b8e0a0908d3810dbe89929f625bda6bdae60b73cd8484f0a617a8"
+ ],
  "economy": {
   "rate_cherries": 100000,
   "rate_bdt": 120.0,
