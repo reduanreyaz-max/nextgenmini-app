@@ -716,8 +716,8 @@ body.fs #sodaFx{display:none}
  <input id="wdAmt" type="number" inputmode="numeric" placeholder="ফিসহ মোট পরিমাণ (🍒)" oninput="wdCalc()">
  <input id="wdAddr" placeholder="বিকাশ নম্বর (01XXXXXXXXX)">
  <div class="wdConv" id="wdConv"></div>
- <button class="btn" style="width:100%;margin-top:12px" onclick="withdraw()">উইথড্র রিকোয়েস্ট পাঠান</button>
-  <p style="color:var(--mut);font-size:12px;margin-top:8px">🛡️ উইথড্রর আগে বট পুরো অ্যাকাউন্ট চেক করবে — সব চ্যানেলে জয়েন, ক্যাপচা, ২টা গেম আর ডিভাইস যাচাই ঠিক থাকলেই রিকোয়েস্ট যাবে। কোনো সমস্যা থাকলে উইথড্র স্থগিত থাকবে আর বটে কারণ জানিয়ে দেওয়া হবে।</p>
+ <button class="btn" style="width:100%;margin-top:12px" onclick="withdrawAsk()">উইথড্র রিকোয়েস্ট পাঠান</button>
+  <p style="color:var(--mut);font-size:12px;margin-top:8px">🛡️ উইথড্র বাটনে চাপ দিলে আগে শর্তগুলো শেষ হয়েছে কিনা জিজ্ঞাসা করা হবে; “হ্যাঁ” বললেও অ্যাপ ও বট নিজে অটো যাচাই করে ফলাফল দেখাবে। বট পুরো অ্যাকাউন্ট চেক করবে — সব চ্যানেলে জয়েন, ক্যাপচা, ২টা গেম আর ডিভাইস যাচাই ঠিক থাকলেই রিকোয়েস্ট যাবে। কোনো সমস্যা থাকলে উইথড্র স্থগিত থাকবে আর বটে কারণ জানিয়ে দেওয়া হবে।</p>
  <p style="color:var(--mut);font-size:12px;margin-top:8px" id="wdRate">রেট: 100,000 🍒 = ৳120 = 1 USDT · 💚 USDT: পাবেন সর্বনিম্ন 0.20 USDT (20,000 🍒) + ফি 0.02 USDT (2,000 🍒) = মোট 22,000 🍒 · 🩷 বিকাশ/নগদ: পাবেন সর্বনিম্ন ৳30 (25,000 🍒) + ফি ৳5 (4,167 🍒) = মোট 29,167 🍒 · মালিক Approve করলে পেমেন্ট পাঠানো হবে ইনশাআল্লাহ।</p>
  <div id="wdList"></div></div>
  <div class="card glass"><h3>🛡️ IP/ডিভাইস চেক</h3><p style="color:var(--mut);font-size:14px;margin-top:6px">এক ডিভাইসে একটাই অ্যাকাউন্ট — অ্যাপে ঢুকলেই IP/ডিভাইস চেক অটোমেটিক হয়ে যায়, কোনো বাটন চাপতে হয় না। চেক শেষে ওয়েলকাম বোনাস পেলেই রেফারেল গণনা হয় ইনশাআল্লাহ।</p></div>
@@ -790,6 +790,16 @@ body.fs #sodaFx{display:none}
  <p class="sub" id="wdModalTxt" style="text-align:center"></p>
  <p style="text-align:center;font-weight:700;margin:10px 0">⏳ উইথড্র পেতে ১২–২৪ ঘণ্টা সময় লাগতে পারে, অনুগ্রহ করে অপেক্ষা করুন।</p>
  <button class="btn" style="width:100%" onclick="closeM('wdModal')">ঠিক আছে</button></div></div>
+
+<div class="modal" id="wdCheckModal"><div class="sheet"><button class="x" type="button" aria-label="বন্ধ করুন" onclick="closeM('wdCheckModal')">✕</button>
+ <div style="font-size:52px;text-align:center">🛡️</div>
+ <h2 style="font-family:Outfit;text-align:center;margin-top:6px">উইথড্রর আগে শর্ত যাচাই করুন</h2>
+ <p class="sub" id="wdCheckTxt" style="text-align:left"></p>
+ <div id="wdCheckResult" style="text-align:left;font-size:14px;line-height:1.7;margin:10px 0"></div>
+ <button class="btn" id="wdCheckYes" style="width:100%" onclick="withdrawAutoCheck()">✅ হ্যাঁ, যাচাই হয়েছে — অটো যাচাই করুন</button>
+ <button class="btn ghost" id="wdCheckNo" style="width:100%;margin-top:9px" onclick="withdrawNotYet()">❌ না, এখনো হয়নি</button>
+ <button class="btn" id="wdCheckGo" style="width:100%;margin-top:9px;display:none" onclick="withdrawConfirmed()">💸 সব ঠিক — রিকোয়েস্ট পাঠান</button>
+</div></div>
 
 <div class="modal" id="gameModal"><div class="sheet"><button class="x" type="button" aria-label="বন্ধ করুন" onclick="closeGame()">✕</button>
  <div class="herobanner hero-run" id="heroBanner"><button class="howbtn" id="howBtn" onclick="openHow()">✦ কীভাবে খেলবেন</button>
@@ -3399,6 +3409,55 @@ function renderWdList(){const reqs=JSON.parse(localStorage.getItem('fp_wdreq')||
    <div><b>${PAY[r.method].name} · পাবেন ${r.value}${r.fee!=null?' · ফি '+r.fee.toLocaleString()+' 🍒 · মোট '+r.amount.toLocaleString()+' 🍒':' · '+r.amount.toLocaleString()+' 🍒'}</b>
    <small>${r.account} · ${r.date}</small></div>
    <span class="pend">${r.status==='checking'?'🛡️ যাচাই চলছে — বটে দেখুন':'⏳ Approve-এর অপেক্ষায়'}</span></div>`).join(''):'';}
+/* Owner 2026-12-16: withdraw button first ASKS if the conditions are
+   done; if the user says yes, the app auto-verifies IP/games/channels/
+   balance and shows the result before the request is sent. The bot
+   still runs its full gate again on receipt (final authority). */
+function withdrawAsk(){hap();
+ const r=wdRule(payMethod),totalMin=r.min+r.fee;
+ $('wdCheckTxt').innerHTML='আসসালামু আলাইকুম 🌸<br><br>উইথড্র রিকোয়েস্ট পাঠানোর আগে এই শর্তগুলো সফলভাবে শেষ হতে হবে:<br>'+
+ '1. 🛡️ <b>IP/ডিভাইস চেক</b> সম্পন্ন<br>'+
+ '2. 🎮 অন্তত <b>২টা গেম</b> খেলা<br>'+
+ '3. 📢 সব প্রয়োজনীয় <b>চ্যানেলে জয়েন</b> থাকা<br>'+
+ '4. 🍒 যথেষ্ট <b>ব্যালেন্স</b> — '+PAY[payMethod].name+'-এ মোট অন্তত '+totalMin.toLocaleString()+' 🍒 (আপনার ব্যালেন্স '+bal.toLocaleString()+' 🍒)<br><br>'+
+ 'আপনার এই শর্তগুলো কি সফলভাবে শেষ হয়েছে? আগে নিজে যাচাই করুন। “হ্যাঁ” বললেও অ্যাপ নিজে অটোমেটিক যাচাই করে ফলাফল দেখাবে ইনশাআল্লাহ 🖤🍒';
+ $('wdCheckResult').innerHTML='';
+ $('wdCheckYes').style.display='';$('wdCheckYes').textContent='✅ হ্যাঁ, যাচাই হয়েছে — অটো যাচাই করুন';
+ $('wdCheckNo').style.display='';$('wdCheckGo').style.display='none';
+ $('wdCheckModal').classList.add('on');}
+function withdrawNotYet(){hap();
+ $('wdCheckResult').innerHTML='ঠিক আছে, আগে শর্তগুলো শেষ করুন ইনশাআল্লাহ:<br>'+
+ '1. 🛡️ অ্যাপে ঢুকলেই IP/ডিভাইস চেক অটোমেটিক হবে<br>'+
+ '2. 🎮 অন্তত ২টা গেম খেলুন<br>'+
+ '3. 📢 টাস্ক থেকে সব চ্যানেলে জয়েন করুন<br>'+
+ '4. 🍒 ব্যালেন্স সর্বনিম্ন পরিমাণে পৌঁছালে উইথড্র করুন<br><br>'+
+ 'শর্ত শেষ হলে নিচের বাটনে চাপ দিন — অ্যাপ নিজে অটো যাচাই করে ফলাফল দেখাবে 🖤🍒';
+ $('wdCheckYes').textContent='✅ শর্ত শেষ — এখন অটো যাচাই করুন';}
+async function withdrawAutoCheck(){hap();
+ const amt=Math.floor(+$('wdAmt').value),addr=$('wdAddr').value.trim(),m=payMethod;
+ const r=wdRule(m),totalMin=r.min+r.fee,uid=user?.id?String(user.id):'';
+ const rows=[];
+ let ipOk=!!window.BC_TEST;
+ if(!ipOk&&uid){try{ipOk=!!localStorage.getItem('bc_ip_ok_'+uid);}catch(e){}
+  if(!ipOk&&window.ipVerifiedRemote){try{ipOk=await ipVerifiedRemote(uid);}catch(e){}}}
+ rows.push([ipOk,'🛡️ IP/ডিভাইস চেক: '+(ipOk?'সম্পন্ন ✅':'এখনো সম্পন্ন হয়নি — অ্যাপে আবার ঢুকুন, চেক অটোমেটিক হবে')]);
+ rows.push([gamesPlayed>=2,'🎮 গেম: '+Math.min(gamesPlayed,2)+'/2'+(gamesPlayed>=2?' — '+gamesPlayed+'টা খেলা হয়েছে ✅':' — আগে ২টা গেম খেলুন')]);
+ let chOk=!!window.BC_TEST;
+ if(!chOk&&uid){try{chOk=!!localStorage.getItem('fp_force_ok_'+uid);}catch(e){}}
+ rows.push([chOk?true:null,'📢 চ্যানেল জয়েন: '+(chOk?'যাচাই হয়েছে ✅ (বট আবার চূড়ান্ত যাচাই করবে)':'বট রিকোয়েস্ট পাওয়ার পর চূড়ান্ত যাচাই করবে — সব চ্যানেলে জয়েন থাকুন')]);
+ const balOk=bal>=totalMin&&(!amt||amt<=bal)&&(!amt||amt>=totalMin);
+ rows.push([balOk,'🍒 ব্যালেন্স: '+bal.toLocaleString()+' 🍒'+(balOk?' — যথেষ্ট ✅':' — '+PAY[m].name+'-এ মোট অন্তত '+totalMin.toLocaleString()+' 🍒 লাগবে'+(amt&&amt>bal?', পরিমাণ ব্যালেন্সের বেশি':''))]);
+ const addrOk=m==='usdt'?/^0x[a-fA-F0-9]{40}$/.test(addr):/^01[3-9]\d{8}$/.test(addr);
+ rows.push([addrOk,(m==='usdt'?'👛 BEP20 ঠিকানা: ':'📱 '+PAY[m].name+' নম্বর: ')+(addrOk?'ঠিক আছে ✅':'সঠিক '+(m==='usdt'?'ঠিকানা (0x...)':'নম্বর (01XXXXXXXXX)')+' দিন')]);
+ const passed=rows.every(x=>x[0]!==false);
+ $('wdCheckResult').innerHTML='<b>🛡️ অটো যাচাইয়ের ফলাফল</b><br>'+
+  rows.map(x=>(x[0]===true?'✅':(x[0]===null?'⏳':'❌'))+' '+x[1]).join('<br>')+'<br><br>'+
+  (passed?'🎉 <b>আলহামদুলিল্লাহ, সব যাচাই সফল!</b> এখন রিকোয়েস্ট পাঠাতে পারবেন ইনশাআল্লাহ।'
+         :'⚠️ <b>কিছু শর্ত এখনো শেষ হয়নি, তাই রিকোয়েস্ট পাঠানো যাবে না।</b> ❌ দেওয়া শর্তগুলো শেষ করে আবার যাচাই করুন। কোনো চেরি কাটা হয়নি।');
+ $('wdCheckGo').style.display=passed?'':'none';
+ $('wdCheckNo').style.display=passed?'none':'';
+ $('wdCheckYes').textContent=passed?'🔄 আবার যাচাই করুন':'🔄 শর্ত শেষ করে আবার যাচাই করুন';}
+function withdrawConfirmed(){closeM('wdCheckModal');withdraw();}
 function withdraw(){const amt=Math.floor(+$('wdAmt').value),addr=$('wdAddr').value.trim(),m=payMethod;
  if(gamesPlayed<2)return toast('🎮 আপনার উইথড্র রিকোয়েস্ট হবে না — আগে ২টা গেম খেলুন ('+gamesPlayed+'/2), তারপর আবার রিকোয়েস্ট পাঠান');
  const r=wdRule(m),totalMin=r.min+r.fee,pay=amt-r.fee;
