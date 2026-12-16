@@ -102,7 +102,7 @@ let clips = [];
 let texts = [], stickers = [], selClip = 0, selOvl = null, playT = 0, playing = false, playTimer = null;
 let S = { filter: 'none', grade: 'none', adj: { brightness: 0, contrast: 0, saturation: 0, sharpness: 0 },
   trans: 'none', vol: 100, fin: false, fout: false, blurbg: false, enh: false, mute: false,
-  asp: '916', q: 1080, tpl: 'none', tpltext: '', cap: false, layout: 'none', ltext: '', slots: 1 };
+  asp: '916', q: 1080, tpl: 'none', tpltext: '', cap: false, layout: 'none', ltext: '', slots: 1, full: true };
 const FILTER_CSS = { none: '', bw: 'grayscale(1)', sepia: 'sepia(.7)', vintage: 'sepia(.4) contrast(1.1) brightness(.95)', vivid: 'saturate(1.6) contrast(1.1)', bright: 'brightness(1.2)', hd: 'saturate(1.75) contrast(1.2) brightness(1.05)', portrait: 'saturate(1.2) contrast(1.08) brightness(1.05)' };
 const GRADE_CSS = { none: '', warm: 'sepia(.25) saturate(1.2)', cool: 'hue-rotate(15deg) saturate(1.1)', cinema: 'contrast(1.2) saturate(.85)', neon: 'saturate(1.8) hue-rotate(-10deg)', mono: 'grayscale(1) contrast(1.15)', golden: 'sepia(.45) brightness(1.05)', hd: 'saturate(1.8) contrast(1.22) brightness(1.06)' };
 const $ = id => document.getElementById(id);
@@ -239,6 +239,18 @@ function renderPanel() {
       ['mg_constellation','নক্ষত্র','⭐','মোশন','linear-gradient(135deg,#020617,#4338ca)','cool','fade'],
       ['mg_liquid','লিকুইড মেটাল','💧','মোশন','linear-gradient(135deg,#334155,#e2e8f0)','cinema','zoom'],
       ['mg_koi','কই পুকুর','🐠','মোশন','linear-gradient(135deg,#164e63,#f97316)','warm','fade'],
+      ['mg_aurora','অরোরা আকাশ','🌌','মোশন','linear-gradient(135deg,#04202e,#0e7a5f)','cool','fade'],
+      ['mg_sunsetwave','সূর্যাস্ত ঢেউ','🌅','মোশন','linear-gradient(135deg,#3a1236,#ff7a59)','golden','fade'],
+      ['mg_fireflies','জোনাকি রাত','✨','মোশন','linear-gradient(135deg,#06120c,#14532d)','warm','fade'],
+      ['mg_rainwindow','বৃষ্টির জানালা','🌧️','মোশন','linear-gradient(135deg,#10203c,#3b6ea5)','cool','fade'],
+      ['mg_galaxy','গ্যালাক্সি','🪐','মোশন','linear-gradient(135deg,#08061e,#5b21b6)','neon','zoom'],
+      ['mg_bubbles','বাবল পপ','🫧','মোশন','linear-gradient(135deg,#0a2c48,#0ea5c6)','vivid','slide'],
+      ['mg_confetti','কনফেটি পার্টি','🎉','মোশন','linear-gradient(135deg,#241034,#db2777)','vivid','zoom'],
+      ['mg_citynight','শহরের রাত','🌃','মোশন','linear-gradient(135deg,#080c22,#334155)','cinema','fade'],
+      ['mg_oceanwave','সমুদ্র ঢেউ','🌊','মোশন','linear-gradient(135deg,#062a42,#0e7490)','cool','slide'],
+      ['mg_sakura','সাকুরা ফুল','🌸','মোশন','linear-gradient(135deg,#2a1834,#be5a83)','warm','fade'],
+      ['mg_goldrush','গোল্ড রাশ','🏆','মোশন','linear-gradient(135deg,#1e1406,#b45309)','golden','zoom'],
+      ['mg_cyberpunk','সাইবার পাংক','🤖','মোশন','linear-gradient(135deg,#120626,#d61c8c)','neon','zoom'],
       ['dark','Dark Pro','🖤','ফ্রেম','linear-gradient(135deg,#000,#1f2937)','cinema','fade'],
       ['neon','Neon','💜','ফ্রেম','linear-gradient(135deg,#4c1d95,#ec4899)','neon','zoom'],
       ['sunset','Sunset','🌅','ফ্রেম','linear-gradient(135deg,#7c2d12,#f59e0b)','golden','fade'],
@@ -246,12 +258,15 @@ function renderPanel() {
       ['royal','Royal','👑','ফ্রেম','linear-gradient(135deg,#3b0764,#facc15)','golden','zoom'],
       ['rose','Rose','🌸','ফ্রেম','linear-gradient(135deg,#831843,#f9a8d4)','warm','fade'],
     ];
-    p.innerHTML = `<div class="prow"><span class="plbl">🎞️ টেমপ্লেট — দেখে পছন্দ করে Use চাপুন (CapCut স্টাইল)</span></div>
+    p.innerHTML = `<div class="prow"><span class="plbl">🎞️ ৩০টা টেমপ্লেট — দেখে পছন্দ করে Use চাপুন (CapCut স্টাইল)</span></div>
+      <div class="prow"><span class="plbl">📱 স্ক্রিন</span><button class="chip ${S.full?'on':''}" id="fullYes">📱 ফুল স্ক্রিন</button><button class="chip ${!S.full?'on':''}" id="fullNo">🖼️ ফ্রেমসহ (টেমপ্লেটসহ)</button></div>
       <div class="tplGrid">` + TPLS.map(([v,n,e,cat,g,grade,tr]) =>
       `<div class="tplCard ${S.tpl===v?'on':''}"><div class="tplPrev" style="background:${g}"><div class="e">${e}</div><div class="t">${n}</div></div>
        <div class="tplMeta"><b>${n}</b><span>${cat} টেমপ্লেট</span><button class="useBtn" data-tpl="${v}" data-grade="${grade}" data-tr="${tr}">${S.tpl===v?'✅ ব্যবহৃত হচ্ছে':'▶ Use করুন'}</button></div></div>`).join('') + `</div>
       <p class="hint" style="margin-top:10px">Use চাপলেই ফ্রেম/মোশন + কালার + ট্রানজিশন বসে যাবে। তারপর Frame ট্যাবে শিরোনাম লিখে Export করুন ইনশাআল্লাহ।</p>`;
     p.querySelectorAll('[data-tpl]').forEach(b => b.onclick = () => { snapshot(); S.tpl=b.dataset.tpl; S.grade=b.dataset.grade; S.trans=b.dataset.tr; renderAll(); });
+    $('fullYes').onclick = () => { snapshot(); S.full = true; renderAll(); };
+    $('fullNo').onclick = () => { snapshot(); S.full = false; renderAll(); };
   } else if (tab === 'edit') {
     p.innerHTML = `<div class="prow"><span class="plbl">ক্লিপ ${selClip + 1} — স্পিড</span>` +
       [0.25, 0.5, 1, 1.5, 2, 4].map(v => `<button class="chip ${c.sp === v ? 'on' : ''}" data-v="${v}">${v}x</button>`).join('') + `</div>
@@ -324,12 +339,15 @@ function renderPanel() {
     $('foutBtn').onclick = () => { snapshot(); S.fout = !S.fout; renderAll(); };
   } else if (tab === 'frame') {
     p.innerHTML = `<div class="prow"><span class="plbl">টিউটোরিয়াল ফ্রেম (স্ক্রিন রেকর্ডিংয়ের জন্য)</span></div>
-      <div class="prow"><select id="tplSel">` + [['none','ফ্রেম নেই'],['mg_neon','🎞️ মোশন: নিয়ন গ্রিড'],['mg_gradient','🎞️ মোশন: গ্রেডিয়েন্ট'],['mg_particles','🎞️ মোশন: পার্টিকল'],['mg_shapes','🎞️ মোশন: শেপ'],['mg_temple','🎞️ মোশন: মন্দির রাত'],['mg_sylva','🎞️ মোশন: সবুজ বিশ্ব'],['mg_shelf','🎞️ মোশন: বইয়ের তাক'],['mg_warp','🎞️ মোশন: ওয়ার্প'],['mg_dotmatrix','🎞️ মোশন: ডট ম্যাট্রিক্স'],['mg_constellation','🎞️ মোশন: নক্ষত্র'],['mg_liquid','🎞️ মোশন: লিকুইড মেটাল'],['mg_koi','🎞️ মোশন: কই পুকুর'],['dark','Dark Pro'],['neon','Neon'],['sunset','Sunset'],['ocean','Ocean'],['royal','Royal'],['mint','Mint'],['rose','Rose']].map(([v,l]) => `<option value="${v}" ${S.tpl===v?'selected':''}>${l}</option>`).join('') + `</select></div>
+      <div class="prow"><select id="tplSel">` + [['none','ফ্রেম নেই'],['mg_neon','🎞️ মোশন: নিয়ন গ্রিড'],['mg_gradient','🎞️ মোশন: গ্রেডিয়েন্ট'],['mg_particles','🎞️ মোশন: পার্টিকল'],['mg_shapes','🎞️ মোশন: শেপ'],['mg_temple','🎞️ মোশন: মন্দির রাত'],['mg_sylva','🎞️ মোশন: সবুজ বিশ্ব'],['mg_shelf','🎞️ মোশন: বইয়ের তাক'],['mg_warp','🎞️ মোশন: ওয়ার্প'],['mg_dotmatrix','🎞️ মোশন: ডট ম্যাট্রিক্স'],['mg_constellation','🎞️ মোশন: নক্ষত্র'],['mg_liquid','🎞️ মোশন: লিকুইড মেটাল'],['mg_koi','🎞️ মোশন: কই পুকুর'],['mg_aurora','🎞️ মোশন: অরোরা আকাশ'],['mg_sunsetwave','🎞️ মোশন: সূর্যাস্ত ঢেউ'],['mg_fireflies','🎞️ মোশন: জোনাকি রাত'],['mg_rainwindow','🎞️ মোশন: বৃষ্টির জানালা'],['mg_galaxy','🎞️ মোশন: গ্যালাক্সি'],['mg_bubbles','🎞️ মোশন: বাবল পপ'],['mg_confetti','🎞️ মোশন: কনফেটি পার্টি'],['mg_citynight','🎞️ মোশন: শহরের রাত'],['mg_oceanwave','🎞️ মোশন: সমুদ্র ঢেউ'],['mg_sakura','🎞️ মোশন: সাকুরা ফুল'],['mg_goldrush','🎞️ মোশন: গোল্ড রাশ'],['mg_cyberpunk','🎞️ মোশন: সাইবার পাংক'],['dark','Dark Pro'],['neon','Neon'],['sunset','Sunset'],['ocean','Ocean'],['royal','Royal'],['mint','Mint'],['rose','Rose']].map(([v,l]) => `<option value="${v}" ${S.tpl===v?'selected':''}>${l}</option>`).join('') + `</select></div>
       <div class="prow"><input type="text" id="tplTxt" placeholder="শিরোনাম|লাইন১|লাইন২" value="${(S.tpltext||'').replace(/"/g,'&quot;')}"></div>
+      <div class="prow"><span class="plbl">📱 স্ক্রিন</span><button class="chip ${S.full?'on':''}" id="fullYes2">📱 ফুল স্ক্রিন</button><button class="chip ${!S.full?'on':''}" id="fullNo2">🖼️ ফ্রেমসহ</button></div>
       <div class="prow"><span class="plbl">📱 স্ক্রিন সংখ্যা (মোশন টেমপ্লেটে)</span>` + [[1,'১টা'],[2,'২টা উপরে-নিচে'],[3,'৩টা']].map(([v,l]) => `<button class="chip ${S.slots===v?'on':''}" data-sl="${v}">${l}</button>`).join('') + `</div>
       <div class="prow"><span class="plbl">আপনি কি চান অডিওর সাথে লেখা (ক্যাপশন) আসুক?</span><button class="chip ${S.cap?'on':''}" id="capBtn">🎙️ ${S.cap ? '✅ হ্যাঁ, লেখা আসুক' : '❌ না, লেখা না'}</button></div>
       <p class="hint">🎞️ মোশন টেমপ্লেটে অ্যানিমেটেড ব্যাকগ্রাউন্ড + টাইটেল + ইনট্রো/আউট্রোসহ অটো-এডিট হবে। লেখা: শিরোনাম|সাবটাইটেল</p>`;
     $('tplSel').onchange = e => { snapshot(); S.tpl = e.target.value; renderAll(); };
+    $('fullYes2').onclick = () => { snapshot(); S.full = true; renderAll(); };
+    $('fullNo2').onclick = () => { snapshot(); S.full = false; renderAll(); };
     $('capBtn').onclick = () => { snapshot(); S.cap = !S.cap; renderAll(); };
     p.querySelectorAll('[data-sl]').forEach(b => b.onclick = () => { snapshot(); S.slots = parseInt(b.dataset.sl); renderAll(); });
     $('tplTxt').oninput = e => { S.tpltext = e.target.value; };
@@ -361,7 +379,7 @@ $('exportBtn').onclick = () => {
     texts: texts.map(t => ({ text: t.text, x: Math.round(t.x), y: Math.round(t.y), color: t.color, style: t.style, size: t.size, start: t.st, end: t.en, fade: t.fade ? 1 : 0 })),
     stickers: stickers.map(s2 => ({ emoji: s2.emoji, x: Math.round(s2.x), y: Math.round(s2.y), size: s2.size, start: s2.st, end: s2.en })),
     filter: S.filter, grade: S.grade, adjust: S.adj, trans: S.trans, vol: S.vol, fin: S.fin ? 1 : 0, fout: S.fout ? 1 : 0,
-    blurbg: S.blurbg ? 1 : 0, enh: S.enh ? 1 : 0, mute: S.mute ? 1 : 0, asp: S.asp, q: S.q, tpl: S.tpl, tpltext: S.tpltext, cap: S.cap ? 1 : 0, layout: S.layout, ltext: S.ltext, slots: S.slots,
+    blurbg: S.blurbg ? 1 : 0, enh: S.enh ? 1 : 0, mute: S.mute ? 1 : 0, asp: S.asp, q: S.q, tpl: S.tpl, tpltext: S.tpltext, cap: S.cap ? 1 : 0, layout: S.layout, ltext: S.ltext, slots: S.slots, full: S.full ? 1 : 0,
     txt: texts.length ? { text: texts[0].text, pos: texts[0].y < 33 ? 'top' : texts[0].y > 66 ? 'bottom' : 'center', start: texts[0].st, end: texts[0].en } : {} };
   if (tg && tg.sendData) tg.sendData(JSON.stringify(payload));
   else alert('Export payload:\n' + JSON.stringify(payload));
