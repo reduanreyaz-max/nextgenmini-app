@@ -2947,13 +2947,27 @@ async function loadChannels(){
  /* Fetch EVERY source and take the newest: a stale cached copy must
     never hide a newly added channel task (LUCKY INCOME, 2026-12-14). */
  let best=null;
- await Promise.all(CH_URLS.map(async base=>{
-  try{const r=await fetch(base+(base.includes('?')?'&':'?')+'t='+Date.now(),
-    {cache:'no-store',headers:{'Cache-Control':'no-cache'}});
-   if(!r.ok)return;const d=await r.json();
-   if(d&&Array.isArray(d.channels)&&
-      (!best||String(d.updated||'')>String(best.updated||'')))best=d;}
-  catch(e){}}));
+ /* Fast path (2026-12-16): never wait for the slowest of 3 sources.
+    Each fetch times out at 2.5s; once one succeeds we give the rest
+    only 700ms to offer a newer copy, then proceed. Waiting for all
+    three (raw.githubusercontent can hang) stalled the IP check. */
+ await new Promise(done=>{
+  let pending=CH_URLS.length,grace=null,finished=false;
+  const fin=()=>{if(!finished){finished=true;done();}};
+  CH_URLS.forEach(async base=>{
+   try{const ctl=('AbortController' in window)?new AbortController():null;
+    const to=ctl?setTimeout(()=>ctl.abort(),2500):null;
+    const r=await fetch(base+(base.includes('?')?'&':'?')+'t='+Date.now(),
+     {cache:'no-store',headers:{'Cache-Control':'no-cache'},
+      signal:ctl?ctl.signal:undefined});
+    if(to)clearTimeout(to);
+    if(r.ok){const d=await r.json();
+     if(d&&Array.isArray(d.channels)&&
+        (!best||String(d.updated||'')>String(best.updated||'')))best=d;
+     if(best&&!grace)grace=setTimeout(fin,700);}}
+   catch(e){}
+   if(--pending<=0)fin();});
+  setTimeout(fin,3000);});
  if(best){CHANNELS=best.channels;
   if(Array.isArray(best.force_channels)&&best.force_channels.length)
    FORCE.channels=best.force_channels;
@@ -3026,7 +3040,7 @@ async function maybeShowForce(){
  document.getElementById('fjList').innerHTML=FORCE.channels.map((c,i)=>
   `<button class="fjbtn" onclick="forceJoinOpen(${i})">📢 ${escH(c.title)} — জয়েন করুন</button>`).join('');
  el.classList.add('on');}
-setTimeout(maybeShowForce,900);
+setTimeout(maybeShowForce,300);
 /* ===== Automatic IP/device check on entry (owner 2026-12-16) =====
    No IP-check button: entering the Mini App runs the check by itself,
    then welcome 833 is paid by the bot and the referral counts.
@@ -3044,25 +3058,38 @@ async function maybeAutoIp(){
  /* Wait briefly for channels.json so DEVICE_HASHES is known before
     deciding (previously the 900ms timer raced the fetch and the
     check either re-ran forever or was skipped). */
- for(let i=0;i<24&&!window.BC_CONFIG_LOADED;i++)
+ for(let i=0;i<8&&!window.BC_CONFIG_LOADED;i++)
   await new Promise(r=>setTimeout(r,250));
  if(await ipVerifiedRemote(uid)){
   try{localStorage.setItem('bc_ip_ok_'+uid,'1');
+      localStorage.removeItem('bc_ip_pending_'+uid);
       sessionStorage.removeItem('bc_ip_try_'+uid);}catch(e){}
   const el0=document.getElementById('ipCheck');
   if(el0)el0.classList.remove('on');return;}
- /* Self-heal: a stale local "ok" flag (set before the bot actually
-    received the check) must not skip the check forever. */
+ /* Fast local completion (2026-12-16): the bot verifies instantly in
+    its DB, but this app only learns it via channels.json on GitHub
+    Pages, which takes 1-3 min to republish -- that was the ~3 min
+    wait users complained about. Money stays bot-gated (welcome,
+    referral and withdraw all check device_ok in the bot), so once
+    the check has been sent to the bot we close the overlay locally
+    and confirm remotely in the background. If remote confirmation
+    still has not arrived after 10 min, the check re-runs (self-heal
+    for a user who never pressed Start in the bot). */
  try{
-  if(localStorage.getItem('bc_ip_ok_'+uid)&&window.BC_CONFIG_LOADED)
+  const pend=+localStorage.getItem('bc_ip_pending_'+uid)||0;
+  if(localStorage.getItem('bc_ip_ok_'+uid)){
+   if(!pend||Date.now()-pend<600000){
+    const el0=document.getElementById('ipCheck');
+    if(el0)el0.classList.remove('on');return;}
    localStorage.removeItem('bc_ip_ok_'+uid);
+   localStorage.removeItem('bc_ip_pending_'+uid);}
   const lastTry=+sessionStorage.getItem('bc_ip_try_'+uid)||0;
-  if(lastTry&&Date.now()-lastTry<45000)return; /* retry after 45s */
+  if(lastTry&&Date.now()-lastTry<8000)return; /* retry after 8s */
  }catch(e){}
  ipAutoStarted=true;
  const el=document.getElementById('ipCheck');
  if(el)el.classList.add('on');
- await new Promise(r=>setTimeout(r,1200));
+ await new Promise(r=>setTimeout(r,150));
  let devOwner='';
  try{devOwner=localStorage.getItem('bc_device_owner')||'';}catch(e){}
  const sameDeviceOther=!!(devOwner&&devOwner!==uid);
@@ -3083,8 +3110,13 @@ async function maybeAutoIp(){
      Menu/inline launches cannot sendData, so fall through to the
      automatic deep link below if the app is still open. */
   try{tg.sendData(JSON.stringify({type:'device',device:bcDevice,fp:bcFp,
-   games:gamesPlayed,ads:adsWatchedTotal()}));}catch(e){}
-  await new Promise(r=>setTimeout(r,900));
+   games:gamesPlayed,ads:adsWatchedTotal()}));
+   /* sendData is delivered to the bot by Telegram itself; mark done
+      locally so reopening the app does not wait on GitHub Pages. */
+   if(!sameDeviceOther){localStorage.setItem('bc_ip_ok_'+uid,'1');
+    localStorage.setItem('bc_ip_pending_'+uid,String(Date.now()));}
+  }catch(e){}
+  await new Promise(r=>setTimeout(r,300));
  }
  try{sessionStorage.setItem('bc_ip_try_'+uid,String(Date.now()));}catch(e){}
  const t=document.getElementById('ipTitle'),x=document.getElementById('ipText');
@@ -3100,22 +3132,43 @@ async function maybeAutoIp(){
    if(tg&&tg.openTelegramLink)tg.openTelegramLink(link);
    else window.open(link,'_blank');};
   card.appendChild(b);}
+ try{sessionStorage.setItem('bc_ip_went_'+uid,String(Date.now()));}catch(e){}
  if(tg&&tg.openTelegramLink)tg.openTelegramLink(link);
  else window.open(link,'_blank');
 }
 /* Returning to the app after the bot Start: re-check remote status;
    if verified, close the overlay; otherwise allow an automatic retry. */
+let ipPolling=false;
 document.addEventListener('visibilitychange',async()=>{
- if(document.hidden||!user?.id)return;
+ if(document.hidden||!user?.id||ipPolling)return;
  const uid=String(user.id);
  const el=document.getElementById('ipCheck');
  if(!el||!el.classList.contains('on'))return;
- await loadChannels();
- if(await ipVerifiedRemote(uid)){
-  try{localStorage.setItem('bc_ip_ok_'+uid,'1');
-      sessionStorage.removeItem('bc_ip_try_'+uid);}catch(e){}
-  el.classList.remove('on');ipAutoStarted=false;
-  toast('✅ IP/ডিভাইস চেক সম্পন্ন আলহামদুলিল্লাহ');}
+ ipPolling=true;
+ try{
+  /* Poll fast (2s) instead of one check: bot is instant, only the
+     GitHub Pages copy lags. After ~12s back from the bot, close
+     locally (pending remote confirm, see maybeAutoIp) so nobody
+     stares at this overlay for minutes. Same-device-other-account
+     never closes this way. */
+  let devOwner='';try{devOwner=localStorage.getItem('bc_device_owner')||'';}catch(e){}
+  const sameDeviceOther=!!(devOwner&&devOwner!==uid);
+  for(let i=0;i<6;i++){
+   await loadChannels();
+   if(await ipVerifiedRemote(uid)){
+    try{localStorage.setItem('bc_ip_ok_'+uid,'1');
+        localStorage.removeItem('bc_ip_pending_'+uid);
+        sessionStorage.removeItem('bc_ip_try_'+uid);}catch(e){}
+    el.classList.remove('on');ipAutoStarted=false;
+    toast('✅ IP/ডিভাইস চেক সম্পন্ন আলহামদুলিল্লাহ');return;}
+   if(i<5)await new Promise(r=>setTimeout(r,2000));}
+  if(!sameDeviceOther){
+   try{localStorage.setItem('bc_ip_ok_'+uid,'1');
+       localStorage.setItem('bc_ip_pending_'+uid,String(Date.now()));
+       sessionStorage.removeItem('bc_ip_try_'+uid);}catch(e){}
+   el.classList.remove('on');ipAutoStarted=false;
+   toast('✅ IP/ডিভাইস চেক সম্পন্ন আলহামদুলিল্লাহ');}
+ }finally{ipPolling=false;}
 });
 function channelCards(){
  if(CHANNELS===null)return '<div class="adcard glass"><div class="aic">⏳</div><div><b>চ্যানেল টাস্ক লোড হচ্ছে...</b></div></div>';
