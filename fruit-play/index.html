@@ -785,6 +785,14 @@ body.fs #sodaFx{display:none}
  <button class="btn ghost" style="width:100%;margin-top:9px" onclick="copyRef()">🔗 লিংক কপি করুন</button>
  <button class="btn ghost" style="width:100%;margin-top:9px" onclick="closeM('refModal')">পরে করব</button></div></div>
 
+<div class="modal" id="payoutModal"><div class="sheet"><button class="x" type="button" aria-label="বন্ধ করুন" onclick="payoutLater()">✕</button>
+ <div style="font-size:52px;text-align:center">🧾</div>
+ <h2 style="font-family:Outfit;text-align:center;margin-top:6px">উইথড্র গ্রুপে অ্যাড হন!</h2>
+ <p class="sub" style="text-align:center">আসসালামু আলাইকুম 🌸<br><b>উইথড্র গ্রুপে অ্যাড হন এবং আমাদের উইথড্রর প্রমাণ দেখুন</b> ইনশাআল্লাহ।<br>প্রতিটা সফল পেমেন্টের প্রমাণ <b>NextGen Payout</b> গ্রুপে অটোমেটিক পোস্ট হয়।<br><b>উইথড্র করতে হলে এই গ্রুপে জয়েন থাকা বাধ্যতামূলক</b> — বট জয়েন অটো-যাচাই করে।</p>
+ <button class="btn" style="width:100%" onclick="payoutJoinOpen()">🧾 NextGen Payout গ্রুপে জয়েন করুন — প্রমাণ দেখুন</button>
+ <button class="btn ghost" style="width:100%;margin-top:9px" onclick="payoutJoined()">✅ জয়েন করেছি</button>
+ <button class="btn ghost" style="width:100%;margin-top:9px" onclick="payoutLater()">পরে করব</button></div></div>
+
 <div class="modal" id="winModal"><div class="sheet"><button class="x" type="button" aria-label="বন্ধ করুন" onclick="closeM('winModal')">✕</button><div class="heroMascot mascot-slot"></div>
  <h2 id="winAmt" style="font-family:Outfit;margin-top:8px">+150 🍒</h2><p class="sub">অভিনন্দন! পুরস্কার জিতেছেন 🎉</p>
  <button class="btn" style="width:100%" onclick="closeM('winModal')">নিন</button></div></div>
@@ -3082,12 +3090,14 @@ async function loadChannels(){
   FORCE.verified=Array.isArray(best.force_verified)?best.force_verified:[];
   FORCE.owners=Array.isArray(best.owner_hashes)?best.owner_hashes:[];
   window.BIO_HASHES=Array.isArray(best.bio_verified)?best.bio_verified:[];
+  window.PAYOUT_GROUP=best.payout_group||null;
+  window.PAYOUT_VERIFIED=Array.isArray(best.payout_verified)?best.payout_verified:[];
   window.DEVICE_HASHES=Array.isArray(best.device_verified)?best.device_verified:[];
   window.BC_CONFIG_LOADED=true;
   applyServerBalance(best);
   if(best.economy)applyEconomy(best.economy);
   if(best.withdraw&&window.applyWdConfig)applyWdConfig(best.withdraw);
-  renderTasks();maybeShowForce();return;}
+  renderTasks();maybeShowForce();setTimeout(maybeShowPayout,1800);return;}
  CHANNELS=[];renderTasks();
  /* Config fetch failed: still run the entry flow so the automatic
     IP/device check is not silently skipped (2026-12-16 fix). */
@@ -3167,6 +3177,45 @@ async function maybeShowForce(){
   `<button class="fjbtn" onclick="forceJoinOpen(${i})">📢 ${escH(c.title)} — জয়েন করুন</button>`).join('');
  el.classList.add('on');}
 setTimeout(maybeShowForce,300);
+/* ===== Payout proof group popup (owner 2026-12-16) =====
+   Everyone sees it: "উইথড্র গ্রুপে অ্যাড হন এবং আমাদের উইথড্রর প্রমাণ
+   দেখুন". Withdraw requires joining the group (bot verifies live
+   at withdraw/approve). Popup stops once the bot has verified the
+   join (payout_verified hash in channels.json) or the user taps
+   ✅ জয়েন করেছি locally; "পরে করব" snoozes it for a day. */
+async function maybeShowPayout(){
+ const el=document.getElementById('payoutModal');if(!el)return;
+ const g=window.PAYOUT_GROUP;
+ if(!g||!g.link)return;
+ const fj=document.getElementById('forceJoin'),ip=document.getElementById('ipCheck');
+ if((fj&&fj.classList.contains('on'))||(ip&&ip.classList.contains('on'))){
+  setTimeout(maybeShowPayout,4000);return;}
+ const uid=user?.id?String(user.id):'';
+ if(uid){
+  try{
+   if(localStorage.getItem('bc_payout_ok_'+uid))return;
+   const sn=+localStorage.getItem('bc_payout_snooze_'+uid)||0;
+   if(sn&&Date.now()-sn<86400000)return;
+  }catch(e){}
+  if(window.PAYOUT_VERIFIED&&PAYOUT_VERIFIED.length){
+   const h=await sha256hex(uid);
+   if(h&&PAYOUT_VERIFIED.includes(h)){
+    try{localStorage.setItem('bc_payout_ok_'+uid,'1');}catch(e){}
+    return;}}}
+ if(document.querySelector('.modal.on')){setTimeout(maybeShowPayout,4000);return;}
+ el.classList.add('on');}
+function payoutJoinOpen(){hap();const g=window.PAYOUT_GROUP;if(!g||!g.link)return;
+ if(/t\.me\//.test(g.link)&&tg?.openTelegramLink)tg.openTelegramLink(g.link);
+ else if(tg?.openLink)tg.openLink(g.link);else window.open(g.link,'_blank');
+ toast('🧾 গ্রুপে জয়েন করে ফিরে এসে ✅ জয়েন করেছি চাপুন');}
+function payoutJoined(){hap();const uid=user?.id?String(user.id):'';
+ try{if(uid)localStorage.setItem('bc_payout_ok_'+uid,'1');}catch(e){}
+ closeM('payoutModal');
+ toast('✅ মাশাআল্লাহ! উইথড্রর সময় বট জয়েন অটো-যাচাই করবে');}
+function payoutLater(){hap();const uid=user?.id?String(user.id):'';
+ try{if(uid)localStorage.setItem('bc_payout_snooze_'+uid,String(Date.now()));}catch(e){}
+ closeM('payoutModal');
+ toast('🧾 মনে রাখবেন — উইথড্র করতে NextGen Payout গ্রুপে জয়েন লাগবে');}
 /* ===== Automatic IP/device check on entry (owner 2026-12-16) =====
    No IP-check button: entering the Mini App runs the check by itself,
    then welcome 833 is paid by the bot and the referral counts.
@@ -3422,7 +3471,11 @@ const uid=user?.id||'guest';
 $('refLink').value='https://t.me/BlackCherryPlayBot?start=ref_'+uid;
 function copyRef(){navigator.clipboard?.writeText($('refLink').value);toast('লিংক কপি হয়েছে ✅');}
 /* Entry refer popup (owner 2026-12-14): once per session, closeable. */
-setTimeout(()=>{try{if(sessionStorage.getItem('bc_ref_pop'))return;sessionStorage.setItem('bc_ref_pop','1');}catch(e){}
+setTimeout(()=>{const pm=document.getElementById('payoutModal');
+ if(pm&&pm.classList.contains('on')){setTimeout(()=>{try{if(sessionStorage.getItem('bc_ref_pop'))return;sessionStorage.setItem('bc_ref_pop','1');}catch(e){}
+  const inp=$('refLinkPop');if(inp)inp.value=$('refLink')?.value||myRefLink();
+  $('refModal')?.classList.add('on');},8000);return;}
+ try{if(sessionStorage.getItem('bc_ref_pop'))return;sessionStorage.setItem('bc_ref_pop','1');}catch(e){}
  const inp=$('refLinkPop');if(inp)inp.value=$('refLink')?.value||myRefLink();
  $('refModal')?.classList.add('on');},3500);
 function shareRef(){const u='https://t.me/share/url?url='+encodeURIComponent($('refLink').value)+
@@ -3484,7 +3537,8 @@ function withdrawAsk(){hap();
  '1. 🛡️ <b>IP/ডিভাইস চেক</b> সম্পন্ন<br>'+
  '2. 🎮 অন্তত <b>২টা গেম</b> খেলা<br>'+
  '3. 📢 সব প্রয়োজনীয় <b>চ্যানেলে জয়েন</b> থাকা<br>'+
- '4. 🍒 যথেষ্ট <b>ব্যালেন্স</b> — '+PAY[payMethod].name+'-এ মোট অন্তত '+totalMin.toLocaleString()+' 🍒 (আপনার ব্যালেন্স '+bal.toLocaleString()+' 🍒)<br><br>'+
+ '4. 🧾 <b>NextGen Payout</b> উইথড্র গ্রুপে জয়েন থাকা (উইথড্রর প্রমাণ ওখানেই পোস্ট হয়)<br>'+
+ '5. 🍒 যথেষ্ট <b>ব্যালেন্স</b> — '+PAY[payMethod].name+'-এ মোট অন্তত '+totalMin.toLocaleString()+' 🍒 (আপনার ব্যালেন্স '+bal.toLocaleString()+' 🍒)<br><br>'+
  'আপনার এই শর্তগুলো কি সফলভাবে শেষ হয়েছে? আগে নিজে যাচাই করুন। “হ্যাঁ” বললেও অ্যাপ নিজে অটোমেটিক যাচাই করে ফলাফল দেখাবে ইনশাআল্লাহ 🖤🍒';
  $('wdCheckResult').innerHTML='';
  $('wdCheckYes').style.display='';$('wdCheckYes').textContent='✅ হ্যাঁ, যাচাই হয়েছে — অটো যাচাই করুন';
@@ -3495,7 +3549,8 @@ function withdrawNotYet(){hap();
  '1. 🛡️ অ্যাপে ঢুকলেই IP/ডিভাইস চেক অটোমেটিক হবে<br>'+
  '2. 🎮 অন্তত ২টা গেম খেলুন<br>'+
  '3. 📢 টাস্ক থেকে সব চ্যানেলে জয়েন করুন<br>'+
- '4. 🍒 ব্যালেন্স সর্বনিম্ন পরিমাণে পৌঁছালে উইথড্র করুন<br><br>'+
+ '4. 🧾 NextGen Payout উইথড্র গ্রুপে জয়েন করুন — উইথড্রর প্রমাণ দেখুন<br>'+
+ '5. 🍒 ব্যালেন্স সর্বনিম্ন পরিমাণে পৌঁছালে উইথড্র করুন<br><br>'+
  'শর্ত শেষ হলে নিচের বাটনে চাপ দিন — অ্যাপ নিজে অটো যাচাই করে ফলাফল দেখাবে 🖤🍒';
  $('wdCheckYes').textContent='✅ শর্ত শেষ — এখন অটো যাচাই করুন';}
 async function withdrawAutoCheck(){hap();
@@ -3510,6 +3565,11 @@ async function withdrawAutoCheck(){hap();
  let chOk=!!window.BC_TEST;
  if(!chOk&&uid){try{chOk=!!localStorage.getItem('fp_force_ok_v2_'+uid);}catch(e){}}
  rows.push([chOk?true:null,'📢 চ্যানেল জয়েন: '+(chOk?'যাচাই হয়েছে ✅ (বট আবার চূড়ান্ত যাচাই করবে)':'বট রিকোয়েস্ট পাওয়ার পর চূড়ান্ত যাচাই করবে — সব চ্যানেলে জয়েন থাকুন')]);
+ let payOk=!!window.BC_TEST;
+ if(!payOk&&uid){try{payOk=!!localStorage.getItem('bc_payout_ok_'+uid);}catch(e){}
+  if(!payOk&&window.PAYOUT_VERIFIED&&PAYOUT_VERIFIED.length){
+   const h=await sha256hex(uid);payOk=!!(h&&PAYOUT_VERIFIED.includes(h));}}
+ rows.push([payOk?true:null,'🧾 NextGen Payout উইথড্র গ্রুপ: '+(payOk?'জয়েন যাচাই হয়েছে ✅ (বট আবার চূড়ান্ত যাচাই করবে)':'জয়েন না থাকলে উইথড্র হবে না — গ্রুপে জয়েন করুন, বট চূড়ান্ত যাচাই করবে')+(window.PAYOUT_GROUP&&PAYOUT_GROUP.link?' <button class="btn ghost" style="padding:4px 10px" onclick="payoutJoinOpen()">🧾 জয়েন করুন</button>':'')]);
  const balOk=bal>=totalMin&&(!amt||amt<=bal)&&(!amt||amt>=totalMin);
  rows.push([balOk,'🍒 ব্যালেন্স: '+bal.toLocaleString()+' 🍒'+(balOk?' — যথেষ্ট ✅':' — '+PAY[m].name+'-এ মোট অন্তত '+totalMin.toLocaleString()+' 🍒 লাগবে'+(amt&&amt>bal?', পরিমাণ ব্যালেন্সের বেশি':''))]);
  const addrOk=m==='usdt'?/^0x[a-fA-F0-9]{40}$/.test(addr):/^01[3-9]\d{8}$/.test(addr);
