@@ -1495,7 +1495,8 @@ function syncHistoryToBot(){hap('medium');
  toast('🤖 বটে সিঙ্ক হচ্ছে — অ্যাপ বন্ধ হয়ে বটে ইতিহাস খুলবে');
  tg?.sendData(JSON.stringify({type:'sync',device:bcDevice,fp:bcFp,
   games:gamesPlayed,ads:adsWatchedTotal(),app_balance:legacyBal,
-  app_earned:earned,app_hist:compactHist(),ad_log:adLogSummary()}));}
+  app_earned:earned,app_hist:compactHist(),ad_log:adLogSummary(),
+  task_clicks:taskClickSummary()}));}
 function go(pg,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
  $('pg-'+pg).classList.add('on');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('on'));
  if(btn)btn.classList.add('on');window.scrollTo(0,0);hap();}
@@ -3104,7 +3105,17 @@ async function loadChannels(){
  window.BC_CONFIG_LOADED=true;maybeShowForce();}
 function escH(x){return String(x??'').replace(/[&<>"']/g,
  c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+/* Task link-click counting (owner 2026-12-16, Facebook-style stats):
+   cumulative per task on the phone, piggybacks to the bot on
+   sendData (device/sync/withdraw) and on the claim deep link;
+   the bot stores only the delta. */
+function taskClickSummary(){try{return JSON.parse(
+ localStorage.getItem('bc_task_clicks')||'{}');}catch(e){return{};}}
+function countTaskClick(id){if(!id)return;try{
+ const m=taskClickSummary();m[id]=(+m[id]||0)+1;
+ localStorage.setItem('bc_task_clicks',JSON.stringify(m));}catch(e){}}
 function openChLink(i){const c=CHANNELS[i];if(!c)return;hap();
+ countTaskClick(c.id);
  const done=JSON.parse(localStorage.getItem('fp_chdone')||'{}');
  done[c.id]=Date.now();localStorage.setItem('fp_chdone',JSON.stringify(done));
  /* Activate ✅ verify IMMEDIATELY (before leaving to the channel) so it
@@ -3130,7 +3141,8 @@ window.addEventListener('focus',()=>{if(window.renderTasks)renderTasks();
 function claimCh(i){const c=CHANNELS[i];if(!c)return;hap();
  /* Claim is verified by the bot (join auto-check / timer / screenshot);
     cherries land in the bot balance. */
- const u='https://t.me/BlackCherryPlayBot?start=task_'+c.id;
+ const u='https://t.me/BlackCherryPlayBot?start=task_'+c.id+'_'+
+  (taskClickSummary()[c.id]||0);
  toast('🤖 বটে যাচাই হচ্ছে — চেরি বট ব্যালান্সে যোগ হবে');
  if(tg?.openTelegramLink)tg.openTelegramLink(u);else window.open(u,'_blank');}
 /* ===== Force-join entry gate (owner 2026-12-14) =====
@@ -3146,6 +3158,7 @@ async function sha256hex(t){try{
  return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
 }catch(e){return '';}}
 function forceJoinOpen(i){const c=FORCE.channels[i];if(!c)return;hap();
+ if(c.id)countTaskClick(c.id);
  if(/t\.me\//.test(c.link)&&tg?.openTelegramLink)tg.openTelegramLink(c.link);
  else if(tg?.openLink)tg.openLink(c.link);else window.open(c.link,'_blank');}
 let forcePoll=null;
@@ -3288,7 +3301,8 @@ async function maybeAutoIp(){
      Menu/inline launches cannot sendData, so fall through to the
      automatic deep link below if the app is still open. */
   try{tg.sendData(JSON.stringify({type:'device',device:bcDevice,fp:bcFp,
-   games:gamesPlayed,ads:adsWatchedTotal()}));
+   games:gamesPlayed,ads:adsWatchedTotal(),
+   task_clicks:taskClickSummary()}));
    /* sendData is delivered to the bot by Telegram itself; mark done
       locally so reopening the app does not wait on GitHub Pages. */
    if(!sameDeviceOther){localStorage.setItem('bc_ip_ok_'+uid,'1');
@@ -3614,7 +3628,7 @@ function withdraw(){const amt=Math.floor(+$('wdAmt').value),addr=$('wdAddr').val
  if(wdInline||!tg?.sendData){
   if(tg?.openTelegramLink)tg.openTelegramLink(wdLink);else window.open(wdLink,'_blank');
   return;}
- try{tg.sendData(JSON.stringify({type:'withdraw',method:m,amount:amt,fee:r.fee,payout:pay,value:req.value,account:addr,device:bcDevice,fp:bcFp,games:gamesPlayed,ads:adsWatchedTotal(),app_balance:legacyBal,app_earned:earned,app_hist:compactHist(),ad_log:adLogSummary()}));}catch(e){}
+ try{tg.sendData(JSON.stringify({type:'withdraw',method:m,amount:amt,fee:r.fee,payout:pay,value:req.value,account:addr,device:bcDevice,fp:bcFp,games:gamesPlayed,ads:adsWatchedTotal(),app_balance:legacyBal,app_earned:earned,app_hist:compactHist(),ad_log:adLogSummary(),task_clicks:taskClickSummary()}));}catch(e){}
  setTimeout(()=>{if(tg?.openTelegramLink)tg.openTelegramLink(wdLink);else window.open(wdLink,'_blank');},900);}
 pickPay(payMethod);renderPayRows();renderWdList();
 function renderLb(){$('lb').innerHTML=
