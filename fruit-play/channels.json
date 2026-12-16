@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T19:15:52.365794+06:00",
+ "updated": "2026-12-16T19:16:09.887818+06:00",
  "channels": [
   {
    "id": 2,
@@ -59,8 +59,8 @@
    0
   ],
   "edeb7d436d75fc8f6834447418022790dec6b998858caeb3c23c6188f44d636b": [
-   0,
-   0,
+   833,
+   833,
    0
   ],
   "12da2c46cb1122037d699ed23fd1958feb748b6314d825bd090d04c932edeb3f": [
@@ -606,6 +606,7 @@
  },
  "payout_verified": [],
  "device_verified": [
+  "edeb7d436d75fc8f6834447418022790dec6b998858caeb3c23c6188f44d636b",
   "12da2c46cb1122037d699ed23fd1958feb748b6314d825bd090d04c932edeb3f",
   "290f7e8a7485c55c1f925b3d1cf23c5370882a5d8cfbaafac740c7f33efde6a5",
   "805b35e1014e49b012cb4d6bcd2473b1191b510f3134bfdc41129caf8316bc46",
