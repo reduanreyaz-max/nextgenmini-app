@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SocialZone BD | ফেসবুক, জিমেইল ও ইনস্টাগ্রাম ভেরিফাইড অ্যাকাউন্ট শপ</title>
+    <meta name="description" content="১০০% রিয়েল, ওল্ড ও ভেরিফাইড ফেসবুক, ইনস্টাগ্রাম এবং জিমেইল অ্যাকাউন্ট কিনুন সাশ্রয়ী মূল্যে। ইনস্ট্যান্ট ডেলিভারি ও রিপ্লেসমেন্ট গ্যারান্টি।">
+    
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-hover: #4f46e5;
+            --secondary: #ec4899;
+            --accent-green: #10b981;
+            --accent-fb: #1877f2;
+            --accent-ig: #e1306c;
+            --accent-gmail: #ea4335;
+            --bg-dark: #0b0f19;
+            --card-bg: rgba(255, 255, 255, 0.04);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --radius-lg: 18px;
+            --radius-md: 12px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, "Noto Sans Bengali", sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Glassmorphism Classes */
+        .glass-panel {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-lg);
+        }
+
+        /* Container */
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Sticky Navigation */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(11, 15, 25, 0.85);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--card-border);
+            transition: var(--transition);
+        }
+
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #60a5fa, #c084fc, #f472b6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #ffffff;
+        }
+
+        .nav-btn {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 0.6rem 1.4rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px -5px rgba(99, 102, 241, 0.5);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            padding: 5rem 0 4rem;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -20%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.25) 0%, rgba(236, 72, 153, 0.15) 50%, rgba(11, 15, 25, 0) 70%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(99, 102, 241, 0.15);
+            color: #818cf8;
+            padding: 0.4rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            margin-bottom: 1.2rem;
+        }
+
+        .hero h1 {
+            font-size: 2.6rem;
+            line-height: 1.25;
+            margin-bottom: 1.2rem;
+            font-weight: 800;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, #38bdf8, #818cf8, #f472b6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            max-width: 650px;
+            margin: 0 auto 2rem;
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--card-border);
+            color: white;
+            padding: 0.8rem 1.6rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Features / Value Props */
+        .features {
+            padding: 4rem 0;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .feature-card {
+            padding: 2rem;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(99, 102, 241, 0.4);
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+        }
+
+        .feature-icon {
+            width: 55px;
+            height: 55px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .icon-fb { background: rgba(24, 119, 242, 0.15); color: #1877f2; }
+        .icon-ig { background: rgba(225, 48, 108, 0.15); color: #e1306c; }
+        .icon-mail { background: rgba(234, 67, 53, 0.15); color: #ea4335; }
+        .icon-sec { background: rgba(16, 185, 129, 0.15); color: #10b981; }
+
+        .feature-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .feature-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Product Catalog */
+        .products {
+            padding: 4rem 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        .filter-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 0.6rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--card-border);
+            color: var(--text-muted);
+            padding: 0.5rem 1.2rem;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .tab-btn.active, .tab-btn:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .product-card {
+            padding: 1.8rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 1.2rem;
+            right: 1.2rem;
+            background: rgba(16, 185, 129, 0.2);
+            color: #34d399;
+            font-size: 0.75rem;
+            padding: 0.25rem 0.6rem;
+            border-radius: 30px;
+            font-weight: 600;
+        }
+
+        .product-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.6rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .product-features {
+            list-style: none;
+            margin: 1.2rem 0;
+            flex-grow: 1;
+        }
+
+        .product-features li {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .product-features li::before {
+            content: "✓";
+            color: var(--accent-green);
+            font-weight: bold;
+        }
+
+        .price-box {
+            display: flex;
+            align-items: baseline;
+            gap: 6px;
+            margin-bottom: 1.2rem;
+        }
+
+        .price-curr {
+            font-size: 1.1rem;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .price-val {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #fff;
+        }
+
+        .price-unit {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .order-btn {
+            display: block;
+            text-align: center;
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            color: white;
+            text-decoration: none;
+            padding: 0.75rem 1.2rem;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .order-btn:hover {
+            opacity: 0.95;
+            box-shadow: 0 4px 15px rgba(124, 58, 237, 0.4);
+        }
+
+        /* Proof / Gallery Section */
+        .proof-gallery {
+            padding: 4rem 0;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.2rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            cursor: pointer;
+            height: 180px;
+            border: 1px solid var(--card-border);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, transparent 60%);
+            display: flex;
+            align-items: flex-end;
+            padding: 1rem;
+            color: white;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        /* Lightbox Modal */
+        .lightbox-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.88);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            padding: 1.5rem;
+        }
+
+        .lightbox-modal.active {
+            display: flex;
+        }
+
+        .lightbox-content {
+            max-width: 700px;
+            width: 100%;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .lightbox-content img {
+            width: 100%;
+            height: auto;
+            max-height: 80vh;
+            display: block;
+            object-fit: contain;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(0,0,0,0.6);
+            color: white;
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* FAQ Section */
+        .faq {
+            padding: 4rem 0;
+        }
+
+        .faq-list {
+            max-width: 760px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            margin-bottom: 1rem;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+        }
+
+        .faq-question {
+            width: 100%;
+            text-align: left;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            padding: 1.2rem;
+            color: white;
+            font-size: 1.05rem;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .faq-question:hover {
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .faq-icon {
+            font-size: 1.2rem;
+            transition: transform 0.3s;
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--card-border);
+            border-top: none;
+            transition: max-height 0.35s ease, padding 0.35s ease;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            padding: 0 1.2rem;
+        }
+
+        .faq-item.active .faq-answer {
+            padding: 1.2rem;
+            max-height: 250px;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 4rem 0;
+        }
+
+        .contact-box {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.15), rgba(236, 72, 153, 0.08));
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: var(--radius-lg);
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .contact-box h2 {
+            font-size: 2.2rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .contact-box p {
+            color: var(--text-muted);
+            max-width: 550px;
+            margin: 0 auto 2rem;
+        }
+
+        .contact-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1.2rem;
+        }
+
+        .btn-wa {
+            background: #25d366;
+            color: #0b0f19;
+            padding: 0.85rem 1.8rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+        }
+
+        .btn-wa:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.35);
+        }
+
+        .btn-call {
+            background: #3b82f6;
+            color: white;
+            padding: 0.85rem 1.8rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+        }
+
+        .btn-call:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.35);
+        }
+
+        .btn-mail {
+            background: #64748b;
+            color: white;
+            padding: 0.85rem 1.8rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+        }
+
+        .btn-mail:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(100, 116, 139, 0.35);
+        }
+
+        /* Footer */
+        .footer {
+            border-top: 1px solid var(--card-border);
+            padding: 3rem 0 1.5rem;
+            background: #080b12;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer h4 {
+            color: white;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 0.85rem;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background: rgba(11, 15, 25, 0.98);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                justify-content: flex-start;
+                padding-top: 2rem;
+                gap: 1.5rem;
+                transition: var(--transition);
+            }
+
+            .nav-links.active {
+                left: 0;
+            }
+
+            .hero h1 {
+                font-size: 1.9rem;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sticky Navigation -->
+    <header class="header">
+        <div class="container navbar">
+            <a href="#" class="logo">
+                <span>⚡</span> SocialZone BD
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">হোম</a></li>
+                <li><a href="#services">সার্ভিসসমূহ</a></li>
+                <li><a href="#products">অ্যাকাউন্ট প্যাকেজ</a></li>
+                <li><a href="#proof">রিভিউ ও প্রুফ</a></li>
+                <li><a href="#faq">জিজ্ঞাসা</a></li>
+                <li><a href="#contact" class="nav-btn">যোগাযোগ করুন</a></li>
+            </ul>
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+                ☰
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="badge">আসসালামু আলাইকুম! বিশ্বস্ত ও নিরাপদ সার্ভিস 🚀</div>
+            <h1>ভেরিফাইড <span>ফেসবুক, জিমেইল ও ইনস্টাগ্রাম</span> অ্যাকাউন্ট কিনুন</h1>
+            <p>ডিজিটাল মার্কেটিং, অ্যাড ক্যাম্পেইন, পার্সোনাল কিংবা বিজনেস ব্যবহারের জন্য শতভাগ সচল ও ওল্ড একাউন্ট। রয়েছে ইনস্ট্যান্ট ডেলিভারি ও রিপ্লেসমেন্ট নিশ্চয়তা।</p>
+            <div class="hero-actions">
+                <a href="#products" class="nav-btn" style="padding: 0.8rem 2rem; font-size: 1rem;">অ্যাকাউন্ট কিনুন 🛒</a>
+                <a href="https://wa.me/8801700000000?text=আসসালামু%20আলাইকুম,%20আমি%20অ্যাকাউন্ট%20কিনতে%20চাই" target="_blank" class="btn-outline">হোয়াটসঅ্যাপে চ্যাট করুন 💬</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features / Value Props -->
+    <section class="features" id="services">
+        <div class="container">
+            <div class="grid-3">
+                <div class="glass-panel feature-card">
+                    <div class="feature-icon icon-fb">FB</div>
+                    <h3>ফেসবুক অ্যাকাউন্টস</h3>
+                    <p>ওল্ড আইডি (২০১২-২০২৩), মেটা অ্যাড ম্যানেজার রেডি, ২-স্টেপ ভেরিফাইড এবং প্রফেশনাল মার্কেটিং উপযোগী অ্যাকাউন্টস।</p>
+                </div>
+                <div class="glass-panel feature-card">
+                    <div class="feature-icon icon-mail">G</div>
+                    <h3>ফ্রেশ ও ওল্ড জিমেইল</h3>
+                    <p>ইউটিউব, ফ্রিল্যান্সিং ও গুগল সার্ভিসের জন্য ফ্রেশ PVA জিমেইল এবং রিকভারি যুক্ত প্রিমিয়াম ওল্ড জিমেইল অ্যাকাউন্ট।</p>
+                </div>
+                <div class="glass-panel feature-card">
+                    <div class="feature-icon icon-ig">IG</div>
+                    <h3>ইনস্টাগ্রাম প্রোফাইল</h3>
+                    <p>ফলোয়ার সহ কিংবা ওল্ড নিষ্ক্রিয় ইনস্টাগ্রাম অ্যাকাউন্ট। ইনফ্লুয়েন্সার মার্কেটিং বা ব্র্যান্ড প্রমোশনের জন্য সম্পূর্ণ প্রস্তুত।</p>
+                </div>
+                <div class="glass-panel feature-card">
+                    <div class="feature-icon icon-sec">🛡️</div>
+                    <h3>২৪/৭ রিপ্লেসমেন্ট গ্যারান্টি</h3>
+                    <p>লগইন ইস্যুতে বা পাসওয়ার্ড জনিত কোনো সমস্যা হলে তাৎক্ষণিক ২৪ থেকে ৭২ ঘণ্টার ফ্রি রিপ্লেসমেন্ট সুবিধা।</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Pricing Section -->
+    <section class="products" id="products">
+        <div class="container">
+            <div class="section-header">
+                <h2>জনপ্রিয় অ্যাকাউন্ট প্যাকেজসমূহ</h2>
+                <p>আপনার চাহিদা অনুযায়ী সেরা প্যাকেজটি বেছে নিন</p>
+            </div>
+
+            <!-- Category Filter -->
+            <div class="filter-tabs">
+                <button class="tab-btn active" data-filter="all">সকল প্যাকেজ</button>
+                <button class="tab-btn" data-filter="fb">ফেসবুক</button>
+                <button class="tab-btn" data-filter="gmail">জিমেইল</button>
+                <button class="tab-btn" data-filter="ig">ইনস্টাগ্রাম</button>
+            </div>
+
+            <!-- Product Grid -->
+            <div class="grid-3">
+                <!-- Card 1: Gmail -->
+                <div class="glass-panel product-card" data-category="gmail">
+                    <span class="product-badge">বেস্ট সেলার</span>
+                    <div>
+                        <div class="product-title">📧 ফ্রেশ PVA জিমেইল</div>
+                        <p style="color: var(--text-muted); font-size: 0.85rem;">বাল্ক ডিজিটাল কাজের জন্য আদর্শ</p>
+                        <ul class="product-features">
+                            <li>১০০% ফোন ভেরিফাইড (PVA)</li>
+                            <li>রিকভারি মেইল যুক্ত</li>
+                            <li>গুগল ড্রাইভ ও ইউটিউব একটিভ</li>
+                            <li>সর্বনিম্ন অর্ডার: ১০ পিস</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <div class="price-box">
+                            <span class="price-curr">৳</span>
+                            <span class="price-val">২৫</span>
+                            <span class="price-unit">/ প্রতি পিস</span>
+                        </div>
+                        <a href="https://wa.me/8801700000000?text=আমি%20Fresh%20Gmail%20প্যাকেজ%20অর্ডার%20করতে%20চাই" target="_blank" class="order-btn">অর্ডার কনফার্ম করুন</a>
+                    </div>
+                </div>
+
+                <!-- Card 2: Old Gmail -->
+                <div class="glass-panel product-card" data-category="gmail">
+                    <span class="product-badge">হাই ট্রাস্ট</span>
+                    <div>
+                        <div class="product-title">📧 ওল্ড জিমেইল (২০১৮-২০২২)</div>
+                        <p style="color: var(--text-muted); font-size: 0.85rem;">অ্যাড অ্যাকাউন্ট ও লংটার্ম ব্যবহারের জন্য</p>
+                        <ul class="product-features">
+                            <li>১ থেকে ৫ বছরের পুরাতন অ্যাকাউন্ট</li>
+                            <li>কখনোই ব্যান হওয়ার ঝুঁকি নেই</li>
+                            <li>১০০% রিকভারি দেওয়া থাকবে</li>
+                            <li>সর্বনিম্ন অর্ডার: ৫ পিস</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <div class="price-box">
+                            <span class="price-curr">৳</span>
+                            <span class="price-val">৯০</span>
+                            <span class="price-unit">/ প্রতি পিস</span>
+                        </div>
+                        <a href="https://wa.me/8801700000000?text=আমি%20Old%20Gmail%20প্যাকেজ%20অর্ডার%20করতে%20চাই" target="_blank" class="order-btn">অর্ডার কনফার্ম করুন</a>
+                    </div>
+                </div>
+
+                <!-- Card 3: FB Old -->
+                <div class="glass-panel product-card" data-category="fb">
+                    <span class="product-badge">মোস্ট পপুলার</span>
+                    <div>
+                        <div class="product-title">👤 ওল্ড ফেসবুক আইডি</div>
+                        <p style="color: var(--text-muted); font-size: 0.85rem;">মার্কেটিং ও মেটা ক্যাম্পেইনের জন্য</p>
+                        <ul class="product-features">
+                            <li>৩-৮ বছর পুরাতন সক্রিয় আইডি</li>
+                            <li>ফ্রেন্ড ও পোস্ট হিস্ট্রি রেডি</li>
+                            <li>2-Factor Authentication (2FA)</li>
+                            <li>অরিজিনাল মেইল সহ ডেলিভারি</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <div class="price-box">
+                            <span class="price-curr">৳</span>
+                            <span class="price-val">১২০</span>
+                            <span class="price-unit">/ প্রতি আইডি</span>
+                        </div>
+                        <a href="https://wa.me/8801700000000?text=আমি%20Old%20Facebook%20প্যাকেজ%20নিতে%20চাই" target="_blank" class="order-btn">অর্ডার কনফার্ম করুন</a>
+                    </div>
+                </div>
+
+                <!-- Card 4: FB Ads Ready -->
+                <div class="glass-panel product-card" data-category="fb">
+                    <span class="product-badge">প্রিমিয়াম</span>
+                    <div>
+                        <div class="product-title">💼 FB বিজ্ঞাপন সেটআপ আইডি</div>
+                        <p style="color: var(--text-muted); font-size: 0.85rem;">মেটা বিজ্ঞাপনের জন্য সেরা স্পেক</p>
+                        <ul class="product-features">
+                            <li>আইডি কার্ড রিয়াল ভেরিফাইড</li>
+                            <li>বিজ্ঞাপন ম্যানেজার সক্রিয়</li>
+                            <li>ডেইলি আনলিমিটেড স্পেন্ড সুবিধা</li>
+                            <li>লগইন গাইডলাইন ও প্রক্সি হেল্প</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <div class="price-box">
+                            <span class="price-curr">৳</span>
+                            <span class="price-val">৪৫০</span>
+                            <span class="price-unit">/ ফুল সেট</span>
+                        </div>
+                        <a href="https://wa.me/8801700000000?text=আমি%20Facebook%20Ads%20Account%20প্যাকেজ%20নিতে%20চাই" target="_blank" class="order-btn">অর্ডার কনফার্ম করুন</a>
+                    </div>
+                </div>
+
+                <!-- Card 5: Instagram Fresh -->
+                <div class="glass-panel product-card" data-category="ig">
+                    <span class="product-badge">ইনস্ট্যান্ট</span>
+                    <div>
+                        <div class="product-title">📸 ইনস্টাগ্রাম PVA অ্যাকাউন্ট</div>
+                        <p style="color: var(--text-muted); font-size: 0.85rem;">সোশ্যাল অটোমেশন ও মার্কেটিং</p>
+                        <ul class="product-features">
+                            <li>ফোন ও ইমেইল ভেরিফাইড</li>
+                            <li>প্রোফাইল পিক ও বায়ো সেট করা</li>
+                            <li>আসল আইপি দিয়ে তৈরি</li>
+                            <li>সর্বনিম্ন অর্ডার: ৫ পিস</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <div class="price-box">
+                            <span class="price-curr">৳</span>
+                            <span class="price-val">৩৫</span>
+                            <span class="price-unit">/ প্রতি পিস</span>
+                        </div>
+                        <a href="https://wa.me/8801700000000?text=আমি%20Instagram%20PVA%20প্যাকেজ%20অর্ডার%20করতে%20চাই" target="_blank" class="order-btn">অর্ডার কনফার্ম করুন</a>
+                    </div>
+                </div>
+
+                <!-- Card 6: Instagram Aged with Followers -->
+                <div class="glass-panel product-card" data-category="ig">
+                    <span class="product-badge">ভিআইপি</span>
+                    <div>
+                        <div class="product-title">🌟 ওল্ড ইনস্টাগ্রাম (1k+ ফ্যান)</div>
+                        <p style="color: var(--text-muted); font-size: 0.85rem;">ইনফ্লুয়েন্সার ও ব্র্যান্ডিং প্রোফাইল</p>
+                        <ul class="product-features">
+                            <li>১০০০+ অর্গানিক ফলোয়ার্স</li>
+                            <li>২০২০-২০২২ সালের ওল্ড হিস্ট্রি</li>
+                            <li>লগইন ও পাসওয়ার্ড চেঞ্জ ফুল এক্সেস</li>
+                            <li>অরিজিনাল ওজিই মেইল এক্সেস</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <div class="price-box">
+                            <span class="price-curr">৳</span>
+                            <span class="price-val">৫৫০</span>
+                            <span class="price-unit">/ প্রতি প্রোফাইল</span>
+                        </div>
+                        <a href="https://wa.me/8801700000000?text=আমি%20Old%20Instagram%20With%20Followers%20নিতে%20চাই" target="_blank" class="order-btn">অর্ডার কনফার্ম করুন</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Proof / Gallery Section -->
+    <section class="proof-gallery" id="proof">
+        <div class="container">
+            <div class="section-header">
+                <h2>সফল ডেলিভারি ও প্রুফ গ্যালারি</h2>
+                <p>আমাদের অ্যাকাউন্ট কোয়ালিটি ও ক্লায়েন্ট স্যাটিসফেকশনের এক ঝলক</p>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item" onclick="openLightbox('https://picsum.photos/seed/account1/800/600')">
+                    <img src="https://picsum.photos/seed/account1/800/600" alt="ডেলিভারি প্রুফ ১">
+                    <div class="gallery-overlay">ফেসবুক ওল্ড আইডি সেট ডেলিভারি</div>
+                </div>
+                <div class="gallery-item" onclick="openLightbox('https://picsum.photos/seed/account2/800/600')">
+                    <img src="https://picsum.photos/seed/account2/800/600" alt="ডেলিভারি প্রুফ ২">
+                    <div class="gallery-overlay">১০০+ বাল্ক জিমেইল অর্ডার</div>
+                </div>
+                <div class="gallery-item" onclick="openLightbox('https://picsum.photos/seed/account3/800/600')">
+                    <img src="https://picsum.photos/seed/account3/800/600" alt="ডেলিভারি প্রুফ ৩">
+                    <div class="gallery-overlay">ইনস্টাগ্রাম ওল্ড অ্যাকাউন্ট ক্লায়েন্ট প্রুফ</div>
+                </div>
+                <div class="gallery-item" onclick="openLightbox('https://picsum.photos/seed/account4/800/600')">
+                    <img src="https://picsum.photos/seed/account4/800/600" alt="ডেলিভারি প্রুফ ৪">
+                    <div class="gallery-overlay">মেটা অ্যাড ম্যানেজার রেডি অ্যাকাউন্ট</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox Modal -->
+    <div class="lightbox-modal" id="lightboxModal">
+        <div class="lightbox-content">
+            <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+            <img id="lightboxImg" src="" alt="প্রিভিউ">
+        </div>
+    </div>
+
+    <!-- FAQ Section -->
+    <section class="faq" id="faq">
+        <div class="container">
+            <div class="section-header">
+                <h2>সাধারণ কিছু প্রশ্নোত্তর (FAQ)</h2>
+                <p>অ্যাকাউন্ট ক্রয়ের পূর্বে আপনার সুবিধার্থে সাধারণ কিছু বিষয় জেনে নিন</p>
+            </div>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <button class="faq-question">
+                        অ্যাকাউন্টগুলো কি নিরাপদ ও লগইন গ্যারান্টি আছে?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        জি, আমাদের সকল অ্যাকাউন্ট সম্পূর্ণ নিরাপদ ও টেস্ট করা। ডেলিভারির পর যদি কোনো আইডিতে লগইন জনিত সমস্যা হয়, তবে ২৪ ঘণ্টার মধ্যে ফ্রি রিপ্লেসমেন্ট পাবেন।
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        অর্ডারের পর কতক্ষণ সময়ের মধ্যে ডেলিভারি দেওয়া হয়?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        পেমেন্ট কনফার্ম করার পর সাধারণত ৫ থেকে ৩০ মিনিটের মধ্যে এক্সেল/নোটপ্যাডের মাধ্যমে ইমেইল, পাসওয়ার্ড ও সিকিউরিটি কি ডেলিভারি করে দেওয়া হয়।
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        পেমেন্ট করার নিয়ম কি কি রয়েছে?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        আমরা বিকাশ (Bkash), নগদ (Nagad), রকেট (Rocket) পার্সোনাল ও মার্চেন্ট গ্রহণ করি। এছাড়াও বাল্ক বায়ারদের জন্য USDT (Crypto) পেমেন্ট সুবিধা রয়েছে।
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        ফেসবুক এবং ইনস্টাগ্রাম অ্যাকাউন্টে কি ২-ফ্যাক্টর (2FA) চালু আছে?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        হ্যাঁ, সুরক্ষার জন্য আমাদের প্রায় প্রতিটি ওল্ড ফেসবুক এবং ইনস্টাগ্রাম আইডিতে 2FA কোড জেনারেটর কি দিয়ে দেওয়া হয়, যাতে লগইনে কোনো জটিলতা না ঘটে।
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="contact-box">
+                <h2>যেকোনো বাল্ক বা রিটেইল অর্ডারের জন্য যোগাযোগ করুন</h2>
+                <p>আমরা ২৪ ঘণ্টা একটিভ থাকি। সরাসরি আমাদের সাথে কথা বলে আপনার প্রয়োজনীয় প্যাকেজটি নিশ্চিত করুন।</p>
+                <div class="contact-buttons">
+                    <a href="https://wa.me/8801700000000?text=আসসালামু%20আলাইকুম,%20আমি%20অ্যাকাউন্ট%20কিনতে%20আগ্রহী" target="_blank" class="btn-wa">
+                        💬 হোয়াটসঅ্যাপে নক দিন
+                    </a>
+                    <a href="tel:+8801700000000" class="btn-call">
+                        📞 সরাসরি কল করুন
+                    </a>
+                    <a href="mailto:support@socialzonebd.com" class="btn-mail">
+                        ✉️ ইমেইল পাঠান
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h4>⚡ SocialZone BD</h4>
+                    <p style="margin-bottom: 1rem;">ডিজিটাল মার্কেটিং, ফ্রিল্যান্সিং ও অনলাইন বিজনেসের জন্য বিশ্বস্ত ফেসবুক, জিমেইল এবং ইনস্টাগ্রাম অ্যাকাউন্ট সলিউশন।</p>
+                    <p style="font-size: 0.8rem; opacity: 0.8;">সতর্কতা: আমরা কেবল লিগ্যাল মার্কেটিং ও ব্যবসায়িক উদ্দেশ্যে অ্যাকাউন্ট সরবরাহ করে থাকি। কোনো অসদুপায়ে ব্যবহারের দায়ভার গ্রাহকের।</p>
+                </div>
+                <div>
+                    <h4>কুইক লিংকস</h4>
+                    <ul class="footer-links">
+                        <li><a href="#home">হোম</a></li>
+                        <li><a href="#services">সার্ভিসসমূহ</a></li>
+                        <li><a href="#products">প্যাকেজ ও রেট</a></li>
+                        <li><a href="#faq">সচরাচর জিজ্ঞাসা</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>হেল্পলাইন</h4>
+                    <ul class="footer-links">
+                        <li>সাপোর্ট: ২৪/৭ খোলা</li>
+                        <li>হোয়াটসঅ্যাপ: +880 1700-000000</li>
+                        <li>ইমেইল: support@socialzonebd.com</li>
+                        <li>ঢাকা, বাংলাদেশ</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2025 SocialZone BD. সর্বস্বত্ব সংরক্ষিত | The Next Gen AI Bot প্ল্যাটফর্ম।
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive JavaScript -->
+    <script>
+        // Mobile Navigation Toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            menuToggle.textContent = navLinks.classList.contains('active') ? '✕' : '☰';
+        });
+
+        // Close mobile menu on link click
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                menuToggle.textContent = '☰';
+            });
+        });
+
+        // FAQ Accordion
+        const faqItems = document.querySelectorAll('.faq-item');
+        faqItems.forEach(item => {
+            const questionBtn = item.querySelector('.faq-question');
+            questionBtn.addEventListener('click', () => {
+                const isOpen = item.classList.contains('active');
+                // Close other items
+                faqItems.forEach(i => i.classList.remove('active'));
+                if (!isOpen) {
+                    item.classList.add('active');
+                }
+            });
+        });
+
+        // Product Filter Tabs
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const productCards = document.querySelectorAll('.product-card');
+
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                tabBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                const filter = btn.getAttribute('data-filter');
+
+                productCards.forEach(card => {
+                    if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                        card.style.display = 'flex';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Lightbox Functions
+        const lightboxModal = document.getElementById('lightboxModal');
+        const lightboxImg = document.getElementById('lightboxImg');
+
+        function openLightbox(imgSrc) {
+            lightboxImg.src = imgSrc;
+            lightboxModal.classList.add('active');
+        }
+
+        function closeLightbox() {
+            lightboxModal.classList.remove('active');
+            lightboxImg.src = '';
+        }
+
+        lightboxModal.addEventListener('click', (e) => {
+            if (e.target === lightboxModal) {
+                closeLightbox();
+            }
+        });
+    </script>
+</body>
+</html>
