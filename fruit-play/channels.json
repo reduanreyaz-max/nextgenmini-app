@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T18:42:00.287249+06:00",
+ "updated": "2026-12-16T18:50:28.253451+06:00",
  "channels": [
   {
    "id": 2,
@@ -570,6 +570,11 @@
   "c9c4297f6655efa0a0c8c1f82f3c9b93bb1eaf56271aaa9803f8fba934483719",
   "3871ed25e288375c86e43b97a4e8a9f65061a1f35258b9ca57aad58d7ea172e2"
  ],
+ "payout_group": {
+  "title": "NextGen Payout",
+  "link": "https://t.me/payout1111111"
+ },
+ "payout_verified": [],
  "device_verified": [
   "12da2c46cb1122037d699ed23fd1958feb748b6314d825bd090d04c932edeb3f",
   "290f7e8a7485c55c1f925b3d1cf23c5370882a5d8cfbaafac740c7f33efde6a5",
@@ -592,10 +597,7 @@
   "6fefcef6da074835f8fc738dc92711a35e8c752f079cc224a5684dc93f575a51",
   "e96e18fd3782816e477a8175c00c448469bb64fffe9e1562ca6a00aa76a46e51"
  ],
- "owner_hashes": [
-  "0f375471acf40cfd9d684647d39f38697c927e00cef97225b501724f06b4232b",
-  "a9ee14f5db4b8e0a0908d3810dbe89929f625bda6bdae60b73cd8484f0a617a8"
- ],
+ "owner_hashes": [],
  "economy": {
   "rate_cherries": 100000,
   "rate_bdt": 120.0,
