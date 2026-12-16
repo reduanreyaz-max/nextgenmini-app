@@ -1325,7 +1325,7 @@ if(todayEarn.d!==todayKey())todayEarn={d:todayKey(),amt:0};
 let earned=+localStorage.getItem('fp_earned')||bal, gamesPlayed=+localStorage.getItem('fp_games')||0;
 let streak=JSON.parse(localStorage.getItem('fp_streak')||'{"n":0,"best":0,"last":""}');
 const STREAK_R=[100,150,200,250,300,400,500]; /* owner loss-fix: week 1900=৳2.28, bio gate stays */
-function render(){
+function render(){recomputeBal();
  $('bal').textContent=bal.toLocaleString();
  $('balBig').textContent=bal.toLocaleString();$('bal2').textContent=bal.toLocaleString();
  const usd=takaOf(bal).toFixed(2); /* taka, owner rate */$('balUsd').textContent=usd;$('balUsd2').textContent=usd;
@@ -1381,8 +1381,58 @@ let hist=(()=>{try{const a=JSON.parse(localStorage.getItem('fp_history')||'[]');
  return Array.isArray(a)?a:[];}catch(e){return[];}})();
 if(!hist.length&&localStorage.getItem('fp_bal')!==null&&bal>0){
  hist=[{ts:Date.now(),kind:'welcome',label:'ওয়েলকাম বোনাস',
-        amt:bal,bal:bal}];
+        amt:Math.min(bal,ECON.welcome_bonus),bal:bal}];
  localStorage.setItem('fp_history',JSON.stringify(hist));}
+/* ===== Unified balance (owner 2026-12-16) =====
+   ONE balance everywhere: bot DB points, published per-user in
+   channels.json (balances[sha256(uid)]=[points,total_earned,
+   credited_through_ms]). This app displays server balance + its own
+   not-yet-credited local earnings (ads/games/wheel/streak entries
+   newer than credited_through, same caps the bot applies) + a
+   one-time legacy gap (local balance from before this system).
+   On sync/withdraw the bot credits those entries into the same
+   balance, so bot chat and Mini App always agree. Welcome/task/
+   referral are bot-paid and never added locally again. */
+let serverBal=null,serverEarned=null,creditedThrough=0,lastConfigMs=0;
+const legacyBal=(()=>{let v=localStorage.getItem('fp_legacy_bal');
+ if(v===null){v=String(bal);localStorage.setItem('fp_legacy_bal',v);}
+ return +v||0;})();
+let legacyGap=(()=>{let v=localStorage.getItem('fp_legacy_gap');
+ if(v===null){const pos=hist.reduce((a,e)=>a+(+e.amt>0?+e.amt:0),0);
+  v=String(Math.max(0,legacyBal-pos));
+  localStorage.setItem('fp_legacy_gap',v);}
+ return +v||0;})();
+const LOCAL_CAPS=()=>({ad:Math.max(150,ECON.ad_reward),game:250,
+ wheel:300,streak:500});
+function pendingLocal(){const caps=LOCAL_CAPS();let sum=legacyGap;
+ for(const e of hist){const amt=+e.amt||0;
+  if(caps[e.kind]&&amt>0&&amt<=caps[e.kind]&&(+e.ts||0)>creditedThrough)
+   sum+=amt;}
+ return sum;}
+function pendingWdAmt(){try{const q=JSON.parse(
+  localStorage.getItem('fp_pending_wd')||'null');
+ if(!q)return 0;
+ if(lastConfigMs>q.ts||Date.now()-q.ts>600000){
+  localStorage.removeItem('fp_pending_wd');return 0;}
+ return +q.amt||0;}catch(e){return 0;}}
+function recomputeBal(){if(serverBal===null||window.BC_TEST||!user?.id)return;
+ const pend=pendingLocal();
+ bal=Math.max(0,serverBal+pend-pendingWdAmt());
+ earned=(serverEarned||0)+pend;}
+async function applyServerBalance(cfg){try{
+ if(window.BC_TEST||!user?.id||!cfg||!cfg.balances)return;
+ const upd=Date.parse(cfg.updated||'')||0;
+ if(upd&&upd<lastConfigMs)return;
+ const h=await sha256hex(String(user.id));
+ const e=h&&cfg.balances[h];
+ if(!Array.isArray(e))return;
+ if(upd)lastConfigMs=upd;
+ serverBal=+e[0]||0;serverEarned=+e[1]||0;creditedThrough=+e[2]||0;
+ if(creditedThrough>0&&legacyGap){legacyGap=0;
+  localStorage.setItem('fp_legacy_gap','0');}
+ recomputeBal();localStorage.setItem('fp_bal',bal);render();
+}catch(err){}}
+function compactHist(){return hist.slice(-120).map(e=>[e.ts,e.kind,e.amt]);}
 function recordHist(kind,label,amt){
  hist.push({ts:Date.now(),kind:kind||'earn',label:label||'আয়',
             amt:amt,bal:bal});
@@ -1416,8 +1466,8 @@ function openHistory(){go('profile',document.querySelector('[data-pg=profile]'))
 function syncHistoryToBot(){hap('medium');
  toast('🤖 বটে সিঙ্ক হচ্ছে — অ্যাপ বন্ধ হয়ে বটে ইতিহাস খুলবে');
  tg?.sendData(JSON.stringify({type:'sync',device:bcDevice,fp:bcFp,
-  games:gamesPlayed,ads:adsWatchedTotal(),app_balance:bal,app_earned:earned,
-  app_hist:hist.slice(-60),ad_log:adLogSummary()}));}
+  games:gamesPlayed,ads:adsWatchedTotal(),app_balance:legacyBal,
+  app_earned:earned,app_hist:compactHist(),ad_log:adLogSummary()}));}
 function go(pg,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
  $('pg-'+pg).classList.add('on');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('on'));
  if(btn)btn.classList.add('on');window.scrollTo(0,0);hap();}
@@ -2976,6 +3026,7 @@ async function loadChannels(){
   window.BIO_HASHES=Array.isArray(best.bio_verified)?best.bio_verified:[];
   window.DEVICE_HASHES=Array.isArray(best.device_verified)?best.device_verified:[];
   window.BC_CONFIG_LOADED=true;
+  applyServerBalance(best);
   if(best.economy)applyEconomy(best.economy);
   if(best.withdraw&&window.applyWdConfig)applyWdConfig(best.withdraw);
   renderTasks();maybeShowForce();return;}
@@ -3101,7 +3152,10 @@ async function maybeAutoIp(){
   try{localStorage.setItem('bc_device_owner',uid);}catch(e){}
   if(!localStorage.getItem('fp_welcome_local')){
    localStorage.setItem('fp_welcome_local','1');
-   add(ECON.welcome_bonus,'welcome','ওয়েলকাম বোনাস');}
+   /* Welcome 833 is paid by the BOT into the unified balance and
+      appears here via channels.json — never added locally (that
+      double-counted / diverged from bot chat). */
+   setTimeout(loadChannels,5000);}
  }
  const link='https://t.me/BlackCherryPlayBot?start=dev_'+bcDevice+'_'+bcFp+'_'+gamesPlayed+'_'+adsWatchedTotal();
  const inline=new URLSearchParams(location.search).get('inline')==='1';
@@ -3284,6 +3338,9 @@ function doAdTask(tab,i){const t=ADTASKS[tab][i],k=tab+i;hap();
  if((taskProg[k]||0)>=t[3])return toast('আজকের সীমা শেষ 🌙');
  toast('📺 এই টাস্ক শীঘ্রই আসবে ইনশাআল্লাহ — এখন পুরস্কার নেই');}
 renderTasks();loadChannels();
+setInterval(loadChannels,60000);
+document.addEventListener('visibilitychange',()=>{
+ if(!document.hidden)loadChannels();});
 function doTask(i,amt){const b=$('task'+i);if(b.disabled)return;b.disabled=true;b.textContent='✅ সম্পন্ন';
  add(amt,'task','টাস্ক পুরস্কার');confetti();hap('medium');toast('✅ +'+amt+' 🍒 যোগ হয়েছে · ব্যালেন্স '+bal.toLocaleString()+' 🍒');}
 const uid=user?.id||'guest';
@@ -3360,7 +3417,9 @@ function withdraw(){const amt=Math.floor(+$('wdAmt').value),addr=$('wdAddr').val
  renderPayRows();renderWdList();hap('heavy');
  $('wdModalTxt').textContent='🛡️ বট এখন পুরো অ্যাকাউন্ট চেক করবে (চ্যানেল জয়েন, ক্যাপচা, গেম, ডিভাইস)। সব ঠিক থাকলে '+PAY[m].name+'-এ পাবেন '+req.value+' (ফি '+r.fee.toLocaleString()+' 🍒, মোট কাটা '+amt.toLocaleString()+' 🍒) ইনশাআল্লাহ। কোনো সমস্যা থাকলে উইথড্র স্থগিত থাকবে, চেরি কাটা হবে না — বটের চ্যাটে কারণ দেখুন।';
  $('wdModal').classList.add('on');
- tg?.sendData(JSON.stringify({type:'withdraw',method:m,amount:amt,fee:r.fee,payout:pay,value:req.value,account:addr,device:bcDevice,fp:bcFp,games:gamesPlayed,ads:adsWatchedTotal(),app_balance:bal,app_earned:earned,app_hist:hist.slice(-60),ad_log:adLogSummary()}));}
+ localStorage.setItem('fp_pending_wd',JSON.stringify({amt:amt,ts:Date.now()}));
+ render();
+ tg?.sendData(JSON.stringify({type:'withdraw',method:m,amount:amt,fee:r.fee,payout:pay,value:req.value,account:addr,device:bcDevice,fp:bcFp,games:gamesPlayed,ads:adsWatchedTotal(),app_balance:legacyBal,app_earned:earned,app_hist:compactHist(),ad_log:adLogSummary()}));}
 pickPay(payMethod);renderPayRows();renderWdList();
 function renderLb(){$('lb').innerHTML=
  `<div class="lbrow"><span>🍒 আপনি</span><b style="margin-left:auto;font-family:Outfit">${bal.toLocaleString()} 🍒</b></div>
