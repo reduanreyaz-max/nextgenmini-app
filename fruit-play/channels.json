@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T17:24:00.241830+06:00",
+ "updated": "2026-12-16T17:25:07.757710+06:00",
  "channels": [
   {
    "id": 2,
@@ -18,15 +18,6 @@
    "type": "tg_join",
    "watch_secs": 30,
    "auto_verify": true
-  },
-  {
-   "id": 5,
-   "title": "CASH X INCOME TIPS",
-   "link": "https://t.me/mahimddss",
-   "reward": 420,
-   "type": "tg_join",
-   "watch_secs": 30,
-   "auto_verify": false
   },
   {
    "id": 7,
