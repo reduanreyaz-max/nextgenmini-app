@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T14:58:07.016728+06:00",
+ "updated": "2026-12-16T14:58:21.970309+06:00",
  "channels": [
   {
    "id": 2,
@@ -420,7 +420,8 @@
   }
  ],
  "force_verified": [
-  "0274e3a66b3d8a399641529e06e1cf2fba8a297528ba5f51d8e8d610ef772de0"
+  "0274e3a66b3d8a399641529e06e1cf2fba8a297528ba5f51d8e8d610ef772de0",
+  "6faec4536ea111166fce9ca6fd396464eb7ef32fc0f009fe412d18a4549c3fcf"
  ],
  "device_verified": [
   "12da2c46cb1122037d699ed23fd1958feb748b6314d825bd090d04c932edeb3f",
