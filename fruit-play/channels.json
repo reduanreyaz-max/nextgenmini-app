@@ -1,6 +1,24 @@
 {
- "updated": "2026-12-16T22:14:11.736878+06:00",
+ "updated": "2026-12-16T22:32:14.532108+06:00",
  "channels": [
+  {
+   "id": 12,
+   "title": "꧁༒☬ SHA ALOM ☬༒꧂",
+   "link": "https://t.me/+0w49kKwXmw9lZTI9",
+   "reward": 420,
+   "type": "tg_join",
+   "watch_secs": 30,
+   "auto_verify": false
+  },
+  {
+   "id": 13,
+   "title": "꧁༒☬ SHA ALOM ☬༒꧂ ২",
+   "link": "https://t.me/+HZdiIwBZ2vo5ODM1",
+   "reward": 420,
+   "type": "tg_join",
+   "watch_secs": 30,
+   "auto_verify": false
+  },
   {
    "id": 2,
    "title": "The Next Gen AI Official",
@@ -45,24 +63,6 @@
    "type": "tg_join",
    "watch_secs": 30,
    "auto_verify": true
-  },
-  {
-   "id": 12,
-   "title": "꧁༒☬ SHA ALOM ☬༒꧂",
-   "link": "https://t.me/+0w49kKwXmw9lZTI9",
-   "reward": 420,
-   "type": "tg_join",
-   "watch_secs": 30,
-   "auto_verify": false
-  },
-  {
-   "id": 13,
-   "title": "꧁༒☬ SHA ALOM ☬༒꧂ ২",
-   "link": "https://t.me/+HZdiIwBZ2vo5ODM1",
-   "reward": 420,
-   "type": "tg_join",
-   "watch_secs": 30,
-   "auto_verify": false
   },
   {
    "id": 4,
