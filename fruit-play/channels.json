@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T19:16:57.769948+06:00",
+ "updated": "2026-12-16T19:17:51.345898+06:00",
  "channels": [
   {
    "id": 2,
@@ -604,7 +604,9 @@
   "title": "NextGen Payout",
   "link": "https://t.me/payout1111111"
  },
- "payout_verified": [],
+ "payout_verified": [
+  "45f243d93d8e75d61abafbd8b6ed81e637e69083da3f9a87f69b6b576e90d4d5"
+ ],
  "device_verified": [
   "edeb7d436d75fc8f6834447418022790dec6b998858caeb3c23c6188f44d636b",
   "12da2c46cb1122037d699ed23fd1958feb748b6314d825bd090d04c932edeb3f",
