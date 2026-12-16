@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T21:31:07.306081+06:00",
+ "updated": "2026-12-16T22:03:19.094973+06:00",
  "channels": [
   {
    "id": 2,
@@ -45,6 +45,15 @@
    "type": "tg_join",
    "watch_secs": 30,
    "auto_verify": true
+  },
+  {
+   "id": 12,
+   "title": "Telegram গ্রুপে জয়েন করুন",
+   "link": "https://t.me/+0w49kKwXmw9lZTI9",
+   "reward": 420,
+   "type": "tg_join",
+   "watch_secs": 30,
+   "auto_verify": false
   },
   {
    "id": 4,
@@ -478,6 +487,11 @@
   "15ad0e3930aebe10851d052c2fc6a9a1f5d449416d0b4669f912ac173bd41b6f": [
    1253,
    1253,
+   0
+  ],
+  "13dfe3464d648bb68493d55bfbfd4103bfdf30b00303b1018566e2b881e1b2c6": [
+   0,
+   0,
    0
   ],
   "edcf7fb2c9b8c958221cb4d468d7472e30515eb817b0a02bcb1fb011cab11612": [
