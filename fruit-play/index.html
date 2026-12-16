@@ -2032,7 +2032,7 @@ function drawIdle(){ctx.clearRect(0,0,400,380);
  else if(cur.id==='shooter')drawShooterHero(200,172,44,-0.55,performance.now());
  else{ctx.font='92px serif';ctx.textAlign='center';ctx.fillText(cur.emo,200,205);}
  ctx.fillStyle='#fff';ctx.font='700 19px sans-serif';ctx.fillText(cur.how.split('—')[0],200,268);}
-function endGame(pts,msg){gamesPlayed++;localStorage.setItem('fp_games',gamesPlayed);playing=false;cancelAnimationFrame(raf);if(window.__cleanup3d)window.__cleanup3d();document.body.classList.remove('fs');hap('heavy');
+function endGame(pts,msg){playing=false;cancelAnimationFrame(raf);if(window.__cleanup3d)window.__cleanup3d();document.body.classList.remove('fs');hap('heavy');
  const best=+localStorage.getItem('best_'+cur.id)||0;
  if(score>best)localStorage.setItem('best_'+cur.id,score);
  $('stBest').textContent=Math.max(best,score);
@@ -2120,6 +2120,11 @@ function startGame(){if(playing||!cur||gateBusy)return;
    startGame();});
   return;}
  playing=true;score=0;lastT=performance.now();hap('medium');
+ /* Count a game when it STARTS (2026-12-16 Jahid fix): counting only
+    at endGame meant closing mid-game / revive screen never counted,
+    so the 2-game withdraw gate stayed 0/2 despite playing. Reward
+    still requires finishing + full ad claim, so no farm gain. */
+ gamesPlayed++;localStorage.setItem('fp_games',gamesPlayed);render();
  cancelAnimationFrame(raf);
  $('startOverlay').style.display='none';
  if(cur.id==='run'||cur.id==='space'||cur.id==='shooter')document.body.classList.add('fs');
