@@ -304,7 +304,7 @@ body[data-theme="purple"] .balcard,body[data-theme="pink"] .balcard,body[data-th
  background:rgba(255,255,255,.05);color:#fff;font-weight:800;font-size:14px;cursor:pointer}
 .tabs button.sel{background:var(--btn);color:var(--btnink);border-color:#fff}
 .adcard{display:flex;align-items:center;gap:13px;border-radius:24px;padding:16px;margin-top:12px}
-.adcard .aic{width:56px;height:56px;border-radius:18px;flex:none;display:flex;align-items:center;justify-content:center;
+.adcard .aic{width:56px;height:56px;border-radius:18px;flex:none;display:flex;align-items:center;justify-content:center;overflow:hidden;
  font-size:27px;background:var(--btn);color:var(--btnink);box-shadow:0 12px 26px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.8)}
 .adcard b{font-size:16px;display:block}.adcard small{color:var(--mut)}
 .adcard .prog{height:7px;border-radius:99px;background:rgba(255,255,255,.14);margin-top:8px;overflow:hidden;width:150px;max-width:38vw}
@@ -323,7 +323,9 @@ body[data-theme="purple"] .balcard,body[data-theme="pink"] .balcard,body[data-th
 .netic.monetag{background:linear-gradient(145deg,#bef264,#84cc16);color:#1a2e05;font-size:12.5px}
 .netic.miniads{background:linear-gradient(145deg,#0ea5e9,#1d4ed8);color:#fff;font-size:12.5px;line-height:1.05;text-align:center}
 .netic.adexium{background:linear-gradient(145deg,#ffffff,#dbeafe);color:#0284c7;font-size:32px}
-.netic.yt{background:linear-gradient(145deg,#fb7185,#dc2626);color:#fff;font-size:27px}
+.netic.yt{background:#fff;color:#fff;font-size:27px;overflow:hidden}
+.adcard .aic svg{width:56px;height:56px;display:block;flex:none}
+.netic svg{width:64px;height:64px;display:block;flex:none}
 .netmid{flex:1;min-width:0}.netmid b{font-size:18px;display:block}
 .netmid small{color:var(--mut);display:block;line-height:1.35;margin-top:2px}
 .netpills{display:flex;gap:8px;margin-top:9px;flex-wrap:wrap}
@@ -3029,8 +3031,14 @@ document.addEventListener('keydown',e=>{if(!playing)return;
    the bot admin panel (📢 চ্যানেল সেটআপ); bot publishes channels.json to
    GitHub and this page fetches it, so the list updates automatically. */
 const TASKS=[]; /* owner 2026-12-13: social tasks removed (loss) */
-const CH_ICON={tg_join:'📢',tg_group_msg:'👥',yt_sub:'▶️',yt_watch:'▶️',
- tt_follow:'🎵',tt_watch:'🎵',fb_follow:'📘',fb_like:'📘'};
+/* Brand logos (owner 2026-12-16): real YouTube/Telegram/TikTok/Facebook
+   marks instead of emoji on task cards. Inline SVG, no external files. */
+const LOGO_TG='<svg viewBox="0 0 64 64" aria-label="Telegram"><defs><linearGradient id="tgg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#37AEE2"/><stop offset="1" stop-color="#1E96C8"/></linearGradient></defs><rect width="64" height="64" fill="url(#tgg)"/><path fill="#fff" transform="translate(6 7) scale(2.15)" d="M9.04 15.31l-.38 4.02c.54 0 .78-.23 1.06-.5l2.55-2.3 5.28 3.87c.97.53 1.66.25 1.92-.9l3.48-16.4c.31-1.42-.51-1.98-1.46-1.63L1.9 9.4C.5 9.95.52 10.8 1.66 11.15l5.26 1.64L19.13 5.1c.57-.38 1.1-.17.67.21L9.04 15.31z"/></svg>';
+const LOGO_YT='<svg viewBox="0 0 64 64" aria-label="YouTube"><rect width="64" height="64" fill="#fff"/><rect x="4" y="13" width="56" height="38" rx="11" fill="#FF0000"/><path d="M27 23.5v17l15-8.5z" fill="#fff"/></svg>';
+const LOGO_TT='<svg viewBox="0 0 64 64" aria-label="TikTok"><rect width="64" height="64" fill="#000"/><path d="M41.6 8.6c.4 4.3 3.4 7.6 7.8 8v6.1c-2.9.1-5.6-.9-7.8-2.6v13.7c0 7-5 11.8-11.7 11.8C23.4 45.6 18 40.6 18 34c0-6.8 5.7-12 12.9-11.6v6.4c-3.5-.8-6.6 1.7-6.6 5.2 0 3 2.4 5.4 5.4 5.4 3.2 0 5.5-2.4 5.5-6V8.6h6.4z" fill="#25F4EE" transform="translate(-1.6 1.2)"/><path d="M41.6 8.6c.4 4.3 3.4 7.6 7.8 8v6.1c-2.9.1-5.6-.9-7.8-2.6v13.7c0 7-5 11.8-11.7 11.8C23.4 45.6 18 40.6 18 34c0-6.8 5.7-12 12.9-11.6v6.4c-3.5-.8-6.6 1.7-6.6 5.2 0 3 2.4 5.4 5.4 5.4 3.2 0 5.5-2.4 5.5-6V8.6h6.4z" fill="#FE2C55" transform="translate(1.6 -1.2)"/><path d="M41.6 8.6c.4 4.3 3.4 7.6 7.8 8v6.1c-2.9.1-5.6-.9-7.8-2.6v13.7c0 7-5 11.8-11.7 11.8C23.4 45.6 18 40.6 18 34c0-6.8 5.7-12 12.9-11.6v6.4c-3.5-.8-6.6 1.7-6.6 5.2 0 3 2.4 5.4 5.4 5.4 3.2 0 5.5-2.4 5.5-6V8.6h6.4z" fill="#fff"/></svg>';
+const LOGO_FB='<svg viewBox="0 0 64 64" aria-label="Facebook"><rect width="64" height="64" fill="#1877F2"/><path fill="#fff" d="M43 64V39h8.4l1.3-9.7H43v-6.2c0-2.8.8-4.7 4.8-4.7h5.1V9.7c-.9-.1-3.9-.4-7.4-.4-7.3 0-12.3 4.5-12.3 12.7v7.3H25V39h8.2v25H43z"/></svg>';
+const CH_ICON={tg_join:LOGO_TG,tg_group_msg:LOGO_TG,yt_sub:LOGO_YT,yt_watch:LOGO_YT,
+ tt_follow:LOGO_TT,tt_watch:LOGO_TT,fb_follow:LOGO_FB,fb_like:LOGO_FB};
 const CH_ACT={tg_join:'জয়েন করুন',tg_group_msg:'গ্রুপে যান',yt_sub:'সাবস্ক্রাইব করুন',
  yt_watch:'ভিডিও দেখুন',tt_follow:'ফলো করুন',tt_watch:'ভিডিও দেখুন',
  fb_follow:'ফলো করুন',fb_like:'পোস্ট দেখুন'};
@@ -3386,7 +3394,7 @@ function channelCards(){
    :opened[c.id]
    ?`<button class="btn ghost" disabled>⏳ ${left} সেকেন্ড অপেক্ষা করুন</button>`
    :`<button class="btn ghost" disabled>✅ সম্পন্ন করেছি</button>`;
-  return `<div class="adcard glass"><div class="aic">${CH_ICON[c.type]||'📢'}</div>
+  return `<div class="adcard glass"><div class="aic">${CH_ICON[c.type]||LOGO_TG}</div>
    <div><b>${escH(c.title)}</b><small class="rew">+${(+c.reward||0).toLocaleString()} 🍒</small>
    <small>${c.type==='tg_join'?(c.auto_verify?'জয়েন করে ✅ চাপ দিলে অটো-যাচাই হবে':'জয়েন করে ✅ চাপুন — বট অ্যাডমিন না থাকলে স্ক্রিনশট লাগতে পারে'):(CH_HINT[c.type]||'')}</small></div>
    <div style="margin-left:auto;display:flex;flex-direction:column;gap:8px;flex:none">
@@ -3425,7 +3433,7 @@ function netCard(n){const done=netDone(n.key),full=done>=n.limit;
   <div class="netpills"><span class="netpill">🍒 +${ECON.ad_reward.toLocaleString()}</span>
   <span class="netpill cnt">🕐 ${done}/${n.limit}</span></div></div>
   <button class="netbtn" ${full?'disabled':''} onclick="doNetAd('${n.key}')">${full?'✅ শেষ':'▶ দেখুন'}</button></div>`;}
-function ytCard(){return `<div class="netcard yt"><div class="netic yt">▶</div>
+function ytCard(){return `<div class="netcard yt"><div class="netic yt">${LOGO_YT}</div>
   <div class="netmid"><b>YouTube টাস্ক</b>
   <small>দেখুন, লাইক ও সাবস্ক্রাইব করে চেরি পান</small></div>
   <button class="netbtn" onclick="openYtTasks()">› খুলুন</button></div>`;}
