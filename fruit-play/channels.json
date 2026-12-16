@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T20:16:41.822641+06:00",
+ "updated": "2026-12-16T20:28:39.010965+06:00",
  "channels": [
   {
    "id": 2,
@@ -36,6 +36,15 @@
    "type": "tg_join",
    "watch_secs": 30,
    "auto_verify": true
+  },
+  {
+   "id": 9,
+   "title": "REFER & EARN | OFFICIAL",
+   "link": "https://t.me/gsoaoqhqhq",
+   "reward": 420,
+   "type": "tg_join",
+   "watch_secs": 30,
+   "auto_verify": false
   },
   {
    "id": 4,
