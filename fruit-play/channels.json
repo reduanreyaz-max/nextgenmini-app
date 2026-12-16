@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T22:03:19.094973+06:00",
+ "updated": "2026-12-16T22:07:38.993605+06:00",
  "channels": [
   {
    "id": 2,
@@ -48,8 +48,17 @@
   },
   {
    "id": 12,
-   "title": "Telegram গ্রুপে জয়েন করুন",
+   "title": "꧁༒☬ SHA ALOM ☬༒꧂",
    "link": "https://t.me/+0w49kKwXmw9lZTI9",
+   "reward": 420,
+   "type": "tg_join",
+   "watch_secs": 30,
+   "auto_verify": false
+  },
+  {
+   "id": 13,
+   "title": "꧁༒☬ SHA ALOM ☬༒꧂ ২",
+   "link": "https://t.me/+HZdiIwBZ2vo5ODM1",
    "reward": 420,
    "type": "tg_join",
    "watch_secs": 30,
@@ -572,6 +581,11 @@
   "7efe2c55f36cf0529a26dd68bce2e7331f312b1c94cf8cf883768323010e2bd3": [
    833,
    833,
+   0
+  ],
+  "c0c17dd41fd899502917801e92e814fce5867f9781031265aec8cc679b8e40ff": [
+   0,
+   0,
    0
   ],
   "6fefcef6da074835f8fc738dc92711a35e8c752f079cc224a5684dc93f575a51": [
