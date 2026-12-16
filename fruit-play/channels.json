@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T11:37:43.983792+06:00",
+ "updated": "2026-12-16T12:41:52.445784+06:00",
  "channels": [
   {
    "id": 2,
@@ -32,6 +32,15 @@
    "id": 7,
    "title": "CRYPTO BY RIYAZ",
    "link": "https://t.me/CryptoByRiyaz",
+   "reward": 420,
+   "type": "tg_join",
+   "watch_secs": 30,
+   "auto_verify": true
+  },
+  {
+   "id": 8,
+   "title": "KING OFFICIAL CHANNEL",
+   "link": "https://t.me/KING_OFFICIAL_CHANNEL_1",
    "reward": 420,
    "type": "tg_join",
    "watch_secs": 30,
