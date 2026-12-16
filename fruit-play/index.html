@@ -97,6 +97,11 @@ header{display:flex;align-items:center;gap:11px}
 .btn:active{transform:scale(.96)}.btn:disabled{opacity:.45}
 .btn .cnt{background:#000;color:#fff;border-radius:9px;padding:2px 9px;margin-left:8px;font-family:Outfit;font-weight:800;position:relative;z-index:1}
 .btn.ghost{background:var(--glass);color:#fff;border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.3);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+#claimBtn{position:sticky;top:8px;z-index:20;margin-top:12px;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+#claimBtn.claimready{animation:claimPulse 1.1s ease-in-out infinite}
+@keyframes claimPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+.adchoices{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin-top:10px}
+.adchoices .btn{padding:13px 4px;font-size:14px}
 .btn.claimready{background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;border:1px solid #86efac;box-shadow:0 10px 26px rgba(34,197,94,.55),inset 0 1px 0 rgba(255,255,255,.7)}
 .taskhead{font-weight:800;font-size:17px;margin:14px 2px 10px}
 .ticker{margin-top:15px;border-radius:16px;padding:10px 0;overflow:hidden;white-space:nowrap;font-size:13.5px;color:#e6e8ee}
@@ -809,6 +814,7 @@ body.fs #sodaFx{display:none}
  <div class="stats"><div class="stat glass"><b id="stBest">0</b><small>সেরা স্কোর</small></div>
  <div class="stat glass"><b id="paidTurns">5/5</b><small>PAID TURNS</small><span class="ptdots" id="ptDots"></span></div>
  <div class="stat glass"><b id="stMax" class="gold">+250</b><small>সর্বোচ্চ পুরস্কার</small></div></div>
+ <button class="btn" id="claimBtn" style="width:100%" onclick="claimReward()">🎁 পুরস্কার ক্লেইম করুন 🍒 +150 · 1 বিজ্ঞাপন</button>
  <div class="difflbl">কঠিনতা বাছুন</div>
  <div class="diff"><button onclick="setDiff(0,this)"><span class="dic" style="background:linear-gradient(145deg,#34d399,#059669)">💚</span><span class="dname">সহজ</span><small>ধীর · বেশি জীবন</small><span class="rpill">🍒 +100</span><span class="adline">▶ ক্লেইমে 1 বিজ্ঞাপন</span></button>
  <button class="sel" onclick="setDiff(1,this)"><span class="dic" style="background:linear-gradient(145deg,#fbbf24,#f59e0b)">⚡</span><span class="dname">মাঝারি</span><small>ক্লাসিক</small><span class="rpill">🍒 +150</span><span class="adline">▶ ক্লেইমে 1 বিজ্ঞাপন</span></button>
@@ -820,7 +826,6 @@ body.fs #sodaFx{display:none}
  <div id="startOverlay" onclick="startGame()"><span class="bigplay">▶</span><b id="overlayTxt">খেলা শুরু করতে চাপুন</b></div></div>
  <div class="pad" id="pad"></div>
  <p id="gameMsg" style="margin:11px;font-weight:700"></p>
- <button class="btn" id="claimBtn" style="width:100%;margin-top:10px" onclick="claimReward()">🎁 পুরস্কার ক্লেইম করুন 🍒 +150 · 1 বিজ্ঞাপন</button>
 </div></div>
 
 <div class="modal" id="unlockModal"><div class="sheet"><button class="x" type="button" aria-label="বন্ধ করুন" onclick="closeM('unlockModal')">✕</button>
@@ -830,7 +835,12 @@ body.fs #sodaFx{display:none}
  <h2 id="unlockAmt" style="font-family:Outfit;margin-top:6px">+2,500 🍒</h2>
  <p class="sub" id="unlockSub">🔓 আপনার অপেক্ষায়</p></div>
  <p class="sub" id="unlockProg">2-এর মধ্যে 0 বিজ্ঞাপন দেখা হয়েছে</p>
- <button class="btn" id="unlockAdBtn" style="width:100%" onclick="unlockAd()">▶ বিজ্ঞাপন 1/2 দেখুন</button>
+ <p class="sub" style="font-weight:700">📺 ৩টা বিজ্ঞাপন থেকে যেকোনো ১টায় চাপ দিয়ে পুরোটা দেখুন — পুরো দেখলেই যাচাই হবে ✅ মাঝপথে বন্ধ করলে যাচাই হবে না ❌</p>
+ <div class="adchoices">
+  <button class="btn" onclick="unlockAd('monetag')">▶ বিজ্ঞাপন ১</button>
+  <button class="btn" onclick="unlockAd('adsgram')">▶ বিজ্ঞাপন ২</button>
+  <button class="btn" onclick="unlockAd('miniads')">▶ বিজ্ঞাপন ৩</button></div>
+ <button class="btn ghost" id="unlockAdBtn" style="width:100%;margin-top:10px" disabled>👆 উপরের ৩টা থেকে ১টা বাছুন</button>
  <button class="btn ghost" style="width:100%;margin-top:10px" onclick="closeM('unlockModal')">পরে জন্য রাখুন</button></div></div>
 
 <div class="modal" id="howModal"><div class="sheet"><button class="x" type="button" aria-label="বন্ধ করুন" onclick="closeM('howModal')">✕</button>
@@ -1779,6 +1789,16 @@ function adBusyCheck(){if(adBusy&&Date.now()-adBusySince>150000){
   adBusy=false;logAd('app',false,'','busy_watchdog_reset');}
  return adBusy;}
 function adBusySet(v){adBusy=v;adBusySince=v?Date.now():0;}
+function showRewardAdPreferred(net,kind){if(window.BC_TEST){
+ if(adBusyCheck()){lastAdReason='busy';return Promise.resolve(false);}
+ adBusySet(true);lastAdNet='demo';toast('📺 বিজ্ঞাপন লোড হচ্ছে...');
+ return showDemoAd(true).then(v=>{adBusySet(false);
+  lastAdReason=v?'completed':'early_close';
+  logAd('demo',v,kind||'reward',lastAdReason);return v;});}
+ return new Promise(res=>{
+ if(adBusyCheck()){lastAdReason='busy';logAd('app',false,kind||'reward','busy');return res(false);}
+ adBusySet(true);toast('📺 বিজ্ঞাপন লোড হচ্ছে...');
+ runAdChain(adChain(net)).then(ok=>{adBusySet(false);res(ok);});});}
 function showRewardAd(kind){if(window.BC_TEST){
  if(adBusyCheck()){lastAdReason='busy';return Promise.resolve(false);}
  adBusySet(true);lastAdNet='demo';
@@ -1956,13 +1976,33 @@ function renderPaid(){const l=paidLeft();const b=$('paidTurns');if(!b)return;
  b.textContent=l+'/5';
  $('ptDots').innerHTML=[0,1,2,3,4].map(i=>'<i class="'+(i<l?'on':'')+'"></i>').join('');}
 const cv=$('cv'),ctx=cv.getContext('2d');
-function setDiff(d,btn){diff=d;document.querySelectorAll('.diff button').forEach(b=>b.classList.remove('sel'));
+/* Pending game claim (owner 2026-12-16): claim button stays UP and
+   visible; the next game cannot start until the pending reward is
+   claimed by choosing 1 of 3 ads and watching it fully (verified
+   only on the SDK completed callback — never a click inside the ad). */
+function pendingClaim(){try{const q=JSON.parse(
+ localStorage.getItem('fp_pending_claim')||'null');
+ return q&&+q.amt>0?q:null;}catch(e){return null;}}
+function savePendingClaim(){if(gameBase>0)localStorage.setItem(
+ 'fp_pending_claim',JSON.stringify({amt:gameBase,need:diffAds[diff],
+ game:cur?cur.id:'',diff:diff,ts:Date.now()}));}
+function clearPendingClaim(){localStorage.removeItem('fp_pending_claim');}
+function renderClaimBtn(){const b=$('claimBtn');if(!b)return;
+ const q=pendingClaim(),amt=gameBase>0?gameBase:(q?+q.amt:0);
+ b.classList.toggle('claimready',amt>0);
+ b.textContent=amt>0
+  ?'🎁 এখনই ক্লেইম করুন 🍒 +'+amt+' · ৩ বিজ্ঞাপন থেকে ১টা দেখুন'
+  :'🎁 পুরস্কার ক্লেইম করুন 🍒 +'+diffReward[diff]+' · '+diffAds[diff]+' বিজ্ঞাপন';}
+function setDiff(d,btn){if(pendingClaim()&&paidLeft()>0){
+  toast('🎁 আগে আগের পুরস্কার ক্লেইম করুন — তারপর পরের গেম');renderClaimBtn();return;}
+ diff=d;document.querySelectorAll('.diff button').forEach(b=>b.classList.remove('sel'));
  btn.classList.add('sel');gameBase=0;$('stMax').textContent='+'+diffReward[d];
  $('claimBtn').textContent='🎁 পুরস্কার ক্লেইম করুন 🍒 +'+diffReward[d]+' · '+diffAds[d]+' বিজ্ঞাপন';hap();
  if(cur&&!playing)drawIdle();}
 function openGame(id){if(window.__cleanup3d)window.__cleanup3d();cv.ontouchstart=cv.ontouchmove=cv.ontouchend=cv.onmousemove=cv.onclick=null;cur=GAMES.find(g=>g.id===id);cv.width=400;cv.height=380;ctx.setTransform(1,0,0,1,0,0);$('gameHero').textContent=cur.emo;
  $('heroBanner').className='herobanner hero-'+id;$('heroBanner').dataset.emo=cur.emo;$('gameTitle').textContent=cur.name;$('gameHow').textContent=cur.how;$('stMax').textContent='+'+diffReward[diff];renderPaid();gameBase=0;
- $('claimBtn').textContent='🎁 পুরস্কার ক্লেইম করুন 🍒 +'+diffReward[diff]+' · '+diffAds[diff]+' বিজ্ঞাপন';
+ const _pq=pendingClaim();if(_pq){gameBase=+_pq.amt;diff=+_pq.diff||diff;}
+ renderClaimBtn();
  $('stBest').textContent=localStorage.getItem('best_'+id)||0;
  $('gameMsg').textContent='▶️ খেলা শুরু করতে বড় বাটনে বা স্ক্রিনে চাপুন';
  $('playBtn').textContent='▶ খেলুন';buildPad(id);
@@ -1988,8 +2028,9 @@ function endGame(pts,msg){gamesPlayed++;localStorage.setItem('fp_games',gamesPla
  $('gameMsg').textContent=(msg||'খেলা শেষ!')+' স্কোর '+score+
   (gameBase>0?(paidLeft()>0?' · 🎁 ক্লেইমে '+diffAds[diff]+' বিজ্ঞাপন দেখলেই +'+gameBase+' 🍒'
    :' · আজকের PAID TURNS শেষ — ক্লেইম কাল 🌙'):'');
- $('claimBtn').textContent=gameBase>0
-  ?'🎁 পুরস্কার ক্লেইম করুন 🍒 +'+gameBase+' · '+diffAds[diff]+' বিজ্ঞাপন':'🎮 আবার খেলুন';
+ if(gameBase>0)savePendingClaim();renderClaimBtn();
+ if(gameBase>0)setTimeout(()=>{const sh=document.querySelector('#gameModal .sheet');
+  if(sh)sh.scrollTop=0;$('claimBtn').scrollIntoView({behavior:'smooth',block:'center'});},350);
  $('playBtn').textContent='🔁 আবার খেলুন';
  $('overlayTxt').textContent='🔁 আবার খেলতে চাপুন';
  $('startOverlay').style.display='flex';setGameGate(true);gameOverAd();
@@ -2019,26 +2060,29 @@ function claimReward(){if(gameBase<=0)return toast('আগে গেম খে�
  unlockAds=0;unlockNeed=diffAds[diff];unlockAmt=gameBase;hap('medium');
  $('unlockAmt').textContent='+'+unlockAmt+' 🍒';
  $('unlockSub').textContent='📺 '+unlockNeed+' বিজ্ঞাপন শেষ করলেই +'+unlockAmt+' 🍒 ব্যালেন্সে যাবে';
- $('unlockProg').textContent=unlockNeed+'-এর মধ্যে 0 বিজ্ঞাপন দেখা হয়েছে';
- $('unlockAdBtn').textContent='▶ বিজ্ঞাপন 1/'+unlockNeed+' দেখুন';
+ $('unlockProg').textContent=unlockNeed+'-এর মধ্যে 0 বিজ্ঞাপন যাচাই হয়েছে';
+ $('unlockAdBtn').textContent='👆 ৩টা থেকে ১টা বাছুন (১/'+unlockNeed+')';
  $('unlockModal').classList.add('on');}
-function unlockAd(){if(adBusyCheck())return toast('⏳ বিজ্ঞাপন চলছে — শেষ হলে আবার চাপুন');
+function unlockAd(net){if(adBusyCheck())return toast('⏳ বিজ্ঞাপন চলছে — শেষ হলে আবার চাপুন');
  if(adCapLeft()<=0)return toast('আজকের বিজ্ঞাপন পুরস্কারের সীমা শেষ 🌙');
- hap();const btn=$('unlockAdBtn');btn.disabled=true;
- showRewardAd('game-claim').then(ok=>{btn.disabled=false;
-  if(!ok)return adFailToast();
+ hap();const btn=$('unlockAdBtn');
+ btn.textContent='📺 বিজ্ঞাপন চলছে — পুরোটা দেখুন...';
+ showRewardAdPreferred(net||'monetag','game-claim').then(ok=>{
+  if(!ok){btn.textContent='❌ যাচাই হয়নি — ৩টা থেকে আবার ১টা বাছুন';
+   toast('❌ বিজ্ঞাপন যাচাই হয়নি — পুরোটা দেখলেই ক্লেইম হবে');
+   return adFailToast();}
   countCompletedAd();unlockAds++;setGameGate(false);
   recordHist('ad',(NET_NAME[lastAdNet]||'বিজ্ঞাপন')+' পুরো দেখা — গেম পুরস্কার আনলক ('+unlockAds+'/'+unlockNeed+')',0);
-  $('unlockProg').textContent=unlockNeed+'-এর মধ্যে '+unlockAds+' বিজ্ঞাপন দেখা হয়েছে';
+  $('unlockProg').textContent=unlockNeed+'-এর মধ্যে '+unlockAds+' বিজ্ঞাপন যাচাই হয়েছে ✅';
   if(unlockAds>=unlockNeed){
-   add(unlockAmt,'game','গেম পুরস্কার'+(cur?' — '+cur.name:''));usePaidTurn();gameBase=0;confetti();hap('heavy');
+   add(unlockAmt,'game','গেম পুরস্কার'+(cur?' — '+cur.name:''));usePaidTurn();gameBase=0;clearPendingClaim();renderClaimBtn();confetti();hap('heavy');
    toast('✅ +'+unlockAmt.toLocaleString()+' 🍒 যোগ হয়েছে · ব্যালেন্স '+bal.toLocaleString()+' 🍒');
    $('unlockSub').textContent='✅ ব্যালেন্সে যোগ হয়েছে! মোট +'+unlockAmt+' 🍒';
    $('unlockAdBtn').textContent='✅ নেওয়া হয়েছে';
-   $('claimBtn').textContent='🎁 পুরস্কার ক্লেইম করুন 🍒 +'+diffReward[diff]+' · '+diffAds[diff]+' বিজ্ঞাপন';
+   renderClaimBtn();
    setTimeout(()=>closeM('unlockModal'),900);}
   else{$('unlockSub').textContent='✅ '+unlockAds+'/'+unlockNeed+' বিজ্ঞাপন শেষ — আরেকটা দেখলেই +'+unlockAmt+' 🍒';
-   $('unlockAdBtn').textContent='▶ বিজ্ঞাপন '+(unlockAds+1)+'/'+unlockNeed+' দেখুন';}});}
+   $('unlockAdBtn').textContent='👆 আবার ৩টা থেকে ১টা বাছুন ('+(unlockAds+1)+'/'+unlockNeed+')';}});}
 function reviveYes(){closeM('reviveModal');
  showRewardAd('revive').then(ok=>{
   if(ok){countCompletedAd();setGameGate(false);
@@ -2050,6 +2094,10 @@ function reviveYes(){closeM('reviveModal');
 function reviveNo(){closeM('reviveModal');if(reviveEndCb)reviveEndCb();}
 let gateBusy=false;
 function startGame(){if(playing||!cur||gateBusy)return;
+ const _pq=pendingClaim();
+ if(_pq&&paidLeft()>0){gameBase=+_pq.amt;diff=+_pq.diff||diff;renderClaimBtn();
+  toast('🎁 পরের গেমের আগে +'+_pq.amt+' 🍒 ক্লেইম করুন — ৩ বিজ্ঞাপন থেকে ১টা পুরো দেখুন');
+  claimReward();return;}
  if(gameGateOn()){
   if(adCapLeft()<=0)return toast('আজকের বিজ্ঞাপন সীমা শেষ — কাল আবার খেলুন 🌙');
   gateBusy=true;
