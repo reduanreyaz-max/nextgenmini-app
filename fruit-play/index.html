@@ -635,10 +635,11 @@ body.fs #sodaFx{display:none}
  <div class="fjcard glass">
   <div style="font-size:44px">📢🖤🍒</div>
   <h2>আমাদের চ্যানেলে জয়েন করুন</h2>
-  <p>আসসালামু আলাইকুম! খেলা শুরুর আগে নিচের চ্যানেলগুলোতে <b>জয়েন করুন</b> আর চ্যানেলের একটা পোস্টে <b>রিঅ্যাক্ট/লাইক ❤️👍</b> দিন। তারপর যাচাই করলেই অ্যাপ খুলবে ইনশাআল্লাহ। <b>সবগুলো চ্যানেলেই</b> জয়েন করতে হবে — একটা বাকি থাকলেও যাচাই সম্পন্ন হবে না।</p>
+  <p>আসসালামু আলাইকুম! 🌸<br><b>১)</b> নিচের ২টা চ্যানেলে জয়েন করুন<br><b>২)</b> ✅ যাচাই করুন চাপুন<br><b>৩)</b> তারপর গেম খেলুন 🎮<br><br>ℹ️ জয়েন/যাচাই <b>শুধু উইথড্রর জন্য বাধ্যতামূলক</b>। এখন না চাইলে <b>❌ বন্ধ করুন</b> চেপে গেম/টাস্ক খেলতে পারবেন।</p>
   <div id="fjList"></div>
   <button class="fjbtn verify" onclick="forceVerify()">✅ জয়েন + রিঅ্যাক্ট করেছি — যাচাই করুন</button>
   <button class="fjbtn later" onclick="loadChannels();toast('🔄 যাচাই চেক হচ্ছে...')">🔄 যাচাই শেষ — আবার চেক করুন</button>
+  <button class="fjbtn later" onclick="forceClose()">❌ বন্ধ করুন — এখন গেম খেলব</button>
   <div class="fjnote">বট আপনার চ্যানেল জয়েন অটো-যাচাই করবে। রিঅ্যাক্ট Telegram-এর নিয়মে অটো-যাচাই করা যায় না — তবু পোস্টে রিঅ্যাক্ট দিয়ে আসুন। বটে যাচাই শেষ করে অ্যাপে ফিরলেই পপআপ নিজে নিজে বন্ধ হবে ইনশাআল্লাহ (সর্বোচ্চ ১–২ মিনিট লাগতে পারে; তখন «🔄 আবার চেক করুন» চাপুন)। যাচাই শেষ হলে এই পপআপ আর আসবে না।</div>
  </div>
 </div>
@@ -3185,6 +3186,7 @@ function startForcePoll(){/* Bot verifies live, but the result reaches
   const el=document.getElementById('forceJoin');
   if(!el||!el.classList.contains('on')||n>40){clearInterval(forcePoll);forcePoll=null;return;}
   loadChannels();},3000);}
+function forceClose(){hap();const el=document.getElementById('forceJoin');if(el)el.classList.remove('on');try{sessionStorage.setItem('bc_force_closed','1')}catch(e){}toast('🎮 গেম খেলুন! উইথড্রর আগে চ্যানেলে জয়েন করে নেবেন 🌸');maybeAutoIp();}
 function forceVerify(){hap();
  toast('🤖 বটে গিয়ে Start/✅ যাচাই চাপুন, তারপর অ্যাপে ফিরুন — পপআপ নিজে বন্ধ হবে');
  const u='https://t.me/BlackCherryPlayBot?start=force_verify';
@@ -3193,6 +3195,7 @@ function forceVerify(){hap();
 async function maybeShowForce(){
  const el=document.getElementById('forceJoin');if(!el)return;
  const uid=user?.id;
+ try{if(sessionStorage.getItem('bc_force_closed')){el.classList.remove('on');maybeAutoIp();return;}}catch(e){}
  if(uid&&localStorage.getItem('fp_force_ok_v2_'+uid)){el.classList.remove('on');maybeAutoIp();return;}
  if(uid&&(FORCE.verified.length||FORCE.owners.length)){
   const h=await sha256hex(String(uid));
