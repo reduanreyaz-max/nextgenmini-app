@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARIYAN CHAT — আলটিমেট হোয়াটসঅ্যাপ স্টাইল মেসেঞ্জার</title>
+    <meta name="description" content="ARIYAN CHAT একটি আধুনিক, সম্পূর্ণ সুরক্ষিত এবং হোয়াটসঅ্যাপ স্টাইল প্রফেশনাল মেসেজিং অ্যাপ্লিকেশন। অটো রিপ্লাই, মাল্টিপল অ্যাকাউন্ট এবং রিয়েল-টাইম চ্যাট।">
+    
+    <!-- Google Fonts: Inter & Noto Sans Bengali -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --wa-green: #00a884;
+            --wa-dark-green: #005c4b;
+            --wa-light-green: #25d366;
+            --wa-bg: #efeae2;
+            --wa-chat-bg: #f0f2f5;
+            --wa-dark-bg: #111b21;
+            --wa-dark-panel: #202c33;
+            --wa-dark-chat: #0b141a;
+            --text-main: #111b21;
+            --text-muted: #667781;
+        }
+
+        body {
+            font-family: 'Noto Sans Bengali', 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
+
+        .dark-mode {
+            background-color: var(--wa-dark-bg);
+            color: #e9edef;
+        }
+
+        /* Glassmorphism & Gradients */
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .dark-mode .glass-nav {
+            background: rgba(17, 27, 33, 0.85);
+        }
+
+        .hero-gradient {
+            background: linear-gradient(135deg, #00a884 0%, #005c4b 100%);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+        }
+        .dark-mode ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        /* App Frame Shadow */
+        .phone-frame {
+            box-shadow: 0 25px 50px -12px rgba(0, 168, 132, 0.25), 0 0 0 12px #202c33;
+        }
+
+        /* Animations */
+        @keyframes pulse-subtle {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+        .animate-pulse-subtle {
+            animation: pulse-subtle 4s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .animate-float {
+            animation: float 3s infinite ease-in-out;
+        }
+
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: flex;
+        }
+    </style>
+</head>
+<body class="transition-colors duration-300">
+
+    <!-- Sticky Navigation -->
+    <header class="fixed top-0 left-0 right-0 z-50 glass-nav border-b border-gray-200 dark:border-gray-800 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-12 h-12 rounded-2xl hero-gradient flex items-center justify-center text-white text-2xl shadow-lg group-hover:rotate-6 transition-transform">
+                    <i class="fa-solid fa-comments"></i>
+                </div>
+                <div>
+                    <span class="text-2xl font-black tracking-tight bg-gradient-to-r from-emerald-600 to-teal-700 bg-clip-text text-transparent">ARIYAN CHAT</span>
+                    <span class="block text-[10px] font-bold text-emerald-600 tracking-widest uppercase">Ultimate Messenger</span>
+                </div>
+            </a>
+
+            <!-- Desktop Menu -->
+            <nav class="hidden md:flex items-center gap-8 font-medium">
+                <a href="#hero" class="hover:text-emerald-600 transition-colors">হোম</a>
+                <a href="#features" class="hover:text-emerald-600 transition-colors">ফিচারসমূহ</a>
+                <a href="#webapp" class="hover:text-emerald-600 transition-colors">লাইভ অ্যাপ প্রিভিউ</a>
+                <a href="#download" class="hover:text-emerald-600 transition-colors">ডাউনলোড</a>
+                <a href="#contact" class="hover:text-emerald-600 transition-colors">যোগাযোগ</a>
+            </nav>
+
+            <div class="flex items-center gap-4">
+                <!-- Dark Mode Toggle -->
+                <button id="themeToggle" class="w-10 h-10 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center text-gray-700 dark:text-yellow-400 hover:scale-105 transition-transform" aria-label="Toggle Dark Mode">
+                    <i class="fa-solid fa-moon dark:hidden"></i>
+                    <i class="fa-solid fa-sun hidden dark:block"></i>
+                </button>
+
+                <a href="#webapp" class="hidden sm:inline-flex items-center gap-2 px-6 py-2.5 rounded-full hero-gradient text-white font-semibold shadow-lg shadow-emerald-600/25 hover:shadow-emerald-600/40 hover:scale-105 transition-all">
+                    <span>অ্যাপ ওপেন করুন</span>
+                    <i class="fa-solid fa-arrow-right text-sm"></i>
+                </a>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" class="md:hidden w-10 h-10 rounded-lg bg-gray-100 dark:bg-gray-800 flex items-center justify-center text-gray-700 dark:text-gray-200">
+                    <i class="fa-solid fa-bars text-lg"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Nav Dropdown -->
+        <div id="mobileMenu" class="hidden md:hidden absolute top-full left-0 right-0 bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800 px-6 py-4 flex flex-col gap-4 shadow-xl">
+            <a href="#hero" class="mobile-link py-2 font-medium">হোম</a>
+            <a href="#features" class="mobile-link py-2 font-medium">ফিচারসমূহ</a>
+            <a href="#webapp" class="mobile-link py-2 font-medium">লাইভ অ্যাপ প্রিভিউ</a>
+            <a href="#download" class="mobile-link py-2 font-medium">ডাউনলোড</a>
+            <a href="#contact" class="mobile-link py-2 font-medium">যোগাযোগ</a>
+            <a href="#webapp" class="w-full text-center py-3 rounded-xl hero-gradient text-white font-semibold">অ্যাপ ওপেন করুন</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero" class="pt-32 pb-20 md:pt-40 md:pb-32 overflow-hidden relative">
+        <div class="absolute inset-0 -z-10 opacity-30 dark:opacity-10 pointer-events-none">
+            <div class="absolute top-1/4 left-10 w-72 h-72 bg-emerald-400 rounded-full blur-3xl"></div>
+            <div class="absolute bottom-10 right-10 w-96 h-96 bg-teal-500 rounded-full blur-3xl"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 text-sm font-semibold animate-pulse-subtle">
+                        <i class="fa-solid fa-crown text-amber-500"></i>
+                        <span>আসসালামু আলাইকুম! স্বাগতম ARIYAN CHAT-এ</span>
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-tight">
+                        হোয়াটসঅ্যাপের মতো <span class="bg-gradient-to-r from-emerald-600 to-teal-600 bg-clip-text text-transparent">স্মার্ট ও প্রফেশনাল</span> মেসেঞ্জার
+                    </h1>
+
+                    <p class="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto lg:mx-0">
+                        অটো রিপ্লাই সিস্টেম, মাল্টিপল অ্যাকাউন্ট সুইচিং, ভয়েস-ভিডিও কল এবং রিয়েল-টাইম চ্যাটিংয়ের এক দুর্দান্ত অভিজ্ঞতা। অ্যান্ড্রয়েড, আইফোন এবং ওয়েবের জন্য প্রস্তুত।
+                    </p>
+
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-4">
+                        <a href="#webapp" class="px-8 py-4 rounded-2xl hero-gradient text-white font-bold shadow-xl shadow-emerald-600/30 hover:scale-105 transition-transform flex items-center gap-3">
+                            <i class="fa-solid fa-mobile-screen-button text-xl"></i>
+                            <span>লাইভ অ্যাপ টেস্ট করুন</span>
+                        </a>
+                        <a href="#download" class="px-8 py-4 rounded-2xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 font-bold hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors flex items-center gap-3 shadow-sm">
+                            <i class="fa-brands fa-android text-emerald-500 text-xl"></i>
+                            <span>APK ডাউনলোড</span>
+                        </a>
+                    </div>
+
+                    <div class="pt-6 flex items-center justify-center lg:justify-start gap-8 border-t border-gray-200 dark:border-gray-800 text-sm text-gray-500 dark:text-gray-400">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-shield-halved text-emerald-600"></i>
+                            <span>১০০% নিরাপদ ডেটা</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-bolt text-amber-500"></i>
+                            <span>ফাস্ট রিয়েল-টাইম</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-infinity text-blue-500"></i>
+                            <span>সীমাহীন চ্যাট</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Graphic / Mockup Preview -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-[280px] sm:w-[320px] h-[580px] bg-gray-900 rounded-[45px] p-3.5 phone-frame animate-float">
+                        <!-- Phone Notch / Island -->
+                        <div class="absolute top-5 left-1/2 -translate-x-1/2 w-32 h-6 bg-black rounded-full z-20 flex items-center justify-center">
+                            <div class="w-3 h-3 bg-gray-900 rounded-full mr-2"></div>
+                            <div class="w-12 h-1.5 bg-gray-800 rounded-full"></div>
+                        </div>
+
+                        <!-- Screen Content -->
+                        <div class="w-full h-full bg-white dark:bg-gray-950 rounded-[35px] overflow-hidden flex flex-col text-gray-800 dark:text-gray-100 relative">
+                            <!-- Mini App Header -->
+                            <div class="pt-10 pb-3 px-4 bg-[#00a884] text-white flex items-center justify-between">
+                                <div class="flex items-center gap-2">
+                                    <div class="w-8 h-8 rounded-full bg-white text-[#00a884] font-bold flex items-center justify-center text-sm">AC</div>
+                                    <span class="font-bold text-lg">ARIYAN CHAT</span>
+                                </div>
+                                <div class="flex items-center gap-3 text-sm">
+                                    <i class="fa-solid fa-search"></i>
+                                    <i class="fa-solid fa-ellipsis-vertical"></i>
+                                </div>
+                            </div>
+                            <!-- Mock Chat List inside phone -->
+                            <div class="flex-1 p-3 space-y-3 overflow-y-auto bg-[#efeae2] dark:bg-[#0b141a]">
+                                <div class="bg-white dark:bg-[#202c33] p-3 rounded-xl shadow-sm flex items-center gap-3">
+                                    <img src="https://picsum.photos/seed/user1/100/100" class="w-12 h-12 rounded-full object-cover" alt="User">
+                                    <div class="flex-1 min-w-0">
+                                        <div class="flex justify-between items-center"><h4 class="font-bold text-sm truncate">আরিয়ান (Developer)</h4><span class="text-[10px] text-emerald-600">১২:৩০ PM</span></div>
+                                        <p class="text-xs text-gray-500 dark:text-gray-400 truncate">আসসালামu আলাইকুম! অ্যাপটি কেমন লাগল?</p>
+                                    </div>
+                                </div>
+                                <div class="bg-white dark:bg-[#202c33] p-3 rounded-xl shadow-sm flex items-center gap-3">
+                                    <img src="https://picsum.photos/seed/user2/100/100" class="w-12 h-12 rounded-full object-cover" alt="User">
+                                    <div class="flex-1 min-w-0">
+                                        <div class="flex justify-between items-center"><h4 class="font-bold text-sm truncate">অটো রিপ্লাই বট 🤖</h4><span class="text-[10px] text-gray-400">১১:১৫ AM</span></div>
+                                        <p class="text-xs text-gray-500 dark:text-gray-400 truncate">স্বাগতম! আপনার অটো রিপ্লাই চালু আছে।</p>
+                                    </div>
+                                </div>
+                                <div class="bg-white dark:bg-[#202c33] p-3 rounded-xl shadow-sm flex items-center gap-3">
+                                    <img src="https://picsum.photos/seed/user3/100/100" class="w-12 h-12 rounded-full object-cover" alt="User">
+                                    <div class="flex-1 min-w-0">
+                                        <div class="flex justify-between items-center"><h4 class="font-bold text-sm truncate">টেক গ্রুপ 🚀</h4><span class="text-[10px] text-gray-400">গতকাল</span></div>
+                                        <p class="text-xs text-gray-500 dark:text-gray-400 truncate">সবার APK ফাইল রেডি হয়েছে!</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Mini Nav -->
+                            <div class="py-2 bg-white dark:bg-[#111b21] border-t border-gray-200 dark:border-gray-800 flex justify-around text-xs text-gray-500 dark:text-gray-400">
+                                <span class="text-emerald-600 font-bold flex flex-col items-center"><i class="fa-solid fa-comment-dots text-base"></i> চ্যাট</span>
+                                <span class="flex flex-col items-center"><i class="fa-solid fa-circle-notch text-base"></i> স্ট্যাটাস</span>
+                                <span class="flex flex-col items-center"><i class="fa-solid fa-phone text-base"></i> কল</span>
+                                <span class="flex flex-col items-center"><i class="fa-solid fa-gear text-base"></i> সেটিংস</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-20 bg-gray-50 dark:bg-gray-900/50 border-y border-gray-200 dark:border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <span class="px-4 py-1.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-600 font-semibold text-sm">প্রিমিয়াম ফিচারসমূহ</span>
+                <h2 class="text-3xl sm:text-4xl font-bold">হোয়াটসঅ্যাপের সেরা ফিচারগুলো এখন এক অ্যাপে</h2>
+                <p class="text-gray-600 dark:text-gray-400">ARIYAN CHAT অ্যাপে রয়েছে উন্নতমানের সিকিউরিটি, অটো রিপ্লাই এবং ক্রস-প্ল্যাটফর্ম সুবিধা।</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="bg-white dark:bg-gray-800 p-8 rounded-3xl shadow-lg shadow-gray-100 dark:shadow-none border border-gray-100 dark:border-gray-700 hover:-translate-y-2 transition-transform">
+                    <div class="w-14 h-14 rounded-2xl bg-emerald-100 dark:bg-emerald-950 text-emerald-600 flex items-center justify-center text-2xl mb-6">
+                        <i class="fa-solid fa-robot"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">স্মার্ট অটো রিপ্লাই সিস্টেম</h3>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">প্রতিটি অ্যাকাউন্টের জন্য আলাদা অটো রিপ্লাই অন/অফ করার সুবিধা। কাস্টম মেসেজ ও ডিলে সেট করুন সহজেই।</p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="bg-white dark:bg-gray-800 p-8 rounded-3xl shadow-lg shadow-gray-100 dark:shadow-none border border-gray-100 dark:border-gray-700 hover:-translate-y-2 transition-transform">
+                    <div class="w-14 h-14 rounded-2xl bg-teal-100 dark:bg-teal-950 text-teal-600 flex items-center justify-center text-2xl mb-6">
+                        <i class="fa-solid fa-users-gear"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">মাল্টিপল অ্যাকাউন্ট</h3>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">একাধিক ডেমো অ্যাকাউন্ট তৈরি করুন এবং এক ক্লিকেই অ্যাকাউন্ট সুইচ করুন। প্রতিটি অ্যাকাউন্টের ডেটা সম্পূর্ণ আলাদা থাকবে।</p>
+                </div>
+
+—
+                <!-- Feature 3 -->
+                <div class="bg-white dark:bg-gray-800 p-8 rounded-3xl shadow-lg shadow-gray-100 dark:shadow-none border border-gray-100 dark:border-gray-700 hover:-translate-y-2 transition-transform">
+                    <div class="w-14 h-14 rounded-2xl bg-green-100 dark:bg-green-950 text-green-600 flex items-center justify-center text-2xl mb-6">
+                        <i class="fa-solid fa-phone-volume"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">ভয়েস ও ভিডিও কল</h3>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">WebRTC প্রযুক্তির মাধ্যমে হাই-কোয়ালিটি ভয়েস ও ভিডিও কল। ইনকামিং কল স্ক্রিন, রিসিভ/রিজেক্ট এবং কল হিস্ট্রি।</p>
+                </div>
+
+                <!-- Feature 4 -->
+                <div class="bg-white dark:bg-gray-800 p-8 rounded-3xl shadow-lg shadow-gray-100 dark:shadow-none border border-gray-100 dark:border-gray-700 hover:-translate-y-2 transition-transform">
+                    <div class="w-14 h-14 rounded-2xl bg-blue-100 dark:bg-blue-950 text-blue-600 flex items-center justify-center text-2xl mb-6">
+                        <i class="fa-solid fa-user-group"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">গ্রুপ চ্যাট ও এডমিন</h3>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">গ্রুপ তৈরি করুন, মেম্বার অ্যাড বা রিমুভ করুন, গ্রুপ অ্যাডমিন ম্যানেজ করুন এবং গ্রুপ মেসেজিং উপভোগ করুন।</p>
+                </div>
+
+                <!-- Feature 5 -->
+                <div class="bg-white dark:bg-gray-800 p-8 rounded-3xl shadow-lg shadow-gray-100 dark:shadow-none border border-gray-100 dark:border-gray-700 hover:-translate-y-2 transition-transform">
+                    <div class="w-14 h-14 rounded-2xl bg-amber-100 dark:bg-amber-950 text-amber-600 flex items-center justify-center text-2xl mb-6">
+                        <i class="fa-solid fa-circle-notch"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">২৪ ঘণ্টার স্ট্যাটাস</h3>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">ফটো, ভিডিও ও টেক্সট স্ট্যাটাস শেয়ার করুন। ২৪ ঘণ্টা পর স্বয়ংক্রিয়ভাবে স্ট্যাটাস এক্সপায়ার হবে এবং ভিউয়ার লিস্ট দেখা যাবে।</p>
+                </div>
+
+                <!-- Feature 6 -->
+                <div class="bg-white dark:bg-gray-800 p-8 rounded-3xl shadow-lg shadow-gray-100 dark:shadow-none border border-gray-100 dark:border-gray-700 hover:-translate-y-2 transition-transform">
+                    <div class="w-14 h-14 rounded-2xl bg-purple-100 dark:bg-purple-950 text-purple-600 flex items-center justify-center text-2xl mb-6">
+                        <i class="fa-solid fa-database"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">ফায়ারবেস ব্যাকএন্ড</h3>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">ফায়ারবেস অথেন্টিকেশন, ক্লাউড ফায়ারস্টোর এবং রিয়েল-টাইম সিঙ্ক্রোনাইজেশনের মাধ্যমে আপনার ডেটা সর্বদা সুরক্ষিত ও নিরাপদ।</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Web App Preview Section -->
+    <section id="webapp" class="py-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12 space-y-4">
+                <span class="px-4 py-1.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-600 font-semibold text-sm">লাইভ ইন্টারঅ্যাক্টিভ প্রিভিউ</span>
+                <h2 class="text-3xl sm:text-4xl font-bold">ARIYAN CHAT ওয়েব অ্যাপ ইন্টারফেস</h2>
+                <p class="text-gray-600 dark:text-gray-400">নিচের সিমুলেটরে ক্লিক করে অ্যাপের চ্যাট, স্ট্যাটাস, কল এবং সেটিংস ট্যাবগুলো সরাসরি টেস্ট করুন।</p>
+            </div>
+
+            <!-- Simulated App Container -->
+            <div class="max-w-4xl mx-auto bg-white dark:bg-[#111b21] rounded-3xl shadow-2xl border border-gray-200 dark:border-gray-800 overflow-hidden flex flex-col md:flex-row h-[650px]">
+                
+                <!-- Sidebar / Navigation Panel inside App -->
+                <div class="w-full md:w-80 bg-gray-50 dark:bg-[#202c33] border-r border-gray-200 dark:border-gray-800 flex flex-col justify-between">
+                    <div>
+                        <!-- App Header Profile -->
+                        <div class="p-4 bg-gray-100 dark:bg-[#111b21] flex items-center justify-between border-b border-gray-200 dark:border-gray-800">
+                            <div class="flex items-center gap-3">
+                                <img src="https://picsum.photos/seed/ariyan/100/100" class="w-10 h-10 rounded-full object-cover border-2 border-emerald-500" alt="Profile">
+                                <div>
+                                    <h4 class="font-bold text-sm" id="currentProfileName">আরিয়ান আহমেদ</h4>
+                                    <span class="text-xs text-emerald-600 font-medium">অনলাইন</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3 text-gray-600 dark:text-gray-300">
+                                <button onclick="switchAccountModal()" title="অ্যাকাউন্ট সুইচ করুন" class="hover:text-emerald-500"><i class="fa-solid fa-users"></i></button>
+                                <button title="নতুন চ্যাট" class="hover:text-emerald-500"><i class="fa-solid fa-message"></i></button>
+                            </div>
+                        </div>
+
+                        <!-- Search Bar -->
+                        <div class="p-3">
+                            <div class="bg-white dark:bg-[#111b21] rounded-xl px-3 py-2 flex items-center gap-2 border border-gray-200 dark:border-gray-700">
+                                <i class="fa-solid fa-search text-gray-400 text-sm"></i>
+                                <input type="text" placeholder="চ্যাট বা মেসেজ খুঁজুন..." class="bg-transparent border-none text-xs w-full focus:outline-none dark:text-white">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Nav Tabs -->
+                    <div class="grid grid-cols-4 bg-gray-100 dark:bg-[#111b21] border-t border-gray-200 dark:border-gray-800 py-3 text-center text-xs font-semibold text-gray-500 dark:text-gray-400">
+                        <button onclick="switchTab('chats')" id="tabBtn-chats" class="tab-btn flex flex-col items-center gap-1 text-emerald-600 dark:text-emerald-400 active-tab">
+                            <i class="fa-solid fa-comments text-lg"></i>
+                            <span>চ্যাট</span>
+                        </button>
+                        <button onclick="switchTab('updates')" id="tabBtn-updates" class="tab-btn flex flex-col items-center gap-1 hover:text-emerald-600">
+                            <i class="fa-solid fa-circle-notch text-lg"></i>
+                            <span>স্ট্যাটাস</span>
+                        </button>
+                        <button onclick="switchTab('calls')" id="tabBtn-calls" class="tab-btn flex flex-col items-center gap-1 hover:text-emerald-600">
+                            <i class="fa-solid fa-phone text-lg"></i>
+                            <span>কল</span>
+                        </button>
+                        <button onclick="switchTab('settings')" id="tabBtn-settings" class="tab-btn flex flex-col items-center gap-1 hover:text-emerald-600">
+                            <i class="fa-solid fa-gear text-lg"></i>
+                            <span>সেটিংস</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Main Content Panel inside App -->
+                <div class="flex-1 flex flex-col bg-[#efeae2] dark:bg-[#0b141a] relative overflow-hidden">
+
+                    <!-- Tab 1: Chats Content -->
+                    <div id="tab-chats" class="tab-content active flex-col h-full">
+                        <div class="p-4 bg-white dark:bg-[#202c33] border-b border-gray-200 dark:border-gray-800 flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <img src="https://picsum.photos/seed/friend1/100/100" class="w-10 h-10 rounded-full object-cover">
+                                <div>
+                                    <h4 class="font-bold text-sm">তানভীর হাসান</h4>
+                                    <span class="text-[11px] text-gray-400">টাইপিং করছে...</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-4 text-emerald-600">
+                                <i class="fa-solid fa-video cursor-pointer" onclick="alert('ভিডিও কল শুরু হচ্ছে...')"></i>
+                                <i class="fa-solid fa-phone cursor-pointer" onclick="alert('ভয়েস কল শুরু হচ্ছে...')"></i>
+                            </div>
+                        </div>
+
+                        <!-- Chat Messages List -->
+                        <div class="flex-1 p-4 overflow-y-auto space-y-3">
+                            <div class="flex justify-start">
+                                <div class="bg-white dark:bg-[#202c33] p-3 rounded-2xl rounded-tl-none max-w-xs text-xs shadow-sm">
+                                    <p>আসসালামু আলাইকুম আরিয়ান ভাই! কেমন আছেন?</p>
+                                    <span class="block text-[9px] text-gray-400 text-right mt-1">১০:১৫ AM</span>
+                                </div>
+                            </div>
+                            <div class="flex justify-end">
+                                <div class="bg-[#d9fdd3] dark:bg-[#005c4b] p-3 rounded-2xl rounded-tr-none max-w-xs text-xs shadow-sm text-gray-900 dark:text-white">
+                                    <p>ওয়ালাইকুম আসসালাম! আলহামদুলিল্লাহ ভালো আছি। বলুন?</p>
+                                    <span class="block text-[9px] text-gray-500 dark:text-gray-300 text-right mt-1">১০:১৬ AM <i class="fa-solid fa-check-double text-emerald-500"></i></span>
+                                </div>
+                            </div>
+                            <div class="flex justify-start">
+                                <div class="bg-white dark:bg-[#202c33] p-3 rounded-2xl rounded-tl-none max-w-xs text-xs shadow-sm">
+                                    <p>অটো রিপ্লাই সিস্টেমটি চমৎকার কাজ করছে! 🤖</p>
+                                    <span class="block text-[9px] text-gray-400 text-right mt-1">১০:১৭ AM</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Chat Input Bar -->
+                        <div class="p-3 bg-white dark:bg-[#202c33] border-t border-gray-200 dark:border-gray-800 flex items-center gap-3">
+                            <i class="fa-regular fa-face-smile text-xl text-gray-500 cursor-pointer"></i>
+                            <i class="fa-solid fa-paperclip text-xl text-gray-500 cursor-pointer"></i>
+                            <input type="text" id="chatInputBox" placeholder="একটি মেসেজ লিখুন..." class="flex-1 bg-gray-100 dark:bg-[#111b21] px-4 py-2.5 rounded-xl text-xs border-none focus:outline-none dark:text-white">
+                            <button onclick="sendMessage()" class="w-10 h-10 rounded-full hero-gradient text-white flex items-center justify-center shadow-md">
+                                <i class="fa-solid fa-paper-plane text-sm"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Tab 2: Updates (Status) Content -->
+                    <div id="tab-updates" class="tab-content flex-col h-full p-4 overflow-y-auto space-y-4">
+                        <h3 class="font-bold text-base">স্ট্যাটাসসমূহ</h3>
+                        <div class="flex items-center gap-3 bg-white dark:bg-[#202c33] p-3 rounded-2xl shadow-sm">
+                            <div class="relative">
+                                <img src="https://picsum.photos/seed/ariyan/100/100" class="w-12 h-12 rounded-full border-2 border-emerald-500 p-0.5 object-cover">
+                                <span class="absolute bottom-0 right-0 w-4 h-4 bg-emerald-500 rounded-full text-white text-[10px] flex items-center justify-center">+</span>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm">আমার স্ট্যাটাস</h4>
+                                <span class="text-xs text-gray-400">স্ট্যাটাস আপডেট করতে ট্যাপ করুন</span>
+                            </div>
+                        </div>
+                        <h4 class="text-xs font-semibold text-gray-400 uppercase tracking-wider">সাম্প্রতিক আপডেট</h4>
+                        <div class="bg-white dark:bg-[#202c33] p-3 rounded-2xl shadow-sm flex items-center gap-3">
+                            <img src="https://picsum.photos/seed/friend2/100/100" class="w-12 h-12 rounded-full border-2 border-amber-500 p-0.5 object-cover">
+                            <div>
+                                <h5 class="font-bold text-sm">রাহিম আহমেদ</h5>
+                                <span class="text-xs text-gray-400">আজ, ১১:৩০ AM</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tab 3: Calls Content -->
+                    <div id="tab-calls" class="tab-content flex-col h-full p-4 overflow-y-auto space-y-4">
+                        <h3 class="font-bold text-base">কল হিস্ট্রি</h3>
+                        <div class="bg-white dark:bg-[#202c33] p-3 rounded-2xl shadow-sm flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <img src="https://picsum.photos/seed/friend3/100/100" class="w-12 h-12 rounded-full object-cover">
+                                <div>
+                                    <h4 class="font-bold text-sm">সাকলাইন মুস্তাক</h4>
+                                    <span class="text-xs text-emerald-600 flex items-center gap-1"><i class="fa-solid fa-arrow-down-left"></i> ইনকামিং ভয়েস কল</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3 text-emerald-600 text-lg">
+                                <i class="fa-solid fa-phone"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tab 4: Settings & Auto Reply Content -->
+                    <div id="tab-settings" class="tab-content flex-col h-full p-4 overflow-y-auto space-y-4">
+                        <h3 class="font-bold text-base">অটো রিপ্লাই ও সেটিংস</h3>
+                        
+                        <!-- Auto Reply Switch Box -->
+                        <div class="bg-white dark:bg-[#202c33] p-4 rounded-2xl shadow-sm space-y-3">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <h4 class="font-bold text-sm">অটো রিপ্লাই সিস্টেম (Auto Reply)</h4>
+                                    <p class="text-[11px] text-gray-400">কেউ মেসেজ পাঠালে স্বয়ংক্রিয়ভাবে রিপ্লাই যাবে।</p>
+                                </div>
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" id="autoReplyToggle" checked class="sr-only peer" onchange="toggleAutoReply()">
+                                    <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-600"></div>
+                                </label>
+                            </div>
+                            <div class="pt-2">
+                                <label class="text-xs font-semibold text-gray-500 dark:text-gray-400 block mb-1">অটো রিপ্লাই মেসেজ:</label>
+                                <input type="text" id="autoReplyMsg" value="আসসালামু আলাইকুম! বর্তমানে আমি ব্যাস্ত আছি, কিছুক্ষণ পর যোগাযোগ করব।" class="w-full bg-gray-100 dark:bg-[#111b21] p-2 rounded-xl text-xs border border-gray-200 dark:border-gray-700 dark:text-white">
+                            </div>
+                        </div>
+
+                        <!-- Account Management Box -->
+                        <div class="bg-white dark:bg-[#202c33] p-4 rounded-2xl shadow-sm space-y-3">
+                            <h4 class="font-bold text-sm">অ্যাকাউন্ট ম্যানেজমেন্ট</h4>
+                            <div class="flex gap-2">
+                                <button onclick="createNewAccount()" class="px-4 py-2 bg-emerald-600 text-white rounded-xl text-xs font-semibold hover:bg-emerald-700 transition-colors">+ নতুন অ্যাকাউন্ট</button>
+                                <button onclick="alert('অ্যাকাউন্ট মুছে ফেলা হয়েছে!')" class="px-4 py-2 bg-red-100 text-red-600 rounded-xl text-xs font-semibold hover:bg-red-200 transition-colors">অ্যাকাউন্ট ডিলিট</button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Download & Build Section -->
+    <section id="download" class="py-20 bg-gray-50 dark:bg-gray-900/50 border-t border-gray-200 dark:border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-gradient-to-r from-emerald-600 to-teal-700 rounded-3xl p-8 sm:p-12 text-white shadow-2xl relative overflow-hidden flex flex-col lg:flex-row items-center justify-between gap-8">
+                <div class="absolute -right-20 -bottom-20 w-96 h-96 bg-white/10 rounded-full blur-3xl pointer-events-none"></div>
+
+                <div class="space-y-4 max-w-xl text-center lg:text-left">
+                    <span class="px-4 py-1.5 rounded-full bg-white/20 text-white font-semibold text-sm">ডাউনলোড ও সোর্স কোড</span>
+                    <h2 class="text-3xl sm:text-4xl font-black">আপনার ডিভাইসে ARIYAN CHAT ইনস্টল করুন</h2>
+                    <p class="text-emerald-100 text-sm sm:text-base leading-relaxed">অ্যান্ড্রয়েড APK, iOS Build Project এবং সম্পূর্ণ Flutter ক্রস-প্লাটফর্ম সোর্স কোড সংগ্রহ করুন আজই।</p>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-center gap-4">
+                    <a href="tel:+8801700000000" class="px-6 py-4 rounded-2xl bg-white text-emerald-800 font-bold shadow-lg hover:scale-105 transition-transform flex items-center gap-3">
+                        <i class="fa-brands fa-android text-2xl text-emerald-600"></i>
+                        <div class="text-left">
+                            <span class="block text-[10px] text-gray-500 font-normal">অ্যান্ড্রয়েড সাপোর্ট</span>
+                            <span class="text-sm">APK ডাউনলোড</span>
+                        </div>
+                    </a>
+
+                    <a href="https://wa.me/8801700000000?text=আসসালামু আলাইকুম,%20ARIYAN%20CHAT%20সোর্স%20কোড%20নিতে%20চাই।" target="_blank" rel="noopener noreferrer" class="px-6 py-4 rounded-2xl bg-gray-900 text-white font-bold shadow-lg hover:scale-105 transition-transform flex items-center gap-3">
+                        <i class="fa-brands fa-whatsapp text-2xl text-emerald-400"></i>
+                        <div class="text-left">
+                            <span class="block text-[10px] text-gray-400 font-normal">সরাসরি যোগাযোগ</span>
+                            <span class="text-sm">হোয়াটসঅ্যাপ চ্যাট</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Footer Section -->
+    <footer id="contact" class="bg-white dark:bg-gray-950 text-gray-700 dark:text-gray-300 pt-16 pb-12 border-t border-gray-200 dark:border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl hero-gradient flex items-center justify-center text-white text-xl">
+                            <i class="fa-solid fa-comments"></i>
+                        </div>
+                        <span class="text-xl font-black bg-gradient-to-r from-emerald-600 to-teal-700 bg-clip-text text-transparent">ARIYAN CHAT</span>
+                    </div>
+                    <p class="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">
+                        আসসালামু আলাইকুম! ARIYAN CHAT হলো আপনার আধুনিক মেসেজিংয়ের বিশ্বস্ত প্ল্যাটফর্ম। অটো রিপ্লাই ও রিয়েল-টাইম চ্যাটিংয়ের সেরা অভিজ্ঞতা।
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-sm mb-4 text-gray-900 dark:text-white uppercase tracking-wider">দ্রুত লিংক</h4>
+                    <ul class="space-y-2 text-xs">
+                        <li><a href="#hero" class="hover:text-emerald-600 transition-colors">হোম পেজ</a></li>
+                        <li><a href="#features" class="hover:text-emerald-600 transition-colors">ফিচারসমূহ</a></li>
+                        <li><a href="#webapp" class="hover:text-emerald-600 transition-colors">ওয়েব অ্যাপ প্রিভিউ</a></li>
+                        <li><a href="#download" class="hover:text-emerald-600 transition-colors">ডাউনলোড APK</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-sm mb-4 text-gray-900 dark:text-white uppercase tracking-wider">প্রযুক্তি ও ব্যাকএন্ড</h4>
+                    <ul class="space-y-2 text-xs text-gray-500 dark:text-gray-400">
+                        <li><i class="fa-solid fa-check text-emerald-500 mr-1.5"></i> Firebase Authentication</li>
+                        <li><i class="fa-solid fa-check text-emerald-500 mr-1.5"></i> Cloud Firestore</li>
+                        <li><i class="fa-solid fa-check text-emerald-500 mr-1.5"></i> WebRTC Real-Time Calling</li>
+                        <li><i class="fa-solid fa-check text-emerald-500 mr-1.5"></i> Flutter Cross-Platform</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-sm mb-4 text-gray-900 dark:text-white uppercase tracking-wider">যোগাযোগ করুন</h4>
+                    <ul class="space-y-3 text-xs">
+                        <li>
+                            <a href="https://wa.me/8801700000000" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 text-emerald-600 font-semibold hover:underline">
+                                <i class="fa-brands fa-whatsapp text-base"></i> WhatsApp: +880 1700-000000
+                            </a>
+                        </li>
+                        <li>
+                            <a href="tel:+8801700000000" class="flex items-center gap-2 hover:text-emerald-600 transition-colors">
+                                <i class="fa-solid fa-phone text-base text-gray-400"></i> কল করুন: +880 1700-000000
+                            </a>
+                        </li>
+                        <li>
+                            <a href="mailto:support@ariyanchat.com" class="flex items-center gap-2 hover:text-emerald-600 transition-colors">
+                                <i class="fa-solid fa-envelope text-base text-gray-400"></i> support@ariyanchat.com
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 border-t border-gray-200 dark:border-gray-800 text-center text-xs text-gray-500 dark:text-gray-400 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <p>&copy; ২০২৪ ARIYAN CHAT. সর্বস্বত্ব সংরক্ষিত।</p>
+                <div class="flex items-center gap-4">
+                    <a href="#" class="hover:text-emerald-600">গোপনীয়তা নীতি</a>
+                    <a href="#" class="hover:text-emerald-600">শর্তাবলী</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Inline JavaScript for Interactivity -->
+    <script>
+        // Dark Mode Toggle Logic
+        const themeToggle = document.getElementById('themeToggle');
+        const htmlElement = document.documentElement;
+
+        themeToggle.addEventListener('click', () => {
+            htmlElement.classList.toggle('dark-mode');
+            htmlElement.classList.toggle('dark');
+        });
+
+        // Mobile Menu Toggle Logic
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Web App Simulated Tabs Switching
+        function switchTab(tabName) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            // Remove active style from all buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('text-emerald-600', 'dark:text-emerald-400');
+                btn.classList.add('text-gray-500', 'dark:text-gray-400');
+            });
+
+            // Show selected tab
+            const activeTab = document.getElementById(`tab-${tabName}`);
+            if (activeTab) {
+                activeTab.classList.add('active');
+            }
+
+            // Highlight selected button
+            const activeBtn = document.getElementById(`tabBtn-${tabName}`);
+            if (activeBtn) {
+                activeBtn.classList.remove('text-gray-500', 'dark:text-gray-400');
+                activeBtn.classList.add('text-emerald-600', 'dark:text-emerald-400');
+            }
+        }
+
+        // Send Message Simulation inside Web App Chat
+        function sendMessage() {
+            const input = document.getElementById('chatInputBox');
+            const messageText = input.value.trim();
+            if(!messageText) return;
+
+            const chatContainer = document.querySelector('#tab-chats .overflow-y-auto');
+            
+            // Append User Message
+            const userMsgHTML = `
+                <div class="flex justify-end">
+                    <div class="bg-[#d9fdd3] dark:bg-[#005c4b] p-3 rounded-2xl rounded-tr-none max-w-xs text-xs shadow-sm text-gray-900 dark:text-white">
+                        <p>${messageText}</p>
+                        <span class="block text-[9px] text-gray-500 dark:text-gray-300 text-right mt-1">ঠিক এইমাত্র <i class="fa-solid fa-check-double text-emerald-500"></i></span>
+                    </div>
+                </div>
+            `;
+            chatContainer.insertAdjacentHTML('beforeend', userMsgHTML);
+            input.value = '';
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+
+            // Simulate Auto Reply if enabled
+            const autoReplyToggle = document.getElementById('autoReplyToggle');
+            if(autoReplyToggle && autoReplyToggle.checked) {
+                const replyText = document.getElementById('autoReplyMsg').value || "স্বয়ংক্রিয় উত্তর: মেসেজ পেয়েছি!";
+                setTimeout(() => {
+                    const botMsgHTML = `
+                        <div class="flex justify-start">
+                            <div class="bg-white dark:bg-[#202c33] p-3 rounded-2xl rounded-tl-none max-w-xs text-xs shadow-sm">
+                                <p class="text-emerald-600 font-semibold mb-0.5">[অটো রিপ্লাই 🤖]</p>
+                                <p>${replyText}</p>
+                                <span class="block text-[9px] text-gray-400 text-right mt-1">স্বয়ংক্রিয়</span>
+                            </div>
+                        </div>
+                    `;
+                    chatContainer.insertAdjacentHTML('beforeend', botMsgHTML);
+                    chatContainer.scrollTop = chatContainer.scrollHeight;
+                }, 1000);
+            }
+        }
+
+        // Enter key listener for chat input
+        document.getElementById('chatInputBox')?.addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+
+        // Account Switch & Create Simulation
+        function switchAccountModal() {
+            const accounts = ["আরিয়ান আহমেদ (Demo 1)", "তানভীর হাসান (Demo 2)", "ফাতেমা আক্তার (Demo 3)"];
+            let choice = prompt("একাউন্ট সুইচ করুন:\n১. আরিয়ান আহমেদ\n২. তানভীর হাসান\n৩. ফাতেমা আক্তার\n\nনাম্বার লিখুন (১-৩):", "১");
+            if(choice === "2") {
+                document.getElementById('currentProfileName').innerText = "তানভীর হাসান";
+                alert("তানভীর হাসান অ্যাকাউন্টে সুইচ করা হয়েছে!");
+            } else if(choice === "3") {
+                document.getElementById('currentProfileName').innerText = "ফাতেমা আক্তার";
+                alert("ফাতেমা আক্তার অ্যাকাউন্টে সুইচ করা হয়েছে!");
+            } else if(choice === "1") {
+                document.getElementById('currentProfileName').innerText = "আরিয়ান আহমেদ";
+                alert("আরিয়ান আহমেদ অ্যাকাউন্টে সুইচ করা হয়েছে!");
+            }
+        }
+
+        function createNewAccount() {
+            let newName = prompt("নতুন ডেমো অ্যাকাউন্টের নাম লিখুন:");
+            if(newName) {
+                document.getElementById('currentProfileName').innerText = newName;
+                alert(`অভিনন্দন! "${newName}" নামে নতুন অ্যাকাউন্ট তৈরি হয়েছে।`);
+            }
+        }
+
+        function toggleAutoReply() {
+            const status = document.getElementById('autoReplyToggle').checked;
+            alert(status ? "অটো রিপ্লাই সিস্টেম অন করা হয়েছে।" : "অটো রিপ্লাই সিস্টেম অফ করা হয়েছে।");
+        }
+    </script>
+</body>
+</html>
