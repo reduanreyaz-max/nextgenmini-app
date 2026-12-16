@@ -718,7 +718,7 @@ body.fs #sodaFx{display:none}
  <div class="wdConv" id="wdConv"></div>
  <button class="btn" style="width:100%;margin-top:12px" onclick="withdraw()">উইথড্র রিকোয়েস্ট পাঠান</button>
   <p style="color:var(--mut);font-size:12px;margin-top:8px">🛡️ উইথড্রর আগে বট পুরো অ্যাকাউন্ট চেক করবে — সব চ্যানেলে জয়েন, ক্যাপচা, ২টা গেম আর ডিভাইস যাচাই ঠিক থাকলেই রিকোয়েস্ট যাবে। কোনো সমস্যা থাকলে উইথড্র স্থগিত থাকবে আর বটে কারণ জানিয়ে দেওয়া হবে।</p>
- <p style="color:var(--mut);font-size:12px;margin-top:8px" id="wdRate">রেট: 100,000 🍒 = ৳120 = 1 USDT · 💚 USDT: পাবেন সর্বনিম্ন 0.10 USDT / 10 cent (10,000 🍒) + ফি 0.01 USDT / 1 cent (1,000 🍒) = মোট 11,000 🍒 · 🩷 বিকাশ/নগদ: পাবেন সর্বনিম্ন ৳20 (16,667 🍒) + ফি ৳5 (4,167 🍒) = মোট 20,834 🍒 · মালিক Approve করলে পেমেন্ট পাঠানো হবে ইনশাআল্লাহ।</p>
+ <p style="color:var(--mut);font-size:12px;margin-top:8px" id="wdRate">রেট: 100,000 🍒 = ৳120 = 1 USDT · 💚 USDT: পাবেন সর্বনিম্ন 0.20 USDT (20,000 🍒) + ফি 0.02 USDT (2,000 🍒) = মোট 22,000 🍒 · 🩷 বিকাশ/নগদ: পাবেন সর্বনিম্ন ৳30 (25,000 🍒) + ফি ৳5 (4,167 🍒) = মোট 29,167 🍒 · মালিক Approve করলে পেমেন্ট পাঠানো হবে ইনশাআল্লাহ।</p>
  <div id="wdList"></div></div>
  <div class="card glass"><h3>🛡️ IP/ডিভাইস চেক</h3><p style="color:var(--mut);font-size:14px;margin-top:6px">এক ডিভাইসে একটাই অ্যাকাউন্ট — অ্যাপে ঢুকলেই IP/ডিভাইস চেক অটোমেটিক হয়ে যায়, কোনো বাটন চাপতে হয় না। চেক শেষে ওয়েলকাম বোনাস পেলেই রেফারেল গণনা হয় ইনশাআল্লাহ।</p></div>
  <div class="card glass" id="histCard"><h3>🧾 আয়ের ইতিহাস</h3>
@@ -1335,7 +1335,7 @@ function render(){
  $('streakDays').innerHTML=STREAK_R.map((r,i)=>
   `<div class="sday ${i<streak.n?'done':i===streak.n?'next':''}"><div class="circ">${i<streak.n?'✓':'+'+r}</div><small>Day ${i+1}</small></div>`).join('');
  $('streakBtn').textContent=streak.last===todayKey()?'✅ আজকের Claim নেওয়া হয়েছে':'🎁 Claim +'+STREAK_R[Math.min(6,streak.n)]+' 🍒';
- $('wdProg').style.width=Math.min(100,bal/Math.max(1,(window.WD_RULE?WD_RULE.usdt.min+WD_RULE.usdt.fee:11000))*100)+'%';
+ $('wdProg').style.width=Math.min(100,bal/Math.max(1,(window.WD_RULE?WD_RULE.usdt.min+WD_RULE.usdt.fee:22000))*100)+'%';
  $('stEarn').textContent=earned.toLocaleString()+' 🍒';$('stGames').textContent=gamesPlayed;
  $('stStreak').textContent=streak.best+' দিন';
  const w=localStorage.getItem('fp_wallet');if(w)$('walletTxt').textContent=w;
@@ -2959,13 +2959,16 @@ async function loadChannels(){
    FORCE.channels=best.force_channels;
   FORCE.verified=Array.isArray(best.force_verified)?best.force_verified:[];
   FORCE.owners=Array.isArray(best.owner_hashes)?best.owner_hashes:[];
-  maybeShowForce();
-  if(best.economy)applyEconomy(best.economy);
   window.BIO_HASHES=Array.isArray(best.bio_verified)?best.bio_verified:[];
   window.DEVICE_HASHES=Array.isArray(best.device_verified)?best.device_verified:[];
+  window.BC_CONFIG_LOADED=true;
+  if(best.economy)applyEconomy(best.economy);
   if(best.withdraw&&window.applyWdConfig)applyWdConfig(best.withdraw);
-  renderTasks();return;}
- CHANNELS=[];renderTasks();}
+  renderTasks();maybeShowForce();return;}
+ CHANNELS=[];renderTasks();
+ /* Config fetch failed: still run the entry flow so the automatic
+    IP/device check is not silently skipped (2026-12-16 fix). */
+ window.BC_CONFIG_LOADED=true;maybeShowForce();}
 function escH(x){return String(x??'').replace(/[&<>"']/g,
  c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function openChLink(i){const c=CHANNELS[i];if(!c)return;hap();
@@ -3030,24 +3033,36 @@ setTimeout(maybeShowForce,900);
    Keyboard-button launch -> sendData to bot (app closes, bot replies).
    Inline/menu launch -> automatic deep link back to the bot. */
 let ipAutoStarted=false;
+async function ipVerifiedRemote(uid){
+ const h=await sha256hex(uid);if(!h)return false;
+ if(window.DEVICE_HASHES&&DEVICE_HASHES.includes(h))return true;
+ if(FORCE.owners&&FORCE.owners.includes(h))return true;
+ return false;}
 async function maybeAutoIp(){
  if(ipAutoStarted||window.BC_TEST||!user?.id)return;
  const uid=String(user.id);
+ /* Wait briefly for channels.json so DEVICE_HASHES is known before
+    deciding (previously the 900ms timer raced the fetch and the
+    check either re-ran forever or was skipped). */
+ for(let i=0;i<24&&!window.BC_CONFIG_LOADED;i++)
+  await new Promise(r=>setTimeout(r,250));
+ if(await ipVerifiedRemote(uid)){
+  try{localStorage.setItem('bc_ip_ok_'+uid,'1');
+      sessionStorage.removeItem('bc_ip_try_'+uid);}catch(e){}
+  const el0=document.getElementById('ipCheck');
+  if(el0)el0.classList.remove('on');return;}
+ /* Self-heal: a stale local "ok" flag (set before the bot actually
+    received the check) must not skip the check forever. */
  try{
-  if(localStorage.getItem('bc_ip_ok_'+uid))return;
-  if(sessionStorage.getItem('bc_ip_try_'+uid))return;
+  if(localStorage.getItem('bc_ip_ok_'+uid)&&window.BC_CONFIG_LOADED)
+   localStorage.removeItem('bc_ip_ok_'+uid);
+  const lastTry=+sessionStorage.getItem('bc_ip_try_'+uid)||0;
+  if(lastTry&&Date.now()-lastTry<45000)return; /* retry after 45s */
  }catch(e){}
- if(window.DEVICE_HASHES&&DEVICE_HASHES.length){
-  const h=await sha256hex(uid);
-  if(h&&DEVICE_HASHES.includes(h)){
-   try{localStorage.setItem('bc_ip_ok_'+uid,'1');}catch(e){} return;}}
- if(FORCE.owners&&FORCE.owners.length){
-  const h=await sha256hex(uid);
-  if(h&&FORCE.owners.includes(h))return;}
  ipAutoStarted=true;
  const el=document.getElementById('ipCheck');
  if(el)el.classList.add('on');
- await new Promise(r=>setTimeout(r,1400));
+ await new Promise(r=>setTimeout(r,1200));
  let devOwner='';
  try{devOwner=localStorage.getItem('bc_device_owner')||'';}catch(e){}
  const sameDeviceOther=!!(devOwner&&devOwner!==uid);
@@ -3061,19 +3076,47 @@ async function maybeAutoIp(){
    localStorage.setItem('fp_welcome_local','1');
    add(ECON.welcome_bonus,'welcome','ওয়েলকাম বোনাস');}
  }
+ const link='https://t.me/BlackCherryPlayBot?start=dev_'+bcDevice+'_'+bcFp+'_'+gamesPlayed+'_'+adsWatchedTotal();
  const inline=new URLSearchParams(location.search).get('inline')==='1';
  if(!inline&&tg&&tg.sendData){
-  try{localStorage.setItem('bc_ip_ok_'+uid,'1');}catch(e){}
-  tg.sendData(JSON.stringify({type:'device',device:bcDevice,fp:bcFp,
-   games:gamesPlayed,ads:adsWatchedTotal()}));
-  await new Promise(r=>setTimeout(r,1500));
-  try{localStorage.removeItem('bc_ip_ok_'+uid);}catch(e){}
+  /* Keyboard launch: sendData reaches the bot and closes the app.
+     Menu/inline launches cannot sendData, so fall through to the
+     automatic deep link below if the app is still open. */
+  try{tg.sendData(JSON.stringify({type:'device',device:bcDevice,fp:bcFp,
+   games:gamesPlayed,ads:adsWatchedTotal()}));}catch(e){}
+  await new Promise(r=>setTimeout(r,900));
  }
- try{sessionStorage.setItem('bc_ip_try_'+uid,'1');}catch(e){}
- const link='https://t.me/BlackCherryPlayBot?start=dev_'+bcDevice+'_'+bcFp+'_'+gamesPlayed+'_'+adsWatchedTotal();
+ try{sessionStorage.setItem('bc_ip_try_'+uid,String(Date.now()));}catch(e){}
+ const t=document.getElementById('ipTitle'),x=document.getElementById('ipText');
+ if(t&&!sameDeviceOther)t.textContent='🛡️ বটে যাচাই শেষ করুন';
+ if(x&&!sameDeviceOther)x.innerHTML='বট খুলে <b>Start</b> চাপ দিলেই IP/ডিভাইস চেক সম্পন্ন হবে, তারপর অ্যাপে ফিরুন ইনশাআল্লাহ।';
+ const card=el?el.querySelector('.fjcard'):null;
+ if(card&&!document.getElementById('ipRetryBtn')){
+  const b=document.createElement('button');
+  b.id='ipRetryBtn';b.className='fjbtn verify';
+  b.textContent='🤖 বটে গিয়ে Start চাপুন';
+  b.onclick=()=>{try{sessionStorage.removeItem('bc_ip_try_'+uid);}catch(e){}
+   ipAutoStarted=false;
+   if(tg&&tg.openTelegramLink)tg.openTelegramLink(link);
+   else window.open(link,'_blank');};
+  card.appendChild(b);}
  if(tg&&tg.openTelegramLink)tg.openTelegramLink(link);
  else window.open(link,'_blank');
 }
+/* Returning to the app after the bot Start: re-check remote status;
+   if verified, close the overlay; otherwise allow an automatic retry. */
+document.addEventListener('visibilitychange',async()=>{
+ if(document.hidden||!user?.id)return;
+ const uid=String(user.id);
+ const el=document.getElementById('ipCheck');
+ if(!el||!el.classList.contains('on'))return;
+ await loadChannels();
+ if(await ipVerifiedRemote(uid)){
+  try{localStorage.setItem('bc_ip_ok_'+uid,'1');
+      sessionStorage.removeItem('bc_ip_try_'+uid);}catch(e){}
+  el.classList.remove('on');ipAutoStarted=false;
+  toast('✅ IP/ডিভাইস চেক সম্পন্ন আলহামদুলিল্লাহ');}
+});
 function channelCards(){
  if(CHANNELS===null)return '<div class="adcard glass"><div class="aic">⏳</div><div><b>চ্যানেল টাস্ক লোড হচ্ছে...</b></div></div>';
  if(!CHANNELS.length)return '<div class="adcard glass"><div class="aic">📢</div><div><b>শীঘ্রই নতুন চ্যানেল টাস্ক আসবে ইনশাআল্লাহ</b><small>মালিক চ্যানেল যোগ করলেই এখানে অটোমেটিক দেখাবে</small></div></div>';
@@ -3203,7 +3246,7 @@ function shareRef(){const u='https://t.me/share/url?url='+encodeURIComponent($('
 /* ===== PAYMENTS: bKash / Nagad / USDT BEP-20 =====
    Rate: 100,000 cherries = 1 USDT = ৳120.
    USDT: receive min 0.20 (20,000) + fee 0.02 (2,000) = total 22,000 cherries.
-   bKash/Nagad: receive min ৳20 (16,667) + fee ৳5 (4,167) = total 20,834. USDT: receive min 0.10 (10,000) + fee 0.01 (1,000) = total 11,000.
+   bKash/Nagad: receive min ৳30 (25,000) + fee ৳5 (4,167) = total 29,167.
    Amount entered = TOTAL cherries deducted incl. fee. */
 const PAY={
  bkash:{name:'বিকাশ',en:'bKash',icon:'b',bg:'linear-gradient(145deg,#f06292,#e2136e)',ph:'বিকাশ নম্বর (01XXXXXXXXX)',key:'fp_pay_bkash'},
@@ -3211,7 +3254,7 @@ const PAY={
  usdt:{name:'USDT',en:'USDT BEP-20',icon:'₮',bg:'linear-gradient(145deg,#3ecf9b,#26a17b)',ph:'BEP20 ওয়ালেট ঠিকানা (0x...)',key:'fp_wallet'}};
 let payMethod=localStorage.getItem('fp_pay_method')||'bkash';
 let WD_TAKA=120,RATE_CH=100000; /* 100,000 🍒 = ৳120 = 1 USDT */
-let WD_RULE={usdt:{min:10000,fee:1000},bkash:{min:16667,fee:4167},nagad:{min:16667,fee:4167}};
+let WD_RULE={usdt:{min:20000,fee:2000},bkash:{min:25000,fee:4167},nagad:{min:25000,fee:4167}};
 function wdRule(m){return WD_RULE[m]||WD_RULE.bkash;}
 window.applyWdConfig=function(w){try{
  if(+w.rate_bdt>0)WD_TAKA=+w.rate_bdt;
