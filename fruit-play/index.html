@@ -665,6 +665,7 @@ body.fs #sodaFx{display:none}
   <div class="balMascot mascot-slot"></div>
   <div class="row"><button class="btn" onclick="go('profile',document.querySelector('[data-pg=profile]'))">💸 তুলুন</button>
   <button class="btn ghost" onclick="go('tasks',document.querySelector('[data-pg=tasks]'))">🚀 আরও আয় করুন</button></div></div>
+ <button class="btn" id="homeScreenBtn" style="width:100%;margin:12px 0;font-size:17px;padding:16px" onclick="addHomeScreen()">🏠 হোম স্ক্রিনে যোগ করুন</button>
  <div class="tiles">
   <div class="tile glass" onclick="go('friends',document.querySelector('[data-pg=friends]'))"><div class="tic">👥</div><b>আমন্ত্রণ</b></div>
   <div class="tile glass" onclick="go('games',document.querySelector('nav .center'))"><div class="tic">🎮</div><b>গেম</b></div>
@@ -1397,6 +1398,9 @@ document.querySelectorAll('.themeGrid').forEach(gr=>{gr.innerHTML=THEMES.map(t=>
   <div class="prev" style="background:${t.prev}"><i style="background:${t.bar}"></i></div>
   <b>${t.name}</b><small>${t.sub} · ট্যাপ করলেই লাগবে</small></div>`).join('');});
 applyTheme(localStorage.getItem('fp_theme')||'pink');
+function addHomeScreen(){try{if(tg&&typeof tg.addToHomeScreen==='function'){tg.addToHomeScreen();toast('🏠 হোম স্ক্রিনে যোগ করার অনুমতি দিন');setTimeout(checkHomeScreen,1500);}else{toast('এই Telegram-এ হোম স্ক্রিন অপশন পাওয়া যাচ্ছে না');}}catch(e){toast('হোম স্ক্রিনে যোগ করা যায়নি');}}
+function checkHomeScreen(){try{if(tg&&typeof tg.checkHomeScreenStatus==='function'){tg.checkHomeScreenStatus(function(st){if(st==='added'){var b=document.getElementById('homeScreenBtn');if(b)b.style.display='none';}});}}catch(e){}}
+setTimeout(checkHomeScreen,800);
 function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2300);}
 function confetti(){const c=document.createElement('div');c.className='confetti';
  const cols=['#ffffff','#c9ccd4','#8e939e','#3a3c42','#e8eaee'];
