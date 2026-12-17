@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T18:39:43.171557+06:00",
+ "updated": "2026-12-17T18:56:38.000997+06:00",
  "channels": [
   {
    "id": 12,
@@ -9,6 +9,15 @@
    "type": "tg_join",
    "watch_secs": 30,
    "auto_verify": true
+  },
+  {
+   "id": 15,
+   "title": "♛ 𝑺𝒉𝒂𝒂𝒍𝒐𝒎 𝑻𝒆𝒄𝒉 𝑰𝒏𝒄𝒐𝒎𝒆 ♛",
+   "link": "https://t.me/eranbdt3",
+   "reward": 420,
+   "type": "tg_join",
+   "watch_secs": 30,
+   "auto_verify": false
   },
   {
    "id": 13,
@@ -785,6 +794,11 @@
   "24d6dee23c4b2e64c099757085b395ac05fb3c352a69f2d38d090db80f20cf87": [
    1420,
    1420,
+   0
+  ],
+  "728f643296e4579ee07ae9a9e75ba304775902574e30dd17be06f48f5b8fd07f": [
+   0,
+   0,
    0
   ],
   "6ccb3a34bb54dd297603a9ad4876c48e0627ccca2631ba1d1d173588155d570f": [
