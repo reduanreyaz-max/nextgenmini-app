@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="The Next Gen AI Bot - প্রিমিয়াম এআই সলিউশন এবং আধুনিক ডিজিটাল সেবা। আসসালামু আলাইকুম, আমাদের ওয়েবসাইট ভিজিট করার জন্য ধন্যবাদ।">
+    <title>The Next Gen AI Bot - প্রিমিয়াম টেকনোলজি প্ল্যাটফর্ম</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            900: '#312e81',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap');
+        body {
+            font-family: 'Hind Siliguri', sans-serif;
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #312e81 0%, #4f46e5 50%, #06b6d4 100%);
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #4f46e5 0%, #06b6d4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #4f46e5;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 antialiased selection:bg-indigo-500 selection:text-white">
+
+    <!-- Sticky Navigation -->
+    <nav class="sticky top-0 z-50 bg-white/90 backdrop-blur-md shadow-sm transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-cyan-500 flex items-center justify-center text-white text-2xl shadow-lg shadow-indigo-500/30">
+                        🤖
+                    </div>
+                    <span class="font-bold text-xl sm:text-2xl gradient-text">NextGen AI Bot</span>
+                </a>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#hero" class="font-medium text-gray-600 hover:text-indigo-600 transition-colors">হোম</a>
+                    <a href="#features" class="font-medium text-gray-600 hover:text-indigo-600 transition-colors">বৈশিষ্ট্যসমূহ</a>
+                    <a href="#services" class="font-medium text-gray-600 hover:text-indigo-600 transition-colors">সার্ভিস ও পণ্য</a>
+                    <a href="#gallery" class="font-medium text-gray-600 hover:text-indigo-600 transition-colors">গ্যালারি</a>
+                    <a href="#faq" class="font-medium text-gray-600 hover:text-indigo-600 transition-colors">প্রশ্নোত্তর</a>
+                    <a href="#contact" class="font-medium text-gray-600 hover:text-indigo-600 transition-colors">যোগাযোগ</a>
+                </div>
+
+                <!-- CTA Button -->
+                <div class="hidden md:block">
+                    <a href="https://wa.me/8801700000000?text=আসসালামু আলাইকুম, আমি আপনাদের সার্ভিস সম্পর্কে জানতে চাই।" target="_blank" rel="noopener noreferrer" class="bg-gradient-to-r from-indigo-600 to-cyan-500 text-white font-medium px-5 py-2.5 rounded-xl shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/40 hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center gap-2">
+                        <span>💬</span> হোয়াটসঅ্যাপে চ্যাট করুন
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="menu-btn" class="p-2 rounded-lg text-gray-600 hover:text-indigo-600 hover:bg-gray-100 focus:outline-none">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-gray-100 px-4 pt-2 pb-6 space-y-3">
+            <a href="#hero" class="block font-medium text-gray-600 hover:text-indigo-600 py-1">হোম</a>
+            <a href="#features" class="block font-medium text-gray-600 hover:text-indigo-600 py-1">বৈশিষ্ট্যসমূহ</a>
+            <a href="#services" class="block font-medium text-gray-600 hover:text-indigo-600 py-1">সার্ভিস ও পণ্য</a>
+            <a href="#gallery" class="block font-medium text-gray-600 hover:text-indigo-600 py-1">গ্যালারি</a>
+            <a href="#faq" class="block font-medium text-gray-600 hover:text-indigo-600 py-1">প্রশ্নোত্তর</a>
+            <a href="#contact" class="block font-medium text-gray-600 hover:text-indigo-600 py-1">যোগাযোগ</a>
+            <div class="pt-2">
+                <a href="https://wa.me/8801700000000?text=আসসালামু আলাইকুম, আমি আপনাদের সার্ভিস সম্পর্কে জানতে চাই।" target="_blank" rel="noopener noreferrer" class="block text-center bg-indigo-600 text-white font-medium px-5 py-3 rounded-xl shadow-md">
+                    💬 হোয়াটসঅ্যাপে চ্যাট করুন
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="relative overflow-hidden gradient-bg text-white py-24 sm:py-32">
+        <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <span class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md px-4 py-2 rounded-full text-sm font-medium text-cyan-200 border border-white/10">
+                        ✨ আসসালামু আলাইকুম, স্বাগতম দ্য নেক্সট জেন এআই বটে
+                    </span>
+                    <h1 class="text-4xl sm:text-6xl font-bold tracking-tight leading-tight">
+                        ভবিষ্যতের প্রযুক্তি এখন আপনার <span class="text-cyan-300">হাতের মুঠোয়</span>
+                    </h1>
+                    <p class="text-lg sm:text-xl text-indigo-100 max-w-2xl mx-auto lg:mx-0">
+                        আপনার ব্যবসায়িক ও ব্যক্তিগত কাজকে আরও দ্রুত, স্মার্ট এবং সহজ করতে আমরা নিয়ে এসেছি অত্যাধুনিক এআই সলিউশন এবং প্রিমিয়াম বট সেবা।
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-4">
+                        <a href="#services" class="w-full sm:w-auto bg-white text-indigo-900 font-bold px-8 py-4 rounded-xl shadow-xl hover:bg-cyan-50 transition-all hover:scale-105">
+                            🚀 সার্ভিসসমূহ দেখুন
+                        </a>
+                        <a href="https://wa.me/8801700000000?text=আসসালামু আলাইকুম, আমি ফ্রি কনসালটেশন চাচ্ছি।" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto bg-transparent border-2 border-white/30 hover:border-white text-white font-bold px-8 py-4 rounded-xl backdrop-blur-sm transition-all">
+                            📞 সরাসরি কথা বলুন
+                        </a>
+                    </div>
+                </div>
+                <div class="lg:col-span-5">
+                    <div class="relative mx-auto max-w-md lg:max-w-none">
+                        <div class="absolute -inset-1.5 bg-gradient-to-r from-cyan-400 to-indigo-500 rounded-3xl blur-xl opacity-50 animate-pulse"></div>
+                        <div class="relative rounded-3xl overflow-hidden shadow-2xl border border-white/20 bg-indigo-950">
+                            <img src="https://picsum.photos/seed/aibot/800/600" alt="AI Bot Illustration" class="w-full h-auto object-cover transform hover:scale-105 transition-transform duration-700">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
+                <h2 class="text-3xl sm:text-4xl font-bold text-gray-900">আমাদের মূল <span class="gradient-text">বৈশিষ্ট্যসমূহ</span></h2>
+                <p class="text-gray-600 text-lg">কেন আমাদের প্ল্যাটফর্ম আপনার প্রথম পছন্দ হওয়া উচিত?</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="bg-gray-50 p-8 rounded-3xl border border-gray-100 hover:shadow-xl transition-all hover:-translate-y-1 group">
+                    <div class="w-14 h-14 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center text-3xl mb-6 group-hover:bg-indigo-600 group-hover:text-white transition-colors">
+                        ⚡
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">অতি দ্রুত রেসপন্স</h3>
+                    <p class="text-gray-600 leading-relaxed">আমাদের এআই বট অত্যন্ত দ্রুত গতিতে আপনার কাস্টমারদের প্রশ্নের উত্তর দিতে সক্ষম, যা আপনার ব্যবসার রূপান্তর বাড়ায়।</p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="bg-gray-50 p-8 rounded-3xl border border-gray-100 hover:shadow-xl transition-all hover:-translate-y-1 group">
+                    <div class="w-14 h-14 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center text-3xl mb-6 group-hover:bg-indigo-600 group-hover:text-white transition-colors">
+                        🛡️
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">সম্পূর্ণ নিরাপদ ও নির্ভরযোগ্য</h3>
+                    <p class="text-gray-600 leading-relaxed">আপনার ডেটা এবং গোপনীয়তা সুরক্ষায় আমরা সর্বোচ্চ এনক্রিপশন ও আধুনিক সিকিউরিটি প্রোটোকল ব্যবহার করি।</p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="bg-gray-50 p-8 rounded-3xl border border-gray-100 hover:shadow-xl transition-all hover:-translate-y-1 group">
+                    <div class="w-14 h-14 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center text-3xl mb-6 group-hover:bg-indigo-600 group-hover:text-white transition-colors">
+                        💡
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">স্মার্ট অটোমেশন</h3>
+                    <p class="text-gray-600 leading-relaxed">ম্যানুয়াল কাজ কমিয়ে ফেলুন। আমাদের সিস্টেম আপনার ব্যবসার রুটিন কাজগুলো স্বয়ংক্রিয়ভাবে সম্পন্ন করবে।</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services / Products Section -->
+    <section id="services" class="py-24 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
+                <h2 class="text-3xl sm:text-4xl font-bold text-gray-900">আমাদের প্রিমিয়াম <span class="gradient-text">সার্ভিস ও পণ্য</span></h2>
+                <p class="text-gray-600 text-lg">আপনার প্রয়োজন অনুযায়ী সেরা প্যাকেজটি বেছে নিন</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="bg-white rounded-3xl p-6 shadow-sm border border-gray-100 flex flex-col justify-between hover:shadow-xl transition-all">
+                    <div>
+                        <div class="h-48 rounded-2xl overflow-hidden mb-6 bg-indigo-50 relative">
+                            <img src="https://picsum.photos/seed/chatbot/800/600" alt="Chatbot Service" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-3 right-3 bg-indigo-600 text-white text-xs font-bold px-3 py-1 rounded-full shadow">পপুলার</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-2">স্মার্ট চ্যাটবট অ্যাসিস্ট্যান্ট</h3>
+                        <p class="text-gray-600 mb-6 text-sm">ফেসবুক পেজ বা ওয়েবসাইটের জন্য ২৪/৭ কাস্টমার কেয়ার চ্যাটবট সেটআপ।</p>
+                    </div>
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-gray-500 text-sm">মূল্য শুরু</span>
+                            <span class="text-2xl font-bold text-indigo-600">৳ ৪,৯৯৯</span>
+                        </div>
+                        <a href="https://wa.me/8801700000000?text=আসসালামু আলাইকুম, আমি 'স্মার্ট চ্যাটবট অ্যাসিস্ট্যান্ট' সার্ভিসটি নিতে চাই।" target="_blank" rel="noopener noreferrer" class="block text-center w-full bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-3 rounded-xl shadow-lg shadow-indigo-600/20 transition-all">
+                            অর্ডার করতে WhatsApp করুন
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-white rounded-3xl p-6 shadow-sm border border-gray-100 flex flex-col justify-between hover:shadow-xl transition-all">
+                    <div>
+                        <div class="h-48 rounded-2xl overflow-hidden mb-6 bg-cyan-50 relative">
+                            <img src="https://picsum.photos/seed/aiwriter/800/600" alt="AI Writer" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-3 right-3 bg-cyan-600 text-white text-xs font-bold px-3 py-1 rounded-full shadow">নতুন</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-2">এআই কন্টেন্ট জেনারেটর</h3>
+                        <p class="text-gray-600 mb-6 text-sm">সোশ্যাল মিডিয়া পোস্ট, ব্লগ এবং বিজ্ঞাপনের কপি তৈরির জন্য বিশেষ সফটওয়্যার টুল।</p>
+                    </div>
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-gray-500 text-sm">মূল্য শুরু</span>
+                            <span class="text-2xl font-bold text-cyan-600">৳ ২,৪৯৯</span>
+                        </div>
+                        <a href="https://wa.me/8801700000000?text=আসসালামু আলাইকুম, আমি 'এআই কন্টেন্ট জেনারেটর' সার্ভিসটি নিতে চাই।" target="_blank" rel="noopener noreferrer" class="block text-center w-full bg-cyan-600 hover:bg-cyan-700 text-white font-medium py-3 rounded-xl shadow-lg shadow-cyan-600/20 transition-all">
+                            অর্ডার করতে WhatsApp করুন
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-white rounded-3xl p-6 shadow-sm border border-gray-100 flex flex-col justify-between hover:shadow-xl transition-all">
+                    <div>
+                        <div class="h-48 rounded-2xl overflow-hidden mb-6 bg-indigo-50 relative">
+                            <img src="https://picsum.photos/seed/aipackage/800/600" alt="Complete AI Package" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-3 right-3 bg-purple-600 text-white text-xs font-bold px-3 py-1 rounded-full shadow">সেরা ডিল</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-2">কমপ্লিট বিজনেস অটোমেশন</h3>
+                        <p class="text-gray-600 mb-6 text-sm">পূর্ণাঙ্গ ইকোসিস্টেম যার মধ্যে রয়েছে সিআরএম, এআই বট এবং অটো সেলস ফানেল।</p>
+                    </div>
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-gray-500 text-sm">মূল্য শুরু</span>
+                            <span class="text-2xl font-bold text-purple-600">৳ ১২,৯৯৯</span>
+                        </div>
+                        <a href="https://wa.me/8801700000000?text=আসসালামু আলাইকুম, আমি 'কমপ্লিট বিজনেস অটোমেশন' প্যাকেজটি নিতে চাই।" target="_blank" rel="noopener noreferrer" class="block text-center w-full bg-purple-600 hover:bg-purple-700 text-white font-medium py-3 rounded-xl shadow-lg shadow-purple-600/20 transition-all">
+                            অর্ডার করতে WhatsApp করুন
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section (with Lightbox feature) -->
+    <section id="gallery" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
+                <h2 class="text-3xl sm:text-4xl font-bold text-gray-900">প্রজেক্ট <span class="gradient-text">গ্যালারি</span></h2>
+                <p class="text-gray-600 text-lg">আমাদের সফল প্রজেক্ট ও কাজের কিছু চমৎকার মুহূর্ত</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+                <div class="overflow-hidden rounded-2xl shadow-md cursor-pointer group relative" onclick="openLightbox(this)">
+                    <img src="https://picsum.photos/seed/gallery1/800/600" alt="Gallery Image 1" class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-indigo-950/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white font-bold text-lg">
+                        🔍 বড় করে দেখুন
+                    </div>
+                </div>
+                <div class="overflow-hidden rounded-2xl shadow-md cursor-pointer group relative" onclick="openLightbox(this)">
+                    <img src="https://picsum.photos/seed/gallery2/800/600" alt="Gallery Image 2" class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-indigo-950/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white font-bold text-lg">
+                        🔍 বড় করে দেখুন
+                    </div>
+                </div>
+                <div class="overflow-hidden rounded-2xl shadow-md cursor-pointer group relative" onclick="openLightbox(this)">
+                    <img src="https://picsum.photos/seed/gallery3/800/600" alt="Gallery Image 3" class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-indigo-950/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white font-bold text-lg">
+                        🔍 বড় করে দেখুন
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section (Accordion) -->
+    <section id="faq" class="py-24 bg-gray-50">
+        // <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
+                <h2 class="text-3xl sm:text-4xl font-bold text-gray-900">সাধারণ জিজ্ঞাসা <span class="gradient-text">(FAQ)</span></h2>
+                <p class="text-gray-600 text-lg">আপনার মনে থাকা বিভিন্ন প্রশ্নের উত্তর</p>
+            </div>
+
+            <div class="space-y-4">
+                <!-- FAQ Item 1 -->
+                <div class="bg-white rounded-2xl border border-gray-100 overflow-hidden shadow-sm">
+                    <button class="faq-btn w-full px-6 py-4 text-left font-bold text-gray-900 flex justify-between items-center focus:outline-none">
+                        <span>প্রশ্ন ১: এই বটটি কি বাংলায় কথা বলতে পারে?</span>
+                        <span class="text-indigo-600 text-xl transition-transform duration-300 transform">+</span>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-4 text-gray-600 border-t border-gray-50 pt-3">
+                        হ্যাঁ, আমাদের এআই বট অত্যন্ত সাবলীলভাবে বাংলা ভাষা বুঝতে এবং লিখতে পারে। কাস্টমারদের সাথে সম্পূর্ণ স্বাভাবিক বাংলায় চ্যাট করতে সক্ষম।
+                    </div>
+                </div>
+
+                <!-- FAQ Item 2 -->
+                <div class="bg-white rounded-2xl border border-gray-100 overflow-hidden shadow-sm">
+                    <button class="faq-btn w-full px-6 py-4 text-left font-bold text-gray-900 flex justify-between items-center focus:outline-none">
+                        <span>প্রশ্ন ২: সেটআপ করতে কত সময় লাগে?</span>
+                        <span class="text-indigo-600 text-xl transition-transform duration-300 transform">+</span>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-4 text-gray-600 border-t border-gray-50 pt-3">
+                        সাধারণত ২৪ থেকে ৪৮ ঘণ্টার মধ্যে আপনার প্রয়োজনীয় চ্যাটবট বা সার্ভিস সম্পূর্ণ সেটআপ করে লাইভ করে দেওয়া হয়।
+                    </div>
+                </div>
+
+                <!-- FAQ Item 3 -->
+                <div class="bg-white rounded-2xl border border-gray-100 overflow-hidden shadow-sm">
+                    <button class="faq-btn w-full px-6 py-4 text-left font-bold text-gray-900 flex justify-between items-center focus:outline-none">
+                        <span>প্রশ্ন ৩: পেমেন্ট করার নিয়ম কী?</span>
+                        <span class="text-indigo-600 text-xl transition-transform duration-300 transform">+</span>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-4 text-gray-600 border-t border-gray-50 pt-3">
+                        আপনি বিকাশ, নগদ বা ব্যাংক ট্রান্সফারের মাধ্যমে খুব সহজেই পেমেন্ট সম্পন্ন করতে পারবেন। বিস্তারিত জানতে আমাদের WhatsApp-এ যোগাযোগ করুন।
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
+                <h2 class="text-3xl sm:text-4xl font-bold text-gray-900">আমাদের সাথে <span class="gradient-text">যোগাযোগ করুন</span></h2>
+                <p class="text-gray-600 text-lg">যেকোনো তথ্যের জন্য সরাসরি আমাদের সাথে যোগাযোগ করতে পারেন</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                <!-- Phone -->
+                <a href="tel:+8801700000000" class="bg-gray-50 p-8 rounded-3xl border border-gray-100 text-center hover:shadow-lg transition-all group">
+                    <div class="w-14 h-14 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center text-2xl mx-auto mb-6 group-hover:bg-indigo-600 group-hover:text-white transition-colors">
+                        📞
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">কল করুন</h3>
+                    <p class="text-gray-600">+৮৮০ ১৭০০-০০০০০০</p>
+                </a>
+
+                <!-- WhatsApp -->
+                <a href="https://wa.me/8801700000000?text=আসসালামু আলাইকুম, আমি যোগাযোগ করতে চাচ্ছি।" target="_blank" rel="noopener noreferrer" class="bg-gray-50 p-8 rounded-3xl border border-gray-100 text-center hover:shadow-lg transition-all group">
+                    <div class="w-14 h-14 rounded-2xl bg-green-100 text-green-600 flex items-center justify-center text-2xl mx-auto mb-6 group-hover:bg-green-600 group-hover:text-white transition-colors">
+                        💬
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">হোয়াটসঅ্যাপ</h3>
+                    <p class="text-gray-600">সরাসরি চ্যাট করুন</p>
+                </a>
+
+                <!-- Email -->
+                <a href="mailto:support@nextgenaibot.com" class="bg-gray-50 p-8 rounded-3xl border border-gray-100 text-center hover:shadow-lg transition-all group">
+                    <div class="w-14 h-14 rounded-2xl bg-cyan-100 text-cyan-600 flex items-center justify-center text-2xl mx-auto mb-6 group-hover:bg-cyan-600 group-hover:text-white transition-colors">
+                        ✉️
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">ইমেইল</h3>
+                    <p class="text-gray-600">support@nextgenaibot.com</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-indigo-950 text-indigo-200 py-12 border-t border-indigo-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
+            <div class="flex items-center justify-center space-x-3">
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-indigo-600 to-cyan-500 flex items-center justify-center text-white text-xl shadow">
+                    🤖
+                </div>
+                <span class="font-bold text-xl text-white">The Next Gen AI Bot</span>
+            </div>
+            <p class="text-sm text-indigo-300">আসসালামু আলাইকুম | সর্বস্বত্ব সংরক্ষিত © ২০২৬ দ্য নেক্সট জেন এআই বট</p>
+            <p class="text-xs text-indigo-400">প্রিমিয়াম টেকনোলজি সলিউশন প্ল্যাটফর্ম</p>
+        </div>
+    </footer>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="fixed inset-0 z-50 bg-black/90 hidden items-center justify-center p-4 cursor-pointer" onclick="closeLightbox()">
+        <div class="relative max-w-4xl w-full">
+            <img id="lightbox-img" src="" alt="Enlarged view" class="w-full h-auto rounded-2xl max-h-[85vh] object-contain">
+            <button class="absolute top-4 right-4 bg-white/20 text-white rounded-full p-2 hover:bg-white/40 transition-colors">
+                ✕
+            </button>
+        </div>
+    </div>
+
+    <!-- Inline JavaScript -->
+    <script>
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu on link click
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // FAQ Accordion
+        const faqButtons = document.querySelectorAll('.faq-btn');
+        faqButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const content = button.nextElementSibling;
+                const icon = button.querySelector('span:last-child');
+                
+                // Toggle current
+                content.classList.toggle('hidden');
+                if (content.classList.contains('hidden')) {
+                    icon.textContent = '+';
+                    icon.style.transform = 'rotate(0deg)';
+                } else {
+                    icon.textContent = '-';
+                    icon.style.transform = 'rotate(180deg)';
+                }
+            });
+        });
+
+        // Lightbox Functions
+        function openLightbox(element) {
+            const img = element.querySelector('img');
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            
+            lightboxImg.src = img.src;
+            lightbox.classList.remove('hidden');
+            lightbox.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            const lightbox = document.getElementById('lightbox');
+            lightbox.classList.remove('flex');
+            lightbox.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+    </script>
+</body>
+</html>
