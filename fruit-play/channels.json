@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T17:48:45.492251+06:00",
+ "updated": "2026-12-18T17:49:45.667137+06:00",
  "channels": [
   {
    "id": 12,
@@ -89,7 +89,7 @@
    "reward": 420,
    "type": "tg_join",
    "watch_secs": 30,
-   "auto_verify": false
+   "auto_verify": true
   },
   {
    "id": 4,
@@ -913,7 +913,7 @@
    "reward": 420,
    "type": "tg_join",
    "watch_secs": 30,
-   "auto_verify": false
+   "auto_verify": true
   }
  ],
  "force_verified": [],
