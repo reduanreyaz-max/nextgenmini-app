@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T21:55:21.881958+06:00",
+ "updated": "2026-12-18T22:01:07.764258+06:00",
  "channels": [
   {
    "id": 12,
@@ -77,6 +77,15 @@
    "id": 14,
    "title": "OIT Earning Hub",
    "link": "https://t.me/OITEarningHub",
+   "reward": 420,
+   "type": "tg_join",
+   "watch_secs": 30,
+   "auto_verify": true
+  },
+  {
+   "id": 17,
+   "title": "OIT Income Tips",
+   "link": "https://t.me/OIT_Income_Tips",
    "reward": 420,
    "type": "tg_join",
    "watch_secs": 30,
