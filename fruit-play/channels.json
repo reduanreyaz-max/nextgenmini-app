@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T17:49:45.667137+06:00",
+ "updated": "2026-12-18T20:26:01.912495+06:00",
  "channels": [
   {
    "id": 12,
@@ -62,7 +62,7 @@
    "reward": 420,
    "type": "tg_join",
    "watch_secs": 30,
-   "auto_verify": true
+   "auto_verify": false
   },
   {
    "id": 9,
@@ -515,6 +515,11 @@
    0,
    0
   ],
+  "0adfc4a10135344e2949260f4fbfefa392a33bb5d488524a3b84e19f9919fe60": [
+   0,
+   0,
+   0
+  ],
   "329422305314ba2bcc3a8352c16c5db250c8ed49a7454484d0495cba9b2f88f7": [
    0,
    0,
@@ -904,7 +909,7 @@
    "reward": 420,
    "type": "tg_join",
    "watch_secs": 30,
-   "auto_verify": true
+   "auto_verify": false
   },
   {
    "id": 16,
