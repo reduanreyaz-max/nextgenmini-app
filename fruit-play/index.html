@@ -851,8 +851,8 @@ body.fs #sodaFx{display:none}
  <p class="sub" style="font-weight:700">📺 ৩টা বিজ্ঞাপন থেকে যেকোনো ১টায় চাপ দিয়ে পুরোটা দেখুন — পুরো দেখলেই যাচাই হবে ✅ মাঝপথে বন্ধ করলে যাচাই হবে না ❌</p>
  <div class="adchoices">
   <button class="btn" onclick="unlockAd('monetag')">▶ বিজ্ঞাপন ১</button>
-  <button class="btn" onclick="unlockAd('adsgram')">▶ বিজ্ঞাপন ২</button>
-  <button class="btn" onclick="unlockAd('miniads')">▶ বিজ্ঞাপন ৩</button></div>
+  <button class="btn" onclick="unlockAd('monetag')">▶ বিজ্ঞাপন ২</button>
+  <button class="btn" onclick="unlockAd('monetag')">▶ বিজ্ঞাপন ৩</button></div>
  <button class="btn ghost" id="unlockAdBtn" style="width:100%;margin-top:10px" disabled>👆 উপরের ৩টা থেকে ১টা বাছুন</button>
  <button class="btn ghost" style="width:100%;margin-top:10px" onclick="closeM('unlockModal')">পরে জন্য রাখুন</button></div></div>
 
@@ -1611,8 +1611,7 @@ function adStatusHtml(){const h=adHealth();
   else t='✅ প্রস্তুত';
   return name+' '+t;};
  return '<div class="taskhead" style="font-size:13px">📺 '
-  +one('monetag','Monetag')+' · '+one('adsgram','Adsgram')
-  +' · '+one('adexium','Adexium')+' · '+one('miniads','Mini Ads')+'</div>';}
+  +one('monetag','Monetag')+'</div>';}
 function creditAdReward(net,ctx){
  if(adCapLeft()<=0){logAd(net,false,ctx,'daily_cap');
   toast('আজকের বিজ্ঞাপন পুরস্কারের সীমা শেষ — কাল আবার আসুন 🌙');return false;}
@@ -1788,7 +1787,7 @@ function showMiniAdsAd(){if(window.BC_TEST){lastAdNet='demo';return showDemoAd(t
  return _showMiniAdsAd().then(ok=>{if(ok)lastAdNet='miniads';
   setAdHealth('miniads',ok,lastAdReason);
   logAd('miniads',ok,'',lastAdReason);return ok;});}
-miniAdsInit();
+/* miniAdsInit() auto-interstitial DISABLED: Monetag only (2026-12-19) */
 function showAdsgramAd(){if(window.BC_TEST){lastAdNet='demo';return showDemoAd(true).then(v=>{lastAdReason=v?'completed':'early_close';logAd('demo',v,'adsgram-card',lastAdReason);return v;});}
  return _showAdsgramAd().then(ok=>{if(ok)lastAdNet='adsgram';
   setAdHealth('adsgram',ok,lastAdReason);
@@ -1809,15 +1808,11 @@ function showMonetagAd(){if(window.BC_TEST){lastAdNet='demo';return showDemoAd(t
    auto-open another network's ad on top of that choice. */
 const AD_FN={monetag:showMonetagAd,adsgram:showAdsgramAd,adexium:showAdexiumAd,miniads:showMiniAdsAd};
 function adChain(preferred){
- /* Owner 2026-12-19: user reported NO ads in reward popup.
-    Adsgram block 65457 still inactive (0 ok / 22 fail in bot DB),
-    so it is REMOVED from chains until it activates; Monetag
-    (141 ok, best fill) goes FIRST, then Mini Ads, Adexium,
-    Monetag again. Preferred card still honoured after Monetag. */
- let order=['monetag','miniads','adexium','monetag'];
- if(preferred&&preferred!=='adsgram'&&preferred!=='monetag')
-  order=['monetag',preferred,'miniads','adexium','monetag'];
- return order.map(n=>({net:n,fn:AD_FN[n]}));}
+ /* Owner 2026-12-19: MONETAG ONLY everywhere (income source).
+    Mini Ads/Adexium/Adsgram removed from all chains (code kept).
+    3 Monetag attempts for fill; early close still stops chain,
+    reward only on fully watched ad, never force a click. */
+ return ['monetag','monetag','monetag'].map(n=>({net:n,fn:AD_FN[n]}));}
 function adFallbackToast(net){
  toast(lastAdReason==='block_inactive'
   ?'⏳ Adsgram ব্লক এখনো চালু হয়নি — অন্য বিজ্ঞাপন দেখানো হচ্ছে'
@@ -1880,11 +1875,7 @@ function entryFallback(){
  /* Monetag entry had no fill / SDK missing: try the other networks
     (rewarded), Monetag last — never a silent watched-but-unpaid or
     silently-missing entry ad. */
- const chain=[{net:'miniads',fn:showMiniAdsAd},
-             {net:'adexium',fn:showAdexiumAd},
-             {net:'adsgram',fn:showAdsgramAd},
-             {net:'monetag',fn:showMonetagAd}]
-  .filter(c=>c.net!=='adsgram'||!adsgramBlocked());
+ const chain=adChain(null); /* Monetag only (owner 2026-12-19) */
  runAdChain(chain)
  .then(ok=>{adBusySet(false);
   if(ok)creditAdReward(lastAdNet||'monetag','entry');
@@ -3448,17 +3439,9 @@ function channelCards(){
    Per-network daily limits; reward = ECON.ad_reward (price panel, 150)
    per COMPLETED ad only. Counters persist in localStorage and reset
    daily. Gigapub is a demo slot until owner signup — no free reward. */
-const NETADS=[
- {key:'adsgram',name:'Adsgram',limit:10,ic:'adsgram',glyph:'A',
-  desc:'Watch an ad on adsgram and earn cherries'},
- {key:'gigapub',name:'Gigapub',limit:10,ic:'gigapub',glyph:'GIGA<br><span>PUB</span>',
-  desc:'Watch an gigapub ad and earn cherry',demo:true},
- {key:'monetag',name:'Monetag',limit:12,ic:'monetag',glyph:'monetag',
-  desc:'Watch an ad on monetag and earn cherries'},
- {key:'adexium',name:'Adexium',limit:10,ic:'adexium',glyph:'🕊',
-  desc:'Watch an ad on adexium and earn cherries'},
- {key:'miniads',name:'Mini Ads',limit:10,ic:'miniads',glyph:'MINI<br>ADS',
-  desc:'Watch a Mini Ads ad and earn cherries'}];
+const NETADS=[1,2,3,4,5].map(i=>({key:'monetag'+i,name:'Monetag বিজ্ঞাপন '+i,
+ limit:10,ic:'monetag',glyph:'monetag',
+ desc:'Monetag বিজ্ঞাপন পুরো দেখুন, চেরি পান'}));
 const ADTASKS={
  daily:[],
  exclusive:[['🔗','Short Link সম্পূর্ণ করুন',150,20,'খুলুন']],
