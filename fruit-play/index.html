@@ -3162,6 +3162,7 @@ async function loadChannels(){
   window.DEVICE_HASHES=Array.isArray(best.device_verified)?best.device_verified:[];
   window.BC_CONFIG_LOADED=true;
   applyServerBalance(best);
+  if(window.applyServerWd)applyServerWd(best);
   if(best.economy)applyEconomy(best.economy);
   if(best.withdraw&&window.applyWdConfig)applyWdConfig(best.withdraw);
   renderTasks();maybeShowForce();setTimeout(maybeShowPayout,1800);return;}
@@ -3596,12 +3597,37 @@ function wdCalc(){const r=wdRule(payMethod),totalMin=r.min+r.fee;
 function renderPayRows(){['bkash','nagad'].forEach(m=>{const v=localStorage.getItem(PAY[m].key);
   const el=$('payTxt-'+m);if(el)el.textContent=v||'নম্বর যোগ করা হয়নি';});
  const w=localStorage.getItem('fp_wallet');if(w)$('walletTxt').textContent=w;}
+/* Withdraw status sync (owner 2026-12-19): bot DB is the truth.
+   channels.json carries this user's last withdrawals; local
+   "checking" rows the bot never received (deep link not opened /
+   insufficient after a bot-side payout) must not show pending
+   forever — after 30 min unmatched they read "বটে পৌঁছায়নি". */
+let serverWd=null;
+async function applyServerWd(cfg){try{
+ if(window.BC_TEST||!user?.id||!cfg||!cfg.withdrawals)return;
+ const h=await sha256hex(String(user.id));
+ serverWd=(h&&cfg.withdrawals[h])||[];
+ if(window.renderWdList)renderWdList();}catch(e){}}
 function renderWdList(){const reqs=JSON.parse(localStorage.getItem('fp_wdreq')||'[]');
- $('wdList').innerHTML=reqs.length?'<h3 style="margin-top:16px">🧾 আমার উইথড্র রিকোয়েস্ট</h3>'+reqs.slice().reverse().map(r=>
+ const stTxt=s=>s==='pending'?'⏳ Approve-এর অপেক্ষায়':s==='approved'?'✅ পেমেন্ট হয়ে গেছে':s==='rejected'?'❌ Reject — চেরি ফেরত':'⏳ '+s;
+ let rows=[];
+ if(Array.isArray(serverWd)){
+  rows=serverWd.map(w=>({method:w[1],amount:w[2],fee:w[3],
+   value:wdValue(w[1],w[2]-w[3]),account:'Order #'+w[0],
+   date:new Date(w[5]).toLocaleString('bn-BD',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}),
+   st:stTxt(w[4])}));
+  /* keep only fresh local rows the server has not seen yet */
+  for(const r of reqs){const age=Date.now()-(r.ts||0);
+   const seen=serverWd.some(w=>w[1]===r.method&&w[2]===r.amount);
+   if(!seen&&age<1800000)rows.unshift({...r,st:'🛡️ যাচাই চলছে — বটে দেখুন'});
+   else if(!seen&&r.ts)rows.push({...r,st:'⚠️ বটে পৌঁছায়নি — আবার পাঠান'});}
+ }else rows=reqs.slice().reverse().map(r=>({...r,
+  st:r.status==='checking'?'🛡️ যাচাই চলছে — বটে দেখুন':'⏳ Approve-এর অপেক্ষায়'}));
+ $('wdList').innerHTML=rows.length?'<h3 style="margin-top:16px">🧾 আমার উইথড্র রিকোয়েস্ট</h3>'+rows.map(r=>
   `<div class="wdReq"><div class="wic2" style="background:${PAY[r.method].bg}">${PAY[r.method].icon}</div>
    <div><b>${PAY[r.method].name} · পাবেন ${r.value}${r.fee!=null?' · ফি '+r.fee.toLocaleString()+' 🍒 · মোট '+r.amount.toLocaleString()+' 🍒':' · '+r.amount.toLocaleString()+' 🍒'}</b>
    <small>${r.account} · ${r.date}</small></div>
-   <span class="pend">${r.status==='checking'?'🛡️ যাচাই চলছে — বটে দেখুন':'⏳ Approve-এর অপেক্ষায়'}</span></div>`).join(''):'';}
+   <span class="pend">${r.st}</span></div>`).join(''):'';}
 /* Owner 2026-12-16: withdraw button first ASKS if the conditions are
    done; if the user says yes, the app auto-verifies IP/games/channels/
    balance and shows the result before the request is sent. The bot
@@ -3666,7 +3692,7 @@ function withdraw(){if(payMethod==='nagad')return toast('📢 নগদে উ�
  else if(!/^01[3-9]\d{8}$/.test(addr))return toast('সঠিক '+PAY[m].name+' নম্বর দিন (01XXXXXXXXX)');
  localStorage.setItem(PAY[m].key,addr);
  const req={method:m,amount:amt,fee:r.fee,payout:pay,value:wdValue(m,pay),account:addr,
-  date:new Date().toLocaleString('bn-BD',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}),status:'checking'};
+  date:new Date().toLocaleString('bn-BD',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}),status:'checking',ts:Date.now()};
  const reqs=JSON.parse(localStorage.getItem('fp_wdreq')||'[]');reqs.push(req);
  localStorage.setItem('fp_wdreq',JSON.stringify(reqs));
  /* No local deduction yet: the bot runs the full-account gate first
