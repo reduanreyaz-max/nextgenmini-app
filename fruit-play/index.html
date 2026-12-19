@@ -704,7 +704,7 @@ body.fs #sodaFx{display:none}
 <div class="page" id="pg-profile"><h2 class="sec">👤 প্রোফাইল</h2>
  <div class="balcard glass"><div class="lbl">💰 ব্যালান্স</div>
   <div class="amt" style="font-size:40px"><span id="bal2">0</span> 🍒</div>
-  <div class="today">≈ ৳<span id="balUsd2">0.00</span> · সর্বনিম্ন: USDT 22,000 🍒 · বিকাশ/নগদ 29,167 🍒 (ফিসহ)</div>
+  <div class="today">≈ ৳<span id="balUsd2">0.00</span> · সর্বনিম্ন: USDT 22,000 🍒 · বিকাশ 29,167 🍒 (ফিসহ)</div>
   <div class="progbar"><i id="wdProg" style="width:0%"></i></div>
   <div class="balMascot mascot-slot"></div>
   <div class="row"><button class="btn" onclick="document.getElementById('wdCard').scrollIntoView({behavior:'smooth'})">💸 তুলুন</button>
@@ -713,22 +713,23 @@ body.fs #sodaFx{display:none}
   <small id="payTxt-bkash" style="color:var(--mut);display:block;word-break:break-all">নম্বর যোগ করা হয়নি</small></div>
   <button class="btn" style="margin-left:auto;padding:10px 16px" onclick="pickPay('bkash',true)">যোগ করুন</button></div>
  <div class="wrow glass"><div class="wic" style="background:linear-gradient(145deg,#ff8a5c,#ee4023)">N</div><div><b>নগদ (Nagad)</b>
-  <small id="payTxt-nagad" style="color:var(--mut);display:block;word-break:break-all">নম্বর যোগ করা হয়নি</small></div>
-  <button class="btn" style="margin-left:auto;padding:10px 16px" onclick="pickPay('nagad',true)">যোগ করুন</button></div>
+  <small style="color:#fbbf24;display:block">📢 নগদে উইথড্র আপাতত বন্ধ</small></div>
+  <button class="btn" style="margin-left:auto;padding:10px 16px;opacity:.45" onclick="toast('📢 নগদে উইথড্র আপাতত বন্ধ — বিকাশ বা USDT-তে তুলুন')">বন্ধ</button></div>
  <div class="wrow glass"><div class="wic" style="background:linear-gradient(145deg,#3ecf9b,#26a17b)">₮</div><div><b>USDT BEP-20 ওয়ালেট</b>
   <small id="walletTxt" style="color:var(--mut);display:block;word-break:break-all">ওয়ালেট যোগ করা হয়নি</small></div>
   <button class="btn" style="margin-left:auto;padding:10px 16px" onclick="pickPay('usdt',true)">যোগ করুন</button></div>
  <div class="card glass" id="wdCard"><h3>💸 উইথড্র / পেমেন্ট তুলুন</h3>
+ <p style="background:rgba(251,191,36,.14);border:1px solid rgba(251,191,36,.45);border-radius:12px;padding:10px 12px;font-size:13.5px;margin:8px 0">📢 <b>নোটিস: নগদে উইথড্র আপাতত বন্ধ।</b> বিকাশ বা USDT (BEP20)-তে তুলুন ইনশাআল্লাহ।</p>
  <div class="payGrid">
   <div class="payBtn" data-m="bkash" onclick="pickPay('bkash')"><div class="pic" style="background:linear-gradient(145deg,#f06292,#e2136e)">b</div>বিকাশ<small>bKash · ৳ টাকা</small></div>
-  <div class="payBtn" data-m="nagad" onclick="pickPay('nagad')"><div class="pic" style="background:linear-gradient(145deg,#ff8a5c,#ee4023)">N</div>নগদ<small>Nagad · ৳ টাকা</small></div>
+  <div class="payBtn" data-m="nagad" style="opacity:.45" onclick="toast('📢 নগদে উইথড্র আপাতত বন্ধ — বিকাশ বা USDT-তে তুলুন')"><div class="pic" style="background:linear-gradient(145deg,#ff8a5c,#ee4023)">N</div>নগদ বন্ধ<small>Nagad · আপাতত বন্ধ</small></div>
   <div class="payBtn" data-m="usdt" onclick="pickPay('usdt')"><div class="pic" style="background:linear-gradient(145deg,#3ecf9b,#26a17b)">₮</div>USDT<small>BEP-20</small></div></div>
  <input id="wdAmt" type="number" inputmode="numeric" placeholder="ফিসহ মোট পরিমাণ (🍒)" oninput="wdCalc()">
  <input id="wdAddr" placeholder="বিকাশ নম্বর (01XXXXXXXXX)">
  <div class="wdConv" id="wdConv"></div>
  <button class="btn" style="width:100%;margin-top:12px" onclick="withdrawAsk()">উইথড্র রিকোয়েস্ট পাঠান</button>
   <p style="color:var(--mut);font-size:12px;margin-top:8px">🛡️ উইথড্র বাটনে চাপ দিলে আগে শর্তগুলো শেষ হয়েছে কিনা জিজ্ঞাসা করা হবে; “হ্যাঁ” বললেও অ্যাপ ও বট নিজে অটো যাচাই করে ফলাফল দেখাবে। বট পুরো অ্যাকাউন্ট চেক করবে — সব চ্যানেলে জয়েন, ক্যাপচা, ২টা গেম আর ডিভাইস যাচাই ঠিক থাকলেই রিকোয়েস্ট যাবে। কোনো সমস্যা থাকলে উইথড্র স্থগিত থাকবে আর বটে কারণ জানিয়ে দেওয়া হবে।</p>
- <p style="color:var(--mut);font-size:12px;margin-top:8px" id="wdRate">রেট: 100,000 🍒 = ৳120 = 1 USDT · 💚 USDT: পাবেন সর্বনিম্ন 0.20 USDT (20,000 🍒) + ফি 0.02 USDT (2,000 🍒) = মোট 22,000 🍒 · 🩷 বিকাশ/নগদ: পাবেন সর্বনিম্ন ৳30 (25,000 🍒) + ফি ৳5 (4,167 🍒) = মোট 29,167 🍒 · মালিক Approve করলে পেমেন্ট পাঠানো হবে ইনশাআল্লাহ।</p>
+ <p style="color:var(--mut);font-size:12px;margin-top:8px" id="wdRate">রেট: 100,000 🍒 = ৳120 = 1 USDT · 💚 USDT: পাবেন সর্বনিম্ন 0.20 USDT (20,000 🍒) + ফি 0.02 USDT (2,000 🍒) = মোট 22,000 🍒 · 🩷 বিকাশ: পাবেন সর্বনিম্ন ৳30 (25,000 🍒) + ফি ৳5 (4,167 🍒) = মোট 29,167 🍒 · মালিক Approve করলে পেমেন্ট পাঠানো হবে ইনশাআল্লাহ।</p>
  <div id="wdList"></div></div>
  <div class="card glass"><h3>🛡️ IP/ডিভাইস চেক</h3><p style="color:var(--mut);font-size:14px;margin-top:6px">এক ডিভাইসে একটাই অ্যাকাউন্ট — অ্যাপে ঢুকলেই IP/ডিভাইস চেক অটোমেটিক হয়ে যায়, কোনো বাটন চাপতে হয় না। চেক শেষে ওয়েলকাম বোনাস পেলেই রেফারেল গণনা হয় ইনশাআল্লাহ।</p></div>
  <div class="card glass" id="histCard"><h3>🧾 আয়ের ইতিহাস</h3>
@@ -3564,7 +3565,7 @@ const PAY={
  bkash:{name:'বিকাশ',en:'bKash',icon:'b',bg:'linear-gradient(145deg,#f06292,#e2136e)',ph:'বিকাশ নম্বর (01XXXXXXXXX)',key:'fp_pay_bkash'},
  nagad:{name:'নগদ',en:'Nagad',icon:'N',bg:'linear-gradient(145deg,#ff8a5c,#ee4023)',ph:'নগদ নম্বর (01XXXXXXXXX)',key:'fp_pay_nagad'},
  usdt:{name:'USDT',en:'USDT BEP-20',icon:'₮',bg:'linear-gradient(145deg,#3ecf9b,#26a17b)',ph:'BEP20 ওয়ালেট ঠিকানা (0x...)',key:'fp_wallet'}};
-let payMethod=localStorage.getItem('fp_pay_method')||'bkash';
+let payMethod=localStorage.getItem('fp_pay_method')||'bkash';if(payMethod==='nagad')payMethod='bkash'; /* owner 2026-12-19: Nagad withdraw closed */
 let WD_TAKA=120,RATE_CH=100000; /* 100,000 🍒 = ৳120 = 1 USDT */
 let WD_RULE={usdt:{min:20000,fee:2000},bkash:{min:25000,fee:4167},nagad:{min:25000,fee:4167}};
 function wdRule(m){return WD_RULE[m]||WD_RULE.bkash;}
@@ -3576,10 +3577,10 @@ window.applyWdConfig=function(w){try{
  if(+w.bdt_min>=0){WD_RULE.bkash.min=+w.bdt_min;WD_RULE.nagad.min=+w.bdt_min;}
  if(+w.bdt_fee>=0){WD_RULE.bkash.fee=+w.bdt_fee;WD_RULE.nagad.fee=+w.bdt_fee;}
  const r=document.getElementById('wdRate');if(r)r.textContent=
-  'রেট: '+RATE_CH.toLocaleString()+' 🍒 = ৳'+WD_TAKA+' = 1 USDT · 💚 USDT: পাবেন সর্বনিম্ন '+(WD_RULE.usdt.min/RATE_CH).toFixed(2)+' USDT ('+WD_RULE.usdt.min.toLocaleString()+' 🍒) + ফি '+(WD_RULE.usdt.fee/RATE_CH).toFixed(2)+' USDT ('+WD_RULE.usdt.fee.toLocaleString()+' 🍒) = মোট '+(WD_RULE.usdt.min+WD_RULE.usdt.fee).toLocaleString()+' 🍒 · 🩷 বিকাশ/নগদ: পাবেন সর্বনিম্ন ৳'+Math.round(WD_RULE.bkash.min/RATE_CH*WD_TAKA)+' ('+WD_RULE.bkash.min.toLocaleString()+' 🍒) + ফি ৳'+(WD_RULE.bkash.fee/RATE_CH*WD_TAKA).toFixed(2)+' ('+WD_RULE.bkash.fee.toLocaleString()+' 🍒) = মোট '+(WD_RULE.bkash.min+WD_RULE.bkash.fee).toLocaleString()+' 🍒 · মালিক Approve করলে পেমেন্ট পাঠানো হবে ইনশাআল্লাহ।';
+  'রেট: '+RATE_CH.toLocaleString()+' 🍒 = ৳'+WD_TAKA+' = 1 USDT · 💚 USDT: পাবেন সর্বনিম্ন '+(WD_RULE.usdt.min/RATE_CH).toFixed(2)+' USDT ('+WD_RULE.usdt.min.toLocaleString()+' 🍒) + ফি '+(WD_RULE.usdt.fee/RATE_CH).toFixed(2)+' USDT ('+WD_RULE.usdt.fee.toLocaleString()+' 🍒) = মোট '+(WD_RULE.usdt.min+WD_RULE.usdt.fee).toLocaleString()+' 🍒 · 🩷 বিকাশ: পাবেন সর্বনিম্ন ৳'+Math.round(WD_RULE.bkash.min/RATE_CH*WD_TAKA)+' ('+WD_RULE.bkash.min.toLocaleString()+' 🍒) + ফি ৳'+(WD_RULE.bkash.fee/RATE_CH*WD_TAKA).toFixed(2)+' ('+WD_RULE.bkash.fee.toLocaleString()+' 🍒) = মোট '+(WD_RULE.bkash.min+WD_RULE.bkash.fee).toLocaleString()+' 🍒 · মালিক Approve করলে পেমেন্ট পাঠানো হবে ইনশাআল্লাহ।';
  if(window.wdCalc)wdCalc();}catch(e){}};
 function wdValue(m,amt){return m==='usdt'?((amt/RATE_CH).toFixed(2)+' USDT'):('৳'+(amt/RATE_CH*WD_TAKA).toFixed(2));}
-function pickPay(m,scroll){payMethod=m;localStorage.setItem('fp_pay_method',m);
+function pickPay(m,scroll){if(m==='nagad')return toast('📢 নগদে উইথড্র আপাতত বন্ধ — বিকাশ বা USDT-তে তুলুন');payMethod=m;localStorage.setItem('fp_pay_method',m);
  document.querySelectorAll('.payBtn').forEach(b=>b.classList.toggle('sel',b.dataset.m===m));
  const inp=$('wdAddr');inp.placeholder=PAY[m].ph;
  inp.value=localStorage.getItem(PAY[m].key)||'';
@@ -3605,7 +3606,7 @@ function renderWdList(){const reqs=JSON.parse(localStorage.getItem('fp_wdreq')||
    done; if the user says yes, the app auto-verifies IP/games/channels/
    balance and shows the result before the request is sent. The bot
    still runs its full gate again on receipt (final authority). */
-function withdrawAsk(){hap();
+function withdrawAsk(){hap();if(payMethod==='nagad')return toast('📢 নগদে উইথড্র আপাতত বন্ধ — বিকাশ বা USDT-তে তুলুন');
  const r=wdRule(payMethod),totalMin=r.min+r.fee;
  $('wdCheckTxt').innerHTML='আসসালামু আলাইকুম 🌸<br><br>উইথড্র রিকোয়েস্ট পাঠানোর আগে এই শর্তগুলো সফলভাবে শেষ হতে হবে:<br>'+
  '1. 🛡️ <b>IP/ডিভাইস চেক</b> সম্পন্ন<br>'+
@@ -3657,7 +3658,7 @@ async function withdrawAutoCheck(){hap();
  $('wdCheckNo').style.display=passed?'none':'';
  $('wdCheckYes').textContent=passed?'🔄 আবার যাচাই করুন':'🔄 শর্ত শেষ করে আবার যাচাই করুন';}
 function withdrawConfirmed(){closeM('wdCheckModal');withdraw();}
-function withdraw(){if(gamesPlayed<2)return toast('🎮 আপনার উইথড্র রিকোয়েস্ট হবে না — আগে ২টা গেম খেলুন ('+gamesPlayed+'/2), তারপর আবার রিকোয়েস্ট পাঠান');const amt=Math.floor(+$('wdAmt').value),addr=$('wdAddr').value.trim(),m=payMethod;
+function withdraw(){if(payMethod==='nagad')return toast('📢 নগদে উইথড্র আপাতত বন্ধ — বিকাশ বা USDT-তে তুলুন');if(gamesPlayed<2)return toast('🎮 আপনার উইথড্র রিকোয়েস্ট হবে না — আগে ২টা গেম খেলুন ('+gamesPlayed+'/2), তারপর আবার রিকোয়েস্ট পাঠান');const amt=Math.floor(+$('wdAmt').value),addr=$('wdAddr').value.trim(),m=payMethod;
  const r=wdRule(m),totalMin=r.min+r.fee,pay=amt-r.fee;
  if(!amt||pay<r.min)return toast('সর্বনিম্ন মোট '+totalMin.toLocaleString()+' 🍒 লাগবে (পাবেন '+wdValue(m,r.min)+' + ফি '+wdValue(m,r.fee)+')');
  if(amt>bal)return toast('ব্যালেন্স কম আছে');
