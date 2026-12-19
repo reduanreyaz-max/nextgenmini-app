@@ -1552,8 +1552,8 @@ let adBusy=false,lastInterstitial=0;
       chooses. In-app auto-interstitial frequency is DISABLED.
    3) Reward strictly per completed ad: 1 ad = ad_reward (150),
       2 ads = 300. Every completed rewarded ad is counted; daily cap
-      40 rewarded ads. No completed ad = no reward. */
-const AD_DAILY_CAP=40;
+      100 rewarded ads. No completed ad = no reward. */
+const AD_DAILY_CAP=100;
 function adsToday(){try{const d=JSON.parse(localStorage.getItem('fp_ads_day')||'{}');
  return d.d===todayKey()?+d.n||0:0;}catch(e){return 0;}}
 function adsWatchedTotal(){try{const t=+localStorage.getItem('fp_ads_total')||0;
@@ -3464,7 +3464,7 @@ function channelCards(){
    per COMPLETED ad only. Counters persist in localStorage and reset
    daily. Gigapub is a demo slot until owner signup — no free reward. */
 const NETADS=[1,2,3,4,5].map(i=>({key:'monetag'+i,name:'Monetag বিজ্ঞাপন '+i,
- limit:10,ic:'monetag',glyph:'monetag',
+ limit:20,ic:'monetag',glyph:'monetag',
  desc:'Monetag বিজ্ঞাপন পুরো দেখুন, চেরি পান'}));
 const ADTASKS={
  daily:[],
