@@ -1747,7 +1747,22 @@ function _showAdexiumAd(){return new Promise(res=>{
     else setTimeout(()=>{if(!done&&!shown){lastAdReason='no_fill';fin(false);}},6000);
    }).catch(()=>{if(!done&&!shown){lastAdReason='no_fill';fin(false);}});
  }catch(e){lastAdReason='error';res(false);}});}
-function _showMonetagAd(){return new Promise(res=>{
+let _monetagReloaded=false;
+function _waitMonetagSdk(ms){return new Promise(r=>{
+ if(typeof window.show_12482444==='function')return r(true);
+ if(!_monetagReloaded){_monetagReloaded=true;
+  try{const s=document.createElement('script');
+   s.src='https://libtl.com/sdk.js';s.dataset.zone='12482444';
+   s.dataset.sdk='show_12482444';document.head.appendChild(s);}catch(e){}}
+ const t0=Date.now();const iv=setInterval(()=>{
+  if(typeof window.show_12482444==='function'){clearInterval(iv);r(true);}
+  else if(Date.now()-t0>ms){clearInterval(iv);r(false);}},400);});}
+async function _showMonetagAd(){
+ /* SDK slow/blocked used to fail all 3 retries in ~3s (no_sdk).
+    Wait up to 8s + reload the SDK script once first. */
+ if(typeof window.show_12482444!=='function')
+  await _waitMonetagSdk(8000);
+ return new Promise(res=>{
  const fn=window.show_12482444;
  if(typeof fn!=='function'){lastAdReason='no_sdk';return res(false);}
  let settled=false;const fin=v=>{if(settled)return;settled=true;res(v);};
@@ -1810,9 +1825,9 @@ const AD_FN={monetag:showMonetagAd,adsgram:showAdsgramAd,adexium:showAdexiumAd,m
 function adChain(preferred){
  /* Owner 2026-12-19: MONETAG ONLY everywhere (income source).
     Mini Ads/Adexium/Adsgram removed from all chains (code kept).
-    3 Monetag attempts for fill; early close still stops chain,
+    5 Monetag attempts w/ backoff for fill; early close still stops chain,
     reward only on fully watched ad, never force a click. */
- return ['monetag','monetag','monetag'].map(n=>({net:n,fn:AD_FN[n]}));}
+ return ['monetag','monetag','monetag','monetag','monetag'].map(n=>({net:n,fn:AD_FN[n]}));}
 function adFallbackToast(net){
  toast(lastAdReason==='block_inactive'
   ?'⏳ Adsgram ব্লক এখনো চালু হয়নি — অন্য বিজ্ঞাপন দেখানো হচ্ছে'
@@ -1821,9 +1836,10 @@ function runAdChain(chain){
  const attempt=i=>chain[i].fn().then(ok=>{
   if(ok)return true;
   if(lastAdReason==='early_close')return false;
-  if(i+1<chain.length){adFallbackToast(chain[i].net);
-   return new Promise(r=>setTimeout(r,900)).then(()=>{
-    toast('📺 বিজ্ঞাপন লোড হচ্ছে...');return attempt(i+1);});}
+  if(i+1<chain.length){
+   const wait=[1500,3000,5000,8000][i]||8000;
+   toast('📺 Monetag বিজ্ঞাপন আবার চেষ্টা হচ্ছে ('+(i+2)+'/'+chain.length+')...');
+   return new Promise(r=>setTimeout(r,wait)).then(()=>attempt(i+1));}
   return false;});
  return attempt(0);}
 /* adBusy watchdog: a hung SDK promise must never lock ads forever. */
@@ -2022,9 +2038,10 @@ const cv=$('cv'),ctx=cv.getContext('2d');
 function pendingClaim(){try{const q=JSON.parse(
  localStorage.getItem('fp_pending_claim')||'null');
  return q&&+q.amt>0?q:null;}catch(e){return null;}}
-function savePendingClaim(){if(gameBase>0)localStorage.setItem(
- 'fp_pending_claim',JSON.stringify({amt:gameBase,need:diffAds[diff],
- game:cur?cur.id:'',diff:diff,ts:Date.now()}));}
+function savePendingClaim(){if(gameBase>0){const q=pendingClaim();
+ if(q&&+q.amt>=gameBase)return;
+ localStorage.setItem('fp_pending_claim',JSON.stringify({amt:gameBase,
+ need:diffAds[diff],game:cur?cur.id:'',diff:diff,ts:Date.now()}));}}
 function clearPendingClaim(){localStorage.removeItem('fp_pending_claim');}
 function renderClaimBtn(){const b=$('claimBtn');if(!b)return;
  const q=pendingClaim(),amt=gameBase>0?gameBase:(q?+q.amt:0);
@@ -2135,17 +2152,24 @@ let gateBusy=false;
 function startGame(){if(playing||!cur||gateBusy)return;
  const _pq=pendingClaim();
  if(_pq&&paidLeft()>0){gameBase=+_pq.amt;diff=+_pq.diff||diff;renderClaimBtn();
-  toast('🎁 পরের গেমের আগে +'+_pq.amt+' 🍒 ক্লেইম করুন — ৩ বিজ্ঞাপন থেকে ১টা পুরো দেখুন');
-  claimReward();return;}
+  /* Claim is optional: no-fill must not deadlock the 2nd game /
+     2-game withdraw gate (TANIM 2026-12-19). Claim stays pending. */
+  toast('🎁 +'+_pq.amt+' 🍒 ক্লেইম বাকি আছে — চাইলে আগে ক্লেইম, না হলে গেম চলবে');}
  if(gameGateOn()){
-  if(adCapLeft()<=0)return toast('আজকের বিজ্ঞাপন সীমা শেষ — কাল আবার খেলুন 🌙');
-  gateBusy=true;
-  toast('📺 পরের গেমের আগে ১টা বিজ্ঞাপন পুরো দেখুন — +'+ECON.ad_reward+' 🍒 পাবেন');
+  if(adCapLeft()<=0){setGameGate(false);
+   toast('🌙 আজকের বিজ্ঞাপন সীমা শেষ — পুরস্কার ছাড়াই গেম খেলুন');}
+  else{gateBusy=true;
+  toast('📺 পরের গেমের আগে ১টা Monetag বিজ্ঞাপন পুরো দেখুন — +'+ECON.ad_reward+' 🍒 পাবেন');
   showRewardAd('game-gate').then(ok=>{gateBusy=false;
-   if(!ok){adFailToast();return;}
-   setGameGate(false);creditAdReward(lastAdNet||'monetag','game-gate');
+   if(ok){setGameGate(false);
+    creditAdReward(lastAdNet||'monetag','game-gate');startGame();return;}
+   if(lastAdReason==='early_close'){adFailToast();return;}
+   /* Monetag no-fill/no-sdk after 5 retries: let him play the
+      2nd game with NO ad reward instead of trapping withdraw. */
+   setGameGate(false);
+   toast('📺 এখন Monetag বিজ্ঞাপন নেই — পুরস্কার ছাড়াই গেম খেলুন, পরে আবার চেষ্টা করুন');
    startGame();});
-  return;}
+  return;}}
  playing=true;score=0;lastT=performance.now();hap('medium');
  /* Count a game when it STARTS (2026-12-16 Jahid fix): counting only
     at endGame meant closing mid-game / revive screen never counted,
