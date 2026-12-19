@@ -1809,15 +1809,14 @@ function showMonetagAd(){if(window.BC_TEST){lastAdNet='demo';return showDemoAd(t
    auto-open another network's ad on top of that choice. */
 const AD_FN={monetag:showMonetagAd,adsgram:showAdsgramAd,adexium:showAdexiumAd,miniads:showMiniAdsAd};
 function adChain(preferred){
- let order;
- if(preferred==='adsgram')order=['adsgram','monetag','miniads','monetag'];
- else if(preferred==='adexium')order=['adexium','monetag','miniads','monetag'];
- else if(preferred==='miniads')order=['miniads','monetag','adsgram','monetag'];
- else if(preferred==='monetag')order=['monetag','miniads','adsgram','monetag'];
- else{order=[['miniads','monetag','adsgram'],['monetag','adsgram','miniads'],
-              
-              ['adsgram','adexium','miniads'],['adexium','miniads','monetag']][adsToday()%4].concat('monetag');
-  if(adsgramBlocked())order=order.filter(n=>n!=='adsgram');}
+ /* Owner 2026-12-19: user reported NO ads in reward popup.
+    Adsgram block 65457 still inactive (0 ok / 22 fail in bot DB),
+    so it is REMOVED from chains until it activates; Monetag
+    (141 ok, best fill) goes FIRST, then Mini Ads, Adexium,
+    Monetag again. Preferred card still honoured after Monetag. */
+ let order=['monetag','miniads','adexium','monetag'];
+ if(preferred&&preferred!=='adsgram'&&preferred!=='monetag')
+  order=['monetag',preferred,'miniads','adexium','monetag'];
  return order.map(n=>({net:n,fn:AD_FN[n]}));}
 function adFallbackToast(net){
  toast(lastAdReason==='block_inactive'
