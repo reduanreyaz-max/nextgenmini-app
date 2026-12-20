@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T21:32:16.770613+06:00",
+ "updated": "2026-12-20T22:17:21.995883+06:00",
  "channels": [
   {
    "id": 12,
@@ -108,6 +108,15 @@
    "type": "tg_join",
    "watch_secs": 30,
    "auto_verify": true
+  },
+  {
+   "id": 19,
+   "title": "𝑺𝒖𝒑𝒑𝒐𝒓𝒕 𝑯𝒆𝒍𝒑 𝟐",
+   "link": "https://t.me/nerivosuport2",
+   "reward": 420,
+   "type": "tg_join",
+   "watch_secs": 30,
+   "auto_verify": false
   },
   {
    "id": 4,
