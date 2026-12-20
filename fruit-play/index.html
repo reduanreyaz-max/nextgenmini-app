@@ -3172,6 +3172,10 @@ async function loadChannels(){
   window.PAYOUT_VERIFIED=Array.isArray(best.payout_verified)?best.payout_verified:[];
   window.DEVICE_HASHES=Array.isArray(best.device_verified)?best.device_verified:[];
   window.BC_CONFIG_LOADED=true;
+  /* One-time tasks (owner 2026-12-21): server paid list locks task forever */
+  window.BC_DONE_IDS=[];
+  try{if(user?.id&&best.task_done){const h=await sha256hex(String(user.id));
+   if(h&&Array.isArray(best.task_done[h]))window.BC_DONE_IDS=best.task_done[h];}}catch(e){}
   applyServerBalance(best);
   if(window.applyServerWd)applyServerWd(best);
   if(best.economy)applyEconomy(best.economy);
@@ -3217,6 +3221,7 @@ window.addEventListener('focus',()=>{if(window.renderTasks)renderTasks();
  const fj=document.getElementById('forceJoin');
  if(fj&&fj.classList.contains('on')&&window.loadChannels)loadChannels();});
 function claimCh(i){const c=CHANNELS[i];if(!c)return;hap();
+ if((window.BC_DONE_IDS||[]).includes(c.id))return toast('🔒 এই টাস্ক আগেই সম্পন্ন — একবারই করা যায়');
  /* Claim is verified by the bot (join auto-check / timer / screenshot);
     cherries land in the bot balance. */
  const u='https://t.me/BlackCherryPlayBot?start=task_'+c.id+'_'+
@@ -3443,6 +3448,11 @@ function channelCards(){
  const sorted=CHANNELS.map((c,i)=>[c,i]).sort((a,b)=>
   ((order[a[0].type]??3)-(order[b[0].type]??3))||((prio[a[0].id]??9)-(prio[b[0].id]??9))||(a[0].id-b[0].id));
  return sorted.map(([c,i])=>{
+  if((window.BC_DONE_IDS||[]).includes(c.id))
+   return `<div class="adcard glass"><div class="aic">🔒</div>
+   <div><b>${escH(c.title.replace(/[▶🎵📘📢]\uFE0F?\s*$/,''))}</b><small class="rew">+${(+c.reward||0).toLocaleString()} 🍒</small>
+   <small>✅ সম্পন্ন — এই টাস্ক একবারই করা যায়, আবার রিওয়ার্ড পাওয়া যাবে না। চ্যানেলে জয়েন থাকুন, লিভ করলে উইথড্রতে প্রায় ১২ ঘণ্টা দেরি হবে।</small></div>
+   <div style="margin-left:auto;flex:none"><button class="btn ghost" disabled>🔒 সম্পন্ন</button></div></div>`;
   /* tg_join: bot auto-verifies membership — verify button goes bright
      the moment জয়েন করুন is tapped, no 30s grey wait (owner bug report
      2026-12-14: button never activated). Other types keep their watch
