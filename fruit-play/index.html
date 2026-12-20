@@ -635,7 +635,7 @@ body.fs #sodaFx{display:none}
  <div class="fjcard glass">
   <div style="font-size:44px">📢🖤🍒</div>
   <h2>আমাদের চ্যানেলে জয়েন করুন</h2>
-  <p>আসসালামু আলাইকুম! 🌸<br><b>১)</b> নিচের ২টা চ্যানেলে জয়েন করুন<br><b>২)</b> ✅ যাচাই করুন চাপুন<br><b>৩)</b> তারপর গেম খেলুন 🎮<br><br>ℹ️ জয়েন/যাচাই <b>শুধু উইথড্রর জন্য বাধ্যতামূলক</b>। এখন না চাইলে <b>❌ বন্ধ করুন</b> চেপে গেম/টাস্ক খেলতে পারবেন।</p>
+  <p>আসসালামু আলাইকুম! 🌸<br><b>১)</b> নিচের শুধু আমাদের ১টা চ্যানেলে জয়েন করুন<br><b>২)</b> ✅ যাচাই করুন চাপুন<br><b>৩)</b> তারপর গেম খেলুন 🎮<br><br>ℹ️ জয়েন/যাচাই <b>শুধু উইথড্রর জন্য বাধ্যতামূলক</b>। এখন না চাইলে <b>❌ বন্ধ করুন</b> চেপে গেম/টাস্ক খেলতে পারবেন।</p>
   <div id="fjList"></div>
   <button class="fjbtn verify" onclick="forceVerify()">✅ জয়েন + রিঅ্যাক্ট করেছি — যাচাই করুন</button>
   <button class="fjbtn later" onclick="loadChannels();toast('🔄 যাচাই চেক হচ্ছে...')">🔄 যাচাই শেষ — আবার চেক করুন</button>
@@ -728,7 +728,7 @@ body.fs #sodaFx{display:none}
  <input id="wdAddr" placeholder="বিকাশ নম্বর (01XXXXXXXXX)">
  <div class="wdConv" id="wdConv"></div>
  <button class="btn" style="width:100%;margin-top:12px" onclick="withdrawAsk()">উইথড্র রিকোয়েস্ট পাঠান</button>
-  <p style="color:var(--mut);font-size:12px;margin-top:8px">🛡️ উইথড্র বাটনে চাপ দিলে আগে শর্তগুলো শেষ হয়েছে কিনা জিজ্ঞাসা করা হবে; “হ্যাঁ” বললেও অ্যাপ ও বট নিজে অটো যাচাই করে ফলাফল দেখাবে। বট পুরো অ্যাকাউন্ট চেক করবে — সব চ্যানেলে জয়েন, ক্যাপচা, ২টা গেম আর ডিভাইস যাচাই ঠিক থাকলেই রিকোয়েস্ট যাবে। কোনো সমস্যা থাকলে উইথড্র স্থগিত থাকবে আর বটে কারণ জানিয়ে দেওয়া হবে।</p>
+  <p style="color:var(--mut);font-size:12px;margin-top:8px">🛡️ উইথড্র বাটনে চাপ দিলে আগে শর্তগুলো শেষ হয়েছে কিনা জিজ্ঞাসা করা হবে; “হ্যাঁ” বললেও অ্যাপ ও বট নিজে অটো যাচাই করে ফলাফল দেখাবে। বট পুরো অ্যাকাউন্ট চেক করবে — শুধু আমাদের চ্যানেলে জয়েন, ক্যাপচা আর ২টা গেম ঠিক থাকলেই রিকোয়েস্ট যাবে। অন্য টাস্ক ঐচ্ছিক। কোনো সমস্যা থাকলে উইথড্র স্থগিত থাকবে আর বটে কারণ জানিয়ে দেওয়া হবে।</p>
  <p style="color:var(--mut);font-size:12px;margin-top:8px" id="wdRate">রেট: 100,000 🍒 = ৳120 = 1 USDT · 💚 USDT: পাবেন সর্বনিম্ন 0.20 USDT (20,000 🍒) + ফি 0.02 USDT (2,000 🍒) = মোট 22,000 🍒 · 🩷 বিকাশ: পাবেন সর্বনিম্ন ৳30 (25,000 🍒) + ফি ৳5 (4,167 🍒) = মোট 29,167 🍒 · মালিক Approve করলে পেমেন্ট পাঠানো হবে ইনশাআল্লাহ।</p>
  <div id="wdList"></div></div>
  <div class="card glass"><h3>🛡️ যাচাই</h3><p style="color:var(--mut);font-size:14px;margin-top:6px">অ্যাপে ঢুকলেই যাচাই অটোমেটিক হয়ে যায়, কোনো বাটন চাপতে হয় না। চেক শেষে ওয়েলকাম বোনাস পেলেই রেফারেল গণনা হয় ইনশাআল্লাহ।</p></div>
@@ -3217,8 +3217,7 @@ function claimCh(i){const c=CHANNELS[i];if(!c)return;hap();
    (force_verified hash in channels.json). No X / Maybe Later.
    Reaction is instructed but cannot be auto-verified by Telegram. */
 let FORCE={channels:[
- {title:'The Next Gen AI Official',link:'https://t.me/TheNextGenAIofficial',type:'tg_join'},
- {title:'KING OFFICIAL CHANNEL',link:'https://t.me/KING_OFFICIAL_CHANNEL_1',type:'tg_join'}],
+ {title:'The Next Gen AI Official',link:'https://t.me/TheNextGenAIofficial',type:'tg_join'}],
  verified:[],owners:[]};
 async function sha256hex(t){try{
  const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));
@@ -3630,7 +3629,7 @@ function withdrawAsk(){hap();if(payMethod==='nagad')return toast('📢 নগদ
  $('wdCheckTxt').innerHTML='আসসালামু আলাইকুম 🌸<br><br>উইথড্র রিকোয়েস্ট পাঠানোর আগে এই শর্তগুলো সফলভাবে শেষ হতে হবে:<br>'+
  '1. 🛡️ <b>যাচাই</b> সম্পন্ন<br>'+
  '2. 🎮 অন্তত <b>২টা গেম</b> খেলা<br>'+
- '3. 📢 সব প্রয়োজনীয় <b>চ্যানেলে জয়েন</b> থাকা<br>'+
+ '3. 📢 শুধু আমাদের <b>চ্যানেলে জয়েন</b> থাকা (অন্য টাস্ক ঐচ্ছিক)<br>'+
  '4. 🧾 <b>NextGen Payout</b> উইথড্র গ্রুপে জয়েন থাকা (উইথড্রর প্রমাণ ওখানেই পোস্ট হয়)<br>'+
  '5. 🍒 যথেষ্ট <b>ব্যালেন্স</b> — '+PAY[payMethod].name+'-এ মোট অন্তত '+totalMin.toLocaleString()+' 🍒 (আপনার ব্যালেন্স '+bal.toLocaleString()+' 🍒)<br><br>'+
  'আপনার এই শর্তগুলো কি সফলভাবে শেষ হয়েছে? আগে নিজে যাচাই করুন। “হ্যাঁ” বললেও অ্যাপ নিজে অটোমেটিক যাচাই করে ফলাফল দেখাবে ইনশাআল্লাহ 🖤🍒';
@@ -3642,7 +3641,7 @@ function withdrawNotYet(){hap();
  $('wdCheckResult').innerHTML='ঠিক আছে, আগে শর্তগুলো শেষ করুন ইনশাআল্লাহ:<br>'+
  '1. 🛡️ অ্যাপে ঢুকলেই যাচাই অটোমেটিক হবে<br>'+
  '2. 🎮 অন্তত ২টা গেম খেলুন<br>'+
- '3. 📢 টাস্ক থেকে সব চ্যানেলে জয়েন করুন<br>'+
+ '3. 📢 শুধু আমাদের চ্যানেলে জয়েন করুন (অন্য টাস্ক ঐচ্ছিক)<br>'+
  '4. 🧾 NextGen Payout উইথড্র গ্রুপে জয়েন করুন — উইথড্রর প্রমাণ দেখুন<br>'+
  '5. 🍒 ব্যালেন্স সর্বনিম্ন পরিমাণে পৌঁছালে উইথড্র করুন<br><br>'+
  'শর্ত শেষ হলে নিচের বাটনে চাপ দিন — অ্যাপ নিজে অটো যাচাই করে ফলাফল দেখাবে 🖤🍒';
@@ -3658,7 +3657,7 @@ async function withdrawAutoCheck(){hap();
  rows.push([gamesPlayed>=2,'🎮 গেম: '+Math.min(gamesPlayed,2)+'/2'+(gamesPlayed>=2?' — '+gamesPlayed+'টা খেলা হয়েছে ✅':' — আগে ২টা গেম খেলুন')]);
  let chOk=!!window.BC_TEST;
  if(!chOk&&uid){try{chOk=!!localStorage.getItem('fp_force_ok_v2_'+uid);}catch(e){}}
- rows.push([chOk?true:null,'📢 চ্যানেল জয়েন: '+(chOk?'যাচাই হয়েছে ✅ (বট আবার চূড়ান্ত যাচাই করবে)':'বট রিকোয়েস্ট পাওয়ার পর চূড়ান্ত যাচাই করবে — সব চ্যানেলে জয়েন থাকুন')]);
+ rows.push([chOk?true:null,'📢 চ্যানেল জয়েন: '+(chOk?'যাচাই হয়েছে ✅ (বট আবার চূড়ান্ত যাচাই করবে)':'বট রিকোয়েস্ট পাওয়ার পর চূড়ান্ত যাচাই করবে — শুধু আমাদের চ্যানেলে জয়েন থাকুন')]);
  let payOk=!!window.BC_TEST;
  if(!payOk&&uid){try{payOk=!!localStorage.getItem('bc_payout_ok_'+uid);}catch(e){}
   if(!payOk&&window.PAYOUT_VERIFIED&&PAYOUT_VERIFIED.length){
