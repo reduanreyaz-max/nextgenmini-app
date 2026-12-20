@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T01:11:50.612305+06:00",
+ "updated": "2026-12-21T01:13:01.972840+06:00",
  "channels": [
   {
    "id": 12,
@@ -38,15 +38,6 @@
    "auto_verify": true
   },
   {
-   "id": 3,
-   "title": "LUCKY INCOME OFFICIAL BD",
-   "link": "https://t.me/LUCKY_INCOME_OFFICIAL_BD",
-   "reward": 420,
-   "type": "tg_join",
-   "watch_secs": 30,
-   "auto_verify": true
-  },
-  {
    "id": 7,
    "title": "CRYPTO BY RIYAZ",
    "link": "https://t.me/CryptoByRiyaz",
@@ -54,15 +45,6 @@
    "type": "tg_join",
    "watch_secs": 30,
    "auto_verify": true
-  },
-  {
-   "id": 8,
-   "title": "KING OFFICIAL CHANNEL",
-   "link": "https://t.me/KING_OFFICIAL_CHANNEL_1",
-   "reward": 420,
-   "type": "tg_join",
-   "watch_secs": 30,
-   "auto_verify": false
   },
   {
    "id": 9,
@@ -117,6 +99,15 @@
    "type": "tg_join",
    "watch_secs": 30,
    "auto_verify": false
+  },
+  {
+   "id": 20,
+   "title": "𝗕𝗘𝗦𝗧 𝗘𝗔𝗥𝗡 𝗡𝗘𝗧𝗪𝗢𝗥𝗞",
+   "link": "https://t.me/BEST_ERAN_NETWORK",
+   "reward": 420,
+   "type": "tg_join",
+   "watch_secs": 30,
+   "auto_verify": true
   },
   {
    "id": 4,
