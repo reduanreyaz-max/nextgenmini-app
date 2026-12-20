@@ -811,7 +811,7 @@ body.fs #sodaFx{display:none}
  <div style="font-size:52px;text-align:center">💸</div>
  <h2 style="font-family:Outfit;text-align:center;margin-top:6px">উইথড্র রিকোয়েস্ট পাঠানো হয়েছে ✅</h2>
  <p class="sub" id="wdModalTxt" style="text-align:center"></p>
- <p style="text-align:center;font-weight:700;margin:10px 0">⏳ উইথড্র পেতে ১২–২৪ ঘণ্টা সময় লাগতে পারে, অনুগ্রহ করে অপেক্ষা করুন।</p>
+ <p style="text-align:center;font-weight:700;margin:10px 0">🛡️ সর্বোচ্চ ১ মিনিটে যাচাইয়ের ফলাফল বটের চ্যাটে পাবেন ইনশাআল্লাহ। pending হলে বটের মেসেজে আর নিচের তালিকায় ❌ বাতিল বাটন থাকবে — বাতিল করলে চেরি ফেরত যাবে।</p>
  <button class="btn" style="width:100%" onclick="closeM('wdModal')">ঠিক আছে</button></div></div>
 
 <div class="modal" id="wdCheckModal"><div class="sheet"><button class="x" type="button" aria-label="বন্ধ করুন" onclick="closeM('wdCheckModal')">✕</button>
@@ -3621,10 +3621,10 @@ async function applyServerWd(cfg){try{
  serverWd=(h&&cfg.withdrawals[h])||[];
  if(window.renderWdList)renderWdList();}catch(e){}}
 function renderWdList(){const reqs=JSON.parse(localStorage.getItem('fp_wdreq')||'[]');
- const stTxt=s=>s==='pending'?'⏳ Approve-এর অপেক্ষায়':s==='approved'?'✅ পেমেন্ট হয়ে গেছে':s==='rejected'?'❌ Reject — চেরি ফেরত':'⏳ '+s;
+ const stTxt=s=>s==='pending'?'⏳ Approve-এর অপেক্ষায়':s==='approved'?'✅ পেমেন্ট হয়ে গেছে':s==='rejected'?'❌ Reject — চেরি ফেরত':s==='cancelled'?'🚫 বাতিল — চেরি ফেরত':'⏳ '+s;
  let rows=[];
  if(Array.isArray(serverWd)){
-  rows=serverWd.map(w=>({method:w[1],amount:w[2],fee:w[3],
+  rows=serverWd.map(w=>({wid:w[0],rawSt:w[4],method:w[1],amount:w[2],fee:w[3],
    value:wdValue(w[1],w[2]-w[3]),account:'Order #'+w[0],
    date:new Date(w[5]).toLocaleString('bn-BD',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}),
    st:stTxt(w[4])}));
@@ -3639,7 +3639,12 @@ function renderWdList(){const reqs=JSON.parse(localStorage.getItem('fp_wdreq')||
   `<div class="wdReq"><div class="wic2" style="background:${PAY[r.method].bg}">${PAY[r.method].icon}</div>
    <div><b>${PAY[r.method].name} · পাবেন ${r.value}${r.fee!=null?' · ফি '+r.fee.toLocaleString()+' 🍒 · মোট '+r.amount.toLocaleString()+' 🍒':' · '+r.amount.toLocaleString()+' 🍒'}</b>
    <small>${r.account} · ${r.date}</small></div>
-   <span class="pend">${r.st}</span></div>`).join(''):'';}
+   <span class="pend">${r.st}</span>${r.rawSt==='pending'&&r.wid?`<button class="btn ghost" style="padding:7px 12px;margin-left:8px;white-space:nowrap" onclick="wdCancel(${r.wid})">❌ বাতিল করুন</button>`:''}</div>`).join(''):'';}
+/* Owner 2026-12-20: user Cancel button — deep-links to the bot,
+   which confirms (two-step) and refunds exactly once. */
+function wdCancel(wid){hap();const link='https://t.me/BlackCherryPlayBot?start=wcancel_'+wid;
+ if(tg?.openTelegramLink)tg.openTelegramLink(link);else window.open(link,'_blank');
+ toast('🤖 বটের চ্যাটে বাতিল নিশ্চিত করুন — চেরি ফেরত যাবে ইনশাআল্লাহ');}
 /* Owner 2026-12-16: withdraw button first ASKS if the conditions are
    done; if the user says yes, the app auto-verifies IP/games/channels/
    balance and shows the result before the request is sent. The bot
