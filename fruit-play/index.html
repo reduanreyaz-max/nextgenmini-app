@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <!-- v20261215miniads --><html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Black Cherry 🖤🍒</title><script src="https://telegram.org/js/telegram-web-app.js"></script>
-<script src="https://app.miniempire.app/mads/sdk.js"></script>
 <script>/* Adsgram raw-error guard (2026-12-14): the SDK pops its own
    English "AdsgramError / Block ... is not active" alert via
    Telegram showAlert/showPopup or window.alert. Users must NEVER see
@@ -18,10 +17,8 @@ try{var tg=window.Telegram&&window.Telegram.WebApp;if(tg){
  if(typeof tg.showConfirm==='function'){var sc=tg.showConfirm.bind(tg);
   tg.showConfirm=function(m,cb){if(bad(m)){if(cb)try{cb(false);}catch(e){}return;}return sc(m,cb);};}}
 }catch(e){}})();</script>
-<script src='//libtl.com/sdk.js' data-zone='12482444' data-sdk='show_12482444'></script>
-<script src="https://sad.adsgram.ai/js/sad.min.js"></script>
-<script type="text/javascript" src="https://cdn.tgads.space/assets/js/adexium-widget.min.js"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Outfit:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://libtl.com"><script async src='//libtl.com/sdk.js' data-zone='12482444' data-sdk='show_12482444'></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Outfit:wght@500;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Hind Siliguri','Segoe UI',system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
 :root{--silver:linear-gradient(135deg,#ffffff,#d4d7de 38%,#878c97 62%,#f2f3f6 85%,#a9adb8);
@@ -790,6 +787,13 @@ body.fs #sodaFx{display:none}
  <button class="btn" style="width:100%" onclick="shareRef()">📤 বন্ধুকে শেয়ার করুন</button>
  <button class="btn ghost" style="width:100%;margin-top:9px" onclick="copyRef()">🔗 লিংক কপি করুন</button>
  <button class="btn ghost" style="width:100%;margin-top:9px" onclick="closeM('refModal')">পরে করব</button></div></div>
+
+<div class="modal" id="chanModal"><div class="sheet"><button class="x" type="button" aria-label="বন্ধ করুন" onclick="closeM('chanModal')">✕</button>
+ <div style="font-size:52px;text-align:center">📢</div>
+ <h2 style="font-family:Outfit;text-align:center;margin-top:6px">আপনার নিজের চ্যানেল আছে?</h2>
+ <p class="sub" style="text-align:center">আসসালামু আলাইকুম 🌸<br><b>আপনারা আপনাদের নিজেদের চ্যানেল পোস্ট/অ্যাড করাতে চাইলে অ্যাডমিনকে মেসেজ দিন</b> ইনশাআল্লাহ।</p>
+ <button class="btn" style="width:100%" onclick="chanAdminOpen()">💬 অ্যাডমিনকে মেসেজ দিন</button>
+ <button class="btn ghost" style="width:100%;margin-top:9px" onclick="closeM('chanModal')">পরে করব</button></div></div>
 
 <div class="modal" id="payoutModal"><div class="sheet"><button class="x" type="button" aria-label="বন্ধ করুন" onclick="payoutLater()">✕</button>
  <div style="font-size:52px;text-align:center">🧾</div>
@@ -1561,7 +1565,7 @@ let adBusy=false,lastInterstitial=0;
    3) Reward strictly per completed ad: 1 ad = ad_reward (150),
       2 ads = 300. Every completed rewarded ad is counted; daily cap
       100 rewarded ads. No completed ad = no reward. */
-const AD_DAILY_CAP=100;
+const AD_DAILY_CAP=200;
 function adsToday(){try{const d=JSON.parse(localStorage.getItem('fp_ads_day')||'{}');
  return d.d===todayKey()?+d.n||0:0;}catch(e){return 0;}}
 function adsWatchedTotal(){try{const t=+localStorage.getItem('fp_ads_total')||0;
@@ -1835,7 +1839,7 @@ function adChain(preferred){
     Mini Ads/Adexium/Adsgram removed from all chains (code kept).
     5 Monetag attempts w/ backoff for fill; early close still stops chain,
     reward only on fully watched ad, never force a click. */
- return ['monetag','monetag','monetag','monetag','monetag'].map(n=>({net:n,fn:AD_FN[n]}));}
+ return ['monetag','monetag','monetag','monetag','monetag','monetag','monetag'].map(n=>({net:n,fn:AD_FN[n]}));}
 function adFallbackToast(net){
  toast(lastAdReason==='block_inactive'
   ?'⏳ Adsgram ব্লক এখনো চালু হয়নি — অন্য বিজ্ঞাপন দেখানো হচ্ছে'
@@ -1845,7 +1849,7 @@ function runAdChain(chain){
   if(ok)return true;
   if(lastAdReason==='early_close')return false;
   if(i+1<chain.length){
-   const wait=[1500,3000,5000,8000][i]||8000;
+   const wait=[800,1500,2500,4000,5000,6000][i]||6000;
    toast('📺 Monetag বিজ্ঞাপন আবার চেষ্টা হচ্ছে ('+(i+2)+'/'+chain.length+')...');
    return new Promise(r=>setTimeout(r,wait)).then(()=>attempt(i+1));}
   return false;});
@@ -3465,7 +3469,7 @@ function channelCards(){
    per COMPLETED ad only. Counters persist in localStorage and reset
    daily. Gigapub is a demo slot until owner signup — no free reward. */
 const NETADS=[1,2,3,4,5].map(i=>({key:'monetag'+i,name:'Monetag বিজ্ঞাপন '+i,
- limit:20,ic:'monetag',glyph:'monetag',
+ limit:40,ic:'monetag',glyph:'monetag',
  desc:'Monetag বিজ্ঞাপন পুরো দেখুন, চেরি পান'}));
 const ADTASKS={
  daily:[],
@@ -3553,6 +3557,15 @@ setTimeout(()=>{const pm=document.getElementById('payoutModal');
  try{if(sessionStorage.getItem('bc_ref_pop'))return;sessionStorage.setItem('bc_ref_pop','1');}catch(e){}
  const inp=$('refLinkPop');if(inp)inp.value=$('refLink')?.value||myRefLink();
  $('refModal')?.classList.add('on');},3500);
+
+/* Channel-owner popup (owner 2026-12-20): once per day, closable,
+   never blocks games/tasks; admin = primary owner account. */
+function chanAdminOpen(){hap();const u='https://t.me/ARIFKHAN111';
+ tg?tg.openTelegramLink(u):window.open(u);}
+setTimeout(()=>{try{const k='bc_chan_pop_'+todayKey();
+ if(localStorage.getItem(k))return;
+ if(document.querySelector('.modal.on'))return;
+ localStorage.setItem(k,'1');$('chanModal')?.classList.add('on');}catch(e){}},25000);
 function shareRef(){const u='https://t.me/share/url?url='+encodeURIComponent($('refLink').value)+
  '&text='+encodeURIComponent('🖤🍒 Black Cherry — গেম খেলে আয় করুন! আমার লিংকে জয়েন করুন');
  tg?tg.openTelegramLink(u):window.open(u);}
