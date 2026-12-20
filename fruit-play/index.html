@@ -3613,7 +3613,7 @@ function renderPayRows(){['bkash','nagad'].forEach(m=>{const v=localStorage.getI
    channels.json carries this user's last withdrawals; local
    "checking" rows the bot never received (deep link not opened /
    insufficient after a bot-side payout) must not show pending
-   forever — after 30 min unmatched they read "বটে পৌঁছায়নি". */
+   forever — after 60s unmatched (owner 2026-12-20: 1-minute rule) they read "বটে পৌঁছায়নি". */
 let serverWd=null;
 async function applyServerWd(cfg){try{
  if(window.BC_TEST||!user?.id||!cfg||!cfg.withdrawals)return;
@@ -3631,8 +3631,8 @@ function renderWdList(){const reqs=JSON.parse(localStorage.getItem('fp_wdreq')||
   /* keep only fresh local rows the server has not seen yet */
   for(const r of reqs){const age=Date.now()-(r.ts||0);
    const seen=serverWd.some(w=>w[1]===r.method&&w[2]===r.amount);
-   if(!seen&&age<1800000)rows.unshift({...r,st:'🛡️ যাচাই চলছে — বটে দেখুন'});
-   else if(!seen&&r.ts)rows.push({...r,st:'⚠️ বটে পৌঁছায়নি — আবার পাঠান'});}
+   if(!seen&&age<60000)rows.unshift({...r,st:'🛡️ যাচাই চলছে — বটে দেখুন'});
+   else if(!seen&&r.ts)rows.push({...r,st:'⚠️ বটে পৌঁছায়নি — বট চ্যাটে Start চাপ দিন, না হলে আবার পাঠান / অ্যাডমিনকে মেসেজ দিন (@ARIFKHAN111)'});}
  }else rows=reqs.slice().reverse().map(r=>({...r,
   st:r.status==='checking'?'🛡️ যাচাই চলছে — বটে দেখুন':'⏳ Approve-এর অপেক্ষায়'}));
  $('wdList').innerHTML=rows.length?'<h3 style="margin-top:16px">🧾 আমার উইথড্র রিকোয়েস্ট</h3>'+rows.map(r=>
@@ -3711,7 +3711,7 @@ function withdraw(){if(payMethod==='nagad')return toast('📢 নগদে উ�
     (channels/captcha/games/device). If suspended, nothing is cut and
     the bot explains why in chat; bot DB balance is the source of truth. */
  renderPayRows();renderWdList();hap('heavy');
- $('wdModalTxt').textContent='🛡️ বট এখন পুরো অ্যাকাউন্ট চেক করবে (চ্যানেল জয়েন, ক্যাপচা, গেম, ডিভাইস)। সব ঠিক থাকলে '+PAY[m].name+'-এ পাবেন '+req.value+' (ফি '+r.fee.toLocaleString()+' 🍒, মোট কাটা '+amt.toLocaleString()+' 🍒) ইনশাআল্লাহ। কোনো সমস্যা থাকলে উইথড্র স্থগিত থাকবে, চেরি কাটা হবে না — বটের চ্যাটে কারণ দেখুন। বটের চ্যাট খুললে নিচে Start চাপ দিলেই রিকোয়েস্টটা পৌঁছাবে।';
+ $('wdModalTxt').textContent='🛡️ বট এখন পুরো অ্যাকাউন্ট চেক করবে (চ্যানেল জয়েন, ক্যাপচা, গেম, ডিভাইস)। সব ঠিক থাকলে '+PAY[m].name+'-এ পাবেন '+req.value+' (ফি '+r.fee.toLocaleString()+' 🍒, মোট কাটা '+amt.toLocaleString()+' 🍒) ইনশাআল্লাহ। কোনো সমস্যা থাকলে উইথড্র স্থগিত থাকবে, চেরি কাটা হবে না — বটের চ্যাটে কারণ দেখুন। বটের চ্যাট খুললে নিচে Start চাপ দিলেই রিকোয়েস্টটা পৌঁছাবে — Start না চাপলে রিকোয়েস্ট যাবে না। বট পেলেই সাথে সাথে রসিদ দেবে, সর্বোচ্চ ১ মিনিটে যাচাইয়ের ফলাফল পাবেন ইনশাআল্লাহ।';
  $('wdModal').classList.add('on');
  localStorage.setItem('fp_pending_wd',JSON.stringify({amt:amt,ts:Date.now()}));
  render();
