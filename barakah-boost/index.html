@@ -58,6 +58,27 @@
       ✈️ Telegram-এ নক দিন<small>@BarakahBoost</small></a>
   </div>
 
+  
+  <section id="tiktok-coin" style="margin-top:34px;background:linear-gradient(145deg,#1c1c20,#121214);border:1.5px solid rgba(255,182,193,.55);border-radius:22px;padding:24px 20px;box-shadow:0 16px 30px rgba(0,0,0,.5)">
+    <div style="text-align:center;font-size:42px">🪙</div>
+    <h2 style="text-align:center;font-size:28px;margin-top:6px">TikTok Coin</h2>
+    <p style="text-align:center;color:#e8e8e8;font-size:17px;line-height:1.6;margin-top:8px">নিজের TikTok অ্যাকাউন্টে coin নিতে চাইলে<br>আমাদের সাথে যোগাযোগ করুন ইনশাআল্লাহ 🌸</p>
+    <p style="text-align:center;font-size:30px;font-weight:800;color:#ffd1dc;margin-top:16px">প্রতি coin ৳3</p>
+    <p style="text-align:center;color:#cfcfcf;font-size:15px;margin-top:4px">সর্বনিম্ন অর্ডার ৳200</p>
+    <div style="margin-top:20px">
+      <label style="display:block;font-size:16px;margin-bottom:8px">কত coin নিতে চান?</label>
+      <input id="coins" type="number" min="67" value="100" inputmode="numeric" style="width:100%;padding:16px;font-size:20px;border-radius:14px;border:1.5px solid rgba(255,182,193,.5);background:#0d0d0f;color:#fff">
+      <p id="total" style="text-align:center;font-size:22px;font-weight:800;margin-top:14px;color:#ffb6c1">100 coin = ৳300</p>
+    </div>
+    <a id="coinWa" class="btn wa" style="margin-top:18px" href="https://wa.me/8801322977407?text=TikTok%20coin%20100%20coin%20nite%20chai">💬 WhatsApp-এ অর্ডার করুন</a>
+    <p style="color:#aaa;font-size:14px;line-height:1.7;margin-top:18px;text-align:center">🔒 আপনার পাসওয়ার্ড বা OTP কখনো চাওয়া হবে না।<br>নিজের অ্যাকাউন্ট নিজের কাছেই নিরাপদ রাখুন।</p>
+  </section>
+  <script>
+    const coins=document.getElementById('coins'),total=document.getElementById('total'),coinWa=document.getElementById('coinWa');
+    function upd(){let n=Math.max(0,parseInt(coins.value)||0);let t=n*3;total.textContent=n+' coin = ৳'+t;coinWa.href='https://wa.me/8801322977407?text='+encodeURIComponent('আসসালামু আলাইকুম, TikTok coin '+n+' coin (৳'+t+') নিতে চাই');}
+    coins.addEventListener('input',upd);upd();
+  </script>
+
   <p class="note">আমরা আছি আপনার পাশে ইনশাআল্লাহ 🌸</p>
   <footer>© Barakah Boost</footer>
 </div>
