@@ -8,13 +8,16 @@
 <button class="btn" id="joinBtn" type="button">📣 চ্যানেলে জয়েন করুন</button>
 <div class="note">বাটনে চাপ দিলেই টেলিগ্রাম খুলবে</div></main>
 <script>
-document.getElementById('joinBtn').addEventListener('click',function(){
-  // Weighted split per click: 75% eranbdt3, 25% TheNextGenAIofficial.
-  // Static GitHub Pages has no server counter, so this is weighted random,
-  // not an exact 3-then-1 round-robin across different visitors.
-  var url = Math.random() < 0.75
-    ? 'https://t.me/eranbdt3'
-    : 'https://t.me/TheNextGenAIofficial';
-  window.location.href = url;
+var btn=document.getElementById('joinBtn');
+btn.addEventListener('click',async function(){
+  btn.disabled=true; btn.textContent='একটু অপেক্ষা করুন…';
+  var url='https://t.me/eranbdt3';
+  try{
+    // Exact server counter (Abacus, atomic increment): clicks 1,2,3 -> eranbdt3, 4 -> Hub, repeat.
+    var r=await fetch('https://abacus.jasoncameron.dev/hit/nextgen-join-cb3370179179f9ff/clicks',{cache:'no-store'});
+    var d=await r.json();
+    if(d && typeof d.value==='number' && d.value%4===0) url='https://t.me/TheNextGenAIofficial';
+  }catch(e){ /* counter down: fall back to main channel */ }
+  window.location.href=url;
 });
 </script></body></html>
