@@ -2,22 +2,47 @@
 <html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>চ্যানেলে জয়েন করুন</title>
 <meta name="description" content="বিস্তারিত জানতে আমাদের টেলিগ্রাম চ্যানেলে জয়েন করুন">
-<style>*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif}body{background:#07080d;color:#fff;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background-image:radial-gradient(circle at 50% 15%,rgba(80,180,255,.28),transparent 55%),radial-gradient(circle at 85% 90%,rgba(255,170,60,.16),transparent 50%)}.card{text-align:center;max-width:430px;width:100%;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:28px;padding:38px 26px;box-shadow:0 24px 70px rgba(0,0,0,.5)}.logo{width:104px;height:104px;border-radius:50%;margin:0 auto 22px;background:linear-gradient(145deg,#123a5c,#0a0f1c);border:2px solid rgba(120,205,255,.65);display:flex;align-items:center;justify-content:center;font-size:50px;box-shadow:0 0 45px rgba(80,180,255,.35)}h1{font-size:32px;line-height:1.35;margin-bottom:12px}p{color:#d6dbe6;line-height:1.8;font-size:17px;margin-bottom:30px}.btn{display:block;width:100%;border:0;cursor:pointer;background:linear-gradient(135deg,#37b6ff,#1d7fe0);color:#fff;font-weight:800;font-size:21px;padding:19px 22px;border-radius:18px;box-shadow:0 14px 36px rgba(29,127,224,.45)}.btn:active{transform:scale(.98)}.note{margin-top:18px;font-size:14px;color:#9aa6b8}</style></head>
+<style>*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif}body{background:#07080d;color:#fff;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background-image:radial-gradient(circle at 50% 15%,rgba(80,180,255,.28),transparent 55%),radial-gradient(circle at 85% 90%,rgba(255,170,60,.16),transparent 50%)}.card{text-align:center;max-width:430px;width:100%;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:28px;padding:38px 26px;box-shadow:0 24px 70px rgba(0,0,0,.5)}.logo{width:104px;height:104px;border-radius:50%;margin:0 auto 22px;background:linear-gradient(145deg,#123a5c,#0a0f1c);border:2px solid rgba(120,205,255,.65);display:flex;align-items:center;justify-content:center;font-size:50px;box-shadow:0 0 45px rgba(80,180,255,.35)}h1{font-size:32px;line-height:1.35;margin-bottom:12px}p{color:#d6dbe6;line-height:1.8;font-size:17px;margin-bottom:26px}.btn{display:block;width:100%;text-decoration:none;background:linear-gradient(135deg,#37b6ff,#1d7fe0);color:#fff;font-weight:800;font-size:23px;padding:22px;border-radius:18px;box-shadow:0 14px 36px rgba(29,127,224,.45);animation:pulse 1.4s ease-in-out infinite}.btn:active{transform:scale(.98)}@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}.note{margin-top:18px;font-size:15px;color:#b9c4d6;line-height:1.7}.spin{display:inline-block;width:16px;height:16px;border:3px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:s .8s linear infinite;vertical-align:-3px;margin-right:7px}@keyframes s{to{transform:rotate(360deg)}}</style></head>
 <body><main class="card"><div class="logo">📣</div><h1>আসসালামু আলাইকুম 🌸</h1>
 <p>বিস্তারিত ভালো করে জানতে আমাদের টেলিগ্রাম চ্যানেলে জয়েন হন ইনশাআল্লাহ।</p>
-<button class="btn" id="joinBtn" type="button">📣 চ্যানেলে জয়েন করুন</button>
-<div class="note">বাটনে চাপ দিলেই টেলিগ্রাম খুলবে</div></main>
+<a class="btn" id="joinBtn" href="https://t.me/eranbdt3">📣 টেলিগ্রাম চ্যানেলে জয়েন করুন</a>
+<div class="note" id="status"><span class="spin"></span>সরাসরি টেলিগ্রামে নিয়ে যাচ্ছি…</div>
+<div class="note">টেলিগ্রাম নিজে না খুললে উপরের বড় বাটনে চাপ দিন</div></main>
 <script>
-var btn=document.getElementById('joinBtn');
-btn.addEventListener('click',async function(){
-  btn.disabled=true; btn.textContent='একটু অপেক্ষা করুন…';
-  var url='https://t.me/eranbdt3';
-  try{
-    // Exact server counter (Abacus, atomic increment): clicks 1,2,3 -> eranbdt3, 4 -> Hub, repeat.
-    var r=await fetch('https://abacus.jasoncameron.dev/hit/nextgen-join-cb3370179179f9ff/clicks',{cache:'no-store'});
-    var d=await r.json();
-    if(d && typeof d.value==='number' && d.value%4===0) url='https://t.me/TheNextGenAIofficial';
-  }catch(e){ /* counter down: fall back to main channel */ }
-  window.location.href=url;
-});
+(function(){
+  var MAIN='eranbdt3', HUB='TheNextGenAIofficial';
+  var btn=document.getElementById('joinBtn');
+  var status=document.getElementById('status');
+  var dest=MAIN, redirected=false;
+  function openTelegram(){
+    if(redirected) return; redirected=true;
+    var web='https://t.me/'+dest;
+    btn.href=web;
+    var mobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    if(mobile){
+      // Deep link opens the Telegram app directly (works inside TikTok/Facebook browsers too).
+      window.location.href='tg://resolve?domain='+dest;
+      // If the app did not open (page still visible), fall back to the web link.
+      setTimeout(function(){ if(!document.hidden) window.location.href=web; },1600);
+    }else{
+      window.location.href=web;
+    }
+  }
+  btn.addEventListener('click',function(e){ e.preventDefault(); redirected=false; openTelegram(); });
+  // Link-preview crawlers must not consume the 3-then-1 counter or be redirected.
+  if(/bot|crawler|spider|preview|facebookexternalhit|telegrambot|whatsapp|twitterbot|slackbot|discordbot/i.test(navigator.userAgent)){
+    status.textContent='বাটনে চাপ দিলেই টেলিগ্রাম খুলবে';
+    return;
+  }
+  // Count on page load (not after an async click, which in-app browsers often block),
+  // then auto-redirect. Exact sequence: visits 1,2,3 -> eranbdt3, 4 -> Hub, repeat.
+  var done=false;
+  function go(){ if(done) return; done=true; btn.href='https://t.me/'+dest; setTimeout(openTelegram,700); }
+  var timer=setTimeout(go,2500); // never trap the user if the counter is slow/down
+  fetch('https://abacus.jasoncameron.dev/hit/nextgen-join-cb3370179179f9ff/clicks',{cache:'no-store'})
+    .then(function(r){return r.json();})
+    .then(function(d){ if(d && typeof d.value==='number' && d.value%4===0) dest=HUB; })
+    .catch(function(){ /* counter down: main channel */ })
+    .then(function(){ clearTimeout(timer); go(); });
+})();
 </script></body></html>
