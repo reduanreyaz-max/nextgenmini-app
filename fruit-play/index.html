@@ -3741,7 +3741,10 @@ function withdraw(){if(payMethod==='nagad')return toast('📢 নগদে উ�
     like the device check: inline goes straight to the bot, other
     launches try sendData (closes app on success) and fall back to
     the link if the app is still open. Bot pending-guard dedupes. */
- const wdLink=window._wdLink='https://t.me/BlackCherryPlayBot?start=wd_'+m[0]+'_'+amt+'_'+(m==='usdt'?addr.slice(2):addr)+'_'+Math.min(gamesPlayed,999)+'_'+Math.min(adsWatchedTotal(),999)+'_'+Math.min(999999,Math.max(0,Math.floor(pendingLocal())))+pendSuffix()+adSyncSuffix();
+ /* Compact v2 link: Telegram start param max 64 chars — old USDT
+    link+suffixes exceeded it and Telegram dropped the request. */
+ const _b36=n=>Math.max(0,Math.floor(n)).toString(36);
+ const wdLink=window._wdLink='https://t.me/BlackCherryPlayBot?start=w2'+m[0]+_b36(amt)+'_'+(m==='usdt'?addr.slice(2):addr)+'_'+_b36(Math.min(gamesPlayed,9999))+'_'+_b36(Math.min(999999,Math.max(0,Math.floor(pendingLocal()))));
  const wdInline=new URLSearchParams(location.search).get('inline')==='1';
  if(wdInline||!tg?.sendData){
   if(tg?.openTelegramLink)tg.openTelegramLink(wdLink);else window.open(wdLink,'_blank');
