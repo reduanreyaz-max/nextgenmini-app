@@ -1,0 +1,34 @@
+<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NextGen AI Assistant</title>
+<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,'Noto Sans Bengali',sans-serif;background:#0f172a;color:#111}.wrap{max-width:760px;margin:auto;min-height:100dvh;background:#fff8f1;display:flex;flex-direction:column}header{background:linear-gradient(135deg,#111,#3b1025);color:#fff;padding:18px}h1{margin:0;font-size:24px}.sub{color:#ffd6e7;font-size:14px;margin-top:4px}.modes{display:flex;gap:8px;padding:12px}.modes button,.quick button{border:1px solid #f3b8d0;background:#fff;border-radius:999px;padding:9px 13px;font-weight:700}.modes button.on{background:#e91e63;color:#fff}.quick{display:flex;gap:8px;overflow:auto;padding:0 12px 10px}.quick button{white-space:nowrap;font-weight:500}#chat{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:10px}.msg{max-width:88%;padding:11px 14px;border-radius:18px;line-height:1.55;white-space:pre-wrap}.bot{background:#fff;border:1px solid #f0d7e2;align-self:flex-start;border-bottom-left-radius:4px}.me{background:#e91e63;color:#fff;align-self:flex-end;border-bottom-right-radius:4px}form{display:flex;gap:8px;padding:12px;background:#fff;border-top:1px solid #eee}input{flex:1;border:1px solid #ddd;border-radius:999px;padding:13px 16px;font-size:16px}form button{background:#111;color:#fff;border:0;border-radius:999px;padding:0 20px;font-weight:800}.links{display:flex;gap:8px;padding:0 12px 12px;background:#fff}.links a{flex:1;text-align:center;text-decoration:none;padding:11px;border-radius:12px;font-weight:800}.wa{background:#dcfce7;color:#166534}.tg{background:#dbeafe;color:#1d4ed8}.note{font-size:12px;color:#777;padding:0 14px 10px;background:#fff}</style></head>
+<body><div class="wrap"><header><h1>🤖 NextGen AI Assistant</h1><div class="sub">আসসালামু আলাইকুম 🌸 কাস্টমার সাপোর্ট ও সাধারণ প্রশ্ন-উত্তর</div></header>
+<div class="modes"><button id="mSupport" class="on">🛎️ কাস্টমার সাপোর্ট</button><button id="mGeneral">💬 সাধারণ প্রশ্ন</button></div>
+<div class="quick" id="quick"></div><div id="chat"></div>
+<form id="f"><input id="q" placeholder="আপনার প্রশ্ন লিখুন…" autocomplete="off"><button>পাঠান</button></form>
+<div class="links"><a class="wa" href="https://wa.me/8801322977407?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20%E0%A6%86%E0%A6%AE%E0%A6%BE%E0%A6%B0%20%E0%A6%8F%E0%A6%95%E0%A6%9F%E0%A6%BE%20%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%B6%E0%A7%8D%E0%A6%A8%20%E0%A6%86%E0%A6%9B%E0%A7%87">WhatsApp অ্যাডমিন</a><a class="tg" href="https://t.me/ARIFKHAN111">Telegram অ্যাডমিন</a></div>
+<div class="links"><a class="tg" href="https://t.me/BarakahBoost">Telegram Barakah Boost</a><a class="wa" href="https://m.me/61598004140535">Messenger পেজ</a></div>
+<div class="note">চ্যানেল নোট: Telegram বটে অটো-রিপ্লাই এখনই করা যায়। Messenger অটো-রিপ্লাইয়ের জন্য Meta Page token/app review লাগবে। WhatsApp অটো-রিপ্লাইয়ের জন্য অফিসিয়াল WhatsApp Business API লাগবে; ব্যক্তিগত নম্বরে অটো চালালে ব্যানের ঝুঁকি আছে। এখন এই বাটনগুলো শুধু যোগাযোগের লিংক, অটো-কানেক্টেড নয়।</div>
+<div class="note">নমুনা সংস্করণ: সাধারণ প্রশ্নে AI backend যুক্ত হলে সরাসরি AI উত্তর দেবে; এখন পরিচিত প্রশ্নের উত্তর ও অ্যাডমিন যোগাযোগ চালু আছে। পাসওয়ার্ড/OTP কখনো দেবেন না।</div></div>
+<script>
+const API_URL=""; // public backend URL বসালে live AI চালু হবে; key কখনো এখানে নয়
+let mode="support";const chat=document.getElementById('chat'),quick=document.getElementById('quick');
+const Q={support:["Black Cherry উইথড্র নিয়ম","রেফারেল কখন কাউন্ট হবে?","Barakah Boost কী সার্ভিস দেয়?","বট বানাতে চাই"],general:["ফোন দিয়ে স্কিল শেখা যায়?","AI কী?","ব্যাকআপ কেন দরকার?","ভালো ভিডিও হুক কেমন?"]};
+const rules=[
+[/উইথড্র|withdraw/i,"Black Cherry উইথড্র নিয়ম:\n• আগে অন্তত ২টা গেম খেলতে হবে\n• Hub ও NextGen Payout গ্রুপে জয়েন থাকতে হবে\n• বিকাশ: কমপক্ষে 20,834🍒\n• USDT (BEP20): কমপক্ষে 11,000🍒\n• নগদ উইথড্র এখন বন্ধ\n• চ্যানেল ছেড়ে আবার জয়েন করলে প্রায় ১২ ঘণ্টা লাগতে পারে"],
+[/রেফারেল|referral/i,"রেফারেল কাউন্ট হবে যখন আপনার বন্ধু ক্যাপচা শেষ করে ৩টা চ্যানেল টাস্ক শেষ করবে। তখন আপনি পাবেন 2,500🍒 (৳3)। ভুয়া অ্যাকাউন্টে কাউন্ট হবে না।"],
+[/টাস্ক|task/i,"চ্যানেল টাস্ক একবারই করা যাবে। একবার চেরি পেলে ছেড়ে আবার জয়েন করলেও দ্বিতীয়বার রিওয়ার্ড মিলবে না।"],
+[/barakah|বারাকাহ|বুস্ট|boost/i,"Barakah Boost-এ ভিডিও এডিট, বিজ্ঞাপনের ভিডিও, ক্যাপশন/পোস্টার ও সঠিকভাবে বিজ্ঞাপন চালানোর সাহায্য পাওয়া যায়। ভুয়া ফলোয়ার/ভিউ বা নিশ্চিত রেজাল্টের প্রতিশ্রুতি দেওয়া হয় না। বিস্তারিত জানতে WhatsApp/Telegram অ্যাডমিনে মেসেজ দিন।"],
+[/বট|bot/i,"নিজের Telegram বট বানাতে @The_Next_Gen_AI_Bot খুলুন। ফ্রিতে শুরু করা যায়; প্রিমিয়ামে বেশি জেনারেশন ও বেশি বট চালানো যায়।"],
+[/স্কিল|ফোন/i,"হ্যাঁ, ফোন দিয়েই নতুন স্কিল শেখা যায় ইনশাআল্লাহ। ছোট করে শুরু করুন: প্রতিদিন ৩০ মিনিট, একটা বিষয় বেছে অনুশীলন করুন, শেখা জিনিস দিয়ে ছোট কাজ বানান।"],
+[/\bai\b|কৃত্রিম/i,"AI হলো এমন সফটওয়্যার যা লেখা, ছবি, প্রশ্ন-উত্তর ও কাজের খসড়া তৈরিতে সাহায্য করে। মানুষের যাচাই ছাড়া গুরুত্বপূর্ণ সিদ্ধান্তে AI-এর কথা অন্ধভাবে নেবেন না।"],
+[/ব্যাকআপ|backup/i,"ব্যাকআপ দরকার কারণ ফোন/কম্পিউটার নষ্ট হলে বা ভুলে ফাইল মুছে গেলে কাজ হারিয়ে যায়। ব্যাকআপ সত্যি কাজ করছে কিনা মাঝে মাঝে পরীক্ষা করে দেখুন।"],
+[/হুক|hook|ভিডিও/i,"ভালো হুক প্রথম ৩ সেকেন্ডে প্রশ্ন বা অবাক করা সত্য দিয়ে দর্শক থামায়। প্রতিদিন একই হুক ব্যবহার করবেন না; গল্প, সমস্যা, তারপর সমাধান—এভাবে সাজান।"],
+[/আসসালামু|হাই|hello/i,"ওয়ালাইকুম আসসালাম 🌸 বলুন, কীভাবে সাহায্য করতে পারি?"]];
+function add(t,c){const d=document.createElement('div');d.className='msg '+c;d.textContent=t;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d}
+function setMode(m){mode=m;mSupport.classList.toggle('on',m=='support');mGeneral.classList.toggle('on',m=='general');quick.innerHTML='';Q[m].forEach(x=>{const b=document.createElement('button');b.textContent=x;b.onclick=()=>ask(x);quick.appendChild(b)})}
+mSupport.onclick=()=>setMode('support');mGeneral.onclick=()=>setMode('general');
+async function ask(text){add(text,'me');const wait=add('ভাবছি…','bot');
+ if(API_URL){try{const r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:text,mode})});const j=await r.json();if(j.reply){wait.textContent=j.reply;return}}catch(e){}}
+ const hit=rules.find(([re])=>re.test(text));wait.textContent=hit?hit[1]:"এই প্রশ্নের নিশ্চিত উত্তর আমার কাছে এখন নেই। ভুল তথ্য দিতে চাই না—নিচের WhatsApp বা Telegram বাটনে অ্যাডমিনকে মেসেজ দিন, ইনশাআল্লাহ সাহায্য পাবেন।"}
+f.onsubmit=e=>{e.preventDefault();const v=q.value.trim();if(v){q.value='';ask(v)}};
+setMode('support');add("আসসালামু আলাইকুম 🌸 আমি NextGen AI Assistant। কাস্টমার সাপোর্ট বা সাধারণ প্রশ্ন—যেকোনো একটা বেছে প্রশ্ন করুন।",'bot');
+</script></body></html>
