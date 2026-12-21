@@ -147,6 +147,12 @@ nav{position:fixed;left:0;right:0;bottom:0;background:rgba(13,18,28,.94);backdro
       <button class="btn btn-blue" onclick="openSheet('withdraw')">↑ Withdraw</button>
     </div>
   </div>
+  <div class="card" id="mexcCard" style="margin-top:14px;padding:16px">
+    <div style="display:flex;justify-content:space-between;align-items:center"><b>🏦 MEXC Real Balance</b><span class="paper-tag" style="background:rgba(22,199,132,.15);color:var(--green)">LIVE · READ-ONLY</span></div>
+    <div id="mexcBal" style="font-size:24px;font-weight:800;margin:8px 0 2px">—</div>
+    <div class="note" id="mexcNote">Backend connect হলে MEXC-এর আসল ব্যালেন্স এখানে দেখাবে। Auto trade: <b>OFF</b> · Manual order: সর্বোচ্চ $5, confirmation লাগবে।</div>
+    <button class="btn btn-blue" style="width:100%;padding:13px;margin-top:12px" onclick="openSheet('api')">MEXC Connect / Balance দেখুন</button>
+  </div>
   <div class="tiles">
     <button class="tile" onclick="go('markets')"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></span>Markets</button>
     <button class="tile" onclick="go('trade')"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round"><path d="M7 10V4M7 4L4 7M7 4l3 3M17 14v6m0 0l3-3m-3 3l-3-3"/></svg></span>Trade</button>
@@ -162,7 +168,7 @@ nav{position:fixed;left:0;right:0;bottom:0;background:rgba(13,18,28,.94);backdro
   <div class="card" id="popular"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
   <div class="sec"><h2>Recent Transactions</h2></div>
   <div class="card" id="recentTx"><div class="empty">No transactions yet.<br>Paper trade করলে এখানে দেখাবে।</div></div>
-  <p class="note" style="margin:18px 2px 0"><span class="live-dot"></span><span id="srcNote">Live prices: Binance public API · Paper trading only — real money নয়।</span></p>
+  <p class="note" style="margin:18px 2px 0"><span class="live-dot"></span><span id="srcNote">Live prices: Binance public API · Paper + manual Real MEXC (সর্বোচ্চ $5)।</span></p>
 </section>
 
 <!-- MARKETS -->
@@ -185,7 +191,7 @@ nav{position:fixed;left:0;right:0;bottom:0;background:rgba(13,18,28,.94);backdro
 <section class="screen" id="scr-trade">
   <div class="pairbar">
     <select id="pairSel" onchange="selectPair(this.value)"></select>
-    <span class="paper-tag" style="margin-left:auto">PAPER</span>
+    <span style="margin-left:auto;display:flex;gap:6px"><button class="chip on" id="modePaper" onclick="setMode('paper')">Paper</button><button class="chip" id="modeReal" onclick="setMode('real')">🔴 Real MEXC</button></span>
   </div>
   <div class="bigprice" id="tPrice">—</div>
   <div style="margin-top:4px"><span id="tChg" class="up" style="font-weight:700;font-size:14px">—</span> <span style="color:var(--muted);font-size:13px" id="tBdt"></span></div>
@@ -280,14 +286,15 @@ const BDT=125.01;
 const NAMES={BTC:'Bitcoin',ETH:'Ethereum',BNB:'BNB',SOL:'Solana',XRP:'XRP',DOGE:'Dogecoin',ADA:'Cardano',TRX:'TRON',LINK:'Chainlink',LTC:'Litecoin',DOT:'Polkadot',AVAX:'Avalanche',SHIB:'Shiba Inu',PEPE:'Pepe',UNI:'Uniswap',ATOM:'Cosmos',XLM:'Stellar',NEAR:'NEAR Protocol',APT:'Aptos',ARB:'Arbitrum',OP:'Optimism',INJ:'Injective',SUI:'Sui',TON:'Toncoin',USDT:'Tether',USDC:'USD Coin'};
 let pairs={},coins=[],sel='BTC',side='buy',tf=240,filter='all',balHidden=false,lastPrices={};
 let paper=JSON.parse(localStorage.getItem('ngt_paper2')||'null')||{cash:20,holdings:{},orders:[],tx:[]};
-let favs=JSON.parse(localStorage.getItem('ngt_favs')||'["BTC","ETH","SOL"]');
+let favs=JSON.parse(localStorage.getItem('ngt_favs')||'["BTC","ETH","NEAR","SOL"]');
 let prefs=JSON.parse(localStorage.getItem('ngt_prefs')||'{"alerts":true,"sec2fa":false,"pin":false,"whitelist":true}');
 const save=()=>{localStorage.setItem('ngt_paper2',JSON.stringify(paper));localStorage.setItem('ngt_favs',JSON.stringify(favs));localStorage.setItem('ngt_prefs',JSON.stringify(prefs))};
 const fmt=(n,d)=>{if(n==null||isNaN(n))return'—';d=d??(Math.abs(n)>=1000?2:Math.abs(n)>=1?2:Math.abs(n)>=0.01?4:8);return n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})};
 const money=n=>'$'+fmt(n,2);
 const coin=sym=>coins.find(c=>c.sym===sym);
 const priceOf=sym=>sym==='USDT'||sym==='USDC'?1:(coin(sym)?.price||0);
-function icon(sym){return `<span class="coin-ic"><img src="https://cdn.jsdelivr.net/gh/atomiclabs/cryptocurrency-icons/svg/color/${sym.toLowerCase()}.svg" onerror="this.remove()" alt="">${sym.slice(0,1)}</span>`}
+const LOGO2={NEAR:'https://assets.coingecko.com/coins/images/10365/large/near.jpg',PEPE:'https://assets.coingecko.com/coins/images/29850/large/pepe-token.jpeg',SHIB:'https://assets.coingecko.com/coins/images/11939/large/shiba.png',SUI:'https://assets.coingecko.com/coins/images/26375/large/sui-ocean-square.png',TON:'https://assets.coingecko.com/coins/images/17980/large/ton_symbol.png',RENDER:'https://assets.coingecko.com/coins/images/11636/large/rndr.png',WLD:'https://assets.coingecko.com/coins/images/31069/large/worldcoin.jpeg',SEI:'https://assets.coingecko.com/coins/images/28251/large/Sei_Logo_-_Transparent.png',TIA:'https://assets.coingecko.com/coins/images/31967/large/tia.jpg',JUP:'https://assets.coingecko.com/coins/images/34188/large/jup.png',ONDO:'https://assets.coingecko.com/coins/images/26580/large/ONDO.png',ENA:'https://assets.coingecko.com/coins/images/33613/large/ethena.png',WIF:'https://assets.coingecko.com/coins/images/33566/large/dogwifhat.jpg',BONK:'https://assets.coingecko.com/coins/images/28600/large/bonk.jpg',TAO:'https://assets.coingecko.com/coins/images/28452/large/ARUsPeNQ_400x400.jpeg',FET:'https://assets.coingecko.com/coins/images/5681/large/Fetch.jpg',PYTH:'https://assets.coingecko.com/coins/images/31924/large/pyth.png',PENDLE:'https://assets.coingecko.com/coins/images/15069/large/Pendle_Logo_Normal-03.png',FLOKI:'https://assets.coingecko.com/coins/images/10804/large/FLOKI.png',STX:'https://assets.coingecko.com/coins/images/2069/large/Stacks_logo_full.png',IMX:'https://assets.coingecko.com/coins/images/17233/large/immutableX-symbol-BLK-RGB.png',RUNE:'https://assets.coingecko.com/coins/images/6595/large/Rune200x200.png'};
+function icon(sym){const a=`https://cdn.jsdelivr.net/gh/atomiclabs/cryptocurrency-icons/svg/color/${sym.toLowerCase()}.svg`;const b=LOGO2[sym]||'';return `<span class="coin-ic"><img src="${b||a}" onerror="if(this.dataset.f!=='1'&&'${b}'){this.dataset.f='1';this.src='${a}'}else this.remove()" alt="">${sym.slice(0,1)}</span>`}
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2600)}
 function go(s){document.querySelectorAll('.screen').forEach(e=>e.classList.remove('on'));$('scr-'+s).classList.add('on');
  document.querySelectorAll('.navb').forEach(b=>b.classList.toggle('on',b.dataset.s===s));window.scrollTo({top:0});
@@ -303,7 +310,7 @@ async function loadTickers(){
   .map(t=>{const sym=t.symbol.slice(0,-4);return{sym,name:NAMES[sym]||sym,price:+t.lastPrice,
    chg:+t.priceChangePercent,volUsd:+t.quoteVolume,high:+t.highPrice,low:+t.lowPrice}})
   .filter(c=>c.price>0&&c.sym.length<=10).sort((a,b)=>b.volUsd-a.volUsd);
- $('srcNote').textContent='Live prices: Binance public API · '+coins.length+' coins · Paper trading only — real money নয়।';
+ $('srcNote').textContent='Live prices: Binance public API · '+coins.length+' coins · Paper + manual Real MEXC (সর্বোচ্চ $5)।';
 }
 async function refreshLive(){
  try{
@@ -326,7 +333,7 @@ function renderHome(){
  $('eyeBtn').innerHTML=balHidden
   ?'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round"><path d="M3 3l18 18M10.6 5.2A9.8 9.8 0 0112 5c7 0 10 7 10 7a17 17 0 01-3.2 3.7M6.6 6.9A16.6 16.6 0 002 12s3 7 10 7c1.5 0 2.9-.3 4.1-.9"/></svg>'
   :'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>';
- const pop=coins.slice(0,5);
+ const pop=['BTC','ETH','NEAR','SOL','BNB'].map(x=>coin(x)).filter(Boolean);
  if(pop.length)$('popular').innerHTML=pop.map(c=>rowHtml(c)).join('');
  const tx=paper.tx.slice(-4).reverse();
  $('recentTx').innerHTML=tx.length?tx.map(txHtml).join(''):'<div class="empty">No transactions yet.<br>Paper trade করলে এখানে দেখাবে।</div>';
@@ -345,7 +352,7 @@ function setFilter(el){filter=el.dataset.f;document.querySelectorAll('#mChips .c
 function renderMarkets(keepScroll){
  if(!coins.length)return;
  const q=($('mSearch').value||'').trim().toUpperCase();
- let list=[...coins];
+ let list=[...coins];if(filter==='all'&&!q)list.sort((a,b)=>(b.sym==='NEAR')-(a.sym==='NEAR')||b.volUsd-a.volUsd);
  if(filter==='gainers')list.sort((a,b)=>b.chg-a.chg);
  else if(filter==='losers')list.sort((a,b)=>a.chg-b.chg);
  else if(filter==='volume')list.sort((a,b)=>b.volUsd-a.volUsd);
@@ -375,7 +382,7 @@ function renderTradeHead(){
  $('tChg').textContent=(c.chg>=0?'▲ +':'▼ ')+c.chg.toFixed(2)+'% (24h)';
  $('tChg').className=c.chg>=0?'up':'down';
  $('tBdt').textContent='≈ ৳'+fmt(c.price*BDT,c.price*BDT>=100?0:2);
- $('execBtn').textContent=(side==='buy'?'Buy ':'Sell ')+sel+' (Paper)';
+ $('execBtn').textContent=(side==='buy'?'Buy ':'Sell ')+sel+(tradeMode==='real'?' 🔴 Real MEXC':' (Paper)');
  $('execBtn').className='btn '+(side==='buy'?'btn-green':'btn-red');
  $('execBtn').style.cssText='width:100%;margin-top:16px;padding:16px';
 }
@@ -415,9 +422,36 @@ function calcOrder(){
  renderOrders();
 }
 function setPct(p){$('ordAmt').value=(availUsd()*p/100).toFixed(2);calcOrder()}
+let tradeMode='paper',mexcData=null;
+const backendUrl=()=>localStorage.getItem('ngt_backend')||'';
+const accessCode=()=>localStorage.getItem('ngt_code')||'';
+function setMode(m){tradeMode=m;$('modePaper').classList.toggle('on',m==='paper');$('modeReal').classList.toggle('on',m==='real');
+ if(m==='real'){toast('🔴 Real mode — MEXC Spot, সর্বোচ্চ $5, confirmation লাগবে');if(!backendUrl()||!accessCode())openSheet('api');else loadMexc()}
+ renderTradeHead();calcOrder()}
+async function loadMexc(){
+ if(!backendUrl()||!accessCode()){$('mexcNote').textContent='Backend URL + Access code বসান (Profile → MEXC API)। Auto trade OFF।';return null}
+ try{const r=await fetch(backendUrl().replace(/\/$/,'')+'/api/mexc-balance',{headers:{'X-Access-Code':accessCode()}});
+  const j=await r.json();if(!j.ok)throw new Error(j.error||'error');mexcData=j;
+  $('mexcBal').textContent=money(j.usdt_free)+' USDT';
+  const others=j.balances.filter(b=>b.asset!=='USDT').map(b=>b.asset+' '+fmt(b.free,6)).join(' · ');
+  $('mexcNote').innerHTML='MEXC live ✅ · Withdraw OFF 🔒 · Auto trade <b>OFF</b> · Paper: '+(j.paper?.strategies?Object.values(j.paper.strategies).map(x=>x.last_action+' $'+fmt(x.equity,2)).join(' / '):'HOLD')+(others?'<br>'+others:'');
+  return j}catch(e){$('mexcBal').textContent='—';$('mexcNote').textContent='Backend-এ connect হয়নি: '+e.message+' — URL/code check করুন।';return null}}
+async function execReal(amt){
+ const btn=$('realYesBtn');if(btn){btn.disabled=true;btn.textContent='MEXC-তে পাঠাচ্ছি…'}
+ try{const r=await fetch(backendUrl().replace(/\/$/,'')+'/api/order',{method:'POST',headers:{'Content-Type':'application/json','X-Access-Code':accessCode()},body:JSON.stringify({symbol:sel,side:side.toUpperCase(),amount_usdt:amt,confirm:true,final_yes:'YES'})});
+  const j=await r.json();closeSheet();
+  if(j.ok){toast('✅ MEXC Spot order হয়েছে: '+side.toUpperCase()+' '+sel+' $'+amt);loadMexc()}
+  else toast('⚠️ '+j.error);
+ }catch(e){closeSheet();toast('⚠️ Backend connect হয়নি: '+e.message)}}
 function confirmOrder(){
  const amt=parseFloat($('ordAmt').value)||0,px=priceOf(sel);
  if(amt<=0)return toast('Amount দিন স্যার 🌸');
+ if(tradeMode==='real'){
+  if(amt>5)return toast('⚠️ Real order সর্বোচ্চ $5 স্যার');
+  if($('ordType').value==='limit')return toast('Real mode-এ এখন Market order শুধু');
+  if(!backendUrl()||!accessCode())return openSheet('api');
+  return openSheet('realconfirm',{amt,px});
+ }
  if(amt>availUsd()+0.001)return toast(side==='buy'?'Paper balance কম আছে':'Sell করার মতো '+sel+' নেই');
  const isLimit=$('ordType').value==='limit';
  const lp=parseFloat($('limitPrice').value)||0;
@@ -486,6 +520,21 @@ function openSheet(kind,data){
   <button class="btn ${side==='buy'?'btn-green':'btn-red'}" style="width:100%;padding:15px" onclick="execOrder(${data.amt},${data.px},${data.isLimit})">Confirm ${side==='buy'?'Buy':'Sell'}</button>
   <button class="btn btn-ghost" style="width:100%;padding:13px;margin-top:10px" onclick="closeSheet()">Cancel</button>`;
  }
+ else if(kind==='realconfirm'){
+  h+=`<h3>🔴 Real MEXC Order — নিশ্চিত করুন</h3>
+  <div class="demo-note" style="background:rgba(234,57,67,.12);color:#ff8a93">⚠️ এটা আসল টাকার Spot order, MEXC বাজারে যাবে। দাম ওঠানামায় লস হতে পারে। Auto trade নয় — এই একটা order-ই যাবে।</div>
+  <div class="card" style="padding:6px 16px;margin:14px 0">
+   <div class="kv"><span>Pair</span><b>${sel} / USDT · Spot</b></div>
+   <div class="kv"><span>Side</span><b>${side.toUpperCase()}</b></div>
+   <div class="kv"><span>Amount</span><b>${money(data.amt)} · ≈ ৳${fmt(data.amt*BDT,0)} (সর্বোচ্চ $5)</b></div>
+   <div class="kv"><span>Price ≈</span><b>$${fmt(data.px)}</b></div>
+   <div class="kv"><span>Quantity ≈</span><b>${fmt(data.amt/data.px,6)} ${sel}</b></div>
+   <div class="kv"><span>MEXC USDT</span><b>${mexcData?money(mexcData.usdt_free):'balance load হয়নি'}</b></div>
+  </div>
+  <label style="display:flex;gap:10px;align-items:flex-start;font-size:13.5px;margin:12px 2px"><input type="checkbox" id="realChk" style="width:20px;height:20px;margin-top:1px" onchange="$('realYesBtn').disabled=!this.checked"> আমি বুঝেছি এটা আসল MEXC Spot order, লস হতে পারে।</label>
+  <button class="btn ${side==='buy'?'btn-green':'btn-red'}" id="realYesBtn" disabled style="width:100%;padding:15px;opacity:.85" onclick="execReal(${data.amt})">হ্যাঁ, MEXC-তে ${side==='buy'?'Buy':'Sell'} করুন</button>
+  <button class="btn btn-ghost" style="width:100%;padding:13px;margin-top:10px" onclick="closeSheet()">Cancel — order যাবে না</button>`;
+ }
  else if(kind==='security'){
   const score=40+(prefs.sec2fa?25:0)+(prefs.pin?20:0)+(prefs.whitelist?15:0);
   const circ=2*Math.PI*36;
@@ -523,11 +572,18 @@ function openSheet(kind,data){
    <div class="kv"><span>Status</span><b class="up">Connected ✅</b></div>
    <div class="kv"><span>Permission</span><b>Read + Trade</b></div>
    <div class="kv"><span>Withdraw</span><b class="up">OFF 🔒</b></div>
-   <div class="kv"><span>Real Trading</span><b style="color:var(--warn)">Disabled — paper first</b></div>
-  </div><p class="note">API key server-এ encrypted আছে, এই page-এ কখনো আসে না। অন্য user trade করতে চাইলে তাকে নিজের MEXC API দিতে হবে — আপনারটা কাউকে দেওয়া হবে না।</p>`;
+   <div class="kv"><span>Auto Trading</span><b style="color:var(--warn)">OFF — paper test চলছে</b></div>
+   <div class="kv"><span>Manual Real Order</span><b>Spot · সর্বোচ্চ $5 · confirmation</b></div>
+   <div class="kv"><span>MEXC USDT Balance</span><b id="apiBal">${mexcData?money(mexcData.usdt_free):'—'}</b></div>
+  </div>
+  <div class="field"><label>Backend URL (server থেকে পাবেন)</label><div class="inp"><input id="beUrl" placeholder="https://…" value="${backendUrl()}"></div></div>
+  <div class="field"><label>Access Code</label><div class="inp"><input id="beCode" placeholder="NGT-…" value="${accessCode()}"></div></div>
+  <button class="btn btn-green" style="width:100%;padding:15px" onclick="saveBackend()">Save + Balance দেখুন</button>
+  <p class="note" style="margin-top:12px">API key server-এ encrypted আছে, এই page-এ কখনো আসে না। Backend public HTTPS (VPS/domain) ছাড়া ফোন থেকে live balance আসবে না — ততদিন Payout bot-এ /mexcstatus দিয়ে balance দেখুন।</p>`;
  }
  b.innerHTML=h;$('overlay').classList.add('on');
 }
+function saveBackend(){localStorage.setItem('ngt_backend',$('beUrl').value.trim());localStorage.setItem('ngt_code',$('beCode').value.trim());closeSheet();toast('Save হয়েছে ✅ Balance load করছি…');loadMexc()}
 function secRow(key,title,sub){
  return `<div class="menurow"><span><div class="mt">${title}</div><div class="ms">${sub}</div></span><button class="switch ${prefs[key]?'on':''}" onclick="togglePref('${key}',this)" aria-label="${title}"></button></div>`;
 }
@@ -544,7 +600,7 @@ function toggleTheme(){toast('Premium Dark theme-ই সেরা স্যা�
    $('uname').textContent=nm;$('uname2').textContent=nm;
    $('avatar').textContent=(u.first_name||'R')[0];$('avatar2').textContent=(u.first_name||'R')[0];
    $('uidLine').textContent='@'+(u.username||'telegram')+' · Paper account';}}
- renderHome();renderWallet();
+ renderHome();renderWallet();loadMexc();
  const h=location.hash.slice(1);if(['markets','trade','wallet','profile'].includes(h))go(h);
  loadPairs().then(loadTickers).then(()=>{fillPairs();renderHome();renderMarkets();renderTradeHead();drawChart();calcOrder();renderWallet()})
  .catch(()=>{$('popular').innerHTML='<div class="empty">Live price load হয়নি — internet check করে reload করুন।</div>'});
