@@ -809,10 +809,13 @@ body.fs #sodaFx{display:none}
 
 <div class="modal" id="wdModal"><div class="sheet"><button class="x" type="button" aria-label="বন্ধ করুন" onclick="closeM('wdModal')">✕</button>
  <div style="font-size:52px;text-align:center">💸</div>
- <h2 style="font-family:Outfit;text-align:center;margin-top:6px">উইথড্র রিকোয়েস্ট পাঠানো হয়েছে ✅</h2>
- <p class="sub" id="wdModalTxt" style="text-align:center"></p>
- <p style="text-align:center;font-weight:700;margin:10px 0">🛡️ সর্বোচ্চ ১ মিনিটে যাচাইয়ের ফলাফল বটের চ্যাটে পাবেন ইনশাআল্লাহ। pending হলে বটের মেসেজে আর নিচের তালিকায় ❌ বাতিল বাটন থাকবে — বাতিল করলে চেরি ফেরত যাবে।</p>
- <button class="btn" style="width:100%" onclick="closeM('wdModal')">ঠিক আছে</button></div></div>
+ <h2 style="font-family:Outfit;text-align:center;margin-top:6px">উইথড্র শেষ করতে<br>৩টা ধাপ</h2>
+ <div style="display:flex;gap:12px;text-align:left;align-items:center;background:rgba(255,255,255,.10);border-radius:16px;padding:14px;margin-top:14px;opacity:.85"><div style="background:#39d98a;color:#063;font-weight:900;width:40px;height:40px;min-width:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px">✓</div><div>রিকোয়েস্ট তৈরি হয়েছে<br><b id="wdStep1"></b></div></div>
+ <div style="display:flex;gap:12px;text-align:left;align-items:center;background:rgba(255,255,255,.10);border-radius:16px;padding:14px;margin-top:12px"><div style="background:#ffcf3f;color:#3a2400;font-weight:900;width:40px;height:40px;min-width:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px">২</div><div><b>বটের চ্যাটে Start চাপুন</b><br>এটা না চাপলে রিকোয়েস্ট যাবে না</div></div>
+ <div style="display:flex;gap:12px;text-align:left;align-items:center;background:rgba(255,255,255,.10);border-radius:16px;padding:14px;margin-top:12px"><div style="background:#ffcf3f;color:#3a2400;font-weight:900;width:40px;height:40px;min-width:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px">৩</div><div>১ মিনিটে যাচাইয়ের ফলাফল<br>বটের চ্যাটেই পাবেন ইনশাআল্লাহ</div></div>
+ <p class="sub" id="wdModalTxt" style="text-align:center;margin-top:12px"></p>
+ <button class="btn" style="width:100%" onclick="goWdBot()">👉 এখনই বটে যাই</button>
+ <button class="btn" style="width:100%;background:transparent;border:2px solid #9a7fd0;margin-top:10px" onclick="closeM('wdModal')">পরে করব</button></div></div>
 
 <div class="modal" id="wdCheckModal"><div class="sheet"><button class="x" type="button" aria-label="বন্ধ করুন" onclick="closeM('wdCheckModal')">✕</button>
  <div style="font-size:52px;text-align:center">🛡️</div>
@@ -1974,6 +1977,7 @@ function drawWheel(){const c=$('wheel').getContext('2d');c.clearRect(0,0,304,304
 drawWheel();let rot=0,spinning=false;
 function openWheel(){$('wheelModal').classList.add('on');renderWheelClaim();hap();}
 function closeM(id){$(id).classList.remove('on');}
+function goWdBot(){const l=window._wdLink||'https://t.me/BlackCherryPlayBot';if(window.Telegram?.WebApp?.openTelegramLink)Telegram.WebApp.openTelegramLink(l);else window.open(l,'_blank');}
 /* backup: delegated X + backdrop tap close (even if inline handler blocked) */
 document.addEventListener('click',function(e){
  var x=e.target.closest?e.target.closest('.sheet .x'):null;
@@ -3726,7 +3730,8 @@ function withdraw(){if(payMethod==='nagad')return toast('📢 নগদে উ�
     (channels/captcha/games/device). If suspended, nothing is cut and
     the bot explains why in chat; bot DB balance is the source of truth. */
  renderPayRows();renderWdList();hap('heavy');
- $('wdModalTxt').textContent='🛡️ বট এখন পুরো অ্যাকাউন্ট চেক করবে (চ্যানেল জয়েন, ক্যাপচা, গেম, ডিভাইস)। সব ঠিক থাকলে '+PAY[m].name+'-এ পাবেন '+req.value+' (ফি '+r.fee.toLocaleString()+' 🍒, মোট কাটা '+amt.toLocaleString()+' 🍒) ইনশাআল্লাহ। কোনো সমস্যা থাকলে উইথড্র স্থগিত থাকবে, চেরি কাটা হবে না — বটের চ্যাটে কারণ দেখুন। বটের চ্যাট খুললে নিচে Start চাপ দিলেই রিকোয়েস্টটা পৌঁছাবে — Start না চাপলে রিকোয়েস্ট যাবে না। বট পেলেই সাথে সাথে রসিদ দেবে, সর্বোচ্চ ১ মিনিটে যাচাইয়ের ফলাফল পাবেন ইনশাআল্লাহ।';
+ $('wdStep1').textContent=amt.toLocaleString()+' 🍒 → '+req.value+' ('+PAY[m].name+', ফি '+r.fee.toLocaleString()+' 🍒)';
+ $('wdModalTxt').textContent='🛡️ বট পুরো অ্যাকাউন্ট চেক করবে। সমস্যা থাকলে চেরি কাটা হবে না, বটের চ্যাটে কারণ দেখবেন। pending হলে ❌ বাতিল বাটনে চেরি ফেরত পাবেন।';
  $('wdModal').classList.add('on');
  localStorage.setItem('fp_pending_wd',JSON.stringify({amt:amt,ts:Date.now()}));
  render();
@@ -3736,7 +3741,7 @@ function withdraw(){if(payMethod==='nagad')return toast('📢 নগদে উ�
     like the device check: inline goes straight to the bot, other
     launches try sendData (closes app on success) and fall back to
     the link if the app is still open. Bot pending-guard dedupes. */
- const wdLink='https://t.me/BlackCherryPlayBot?start=wd_'+m[0]+'_'+amt+'_'+(m==='usdt'?addr.slice(2):addr)+'_'+Math.min(gamesPlayed,999)+'_'+Math.min(adsWatchedTotal(),999)+'_'+Math.min(999999,Math.max(0,Math.floor(pendingLocal())))+pendSuffix()+adSyncSuffix();
+ const wdLink=window._wdLink='https://t.me/BlackCherryPlayBot?start=wd_'+m[0]+'_'+amt+'_'+(m==='usdt'?addr.slice(2):addr)+'_'+Math.min(gamesPlayed,999)+'_'+Math.min(adsWatchedTotal(),999)+'_'+Math.min(999999,Math.max(0,Math.floor(pendingLocal())))+pendSuffix()+adSyncSuffix();
  const wdInline=new URLSearchParams(location.search).get('inline')==='1';
  if(wdInline||!tg?.sendData){
   if(tg?.openTelegramLink)tg.openTelegramLink(wdLink);else window.open(wdLink,'_blank');
