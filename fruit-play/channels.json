@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T07:54:23.545242+06:00",
+ "updated": "2026-12-23T07:55:55.455265+06:00",
  "channels": [
   {
    "id": 12,
@@ -32,7 +32,7 @@
    "id": 2,
    "title": "The Next Gen AI Official",
    "link": "https://t.me/TheNextGenAIofficial",
-   "reward": 1000,
+   "reward": 420,
    "type": "tg_join",
    "watch_secs": 30,
    "auto_verify": true
@@ -1838,7 +1838,7 @@
    "id": 2,
    "title": "The Next Gen AI Official",
    "link": "https://t.me/TheNextGenAIofficial",
-   "reward": 1000,
+   "reward": 420,
    "type": "tg_join",
    "watch_secs": 30,
    "auto_verify": true
@@ -2023,10 +2023,7 @@
   "98e7ab145bf5f00331c3abaf98bb5ffb6e5d1bebc781e42865543c74aebd58fd",
   "90418ed3c510bcb416b3f9d8c3a0582f808b6785dbf378da74fc4fa71b5efb10"
  ],
- "owner_hashes": [
-  "0f375471acf40cfd9d684647d39f38697c927e00cef97225b501724f06b4232b",
-  "a9ee14f5db4b8e0a0908d3810dbe89929f625bda6bdae60b73cd8484f0a617a8"
- ],
+ "owner_hashes": [],
  "economy": {
   "rate_cherries": 100000,
   "rate_bdt": 120.0,
