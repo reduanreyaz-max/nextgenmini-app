@@ -1375,7 +1375,7 @@ function render(){recomputeBal();
  $('streakN').textContent=streak.n;
  $('streakDays').innerHTML=STREAK_R.map((r,i)=>
   `<div class="sday ${i<streak.n?'done':i===streak.n?'next':''}"><div class="circ">${i<streak.n?'✓':'+'+r}</div><small>Day ${i+1}</small></div>`).join('');
- $('streakBtn').textContent=streak.last===todayKey()?'✅ আজকের Claim নেওয়া হয়েছে':'🎁 Claim +'+STREAK_R[Math.min(6,streak.n)]+' 🍒';
+ $('streakBtn').textContent=streak.last===todayKey()?'✅ আজকের Claim নেওয়া হয়েছে':'📺 বিজ্ঞাপন দেখে Claim +'+STREAK_R[Math.min(6,streak.n)]+' 🍒';
  $('wdProg').style.width=Math.min(100,bal/Math.max(1,(window.WD_RULE?WD_RULE.usdt.min+WD_RULE.usdt.fee:22000))*100)+'%';
  $('stEarn').textContent=earned.toLocaleString()+' 🍒';$('stGames').textContent=gamesPlayed;
  $('stStreak').textContent=streak.best+' দিন';
@@ -1535,7 +1535,7 @@ function syncHistoryToBot(){hap('medium');
 function go(pg,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
  $('pg-'+pg).classList.add('on');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('on'));
  if(btn)btn.classList.add('on');window.scrollTo(0,0);hap();}
-const tips=['🎮 গেম খেলে পুরস্কার ক্লেইম করুন','🧲 Cherry Run-এ ম্যাগনেট নিলে চেরি নিজে আসবে','🛡️ শিল্ড থাকলে একবার ধাক্কা বাঁচবে','🔫 Space Blaster-এ ডাবল শট নিন','🔫 Cherry Shooter-এ টা টা টা গুলি চালান','👥 বন্ধুকে আমন্ত্রণ করলে রেফারেল বোনাস','🔥 প্রতিদিন স্ট্রিক ক্লেইম করুন'];
+const tips=['🎮 গেম খেলে পুরস্কার ক্লেইম করুন','🧲 Cherry Run-এ ম্যাগনেট নিলে চেরি নিজে আসবে','🛡️ শিল্ড থাকলে একবার ধাক্কা বাঁচবে','🔫 Space Blaster-এ ডাবল শট নিন','🔫 Cherry Shooter-এ টা টা টা গুলি চালান','👥 বন্ধুকে আমন্ত্রণ করলে রেফারেল বোনাস','🔥 বিজ্ঞাপন দেখে প্রতিদিন স্ট্রিক ক্লেইম করুন'];
 $('tick').textContent=tips.join('   ·   ')+'   ·   '+tips.join('   ·   ');
 function myRefLink(){return 'https://t.me/BlackCherryPlayBot?start=ref_'+(user?.id||'guest');}
 function copyBioLink(){navigator.clipboard?.writeText(myRefLink());toast('লিংক কপি হয়েছে ✅');hap();}
@@ -1543,16 +1543,32 @@ function bioVerifyBot(){const u='https://t.me/BlackCherryPlayBot?start=bio_verif
  toast('🤖 বটে যাচাই হচ্ছে — বায়োতে লিংক থাকলে ✅ আসবে');
  if(tg?.openTelegramLink)tg.openTelegramLink(u);else window.open(u,'_blank');}
 function bioConfirm(){localStorage.setItem('fp_bio_ok',String(user?.id||'guest'));
- closeM('bioModal');doClaimDaily();}
+ closeM('bioModal');streakAdClaim();}
 async function bioVerifiedRemote(){try{
  if(!user?.id||!window.BIO_HASHES||!BIO_HASHES.length)return false;
  const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(String(user.id)));
  const hex=[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
  return BIO_HASHES.includes(hex);}catch(e){return false;}}
 async function claimDaily(){if(streak.last===todayKey())return toast('আজকের Claim নেওয়া হয়েছে ✅');
- if(localStorage.getItem('fp_bio_ok')===String(user?.id||'guest'))return doClaimDaily();
- if(await bioVerifiedRemote()){localStorage.setItem('fp_bio_ok',String(user.id));return doClaimDaily();}
+ if(localStorage.getItem('fp_bio_ok')===String(user?.id||'guest'))return streakAdClaim();
+ if(await bioVerifiedRemote()){localStorage.setItem('fp_bio_ok',String(user.id));return streakAdClaim();}
  $('bioLink').value=myRefLink();$('bioModal').classList.add('on');hap();}
+/* Streak ad-gate (owner 2026-12-23): no free cherries for opening
+   the app. Daily streak reward lands ONLY after ONE intentionally
+   watched, completed rewarded ad. No-fill/early-close = no claim,
+   streak day is NOT consumed, user can retry. The ad itself does
+   not also pay +150 (streak amount is the reward). */
+let streakClaiming=false;
+async function streakAdClaim(){if(streak.last===todayKey())return toast('আজকের Claim নেওয়া হয়েছে ✅');
+ if(streakClaiming)return;
+ if(adCapLeft()<=0)return toast('আজকের বিজ্ঞাপন সীমা শেষ — স্ট্রিক রাখা আছে, কাল নিন 🌙');
+ streakClaiming=true;toast('📺 বিজ্ঞাপন পুরো দেখলেই স্ট্রিক পুরস্কার পাবেন');
+ try{const ok=await showRewardAd('streak');
+  if(!ok){adFailToast();return;}
+  countCompletedAd();
+  recordHist('ad',(NET_NAME[lastAdNet]||'বিজ্ঞাপন')+' পুরো দেখা — স্ট্রিক আনলক',0);
+  doClaimDaily();}
+ finally{streakClaiming=false;}}
 function doClaimDaily(){if(streak.last===todayKey())return toast('আজকের Claim নেওয়া হয়েছে ✅');
  const yest=new Date(Date.now()-864e5).toDateString();
  streak.n=(streak.last===yest&&streak.n<7)?streak.n+1:1;
@@ -3560,8 +3576,10 @@ renderTasks();loadChannels();
 setInterval(loadChannels,60000);
 document.addEventListener('visibilitychange',()=>{
  if(!document.hidden)loadChannels();});
-function doTask(i,amt){const b=$('task'+i);if(b.disabled)return;b.disabled=true;b.textContent='✅ সম্পন্ন';
- add(amt,'task','টাস্ক পুরস্কার');confetti();hap('medium');toast('✅ +'+amt+' 🍒 যোগ হয়েছে · ব্যালেন্স '+bal.toLocaleString()+' 🍒');}
+function doTask(i,amt){/* TASKS is empty (owner removed free social
+   tasks); never credit cherries for a bare tap. Real tasks are the
+   verified channel tasks paid by the bot. */
+ toast('📋 এই টাস্ক এখন নেই — চ্যানেল টাস্ক/বিজ্ঞাপন থেকে আয় করুন');}
 const uid=user?.id||'guest';
 $('refLink').value='https://t.me/BlackCherryPlayBot?start=ref_'+uid;
 function copyRef(){navigator.clipboard?.writeText($('refLink').value);toast('লিংক কপি হয়েছে ✅');}
