@@ -1633,6 +1633,9 @@ function adStatusHtml(){const h=adHealth();
  return '<div class="taskhead" style="font-size:13px">📺 '
   +one('monetag','Monetag')+'</div>';}
 function creditAdReward(net,ctx){
+ /* Entry interstitial is NON-rewarded (owner 2026-12-23): never credit,
+    never count toward ad cap/games. Game/watch/card rewards unchanged. */
+ if(ctx==='entry'){logAd(net,false,'entry','non_rewarded');return false;}
  if(adCapLeft()<=0){logAd(net,false,ctx,'daily_cap');
   toast('আজকের বিজ্ঞাপন পুরস্কারের সীমা শেষ — কাল আবার আসুন 🌙');return false;}
  countCompletedAd();
@@ -1908,19 +1911,14 @@ function gameOverAd(){/* Owner fix 2026-12-14: NO silent non-rewarded
    Monetag promise rejects) = NO reward. */
 let entryAdDone=false;
 function entryFallback(){
- /* Monetag entry had no fill / SDK missing: try the other networks
-    (rewarded), Monetag last — never a silent watched-but-unpaid or
-    silently-missing entry ad. */
- const chain=adChain(null); /* Monetag only (owner 2026-12-19) */
- runAdChain(chain)
- .then(ok=>{adBusySet(false);
-  if(ok)creditAdReward(lastAdNet||'monetag','entry');
-  else adFailToast();});}
+ /* Entry is a NON-rewarded interstitial (owner 2026-12-23): if it has
+    no fill / SDK missing, just enter the app. NEVER run a rewarded
+    fallback chain on entry and never credit cherries for opening. */
+ adBusySet(false);}
 function entryAd(tries){if(entryAdDone)return;
  if(window.BC_TEST){entryAdDone=true;
   setTimeout(()=>showDemoAd(true).then(ok=>{
-   if(ok)creditAdReward('demo','entry');
-   else{logAd('demo',false,'entry','early_close');adFailToast();}}),1200);return;}
+   logAd('demo',ok,'entry',ok?'non_rewarded':'early_close');}),1200);return;}
  try{if(sessionStorage.getItem('bc_entry_ad')){entryAdDone=true;return;}}catch(e){}
  const fn=window.show_12482444;
  if(typeof fn!=='function'){
@@ -1937,8 +1935,7 @@ function entryAd(tries){if(entryAdDone)return;
    {frequency:1,capping:0.1,interval:30,timeout:5,everyPage:false}});
   if(pr&&pr.then)pr.then(()=>{adBusySet(false);
     setAdHealth('monetag',true,'completed');
-    logAd('monetag',true,'entry','completed');
-    creditAdReward('monetag','entry');})
+    logAd('monetag',true,'entry','non_rewarded');})
    .catch(()=>{setAdHealth('monetag',false,'no_fill');
     logAd('monetag',false,'entry','no_fill');entryFallback();});
   else{logAd('monetag',false,'entry','error');entryFallback();}
