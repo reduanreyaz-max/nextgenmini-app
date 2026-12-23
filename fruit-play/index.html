@@ -765,9 +765,9 @@ body.fs #sodaFx{display:none}
  <div class="step"><b class="num">1</b><span>উপরের লিংকটা <b>কপি</b> করুন</span></div>
  <div class="step"><b class="num">2</b><span>Telegram <b>Settings → Edit Profile</b>-এ যান</span></div>
  <div class="step"><b class="num">3</b><span><b>Bio</b>-তে লিংকটা বসিয়ে <b>Save</b> করুন</span></div>
- <div class="step"><b class="num">4</b><span>ফিরে এসে নিচের বাটনে চাপ দিন — স্ট্রিক ক্লেম হয়ে যাবে 🎁</span></div>
- <button class="btn ghost" style="width:100%;margin-top:8px" onclick="bioVerifyBot()">🔍 বটে যাচাই করুন</button>
- <button class="btn" style="width:100%;margin-top:10px" onclick="bioConfirm()">✅ যোগ করেছি · স্ট্রিক ক্লেম</button>
+ <div class="step"><b class="num">4</b><span>নিচের <b>বটে যাচাই করুন</b> চাপ দিন — বট বায়োতে লিংক দেখলে ✅ দেবে, তারপর অ্যাপে ফিরে স্ট্রিক ক্লেম করুন 🎁</span></div>
+ <p class="sub" style="margin-top:8px">লিংকটা বায়োতে রেখে দিন — প্রতি ৭ দিনে একবার বট আবার যাচাই করবে। বায়ো প্রাইভেসি «Nobody» থাকলে বট দেখতে পাবে না, Settings → Privacy → Bio-তে «Everybody» করুন।</p>
+ <button class="btn" style="width:100%;margin-top:10px" onclick="bioVerifyBot()">🔍 বটে যাচাই করুন</button>
  <button class="btn ghost" style="width:100%;margin-top:10px" onclick="closeM('bioModal')">পরে করবো</button></div></div>
 
 <div class="modal" id="wheelModal"><div class="sheet"><button class="x" type="button" aria-label="বন্ধ করুন" onclick="closeM('wheelModal')">✕</button>
@@ -1542,16 +1542,19 @@ function copyBioLink(){navigator.clipboard?.writeText(myRefLink());toast('লি
 function bioVerifyBot(){const u='https://t.me/BlackCherryPlayBot?start=bio_verify'+pendSuffix()+adSyncSuffix();
  toast('🤖 বটে যাচাই হচ্ছে — বায়োতে লিংক থাকলে ✅ আসবে');
  if(tg?.openTelegramLink)tg.openTelegramLink(u);else window.open(u,'_blank');}
-function bioConfirm(){localStorage.setItem('fp_bio_ok',String(user?.id||'guest'));
- closeM('bioModal');streakAdClaim();}
+/* Bio gate strict (owner 2026-12-23): NO self-confirm bypass.
+   Streak needs bot-verified bio (ref_<uid> seen by getChat); the
+   published flag carries a 7-day expiry, after which the user must
+   re-verify in the bot — if the link was removed, bot clears it. */
+localStorage.removeItem('fp_bio_ok');
 async function bioVerifiedRemote(){try{
- if(!user?.id||!window.BIO_HASHES||!BIO_HASHES.length)return false;
+ if(!user?.id||!window.BIO_HASHES||typeof BIO_HASHES!=='object')return false;
  const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(String(user.id)));
  const hex=[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
- return BIO_HASHES.includes(hex);}catch(e){return false;}}
+ const exp=Array.isArray(BIO_HASHES)?0:(BIO_HASHES[hex]||0);
+ return exp*1000>Date.now();}catch(e){return false;}}
 async function claimDaily(){if(streak.last===todayKey())return toast('আজকের Claim নেওয়া হয়েছে ✅');
- if(localStorage.getItem('fp_bio_ok')===String(user?.id||'guest'))return streakAdClaim();
- if(await bioVerifiedRemote()){localStorage.setItem('fp_bio_ok',String(user.id));return streakAdClaim();}
+ if(await bioVerifiedRemote())return streakAdClaim();
  $('bioLink').value=myRefLink();$('bioModal').classList.add('on');hap();}
 /* Streak ad-gate (owner 2026-12-23): no free cherries for opening
    the app. Daily streak reward lands ONLY after ONE intentionally
@@ -3189,7 +3192,7 @@ async function loadChannels(){
    FORCE.channels=best.force_channels;
   FORCE.verified=Array.isArray(best.force_verified)?best.force_verified:[];
   FORCE.owners=Array.isArray(best.owner_hashes)?best.owner_hashes:[];
-  window.BIO_HASHES=Array.isArray(best.bio_verified)?best.bio_verified:[];
+  window.BIO_HASHES=(best.bio_verified&&typeof best.bio_verified==='object')?best.bio_verified:{};
   window.PAYOUT_GROUP=best.payout_group||null;
   window.PAYOUT_VERIFIED=Array.isArray(best.payout_verified)?best.payout_verified:[];
   window.DEVICE_HASHES=Array.isArray(best.device_verified)?best.device_verified:[];
