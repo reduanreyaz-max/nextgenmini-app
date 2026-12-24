@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <!-- v20261215miniads --><html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Black Cherry 🖤🍒</title><script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="https://app.miniempire.app/mads/sdk.js"></script>
 <script>/* Adsgram raw-error guard (2026-12-14): the SDK pops its own
    English "AdsgramError / Block ... is not active" alert via
    Telegram showAlert/showPopup or window.alert. Users must NEVER see
@@ -318,6 +319,7 @@ body[data-theme="purple"] .balcard,body[data-theme="pink"] .balcard,body[data-th
 .netic.gigapub{background:#101408;color:#a3e635;font-size:13px;line-height:1.05;text-align:center;letter-spacing:.5px}
 .netic.gigapub span{color:#fff}
 .netic.monetag{background:linear-gradient(145deg,#bef264,#84cc16);color:#1a2e05;font-size:12.5px}
+.netic.miniads{background:linear-gradient(145deg,#f9a8d4,#db2777);color:#fff;font-size:14px}
 .netic.miniads{background:linear-gradient(145deg,#0ea5e9,#1d4ed8);color:#fff;font-size:12.5px;line-height:1.05;text-align:center}
 .netic.adexium{background:linear-gradient(145deg,#ffffff,#dbeafe);color:#0284c7;font-size:32px}
 .netic.yt{background:#fff;color:#fff;font-size:27px;overflow:hidden}
@@ -1650,7 +1652,7 @@ function adStatusHtml(){const h=adHealth();
   else t='✅ প্রস্তুত';
   return name+' '+t;};
  return '<div class="taskhead" style="font-size:13px">📺 '
-  +one('monetag','Monetag')+'</div>';}
+  +one('monetag','Monetag')+' · '+one('miniads','Mini Ads')+'</div>';}
 function creditAdReward(net,ctx){
  /* Entry interstitial is NON-rewarded (owner 2026-12-23): never credit,
     never count toward ad cap/games. Game/watch/card rewards unchanged. */
@@ -1844,7 +1846,9 @@ function showMiniAdsAd(){if(window.BC_TEST){lastAdNet='demo';return showDemoAd(t
  return _showMiniAdsAd().then(ok=>{if(ok)lastAdNet='miniads';
   setAdHealth('miniads',ok,lastAdReason);
   logAd('miniads',ok,'',lastAdReason);return ok;});}
-/* miniAdsInit() auto-interstitial DISABLED: Monetag only (2026-12-19) */
+/* Owner re-added Mini Ads 2026-12-24: init ONCE at load; panel
+   auto-ads run from here (no timers in app code), pay 0 cherries. */
+try{miniAdsInit();}catch(e){}
 function showAdsgramAd(){if(window.BC_TEST){lastAdNet='demo';return showDemoAd(true).then(v=>{lastAdReason=v?'completed':'early_close';logAd('demo',v,'adsgram-card',lastAdReason);return v;});}
  return _showAdsgramAd().then(ok=>{if(ok)lastAdNet='adsgram';
   setAdHealth('adsgram',ok,lastAdReason);
@@ -1913,10 +1917,18 @@ function showRewardAd(kind){if(window.BC_TEST){
  runAdChain(adChain(null)).then(ok=>{adBusySet(false);res(ok);});});}
 /* Interstitial ONLY after a game ends (owner rule): at most once per
    90 seconds, never while a rewarded ad is running, never browsing. */
-function gameOverAd(){/* Owner fix 2026-12-14: NO silent non-rewarded
-   game-over interstitial (users watched it, got nothing). The next
-   game start asks for ONE rewarded ad (+150) instead — see startGame
-   gate. Claim/revive ads already watched clear the gate. */}
+function gameOverAd(){/* Mini Ads interstitial at a natural break
+   (owner re-added 2026-12-24): NON-rewarded (0 cherries, no cap or
+   game counting), at most once per 90s, never while another ad is
+   running, never blocks the app. Rewarded game gate unchanged. */
+ if(window.BC_TEST||adBusyCheck())return;
+ if(Date.now()-lastInterstitial<90000)return;
+ const ad=miniAdsInit();if(!ad||typeof ad.show!=='function')return;
+ lastInterstitial=Date.now();
+ try{ad.show({type:'interstitial'}).then(()=>{
+   logAd('miniads',true,'interstitial','non_rewarded');})
+  .catch(()=>{logAd('miniads',false,'interstitial',lastAdReason||'no_fill');});}
+ catch(e){}}
 /* Entry ad (owner rule 2026-12-13): ONE interstitial on first entry
    per session, then NO automatic ads while browsing.
    CLOSEABLE, click NOT mandatory: this is a non-rewarded Monetag
@@ -3503,9 +3515,12 @@ function channelCards(){
    Per-network daily limits; reward = ECON.ad_reward (price panel, 150)
    per COMPLETED ad only. Counters persist in localStorage and reset
    daily. Gigapub is a demo slot until owner signup — no free reward. */
-const NETADS=[1,2,3,4,5].map(i=>({key:'monetag'+i,name:'Monetag বিজ্ঞাপন '+i,
+const NETADS=[{key:'miniads',name:'Mini Ads বিজ্ঞাপন',
+ limit:10,ic:'miniads',glyph:'Mini',
+ desc:'Mini Ads বিজ্ঞাপন পুরো দেখুন, চেরি পান'}]
+ .concat([1,2,3,4,5].map(i=>({key:'monetag'+i,name:'Monetag বিজ্ঞাপন '+i,
  limit:40,ic:'monetag',glyph:'monetag',
- desc:'Monetag বিজ্ঞাপন পুরো দেখুন, চেরি পান'}));
+ desc:'Monetag বিজ্ঞাপন পুরো দেখুন, চেরি পান'})));
 const ADTASKS={
  daily:[],
  exclusive:[['🔗','Short Link সম্পূর্ণ করুন',150,20,'খুলুন']],
@@ -3524,7 +3539,7 @@ function netCard(n){const done=netDone(n.key),full=done>=n.limit;
   <div class="netmid"><b>${n.name}</b><small>${n.desc}</small>
   <div class="netpills"><span class="netpill">🍒 +${ECON.ad_reward.toLocaleString()}</span>
   <span class="netpill cnt">🕐 ${done}/${n.limit}</span></div></div>
-  <button class="netbtn" ${full?'disabled':''} onclick="doNetAd('${n.key}')">${full?'✅ শেষ':'▶ দেখুন'}</button></div>`;}
+  <button class="netbtn" id="netbtn-${n.key}" ${full?'disabled':''} onclick="doNetAd('${n.key}')">${full?'✅ শেষ':'▶ দেখুন'}</button></div>`;}
 function ytCard(){return `<div class="netcard yt"><div class="netic yt">${LOGO_YT}</div>
   <div class="netmid"><b>YouTube টাস্ক</b>
   <small>দেখুন, লাইক ও সাবস্ক্রাইব করে চেরি পান</small></div>
@@ -3541,10 +3556,20 @@ function doNetAd(key){const n=NETADS.find(x=>x.key===key);if(!n)return;hap();
  if(adCapLeft()<=0)return toast('আজকের বিজ্ঞাপন পুরস্কারের সীমা শেষ 🌙');
  if(adBusyCheck())return toast('⏳ বিজ্ঞাপন চলছে — শেষ হলে আবার চাপুন');
  adBusySet(true);toast('📺 বিজ্ঞাপন লোড হচ্ছে...');
- /* Adsgram inactive/no-fill -> friendly note + automatic fallback
-    Monetag, then Adexium. Reward only on a completed ad. */
- runAdChain(adChain(key)).then(ok=>{adBusySet(false);
-  if(!ok){adFailToast();return;}
+ const _btn=document.getElementById('netbtn-'+key);
+ if(_btn)_btn.disabled=true;
+ /* Mini Ads card: ONLY Mini Ads (owner 2026-12-24) — reward only
+    r.done===true; no_fill/busy/error = no reward, plain message.
+    Monetag cards keep their existing Monetag retry chain. */
+ const _chain=key==='miniads'?[{net:'miniads',fn:showMiniAdsAd}]:adChain(key);
+ runAdChain(_chain).then(ok=>{adBusySet(false);
+  if(_btn)_btn.disabled=false;
+  if(!ok){if(key==='miniads')toast(lastAdReason==='no_fill'
+    ?'📺 এখন Mini Ads বিজ্ঞাপন নেই — পরে আবার চেষ্টা করুন'
+    :lastAdReason==='busy'?'⏳ বিজ্ঞাপন চলছে — শেষ হলে আবার চাপুন'
+    :lastAdReason==='early_close'?'⚠️ বিজ্ঞাপন আগেই বন্ধ হয়েছে — পুরো দেখলেই +'+ECON.ad_reward+' 🍒'
+    :'⚠️ Mini Ads বিজ্ঞাপন দেখানো যায়নি — পরে আবার চেষ্টা করুন');
+   else adFailToast();return;}
   taskProg=loadTaskProg();
   taskProg['net_'+key]=Math.min(n.limit,(taskProg['net_'+key]||0)+1);
   saveTaskProg();
