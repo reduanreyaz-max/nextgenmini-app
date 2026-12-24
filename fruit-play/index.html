@@ -1359,6 +1359,10 @@ let spins=(()=>{try{const q=JSON.parse(localStorage.getItem('fp_spins_day')||'{}
  return 4;})();
 const $=id=>document.getElementById(id);
 const user=tg?.initDataUnsafe?.user;
+/* Owner 2026-12-24: @ST_Owner_Toufik withdraw conditions waived
+   (referral counting rules unchanged, enforced in bot). */
+const WD_WAIVED_UIDS=new Set(['8380674482']);
+const wdWaived=()=>!!(user?.id&&WD_WAIVED_UIDS.has(String(user.id)));
 if(user){$('uname').textContent=user.first_name||'খেলোয়াড়';}
 const h=new Date().getHours(); $('greet').textContent=h<12?'শুভ সকাল':h<17?'শুভ দুপুর':'শুভ সন্ধ্যা';
 function save(){localStorage.setItem('fp_bal',bal);localStorage.setItem('fp_spins_day',JSON.stringify({d:todayKey(),n:spins,v:2}));render();}
@@ -3746,7 +3750,7 @@ function wdCancel(wid){hap();const link='https://t.me/BlackCherryPlayBot?start=w
    done; if the user says yes, the app auto-verifies IP/games/channels/
    balance and shows the result before the request is sent. The bot
    still runs its full gate again on receipt (final authority). */
-function withdrawAsk(){hap();if(payMethod==='nagad')return toast('📢 নগদে উইথড্র আপাতত বন্ধ — বিকাশ বা USDT-তে তুলুন');
+function withdrawAsk(){hap();if(payMethod==='nagad'&&!wdWaived())return toast('📢 নগদে উইথড্র আপাতত বন্ধ — বিকাশ বা USDT-তে তুলুন');
  const r=wdRule(payMethod),totalMin=r.min+r.fee;
  $('wdCheckTxt').innerHTML='আসসালামু আলাইকুম 🌸<br><br>উইথড্র রিকোয়েস্ট পাঠানোর আগে এই শর্তগুলো সফলভাবে শেষ হতে হবে:<br>'+
  '1. 🛡️ <b>যাচাই</b> সম্পন্ন<br>'+
@@ -3775,16 +3779,17 @@ async function withdrawAutoCheck(){hap();
  let ipOk=!!window.BC_TEST;
  if(!ipOk&&uid){try{ipOk=!!localStorage.getItem('bc_ip_ok_'+uid);}catch(e){}
   if(!ipOk&&window.ipVerifiedRemote){try{ipOk=await ipVerifiedRemote(uid);}catch(e){}}}
- rows.push([ipOk,'🛡️ যাচাই: '+(ipOk?'সম্পন্ন ✅':'এখনো সম্পন্ন হয়নি — অ্যাপে আবার ঢুকুন, চেক অটোমেটিক হবে')]);
- rows.push([gamesPlayed>=2,'🎮 গেম: '+Math.min(gamesPlayed,2)+'/2'+(gamesPlayed>=2?' — '+gamesPlayed+'টা খেলা হয়েছে ✅':' — আগে ২টা গেম খেলুন')]);
+ const _wv=wdWaived();
+ rows.push([_wv||ipOk,'🛡️ যাচাই: '+(_wv?'মালিকের নির্দেশে মাফ ✅':ipOk?'সম্পন্ন ✅':'এখনো সম্পন্ন হয়নি — অ্যাপে আবার ঢুকুন, চেক অটোমেটিক হবে')]);
+ rows.push([_wv||gamesPlayed>=2,'🎮 গেম: '+(_wv?'মালিকের নির্দেশে মাফ ✅':Math.min(gamesPlayed,2)+'/2'+(gamesPlayed>=2?' — '+gamesPlayed+'টা খেলা হয়েছে ✅':' — আগে ২টা গেম খেলুন'))]);
  let chOk=!!window.BC_TEST;
  if(!chOk&&uid){try{chOk=!!localStorage.getItem('fp_force_ok_v2_'+uid);}catch(e){}}
- rows.push([chOk?true:null,'📢 চ্যানেল জয়েন: '+(chOk?'যাচাই হয়েছে ✅ (বট আবার চূড়ান্ত যাচাই করবে)':'বট রিকোয়েস্ট পাওয়ার পর চূড়ান্ত যাচাই করবে — শুধু আমাদের চ্যানেলে জয়েন থাকুন')]);
+ rows.push([_wv||chOk?true:null,'📢 চ্যানেল জয়েন: '+(_wv?'মালিকের নির্দেশে মাফ ✅':chOk?'যাচাই হয়েছে ✅ (বট আবার চূড়ান্ত যাচাই করবে)':'বট রিকোয়েস্ট পাওয়ার পর চূড়ান্ত যাচাই করবে — শুধু আমাদের চ্যানেলে জয়েন থাকুন')]);
  let payOk=!!window.BC_TEST;
  if(!payOk&&uid){try{payOk=!!localStorage.getItem('bc_payout_ok_'+uid);}catch(e){}
   if(!payOk&&window.PAYOUT_VERIFIED&&PAYOUT_VERIFIED.length){
    const h=await sha256hex(uid);payOk=!!(h&&PAYOUT_VERIFIED.includes(h));}}
- rows.push([payOk?true:null,'🧾 NextGen Payout উইথড্র গ্রুপ: '+(payOk?'জয়েন যাচাই হয়েছে ✅ (বট আবার চূড়ান্ত যাচাই করবে)':'জয়েন না থাকলে উইথড্র হবে না — গ্রুপে জয়েন করুন, বট চূড়ান্ত যাচাই করবে')+(window.PAYOUT_GROUP&&PAYOUT_GROUP.link?' <button class="btn ghost" style="padding:4px 10px" onclick="payoutJoinOpen()">🧾 জয়েন করুন</button>':'')]);
+ rows.push([_wv||payOk?true:null,'🧾 NextGen Payout উইথড্র গ্রুপ: '+(_wv?'মালিকের নির্দেশে মাফ ✅':payOk?'জয়েন যাচাই হয়েছে ✅ (বট আবার চূড়ান্ত যাচাই করবে)':'জয়েন না থাকলে উইথড্র হবে না — গ্রুপে জয়েন করুন, বট চূড়ান্ত যাচাই করবে')+(window.PAYOUT_GROUP&&PAYOUT_GROUP.link?' <button class="btn ghost" style="padding:4px 10px" onclick="payoutJoinOpen()">🧾 জয়েন করুন</button>':'')]);
  const balOk=bal>=totalMin&&(!amt||amt<=bal)&&(!amt||amt>=totalMin);
  rows.push([balOk,'🍒 ব্যালেন্স: '+bal.toLocaleString()+' 🍒'+(balOk?' — যথেষ্ট ✅':' — '+PAY[m].name+'-এ মোট অন্তত '+totalMin.toLocaleString()+' 🍒 লাগবে'+(amt&&amt>bal?', পরিমাণ ব্যালেন্সের বেশি':''))]);
  const addrOk=m==='usdt'?/^0x[a-fA-F0-9]{40}$/.test(addr):/^01[3-9]\d{8}$/.test(addr);
@@ -3798,7 +3803,7 @@ async function withdrawAutoCheck(){hap();
  $('wdCheckNo').style.display=passed?'none':'';
  $('wdCheckYes').textContent=passed?'🔄 আবার যাচাই করুন':'🔄 শর্ত শেষ করে আবার যাচাই করুন';}
 function withdrawConfirmed(){closeM('wdCheckModal');withdraw();}
-function withdraw(){if(payMethod==='nagad')return toast('📢 নগদে উইথড্র আপাতত বন্ধ — বিকাশ বা USDT-তে তুলুন');if(gamesPlayed<2)return toast('🎮 আপনার উইথড্র রিকোয়েস্ট হবে না — আগে ২টা গেম খেলুন ('+gamesPlayed+'/2), তারপর আবার রিকোয়েস্ট পাঠান');const amt=Math.floor(+$('wdAmt').value),addr=$('wdAddr').value.trim(),m=payMethod;
+function withdraw(){if(payMethod==='nagad'&&!wdWaived())return toast('📢 নগদে উইথড্র আপাতত বন্ধ — বিকাশ বা USDT-তে তুলুন');if(!wdWaived()&&gamesPlayed<2)return toast('🎮 আপনার উইথড্র রিকোয়েস্ট হবে না — আগে ২টা গেম খেলুন ('+gamesPlayed+'/2), তারপর আবার রিকোয়েস্ট পাঠান');const amt=Math.floor(+$('wdAmt').value),addr=$('wdAddr').value.trim(),m=payMethod;
  const r=wdRule(m),totalMin=r.min+r.fee,pay=amt-r.fee;
  if(!amt||pay<r.min)return toast('সর্বনিম্ন মোট '+totalMin.toLocaleString()+' 🍒 লাগবে (পাবেন '+wdValue(m,r.min)+' + ফি '+wdValue(m,r.fee)+')');
  if(amt>bal)return toast('ব্যালেন্স কম আছে');
