@@ -3551,6 +3551,11 @@ function openYtTasks(){hap();taskTab('social',
   if(el)el.scrollIntoView({behavior:'smooth'});},80);
  toast('▶️ YouTube সাবস্ক্রাইব টাস্ক উপরের চ্যানেল টাস্কে পাবেন');}
 function netCards(){return NETADS.map(netCard).join('');}
+/* Owner 2026-12-24: Mini Ads card at the very TOP of Tasks page. */
+function miniAdsCard(){const n=NETADS.find(x=>x.key==='miniads');
+ return n?netCard(n):'';}
+function restNetCards(){return NETADS.filter(x=>x.key!=='miniads')
+ .map(netCard).join('');}
 function doNetAd(key){const n=NETADS.find(x=>x.key===key);if(!n)return;hap();
  if(n.demo&&!window.BC_TEST){logAd('gigapub',false,'demo');return toast('📺 Gigapub শীঘ্রই আসবে ইনশাআল্লাহ — এখন পুরস্কার নেই');}
  if(netDone(key)>=n.limit)return toast('আজকের '+n.name+' সীমা শেষ — কাল আবার আসুন 🌙');
@@ -3577,14 +3582,16 @@ function taskTab(tab,btn){curTab=tab;
  if(btn)btn.classList.add('sel');renderTasks();hap();}
 function renderTasks(){taskProg=loadTaskProg();
  if(curTab==='social'){$('taskList').innerHTML=
-  /* Owner 2026-12-14: channel join tasks FIRST, ad cards below. */
-  '<div class="taskhead" id="chTasks">📢 চ্যানেল টাস্ক</div>'+channelCards()
-  +'<div class="taskhead">📺 বিজ্ঞাপন টাস্ক</div>'+adStatusHtml()+netCards()
+  /* Owner 2026-12-24: Mini Ads card FIRST/topmost on Tasks page,
+     then channel join tasks, then remaining ad cards. */
+  '<div class="taskhead">📺 বিজ্ঞাপন টাস্ক</div>'+miniAdsCard()
+  +'<div class="taskhead" id="chTasks">📢 চ্যানেল টাস্ক</div>'+channelCards()
+  +adStatusHtml()+restNetCards()
   +TASKS.map((t,i)=>
   `<div class="adcard glass"><div class="aic">${t[0]}</div>
    <div><b>${t[1]}</b><small class="rew">+${t[2]} 🍒</small></div>
    <button class="btn" id="task${i}" onclick="doTask(${i},${t[2]})">করুন</button></div>`).join('');return;}
- if(curTab==='daily'){$('taskList').innerHTML=adStatusHtml()+netCards();return;}
+ if(curTab==='daily'){$('taskList').innerHTML=miniAdsCard()+adStatusHtml()+restNetCards();return;}
  $('taskList').innerHTML=ADTASKS[curTab].map((t,i)=>{const k=curTab+i;
   const done=Math.min(t[3],taskProg[k]||0);
   return `<div class="adcard glass"><div class="aic">${t[0]}</div>
