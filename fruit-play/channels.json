@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T09:37:06.116246+06:00",
+ "updated": "2026-12-24T11:43:08.577253+06:00",
  "channels": [
   {
    "id": 12,
@@ -2183,10 +2183,10 @@
   "e059c37099b7a28f12b58bf4bf5948b8cdfb076c09ced5c220f0c4733800b207",
   "e14fb346b766dedb11773c800aec605aee2820e9abaa6db312e5e8a45ec35035",
   "7643638c50a2d2300a12059a7ae7c991574bdf458fa41e5d973b2a9725c00334",
-  "22052c200e3e295a035807f5d011bb4b2ea08da24b2d290d5e7fedb636689313",
   "cb4aa066e053aa19829d2d7688f11efb1ee47b85b3e8e7b50448b0343540818a",
   "1f6d4060be4655c7db472068784fdccbb320db6611b7760ab250ccb96ff0b171",
-  "0f375471acf40cfd9d684647d39f38697c927e00cef97225b501724f06b4232b"
+  "0f375471acf40cfd9d684647d39f38697c927e00cef97225b501724f06b4232b",
+  "22052c200e3e295a035807f5d011bb4b2ea08da24b2d290d5e7fedb636689313"
  ],
  "payout_group": {
   "title": "NextGen Payout",
@@ -2272,7 +2272,7 @@
   "a9ee14f5db4b8e0a0908d3810dbe89929f625bda6bdae60b73cd8484f0a617a8"
  ],
  "economy": {
-  "rate_cherries": 100000,
+  "rate_cherries": 120000,
   "rate_bdt": 120.0,
   "ad_reward": 150,
   "refer_bonus": 2500,
@@ -2290,10 +2290,10 @@
  },
  "withdraw": {
   "rate_bdt": 120.0,
-  "rate_cherries": 100000,
-  "usdt_min": 10000,
-  "usdt_fee": 1000,
-  "bdt_min": 16667,
-  "bdt_fee": 4167
+  "rate_cherries": 120000,
+  "usdt_min": 12000,
+  "usdt_fee": 1200,
+  "bdt_min": 20000,
+  "bdt_fee": 5000
  }
 }
