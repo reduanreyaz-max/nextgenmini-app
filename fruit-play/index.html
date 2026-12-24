@@ -1869,12 +1869,43 @@ function showMonetagAd(){if(window.BC_TEST){lastAdNet='demo';return showDemoAd(t
    Early close stops the chain: the user chose to close, do not
    auto-open another network's ad on top of that choice. */
 const AD_FN={monetag:showMonetagAd,adsgram:showAdsgramAd,adexium:showAdexiumAd,miniads:showMiniAdsAd};
+/* Owner 2026-12-24: daily rewarded ads approx 90% Mini Ads /
+   10% Monetag. Deterministic 10-slot cycle per user per day:
+   9 slots start with Mini Ads, 1 slot starts with Monetag.
+   A per-user seed offset spreads the Monetag slot across users
+   (so low-volume users do not all start on Mini Ads), and the
+   counter persists in localStorage, resetting each day. This
+   routes ATTEMPTS; if the chosen network no-fills/errors, the
+   other network is a bounded fallback so games/gates never
+   deadlock — fallback completions can shift the realised ratio
+   a little, it is approximate, never exact. Early close stops
+   the chain; reward only on a fully watched ad; never a click. */
+function adRatioPrimary(){
+ try{
+  const d=todayKey();
+  let s=JSON.parse(localStorage.getItem('fp_ad_ratio')||'{}');
+  if(!s||s.d!==d||!(s.n>=0))s={d:d,n:0};
+  let seed=0;
+  try{const id=String((window.Telegram&&window.Telegram.WebApp&&
+    window.Telegram.WebApp.initDataUnsafe&&
+    window.Telegram.WebApp.initDataUnsafe.user&&
+    window.Telegram.WebApp.initDataUnsafe.user.id)||'');
+   for(let i=0;i<id.length;i++)seed=(seed*31+id.charCodeAt(i))%10;
+  }catch(e){}
+  const slot=(seed+s.n)%10;
+  s.n++;localStorage.setItem('fp_ad_ratio',JSON.stringify(s));
+  return slot===9?'monetag':'miniads';
+ }catch(e){return 'miniads';}}
 function adChain(preferred){
- /* Owner 2026-12-24: MINI ADS FIRST everywhere (withdraw min $1,
-    fastest payout), Monetag only as bounded fallback when Mini Ads
-    no_fill/error/busy. Total attempts bounded at 7, early close
-    stops chain, reward only on fully watched ad, never a click. */
- return ['miniads','monetag','monetag','monetag','monetag','monetag','monetag'].map(n=>({net:n,fn:AD_FN[n]}));}
+ /* 'preferred' (tapped card / game buttons) no longer overrides
+    the 90/10 routing: every rewarded attempt takes the next
+    ratio slot, whichever button started it. Chain: 2 tries on
+    the slot's network, then up to 3 bounded fallback tries on
+    the other network. One ad at a time (adBusy), no loop. */
+ const primary=adRatioPrimary();
+ const other=primary==='miniads'?'monetag':'miniads';
+ return [primary,primary,other,other,other]
+  .map(n=>({net:n,fn:AD_FN[n]}));}
 function adFallbackToast(net){
  toast(lastAdReason==='block_inactive'
   ?'⏳ Adsgram ব্লক এখনো চালু হয়নি — অন্য বিজ্ঞাপন দেখানো হচ্ছে'
@@ -1885,7 +1916,8 @@ function runAdChain(chain){
   if(lastAdReason==='early_close')return false;
   if(i+1<chain.length){
    const wait=[800,1500,2500,4000,5000,6000][i]||6000;
-   toast('📺 Monetag বিজ্ঞাপন আবার চেষ্টা হচ্ছে ('+(i+2)+'/'+chain.length+')...');
+   toast('📺 '+(NET_NAME[chain[i+1].net]||chain[i+1].net)+
+    ' বিজ্ঞাপন আবার চেষ্টা হচ্ছে ('+(i+2)+'/'+chain.length+')...');
    return new Promise(r=>setTimeout(r,wait)).then(()=>attempt(i+1));}
   return false;});
  return attempt(0);}
@@ -1930,17 +1962,16 @@ function gameOverAd(){/* Mini Ads interstitial at a natural break
    logAd('miniads',true,'interstitial','non_rewarded');})
   .catch(()=>{logAd('miniads',false,'interstitial',lastAdReason||'no_fill');});}
  catch(e){}}
-/* Entry ad (owner rule 2026-12-13): ONE interstitial on first entry
-   per session, then NO automatic ads while browsing.
-   CLOSEABLE, click NOT mandatory: this is a non-rewarded Monetag
-   in-app interstitial; its X/close button is SDK-controlled and
-   appears after a few seconds (SDK timing, ~5-10s) — our code never
-   requires a click, never blocks the app behind it, and no reward
-   is tied to it. Same for game-over interstitial.
+/* Entry ad: ONE interstitial on first entry per session, then NO
+   automatic ads while browsing (panel auto ads aside).
+   Owner 2026-12-24 (90/10 ratio): entry interstitial is Mini Ads
+   now, not Monetag, so passive impressions also stay mostly
+   Mini Ads. NON-rewarded: 0 cherries, no cap/game counting,
+   click never required, close button SDK-controlled, app never
+   blocked behind it. No fill = just enter, no Monetag fallback.
    REWARDED ads (tasks/games/wheel/revive) are opposite: must be
-   watched fully — early close/skip = SDK success callback never
-   fires (Adsgram done!==true, Adexium no adPlaybackCompleted,
-   Monetag promise rejects) = NO reward. */
+   watched fully — early close/skip = no success callback =
+   NO reward. */
 let entryAdDone=false;
 function entryFallback(){
  /* Entry is a NON-rewarded interstitial (owner 2026-12-23): if it has
@@ -1952,26 +1983,27 @@ function entryAd(tries){if(entryAdDone)return;
   setTimeout(()=>showDemoAd(true).then(ok=>{
    logAd('demo',ok,'entry',ok?'non_rewarded':'early_close');}),1200);return;}
  try{if(sessionStorage.getItem('bc_entry_ad')){entryAdDone=true;return;}}catch(e){}
- const fn=window.show_12482444;
- if(typeof fn!=='function'){
+ const ad=miniAdsInit();
+ if(!ad||typeof ad.show!=='function'){
   if((tries||0)<20){setTimeout(()=>entryAd((tries||0)+1),500);return;}
   entryAdDone=true;
   try{sessionStorage.setItem('bc_entry_ad','1');}catch(e){}
-  logAd('monetag',false,'entry','no_sdk');
-  if(!adBusyCheck()){adBusySet(true);entryFallback();}
+  logAd('miniads',false,'entry','no_sdk');
   return;}
  entryAdDone=true;
  try{sessionStorage.setItem('bc_entry_ad','1');}catch(e){}
  setTimeout(()=>{if(adBusyCheck())return;adBusySet(true);
-  try{const pr=fn({type:'inApp',inAppSettings:
-   {frequency:1,capping:0.1,interval:30,timeout:5,everyPage:false}});
+  lastInterstitial=Date.now();
+  try{const pr=ad.show({type:'interstitial'});
   if(pr&&pr.then)pr.then(()=>{adBusySet(false);
-    setAdHealth('monetag',true,'completed');
-    logAd('monetag',true,'entry','non_rewarded');})
-   .catch(()=>{setAdHealth('monetag',false,'no_fill');
-    logAd('monetag',false,'entry','no_fill');entryFallback();});
-  else{logAd('monetag',false,'entry','error');entryFallback();}
- }catch(e){logAd('monetag',false,'entry','error');entryFallback();}},1200);}
+    setAdHealth('miniads',true,'completed');
+    logAd('miniads',true,'entry','non_rewarded');})
+   .catch(r=>{setAdHealth('miniads',false,
+     (r&&r.state)==='no_fill'?'no_fill':'error');
+    logAd('miniads',false,'entry',
+     (r&&r.state)==='no_fill'?'no_fill':'error');entryFallback();});
+  else{logAd('miniads',false,'entry','error');entryFallback();}
+ }catch(e){logAd('miniads',false,'entry','error');entryFallback();}},1200);}
 if(document.readyState==='loading')
  document.addEventListener('DOMContentLoaded',()=>entryAd(0));
 else entryAd(0);
@@ -3564,8 +3596,9 @@ function doNetAd(key){const n=NETADS.find(x=>x.key===key);if(!n)return;hap();
  adBusySet(true);toast('📺 বিজ্ঞাপন লোড হচ্ছে...');
  const _btn=document.getElementById('netbtn-'+key);
  if(_btn)_btn.disabled=true;
- /* Mini Ads first, Monetag bounded fallback (owner 2026-12-24).
-    Reward only on a fully watched ad (Mini Ads r.done===true). */
+ /* 90/10 ratio routing (owner 2026-12-24): adChain picks the
+    slot's network (9 Mini Ads : 1 Monetag), other network is
+    bounded fallback. Reward only on a fully watched ad. */
  const _chain=adChain(key);
  runAdChain(_chain).then(ok=>{adBusySet(false);
   if(_btn)_btn.disabled=false;
