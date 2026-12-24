@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>The Next Gen AI Bot</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        :root {
+            --bg-color: #05081e;
+            --surface-color: #0b1130;
+            --surface-glass: rgba(11, 17, 48, 0.7);
+            --border-color: rgba(99, 102, 241, 0.2);
+            --primary: #3b82f6;
+            --accent-blue: #06b6d4;
+            --accent-violet: #8b5cf6;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+            --radius-lg: 20px;
+            --radius-md: 14px;
+            --radius-sm: 10px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            color: var(--text-main);
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(59, 130, 246, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(139, 92, 246, 0.15) 0%, transparent 40%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            padding-bottom: 90px;
+        }
+
+        .screen {
+            display: none;
+            flex: 1;
+            flex-direction: column;
+            padding: 16px;
+            animation: fadeIn 0.3s ease-out forwards;
+        }
+
+        .screen.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            background: var(--surface-glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 12px 16px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+        }
+
+        .user-greeting h1 {
+            font-size: 18px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #60a5fa, #c084fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .user-greeting p {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .wallet-badge {
+            background: rgba(59, 130, 246, 0.15);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #60a5fa;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Hero Banner */
+        .hero {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(139, 92, 246, 0.2));
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .hero::after {
+            content: '✨';
+            position: absolute;
+            right: -10px;
+            bottom: -20px;
+            font-size: 100px;
+            opacity: 0.1;
+        }
+
+        .hero h2 {
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        .hero p {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+            line-height: 1.4;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        /* Buttons & Inputs */
+        .btn {
+            background: linear-gradient(135deg, var(--primary), var(--accent-violet));
+            border: none;
+            color: white;
+            padding: 10px 16px;
+            border-radius: var(--radius-sm);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            text-decoration: none;
+        }
+
+        .btn:active {
+            transform: scale(0.96);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid var(--border-color);
+            box-shadow: none;
+        }
+
+        .btn-full {
+            width: 100%;
+        }
+
+        /* Section Title */
+        .section-title {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Grid Services */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .service-card {
+            background: var(--surface-glass);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 14px 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            backdrop-filter: blur(8px);
+        }
+
+        .service-card:active {
+            transform: scale(0.95);
+            background: rgba(59, 130, 246, 0.1);
+        }
+
+        .service-icon {
+            font-size: 26px;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .service-name {
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--text-main);
+        }
+
+        /* Lists & Cards */
+        .card-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .card-item {
+            background: var(--surface-glass);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(8px);
+        }
+
+        .card-info h4 {
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        .card-info p {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        /* Forms inside screens */
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        .form-input, .form-select {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            padding: 12px;
+            color: var(--text-main);
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .form-input:focus, .form-select:focus {
+            border-color: var(--primary);
+        }
+
+        /* Bottom Nav Bar */
+        .nav-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(5, 8, 30, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            z-index: 1000;
+        }
+
+        .nav-item {
+            background: none;
+            border: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+            color: var(--text-muted);
+            font-size: 10px;
+            font-weight: 500;
+            flex: 1;
+            transition: color 0.2s;
+        }
+
+        .nav-item.active {
+            color: var(--primary);
+        }
+
+        .nav-item span.nav-icon {
+            font-size: 20px;
+        }
+
+        /* Modal / Toast */
+        .toast {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-100px);
+            background: rgba(16, 185, 129, 0.9);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 600;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+            z-index: 2000;
+            pointer-events: none;
+            backdrop-filter: blur(10px);
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* FAQ accordions */
+        .faq-item {
+            background: var(--surface-glass);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            margin-bottom: 8px;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 12px 14px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .faq-answer {
+            padding: 0 14px 12px 14px;
+            font-size: 12px;
+            color: var(--text-muted);
+            line-height: 1.4;
+            display: none;
+        }
+
+        .faq-item.open .faq-answer {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">সফল হয়েছে! ✅</div>
+
+    <!-- HOME SCREEN -->
+    <div id="screen-home" class="screen active">
+        <header class="header">
+            <div class="user-greeting">
+                <h1 id="welcome-text">আসসালামু আলাইকুম! 🙏</h1>
+                <p>The Next Gen AI Bot এ স্বাগতম</p>
+            </div>
+            <div class="wallet-badge">
+                💎 <span id="user-balance">০.০০</span> বিডিটি
+            </div>
+        </header>
+
+        <div class="hero">
+            <h2>সুপার ফাস্ট সার্ভিস ⚡</h2>
+            <p>বিকাশ, নগদ, বাইন্যান্স থেকে শুরু করে ফ্রি ফায়ার টপআপ ও জিমেইল সেল – সব এক প্ল্যাটফর্মে!</p>
+            <div class="hero-actions">
+                <button class="btn" data-action="switch-screen" data-target="screen-services">সার্ভিসসমূহ দেখুন 🚀</button>
+            </div>
+        </div>
+
+        <div class="section-title">জনপ্রিয় সার্ভিসসমূহ ⭐</div>
+        <div class="services-grid">
+            <div class="service-card" data-action="open-service" data-service="addmoney">
+                <span class="service-icon">➕</span>
+                <span class="service-name">এড মানি</span>
+            </div>
+            <div class="service-card" data-action="open-service" data-service="withdraw">
+                <span class="service-icon">💸</span>
+                <span class="service-name">উত্তোলন</span>
+            </div>
+            <div class="service-card" data-action="open-service" data-service="recharge">
+                <span class="service-icon">📱</span>
+                <span class="service-name">রিচার্জ</span>
+            </div>
+            <div class="service-card" data-action="open-service" data-service="drive">
+                <span class="service-icon">🔥</span>
+                <span class="service-name">ড্রাইভ প্যাক</span>
+            </div>
+            <div class="service-card" data-action="open-service" data-service="ecommerce">
+                <span class="service-icon">🛒</span>
+                <span class="service-name">E-commerce</span>
+            </div>
+            <div class="service-card" data-action="open-service" data-service="topup">
+                <span class="service-icon">🎮</span>
+                <span class="service-name">Free Fire</span>
+            </div>
+        </div>
+
+        <div class="section-title">বিশেষ অফার 🎁</div>
+        <div class="card-list">
+            <div class="card-item">
+                <div class="card-info">
+                    <h4>জিমেইল সেল (Gmail Sell) 📧</h4>
+                    <p>প্রতি জিমেইল ১০-১৫ টাকা ইনস্ট্যান্ট পেমেন্ট!</p>
+                </div>
+                <button class="btn btn-secondary" data-action="open-service" data-service="gmail">বিক্রি করুন</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SERVICES / TRANSACT SCREEN -->
+    <div id="screen-services" class="screen">
+        <header class="header">
+            <div class="user-greeting">
+                <h1>সার্ভিস প্যানেল 🛠️</h1>
+                <p>আপনার পছন্দের সেবাটি বেছে নিন</p>
+            </div>
+        </header>
+
+        <div class="form-group">
+            <label class="form-label">সার্ভিস নির্বাচন করুন</label>
+            <select id="service-selector" class="form-select">
+                <option value="addmoney">➕ এড মানি (বিকাশ/নগদ/Binance)</option>
+                <option value="withdraw">💸 উত্তোলন (বিকাশ/নগদ)</option>
+                <option value="recharge">📱 মোবাইল রিচার্জ</option>
+                <option value="drive">🔥 ড্রাইভ প্যাক</option>
+                <option value="ecommerce">🛒 E-commerce শপ</option>
+                <option value="topup">🎮 Free Fire Topup</option>
+                <option value="gmail">📧 Gmail Sell</option>
+            </select>
+        </div>
+
+        <!-- Dynamic Service Form Container -->
+        <div id="service-form-container" style="margin-top: 10px;">
+            <!-- Dynamically populated via JS -->
+        </div>
+    </div>
+
+    <!-- HISTORY SCREEN -->
+    <div id="screen-history" class="screen">
+        <header class="header">
+            <div class="user-greeting">
+                <h1>লেনদেনের ইতিহাস 📜</h1>
+                <p>আপনার সাম্প্রতিক সকল কার্যক্রম</p>
+            </div>
+        </header>
+
+        <div id="history-list" class="card-list">
+            <!-- Populated via JS -->
+        </div>
+    </div>
+
+    <!-- FAQ / SUPPORT SCREEN -->
+    <div id="screen-faq" class="screen">
+        <header class="header">
+            <div class="user-greeting">
+                <h1>সহায়তা ও FAQ 💡</h1>
+                <p>জিজ্ঞাসা এবং উত্তর</p>
+            </div>
+        </header>
+
+        <div class="faq-item">
+            <div class="faq-question">এড মানি কীভাবে করব? ➕ <span>▼</span></div>
+            <div class="faq-answer">সার্ভিস মেনু থেকে 'এড মানি' সিলেক্ট করে বিকাশ, নগদ বা বাইন্যান্সের মাধ্যমে খুব সহজেই ব্যালেন্স যোগ করতে পারবেন।</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">উত্তোলন করতে কত সময় লাগে? 💸 <span>▼</span></div>
+            <div class="faq-answer">উত্তোলন রিকোয়েস্ট করার ৫ থেকে ১৫ মিনিটের মধ্যে আপনার বিকাশ বা নগদে টাকা পৌঁছে যায়।</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">জিমেইল সেল করে পেমেন্ট পাব কীভাবে? 📧 <span>▼</span></div>
+            <div class="faq-answer">জিমেইল জমা দেওয়ার পর আমাদের সিস্টেম চেক করে আপনার ওয়ালেটে ব্যালেন্স এড করে দেয়, যা সাথে সাথে তুলতে পারবেন।</div>
+        </div>
+
+        <div style="margin-top: 20px;">
+            <a href="https://t.me/" id="support-link" target="_blank" class="btn btn-full btn-secondary">💬 লাইভ সাপোর্ট বটের সাথে কথা বলুন</a>
+        </div>
+    </div>
+
+    <!-- BOTTOM TAB BAR -->
+    <nav class="nav-bar">
+        <button class="nav-item active" data-action="switch-screen" data-target="screen-home">
+            <span class="nav-icon">🏠</span>
+            <span>হোম</span>
+        </button>
+        <button class="nav-item" data-action="switch-screen" data-target="screen-services">
+            <span class="nav-icon">⚡</span>
+            <span>সার্ভিস</span>
+        </button>
+        <button class="nav-item" data-action="switch-screen" data-target="screen-history">
+            <span class="nav-icon">📜</span>
+            <span>হিস্টরি</span>
+        </button>
+        <button class="nav-item" data-action="switch-screen" data-target="screen-faq">
+            <span class="nav-icon">💡</span>
+            <span>সাপোর্ট</span>
+        </button>
+    </nav>
+
+    <script>
+        // Telegram Initialization & Safe wrappers
+        let tg = window.Telegram?.WebApp;
+        
+        try {
+            if (tg) {
+                tg.ready();
+                tg.expand();
+            }
+        } catch (e) {
+            console.error("Telegram WebApp initialization error:", e);
+        }
+
+        // State Management
+        let appState = {
+            balance: parseFloat(localStorage.getItem('tg_bot_balance')) || 150.00,
+            history: JSON.parse(localStorage.getItem('tg_bot_history')) || [
+                { title: "স্বাগত বোনাস 🎁", desc: "+১৫০.০০ বিডিটি সফলভাবে যুক্ত হয়েছে", time: "আজ" }
+            ]
+        };
+
+        function saveState() {
+            localStorage.setItem('tg_bot_balance', appState.balance);
+            localStorage.setItem('tg_bot_history', JSON.stringify(appState.history));
+        }
+
+        // Haptic Feedback helper
+        function triggerHaptic(type = 'light') {
+            try {
+                if (tg && tg.HapticFeedback) {
+                    if (type === 'success') tg.HapticFeedback.notificationOccurred('success');
+                    else if (type === 'error') tg.HapticFeedback.notificationOccurred('error');
+                    else tg.HapticFeedback.impactOccurred(type);
+                }
+            } catch (e) {
+                // Fallback silently
+            }
+        }
+
+        // Toast Notification helper
+        function showToast(text) {
+            const toast = document.getElementById('toast');
+            toast.innerText = text;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2500);
+        }
+
+        // Update UI displays
+        function updateUI() {
+            document.getElementById('user-balance').innerText = appState.balance.toFixed(2);
+            
+            // Render History
+            const historyList = document.getElementById('history-list');
+            if (appState.history.length === 0) {
+                historyList.innerHTML = `<div class="card-item"><div class="card-info"><p>কোনো লেনদেনের ইতিহাস নেই</p></div></div>`;
+            } else {
+                historyList.innerHTML = appState.history.map(item => `
+                    <div class="card-item">
+                        <div class="card-info">
+                            <h4>${item.title}</h4>
+                            <p>${item.desc}</p>
+                        </div>
+                        <span style="font-size: 11px; color: var(--text-muted);">${item.time}</span>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // Render Dynamic Service Forms
+        function renderServiceForm(serviceKey) {
+            const container = document.getElementById('service-form-container');
+            let html = '';
+
+            switch(serviceKey) {
+                case 'addmoney':
+                    html = `
+                        <div class="form-group"><label class="form-label">পেমেন্ট মেথড</label>
+                            <select id="f-method" class="form-select"><option>বিকাশ</option><option>নগদ</option><option>Binance (USDT)</option></select>
+                        </div>
+                        <div class="form-group"><label class="form-label">পরিমাণ (BDT)</label><input type="number" id="f-amount" class="form-input" placeholder="যেমন: ৫০০"></div>
+                        <button class="btn btn-full" data-action="submit-tx" data-type="addmoney">এড মানি সম্পন্ন করুন ➕</button>
+                    `;
+                    break;
+                case 'withdraw':
+                    html = `
+                        <div class="form-group"><label class="form-label">উত্তোলন মাধ্যম</label><select id="f-method" class="form-select"><option>বিকাশ</option><option>নগদ</option></select></div>
+                        <div class="form-group"><label class="form-label">একাউন্ট নাম্বার</label><input type="text" id="f-acc" class="form-input" placeholder="017xxxxxxxx"></div>
+                        <div class="form-group"><label class="form-label">পরিমাণ (BDT)</label><input type="number" id="f-amount" class="form-input" placeholder="সর্বনিম্ন ১০০ টাকা"></div>
+                        <button class="btn btn-full" data-action="submit-tx" data-type="withdraw">উত্তোলন রিকোয়েস্ট পাঠান 💸</button>
+                    `;
+                    break;
+                case 'recharge':
+                    html = `
+                        <div class="form-group"><label class="form-label">অপারেটর</label><select id="f-op" class="form-select"><option>গ্রামীনফোন</option><option>রবি</option><option>বাংলালিংক</option><option>এয়ারটেল</option><option>টেলিটক</option></select></div>
+                        <div class="form-group"><label class="form-label">মোবাইল নাম্বার</label><input type="text" id="f-acc" class="form-input" placeholder="017xxxxxxxx"></div>
+                        <div class="form-group"><label class="form-label">টাকা</label><input type="number" id="f-amount" class="form-input" placeholder="যেমন: ৫০"></div>
+                        <button class="btn btn-full" data-action="submit-tx" data-type="recharge">রিচার্জ করুন 📱</button>
+                    `;
+                    break;
+                case 'drive':
+                    html = `
+                        <div class="form-group"><label class="form-label">অফার নির্বাচন করুন</label><select id="f-op" class="form-select"><option>জিপি - ৩০ জিবি + ৫০০ মিনিট (৪৫০৳)</option><option>রবি - ৪০ জিবি + ১০০০ মিনিট (৫০০৳)</option><option>বাংলালিংক - ২৫ জিবি (৩০০৳)</option></select></div>
+                        <div class="form-group"><label class="form-label">আপনার নাম্বার</label><input type="text" id="f-acc" class="form-input" placeholder="01xxxxxxxxx"></div>
+                        <button class="btn btn-full" data-action="submit-tx" data-type="drive">ড্রাইভ প্যাক কিনুন 🔥</button>
+                    `;
+                    break;
+                case 'ecommerce':
+                    html = `
+                        <div class="form-group"><label class="form-label">প্রোডাক্ট</label><select id="f-op" class="form-select"><option>প্রিমিয়াম নেটফ্লিক্স অ্যাকাউন্ট (১৫০৳)</option><option>ভিপিএন প্রো (১ বছর) (২০০৳)</option></select></div>
+                        <div class="form-group"><label class="form-label">আপনার যোগাযোগ নাম্বার</label><input type="text" id="f-acc" class="form-input" placeholder="01xxxxxxxxx"></div>
+                        <button class="btn btn-full" data-action="submit-tx" data-type="ecommerce">অর্ডার কনফার্ম করুন 🛒</button>
+                    `;
+                    break;
+                case 'topup':
+                    html = `
+                        <div class="form-group"><label class="form-label">প্যাকেজ</label><select id="f-op" class="form-select"><option>১০০ ডায়মন্ড (৮০৳)</option><option>৩১০ ডায়মন্ড (২৪০৳)</option><option>উইকলি মেম্বারশিপ (১৬০৳)</option></select></div>
+                        <div class="form-group"><label class="form-label">ফ্রি ফায়ার ইউআইডি (UID)</label><input type="text" id="f-acc" class="form-input" placeholder="UID দিন"></div>
+                        <button class="btn btn-full" data-action="submit-tx" data-type="topup">টপআপ করুন 🎮</button>
+                    `;
+                    break;
+                case 'gmail':
+                    html = `
+                        <div class="form-group"><label class="form-label">জিমেইল এড্রেস</label><input type="text" id="f-acc" class="form-input" placeholder="example@gmail.com"></div>
+                        <div class="form-group"><label class="form-label">পাসওয়ার্ড</label><input type="text" id="f-pass" class="form-input" placeholder="Gmail Password"></div>
+                        <button class="btn btn-full" data-action="submit-tx" data-type="gmail">জিমেইল জমা দিন 📧</button>
+                    `;
+                    break;
+            }
+            container.innerHTML = html;
+        }
+
+        // DOMContentLoaded setup
+        document.addEventListener('DOMContentLoaded', () => {
+            // User Greeting from Telegram User data
+            try {
+                if (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) {
+                    const firstName = tg.initDataUnsafe.user.first_name || "বন্ধু";
+                    document.getElementById('welcome-text').innerText = `আসসালামু আলাইকুম, ${firstName}! 🙏`;
+                }
+            } catch (e) {
+                console.error("Error reading Telegram user data:", e);
+            }
+
+            updateUI();
+            renderServiceForm('addmoney');
+
+            // Global Click / Tap Delegation using addEventListener
+            document.addEventListener('click', (e) => {
+                const target = e.target.closest('[data-action]');
+                if (!target) {
+                    // Check FAQ accordions
+                    const faqQ = e.target.closest('.faq-question');
+                    if (faqQ) {
+                        triggerHaptic('light');
+                        faqQ.parentElement.classList.toggle('open');
+                    }
+                    return;
+                }
+
+                const action = target.getAttribute('data-action');
+                triggerHaptic('medium');
+
+                if (action === 'switch-screen') {
+                    const targetScreenId = target.getAttribute('data-target');
+                    
+                    // Switch screen visibility
+                    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+                    document.getElementById(targetScreenId).classList.add('active');
+
+                    // Switch nav active state
+                    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+                    const navBtn = document.querySelector(`.nav-item[data-target="${targetScreenId}"]`);
+                    if (navBtn) navBtn.classList.add('active');
+
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                } 
+                else if (action === 'open-service') {
+                    const serviceType = target.getAttribute('data-service');
+                    
+                    // Switch to services screen
+                    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+                    document.getElementById('screen-services').classList.add('active');
+
+                    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+                    const navBtn = document.querySelector(`.nav-item[data-target="screen-services"]`);
+                    if (navBtn) navBtn.classList.add('active');
+
+                    // Select option in dropdown
+                    const selector = document.getElementById('service-selector');
+                    if (selector) {
+                        selector.value = serviceType;
+                        renderServiceForm(serviceType);
+                    }
+                }
+                else if (action === 'submit-tx') {
+                    const txType = target.getAttribute('data-type');
+                    let amountInput = document.getElementById('f-amount');
+                    let amount = amountInput ? parseFloat(amountInput.value) || 0 : 0;
+
+                    if (txType === 'addmoney') {
+                        if (amount <= 0) {
+                            showToast("সঠিক পরিমাণ লিখুন! ❌");
+                            triggerHaptic('error');
+                            return;
+                        }
+                        appState.balance += amount;
+                        appState.history.unshift({ title: "এড মানি ➕", desc: `+${amount} বিডিটি সফল`, time: "এইমাত্র" });
+                        showToast("এড মানি সফল হয়েছে! ✅");
+                    } 
+                    else if (txType === 'withdraw') {
+                        if (amount <= 0 || amount > appState.balance) {
+                            showToast("পর্যাপ্ত ব্যালেন্স নেই বা ভুল পরিমাণ! ❌");
+                            triggerHaptic('error');
+                            return;
+                        }
+                        appState.balance -= amount;
+                        appState.history.unshift({ title: "উত্তোলন 💸", desc: `-${amount} বিডিটি রিকোয়েস্ট সফল`, time: "এইমাত্র" });
+                        showToast("উত্তোলন রিকোয়েস্ট গৃহীত হয়েছে! ✅");
+                    }
+                    else if (txType === 'recharge' || txType === 'drive' || txType === 'ecommerce' || txType === 'topup') {
+                        appState.history.unshift({ title: "সার্ভিস অর্ডার 🚀", desc: "অর্ডার সফলভাবে সাবমিট হয়েছে", time: "এইমাত্র" });
+                        showToast("অর্ডার সফল হয়েছে! ✅");
+                    }
+                    else if (txType === 'gmail') {
+                        appState.balance += 12.00; // Reward per gmail
+                        appState.history.unshift({ title: "জিমেইল সেল 📧", desc: "+১২.০০ বিডিটি ক্যাশব্যাক", time: "এইমাত্র" });
+                        showToast("জিমেইল সফলভাবে জমা হয়েছে! ✅");
+                    }
+
+                    saveState();
+                    updateUI();
+                    triggerHaptic('success');
+                }
+            });
+
+            // Service Selector change listener
+            const serviceSelector = document.getElementById('service-selector');
+            if (serviceSelector) {
+                serviceSelector.addEventListener('change', (e) => {
+                    triggerHaptic('light');
+                    renderServiceForm(e.target.value);
+                });
+            }
+
+            // Fallback for support link
+            const supportLink = document.getElementById('support-link');
+            if (supportLink) {
+                supportLink.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    triggerHaptic('light');
+                    const url = supportLink.getAttribute('href');
+                    try {
+                        if (tg && tg.openTelegramLink) {
+                            tg.openTelegramLink(url);
+                        } else {
+                            window.open(url, '_blank');
+                        }
+                    } catch (err) {
+                        window.open(url, '_blank');
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
