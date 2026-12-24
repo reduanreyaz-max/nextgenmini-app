@@ -1668,6 +1668,7 @@ function adFailToast(){const r=lastAdReason;
  toast(r==='block_inactive'?'⏳ Adsgram ব্লক এখনো চালু হয়নি — Monetag বিজ্ঞাপন দেখুন'
   :r==='busy'?'⏳ বিজ্ঞাপন চলছে — শেষ হলে আবার চাপুন'
   :r==='early_close'?'⚠️ বিজ্ঞাপন আগেই বন্ধ হয়েছে — পুরো দেখলেই +'+ECON.ad_reward+' 🍒'
+  :r==='no_fill'?'📺 এখন বিজ্ঞাপন নেই — পরে আবার চেষ্টা করুন'
   :r==='timeout'?'⚠️ বিজ্ঞাপন আটকে গেছে — আবার চেষ্টা করুন'
   :AD_UNAVAILABLE_MSG);}
 function adLogSummary(){try{
@@ -1869,11 +1870,11 @@ function showMonetagAd(){if(window.BC_TEST){lastAdNet='demo';return showDemoAd(t
    auto-open another network's ad on top of that choice. */
 const AD_FN={monetag:showMonetagAd,adsgram:showAdsgramAd,adexium:showAdexiumAd,miniads:showMiniAdsAd};
 function adChain(preferred){
- /* Owner 2026-12-19: MONETAG ONLY everywhere (income source).
-    Mini Ads/Adexium/Adsgram removed from all chains (code kept).
-    5 Monetag attempts w/ backoff for fill; early close still stops chain,
-    reward only on fully watched ad, never force a click. */
- return ['monetag','monetag','monetag','monetag','monetag','monetag','monetag'].map(n=>({net:n,fn:AD_FN[n]}));}
+ /* Owner 2026-12-24: MINI ADS FIRST everywhere (withdraw min $1,
+    fastest payout), Monetag only as bounded fallback when Mini Ads
+    no_fill/error/busy. Total attempts bounded at 7, early close
+    stops chain, reward only on fully watched ad, never a click. */
+ return ['miniads','monetag','monetag','monetag','monetag','monetag','monetag'].map(n=>({net:n,fn:AD_FN[n]}));}
 function adFallbackToast(net){
  toast(lastAdReason==='block_inactive'
   ?'⏳ Adsgram ব্লক এখনো চালু হয়নি — অন্য বিজ্ঞাপন দেখানো হচ্ছে'
@@ -3558,18 +3559,12 @@ function doNetAd(key){const n=NETADS.find(x=>x.key===key);if(!n)return;hap();
  adBusySet(true);toast('📺 বিজ্ঞাপন লোড হচ্ছে...');
  const _btn=document.getElementById('netbtn-'+key);
  if(_btn)_btn.disabled=true;
- /* Mini Ads card: ONLY Mini Ads (owner 2026-12-24) — reward only
-    r.done===true; no_fill/busy/error = no reward, plain message.
-    Monetag cards keep their existing Monetag retry chain. */
- const _chain=key==='miniads'?[{net:'miniads',fn:showMiniAdsAd}]:adChain(key);
+ /* Mini Ads first, Monetag bounded fallback (owner 2026-12-24).
+    Reward only on a fully watched ad (Mini Ads r.done===true). */
+ const _chain=adChain(key);
  runAdChain(_chain).then(ok=>{adBusySet(false);
   if(_btn)_btn.disabled=false;
-  if(!ok){if(key==='miniads')toast(lastAdReason==='no_fill'
-    ?'📺 এখন Mini Ads বিজ্ঞাপন নেই — পরে আবার চেষ্টা করুন'
-    :lastAdReason==='busy'?'⏳ বিজ্ঞাপন চলছে — শেষ হলে আবার চাপুন'
-    :lastAdReason==='early_close'?'⚠️ বিজ্ঞাপন আগেই বন্ধ হয়েছে — পুরো দেখলেই +'+ECON.ad_reward+' 🍒'
-    :'⚠️ Mini Ads বিজ্ঞাপন দেখানো যায়নি — পরে আবার চেষ্টা করুন');
-   else adFailToast();return;}
+  if(!ok){adFailToast();return;}
   taskProg=loadTaskProg();
   taskProg['net_'+key]=Math.min(n.limit,(taskProg['net_'+key]||0)+1);
   saveTaskProg();
