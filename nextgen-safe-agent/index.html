@@ -7,6 +7,7 @@
 <meta name="description" content="নিরাপদ AI এজেন্ট — অনুমতি ছাড়া কোনো কাজ নয়। ওয়েবসাইট মোডে ফোন কন্ট্রোল হয় না; APK-তে ডেভেলপার ব্রিজ যোগ করলে কাজ শুরু হবে।">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#04402a">
+<script>try{if(localStorage.getItem("ngsa_design")==="3-gold-guardian")document.documentElement.dataset.design="3-gold-guardian"}catch(e){}</script>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.svg">
 <style>
@@ -108,6 +109,63 @@ nav.bottom button.stopnav:active{transform:scale(.92)}
 .hint{text-align:center;color:var(--faint);font-size:12.5px;margin-top:12px}
 @media(max-width:560px){.brand p{display:none}.brand h1{font-size:17px}#bridgeText{display:none}.msg{max-width:92%}nav.bottom button{padding:8px 10px;font-size:11px}#chatMsgs{height:min(58dvh,580px)}}
 @media(max-width:820px){.grid{grid-template-columns:1fr}.hero{padding:20px}.wrap{padding-left:12px;padding-right:12px}}
+
+/* ===== design switcher + Design 3 Gold Guardian (selectable alongside Design 1) ===== */
+.designbar{display:flex;gap:8px;align-items:center;justify-content:flex-end;margin:-4px 0 12px;animation:rise .7s var(--ease) both}
+.designlabel{font-size:12.5px;font-weight:700;color:var(--muted)}
+.designbar button{border:1px solid var(--line);background:rgba(255,255,255,.10);color:var(--ink);border-radius:999px;padding:8px 13px;font-size:12.5px;font-weight:700;cursor:pointer;transition:transform .35s var(--spring),background .25s}
+.designbar button:active{transform:scale(.95)}
+.designbar button.active{background:linear-gradient(90deg,#10b981,#facc15);color:#052e1b;font-weight:900;border-color:transparent}
+.freepill{background:#064e3b;color:#6ee7b7;border:0;font-weight:700}
+html[data-design="3-gold-guardian"]{--bg:#fffaf0;--ink:#3f2d08;--muted:rgba(63,45,8,.78);--faint:rgba(63,45,8,.58);--line:#d6b25e;--card:rgba(255,255,255,.78);--card2:#fffbeb;--green:#b45309;--green2:#f59e0b;--gold:#b45309;--amber:#b45309}
+html[data-design="3-gold-guardian"] .bg{background:linear-gradient(165deg,#fffaf0,#f5ead2 60%,#ead9ae)}
+html[data-design="3-gold-guardian"] .bg svg{opacity:.35}
+html[data-design="3-gold-guardian"] .bg svg path{fill:#ead9ae}
+html[data-design="3-gold-guardian"] .bg svg.w2{opacity:.25}
+html[data-design="3-gold-guardian"] .bg svg.w2 path{fill:#facc15}
+html[data-design="3-gold-guardian"] .orb.a{background:#facc15;opacity:.45}
+html[data-design="3-gold-guardian"] .orb.b{background:#a16207;opacity:.22}
+html[data-design="3-gold-guardian"] a{color:#b45309}
+html[data-design="3-gold-guardian"] .brand h1{color:#3f2d08}
+html[data-design="3-gold-guardian"] .pill{background:rgba(255,255,255,.78)}
+html[data-design="3-gold-guardian"] .freepill{background:#fef3c7;color:#92400e}
+html[data-design="3-gold-guardian"] .dot.on{background:#b45309}
+html[data-design="3-gold-guardian"] .card{box-shadow:0 14px 34px rgba(161,98,7,.14)}
+html[data-design="3-gold-guardian"] textarea,html[data-design="3-gold-guardian"] input{background:#fffbeb;border-color:#d6b25e;color:#3f2d08}
+html[data-design="3-gold-guardian"] textarea:focus,html[data-design="3-gold-guardian"] input:focus{border-color:#b45309;box-shadow:0 0 0 3px rgba(245,158,11,.25)}
+html[data-design="3-gold-guardian"] .btn{background:linear-gradient(90deg,#b45309,#f59e0b);color:#fff;box-shadow:0 8px 20px rgba(180,83,9,.3)}
+html[data-design="3-gold-guardian"] .btn.secondary{background:#fff;color:#3f2d08;border-color:#d6b25e}
+html[data-design="3-gold-guardian"] .btn.gold{background:linear-gradient(90deg,#b45309,#f59e0b);color:#fff}
+html[data-design="3-gold-guardian"] .btn.danger{background:linear-gradient(135deg,#f87171,#dc2626);color:#fff}
+html[data-design="3-gold-guardian"] .notice{background:#fef3c7;color:#92400e;border-color:#d6b25e}
+html[data-design="3-gold-guardian"] .hero{background:rgba(255,255,255,.78);box-shadow:0 14px 34px rgba(161,98,7,.14)}
+html[data-design="3-gold-guardian"] .chip{background:#fff;border-color:#d6b25e;color:#3f2d08}
+html[data-design="3-gold-guardian"] .chip:hover{background:#fef3c7;border-color:#b45309}
+html[data-design="3-gold-guardian"] .step{background:rgba(255,255,255,.65)}
+html[data-design="3-gold-guardian"] .tag.high{color:#b91c1c}
+html[data-design="3-gold-guardian"] .tag.mid{color:#92400e}
+html[data-design="3-gold-guardian"] .tag.low{color:#047857}
+html[data-design="3-gold-guardian"] .phone{background:#fffaf0;border-color:#d6b25e;box-shadow:0 14px 34px rgba(161,98,7,.18)}
+html[data-design="3-gold-guardian"] .screen{background:linear-gradient(180deg,#fffbeb,#f5ead2)}
+html[data-design="3-gold-guardian"] .app{background:#fff}
+html[data-design="3-gold-guardian"] .cursor{border-color:#b45309;color:#92400e}
+html[data-design="3-gold-guardian"] .log,html[data-design="3-gold-guardian"] code,html[data-design="3-gold-guardian"] pre{background:#fffbeb;color:#3f2d08;border-color:#d6b25e}
+html[data-design="3-gold-guardian"] nav.bottom{background:rgba(255,255,255,.85);box-shadow:0 14px 34px rgba(161,98,7,.2)}
+html[data-design="3-gold-guardian"] nav.bottom button{color:#3f2d08}
+html[data-design="3-gold-guardian"] nav.bottom button.active{background:linear-gradient(90deg,#b45309,#f59e0b);color:#fff;box-shadow:0 8px 18px rgba(180,83,9,.35)}
+html[data-design="3-gold-guardian"] nav.bottom button.stopnav{color:#dc2626}
+html[data-design="3-gold-guardian"] .avatar{background:linear-gradient(145deg,#fde68a,#b45309);color:#fff;box-shadow:0 6px 18px rgba(180,83,9,.35)}
+html[data-design="3-gold-guardian"] .keybar{background:#fffbeb;border-color:#b45309}
+html[data-design="3-gold-guardian"] .msg.ai{background:#fff;color:#3f2d08}
+html[data-design="3-gold-guardian"] .msg.me{background:#3f2d08;color:#fef3c7}
+html[data-design="3-gold-guardian"] .msg.err{background:#fee2e2;color:#991b1b;border:1px solid #fca5a5}
+html[data-design="3-gold-guardian"] .msg.typing span:last-child::after{background:#b45309}
+html[data-design="3-gold-guardian"] .composer{background:rgba(255,255,255,.85)}
+html[data-design="3-gold-guardian"] .composer:focus-within{border-color:#b45309;box-shadow:0 0 0 3px rgba(245,158,11,.22),0 14px 34px rgba(161,98,7,.18)}
+html[data-design="3-gold-guardian"] .composer textarea{background:transparent}
+html[data-design="3-gold-guardian"] .designbar button{background:rgba(255,255,255,.78);color:#3f2d08;border-color:#d6b25e}
+html[data-design="3-gold-guardian"] .designbar button.active{background:linear-gradient(90deg,#b45309,#f59e0b);color:#fff;border-color:transparent}
+@media(max-width:560px){.designbar{justify-content:center;flex-wrap:wrap}.designbar button{padding:7px 10px;font-size:11.5px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -122,6 +180,11 @@ nav.bottom button.stopnav:active{transform:scale(.92)}
   </div>
   <span class="pill"><span class="dot" id="bridgeDot"></span><span id="bridgeText">ওয়েবসাইট মোড</span></span>
 </header>
+<div class="designbar" role="group" aria-label="ডিজাইন বেছে নিন">
+  <span class="designlabel">🎨 ডিজাইন</span>
+  <button type="button" data-design-btn="1-emerald-shield" aria-pressed="true">১ · Emerald Shield</button>
+  <button type="button" data-design-btn="3-gold-guardian" aria-pressed="false">৩ · Gold Guardian</button>
+</div>
 
 
 <section class="page active" id="page-chat">
@@ -129,7 +192,7 @@ nav.bottom button.stopnav:active{transform:scale(.92)}
     <div class="chathead">
       <div style="display:flex;gap:11px;align-items:center"><div class="avatar">🛡️</div>
       <div><h3>আসসালামু আলাইকুম 🌸</h3><p class="sub" id="chatStatus">মডেল: openrouter/free</p></div></div>
-      <div style="display:flex;gap:8px;align-items:center"><span class="pill" style="background:#064e3b;color:#6ee7b7;border:0;font-weight:700">FREE</span><button class="btn secondary" id="clearChat" style="padding:8px 12px">নতুন চ্যাট</button></div>
+      <div style="display:flex;gap:8px;align-items:center"><span class="pill freepill">FREE</span><button class="btn secondary" id="clearChat" style="padding:8px 12px">নতুন চ্যাট</button></div>
     </div>
     <div class="keybar" id="keyBar">
       <label for="chatKey">🔑 OpenRouter API Key বসান (একবারই — এই ফোনেই থাকবে)</label>
@@ -408,6 +471,15 @@ async function sendChat(){const text=chatInput.value.trim();if(!text||sending)re
    chatInput.dispatchEvent(new Event("input"))};
   rec.onend=()=>mic.textContent="🎤";rec.onerror=()=>mic.textContent="🎤";rec.start()}})();
 renderChat();refreshChatHead();
+/* ডিজাইন সিলেক্টর: ১ Emerald Shield / ৩ Gold Guardian — পছন্দ এই ফোনেই সেভ থাকে */
+(function(){const KEY="ngsa_design",root=document.documentElement,btns=document.querySelectorAll("[data-design-btn]");
+function apply(d){if(d!=="3-gold-guardian")d="1-emerald-shield";root.dataset.design=d;
+try{localStorage.setItem(KEY,d)}catch(e){}
+btns.forEach(b=>{const on=b.dataset.designBtn===d;b.classList.toggle("active",on);b.setAttribute("aria-pressed",String(on))});
+const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=d==="3-gold-guardian"?"#fffaf0":"#04402a"}
+let saved=null;try{saved=localStorage.getItem(KEY)}catch(e){}
+apply(saved);btns.forEach(b=>b.onclick=()=>apply(b.dataset.designBtn))})();
+
 refreshBridge();renderLog();
 </script>
 </body>
