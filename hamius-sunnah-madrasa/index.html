@@ -97,11 +97,36 @@ section{position:relative}h2::after{content:"✦ ❁ ✦";display:block;color:va
 form label{color:#fff;font-weight:700;margin-top:2px}
 form textarea.address-field{background:linear-gradient(180deg,#fff,#fffaf0);border:2px solid rgba(232,199,102,.85);box-shadow:0 10px 22px rgba(0,0,0,.16);resize:vertical}
 form textarea.address-field:focus{outline:3px solid rgba(232,199,102,.45);border-color:var(--gold2)}
+
+.portal-wrap{background:#fff;border:1px solid #eee0b4;border-radius:28px;box-shadow:0 24px 50px rgba(7,94,58,.14);overflow:hidden}
+.portal-head{background:linear-gradient(135deg,var(--deep),var(--green));color:#fff;padding:26px 28px}
+.portal-head h3{font-family:'Noto Serif Bengali',serif;font-size:26px}
+.portal-head p{color:#d8ecdf;margin-top:4px}
+.portal-tabs{display:flex;gap:8px;flex-wrap:wrap;padding:16px 18px 0}
+.portal-tabs button{font-family:inherit;font-weight:700;border:1.5px solid #d9c87e;background:#fffaf0;color:var(--deep);padding:10px 16px;border-radius:999px;cursor:pointer}
+.portal-tabs button.on{background:var(--green);color:#fff;border-color:var(--green)}
+.portal-pane{display:none;padding:22px}
+.portal-pane.on{display:block}
+.portal-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.portal-grid label{font-weight:700;color:var(--deep);font-size:14px;display:grid;gap:6px}
+.portal-grid input,.portal-grid select{border:1.5px solid #e3d08c;background:#fffdf6}
+.portal-grid .full{grid-column:1/-1}
+.portal-btn{font-family:inherit;font-weight:800;border:none;cursor:pointer;background:linear-gradient(135deg,var(--green),#0b7c4d);color:#fff;padding:14px 22px;border-radius:14px;font-size:16px}
+.portal-btn.gold{background:linear-gradient(135deg,var(--gold2),var(--gold))}
+.portal-btn.ghost2{background:#fff;color:var(--green);border:1.5px solid #d9c87e}
+.portal-card{background:#fffaf0;border:1px solid #eee0b4;border-radius:18px;padding:18px;margin-top:16px;line-height:1.9}
+.portal-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.portal-stats div{background:#eef7f0;border-radius:16px;padding:16px;text-align:center}
+.portal-stats b{font-size:26px;color:var(--green);display:block}
+.portal-list{list-style:none;line-height:2}
+.portal-list li{border-bottom:1px dashed #e3d08c;padding:6px 2px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.portal-note{margin:16px 22px 0}
+@media(max-width:640px){.portal-grid{grid-template-columns:1fr}.portal-stats{grid-template-columns:1fr 1fr 1fr;gap:8px}.portal-stats b{font-size:20px}.portal-pane{padding:16px}.portal-tabs button{padding:9px 12px;font-size:14px}}
 </style></head><body>
 <div class="top"><span>📍 ভাদুঘর, ফাটা পুকুর পাড়, ব্রাহ্মণবাড়িয়া সদর উপজেলা</span><span>📞 <a href="tel:01715293931" style="color:#fff;text-decoration:none;font-weight:700">01715293931</a></span><span>🕗 সকাল ৮টা — রাত ৮টা &nbsp;|&nbsp; শনি — বৃহস্পতি</span></div>
 <header>
  <div class="logo"><div class="mark">🕌</div><div><b>হামিউস সুন্নাহ ইন্টারন্যাশনাল মাদ্রাসা</b><small>HAMIUS SUNNAH INTERNATIONAL MADRASA</small></div></div>
- <nav><a href="#home">হোম</a><a href="#bibhag">বিভাগসমূহ</a><a href="#admission">ভর্তি</a><a href="#notice">নোটিশ</a><a href="#teachers">শিক্ষকবৃন্দ</a><a href="#contact">যোগাযোগ</a></nav>
+ <nav><a href="#home">হোম</a><a href="#bibhag">বিভাগসমূহ</a><a href="#admission">ভর্তি</a><a href="#notice">নোটিশ</a><a href="#teachers">শিক্ষকবৃন্দ</a><a href="#portal">গার্ডিয়ান পোর্টাল</a><a href="#contact">যোগাযোগ</a></nav>
  <a class="btn" href="#admission">অনলাইন আবেদন →</a>
 </header>
 
@@ -170,6 +195,80 @@ form textarea.address-field:focus{outline:3px solid rgba(232,199,102,.45);border
  </div>
 </section>
 
+
+<section id="portal" class="reveal">
+ <div class="kicker">— অভিভাবকদের জন্য —</div>
+ <h2>গার্ডিয়ান পোর্টাল</h2>
+ <p class="sub">ছাত্রের প্রোফাইল, হাজিরা, ফি, নোটিশ ও ফলাফল এক জায়গায়</p>
+ <div class="portal-wrap">
+  <div class="portal-head"><h3>👨‍👩‍👦 অভিভাবক ড্যাশবোর্ড</h3><p>আসসালামু আলাইকুম — আপনার সন্তানের তথ্য এখানে দেখুন ও সংরক্ষণ করুন।</p></div>
+  <p class="demo portal-note">⚠️ এটি ডেমো পোর্টাল: তথ্য শুধু এই ফোন/ব্রাউজারেই সংরক্ষিত থাকে, মাদ্রাসার সার্ভারে যায় না। আসল সিস্টেম চালু হলে মাদ্রাসা থেকে আইডি দেওয়া হবে ইনশাআল্লাহ।</p>
+  <div class="portal-tabs" id="portalTabs">
+   <button data-pane="profile" class="on">🧑‍🎓 ছাত্রের প্রোফাইল</button>
+   <button data-pane="attendance">✅ হাজিরা</button>
+   <button data-pane="fees">💰 ফি</button>
+   <button data-pane="pnotice">🔔 নোটিশ</button>
+   <button data-pane="result">🏆 ফলাফল</button>
+  </div>
+
+  <div class="portal-pane on" id="pane-profile">
+   <form id="profileForm" class="portal-grid">
+    <label>ছাত্রের নাম *<input id="pf-name" required placeholder="যেমন: মোঃ আব্দুল্লাহ"></label>
+    <label>ছাত্র আইডি<input id="pf-id" placeholder="যেমন: HS-101"></label>
+    <label>বিভাগ<select id="pf-div"><option>নূরানী বিভাগ</option><option>নাজেরা বিভাগ</option><option>হিফজ বিভাগ</option></select></label>
+    <label>শ্রেণি / পারা<input id="pf-class" placeholder="যেমন: ৫ম পারা"></label>
+    <label>অভিভাবকের নাম<input id="pf-guardian" placeholder="অভিভাবকের নাম"></label>
+    <label>অভিভাবকের মোবাইল<input id="pf-mobile" type="tel" placeholder="01XXXXXXXXX"></label>
+    <label class="full">ঠিকানা<input id="pf-address" placeholder="গ্রাম/মহল্লা, উপজেলা, জেলা"></label>
+    <button class="portal-btn full" type="submit">💾 প্রোফাইল সংরক্ষণ করুন</button>
+   </form>
+   <div class="portal-card" id="profileView">এখনো প্রোফাইল সংরক্ষণ করা হয়নি। উপরের ফরমটি পূরণ করুন।</div>
+  </div>
+
+  <div class="portal-pane" id="pane-attendance">
+   <div class="portal-stats"><div><b id="attPresent">০</b>উপস্থিত দিন</div><div><b id="attAbsent">০</b>অনুপস্থিত দিন</div><div><b id="attRate">—</b>হাজিরার হার</div></div>
+   <div style="display:flex;gap:10px;flex-wrap:wrap">
+    <button class="portal-btn" onclick="markAttendance(true)">✅ আজ উপস্থিত</button>
+    <button class="portal-btn ghost2" onclick="markAttendance(false)">❌ আজ অনুপস্থিত</button>
+   </div>
+   <div class="portal-card"><b>সাম্প্রতিক হাজিরা</b><ul class="portal-list" id="attList"><li>এখনো হাজিরা দেওয়া হয়নি</li></ul></div>
+  </div>
+
+  <div class="portal-pane" id="pane-fees">
+   <form id="feeForm" class="portal-grid">
+    <label>মাস<input id="fee-month" required placeholder="যেমন: জানুয়ারি ২০২৬"></label>
+    <label>ফির পরিমাণ (৳)<input id="fee-amount" type="number" min="0" required placeholder="যেমন: ৫০০"></label>
+    <label>অবস্থা<select id="fee-status"><option value="paid">পরিশোধিত ✅</option><option value="due">বকেয়া ⏳</option></select></label>
+    <button class="portal-btn gold" type="submit" style="align-self:end">➕ ফি যোগ করুন</button>
+   </form>
+   <div class="portal-stats"><div><b id="feePaid">৳০</b>মোট পরিশোধ</div><div><b id="feeDue">৳০</b>মোট বকেয়া</div><div><b id="feeCount">০</b>রেকর্ড</div></div>
+   <div class="portal-card"><b>ফির হিসাব</b><ul class="portal-list" id="feeList"><li>এখনো ফির রেকর্ড নেই</li></ul></div>
+  </div>
+
+  <div class="portal-pane" id="pane-pnotice">
+   <div class="portal-card" style="margin-top:0"><b>🔔 মাদ্রাসার নোটিশ</b>
+    <ul class="portal-list">
+     <li><span>⭐ নতুন শিক্ষাবর্ষে ভর্তি চলছে — হিফজ ও নূরানী বিভাগে সীমিত আসন</span></li>
+     <li><span>⭐ ঈদ-উল-ফিতর উপলক্ষে ছুটির বিজ্ঞপ্তি প্রকাশিত হয়েছে</span></li>
+     <li><span>⭐ বার্ষিক হিফজ পরীক্ষা আগামী ১৫ জুন</span></li>
+     <li><span>📄 ভর্তির সময় জন্ম নিবন্ধনের ১ কপি ছবি অবশ্যই জমা দিতে হবে</span></li>
+    </ul>
+    <p style="margin-top:10px">যেকোনো প্রয়োজনে ফোন করুন: <a href="tel:01715293931" style="color:var(--green);font-weight:800">01715293931</a></p>
+   </div>
+  </div>
+
+  <div class="portal-pane" id="pane-result">
+   <form id="resultForm" class="portal-grid">
+    <label>বিষয়<input id="res-subject" required placeholder="যেমন: হিফজ / তাজবিদ / বাংলা"></label>
+    <label>প্রাপ্ত নম্বর (১০০-এর মধ্যে)<input id="res-mark" type="number" min="0" max="100" required placeholder="যেমন: ৯০"></label>
+    <button class="portal-btn full" type="submit">➕ ফলাফল যোগ করুন</button>
+   </form>
+   <div class="portal-stats"><div><b id="resAvg">—</b>গড় নম্বর</div><div><b id="resGrade">—</b>গ্রেড</div><div><b id="resCount">০</b>বিষয়</div></div>
+   <div class="portal-card"><b>বিষয়ভিত্তিক ফলাফল</b><ul class="portal-list" id="resList"><li>এখনো ফলাফল যোগ করা হয়নি</li></ul></div>
+  </div>
+ </div>
+</section>
+
 <section id="contact" class="reveal">
  <div class="contact">
   <div>
@@ -209,5 +308,73 @@ arch.addEventListener('pointermove',e=>{const r=arch.getBoundingClientRect(),x=(
 arch.addEventListener('pointerleave',()=>arch.style.transform='');
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+
+<script>
+(function(){
+var KEY='hamiusPortalV1';
+var data={profile:null,attendance:{},fees:[],results:[]};
+try{var saved=JSON.parse(localStorage.getItem(KEY));if(saved)data=saved;}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(data));}catch(e){}}
+function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function bn(n){return String(n).replace(/[0-9]/g,function(d){return '০১২৩৪৫৬৭৮৯'[d];});}
+document.querySelectorAll('#portalTabs button').forEach(function(b){b.addEventListener('click',function(){
+ document.querySelectorAll('#portalTabs button').forEach(function(x){x.classList.remove('on');});
+ document.querySelectorAll('.portal-pane').forEach(function(x){x.classList.remove('on');});
+ b.classList.add('on');document.getElementById('pane-'+b.dataset.pane).classList.add('on');
+});});
+function renderProfile(){
+ var v=document.getElementById('profileView');var p=data.profile;
+ if(!p){v.textContent='এখনো প্রোফাইল সংরক্ষণ করা হয়নি। উপরের ফরমটি পূরণ করুন।';return;}
+ v.innerHTML='<b style="font-size:20px;color:var(--deep)">🧑‍🎓 '+esc(p.name)+'</b><br>'+
+  (p.id?'আইডি: '+esc(p.id)+'<br>':'')+'বিভাগ: '+esc(p.div)+(p.cls?' · শ্রেণি/পারা: '+esc(p.cls):'')+'<br>'+
+  (p.guardian?'অভিভাবক: '+esc(p.guardian)+'<br>':'')+(p.mobile?'মোবাইল: '+esc(p.mobile)+'<br>':'')+(p.address?'ঠিকানা: '+esc(p.address):'');
+ ['name','id','div','class','guardian','mobile','address'].forEach(function(k){var el=document.getElementById('pf-'+k);if(el&&p[k==='class'?'cls':k])el.value=p[k==='class'?'cls':k];});
+}
+document.getElementById('profileForm').addEventListener('submit',function(e){e.preventDefault();
+ data.profile={name:document.getElementById('pf-name').value.trim(),id:document.getElementById('pf-id').value.trim(),div:document.getElementById('pf-div').value,cls:document.getElementById('pf-class').value.trim(),guardian:document.getElementById('pf-guardian').value.trim(),mobile:document.getElementById('pf-mobile').value.trim(),address:document.getElementById('pf-address').value.trim()};
+ save();renderProfile();alert('আলহামদুলিল্লাহ 🌸 প্রোফাইল সংরক্ষণ হয়েছে।');
+});
+function renderAttendance(){
+ var dates=Object.keys(data.attendance).sort().reverse();
+ var pres=dates.filter(function(d){return data.attendance[d];}).length;
+ var abs=dates.length-pres;
+ document.getElementById('attPresent').textContent=bn(pres);
+ document.getElementById('attAbsent').textContent=bn(abs);
+ document.getElementById('attRate').textContent=dates.length?bn(Math.round(pres/dates.length*100))+'%':'—';
+ document.getElementById('attList').innerHTML=dates.length?dates.slice(0,14).map(function(d){return '<li><span>'+esc(d)+'</span><b>'+(data.attendance[d]?'✅ উপস্থিত':'❌ অনুপস্থিত')+'</b></li>';}).join(''):'<li>এখনো হাজিরা দেওয়া হয়নি</li>';
+}
+window.markAttendance=function(present){
+ var today=new Date().toLocaleDateString('bn-BD',{day:'numeric',month:'long',year:'numeric'});
+ data.attendance[today]=present;save();renderAttendance();
+};
+function renderFees(){
+ var paid=0,due=0;
+ data.fees.forEach(function(f){if(f.status==='paid')paid+=f.amount;else due+=f.amount;});
+ document.getElementById('feePaid').textContent='৳'+bn(paid);
+ document.getElementById('feeDue').textContent='৳'+bn(due);
+ document.getElementById('feeCount').textContent=bn(data.fees.length);
+ document.getElementById('feeList').innerHTML=data.fees.length?data.fees.slice().reverse().map(function(f){return '<li><span>'+esc(f.month)+'</span><b>৳'+bn(f.amount)+' · '+(f.status==='paid'?'✅ পরিশোধিত':'⏳ বকেয়া')+'</b></li>';}).join(''):'<li>এখনো ফির রেকর্ড নেই</li>';
+}
+document.getElementById('feeForm').addEventListener('submit',function(e){e.preventDefault();
+ data.fees.push({month:document.getElementById('fee-month').value.trim(),amount:Number(document.getElementById('fee-amount').value)||0,status:document.getElementById('fee-status').value});
+ save();renderFees();e.target.reset();
+});
+function grade(avg){if(avg>=90)return 'A+';if(avg>=80)return 'A';if(avg>=70)return 'A-';if(avg>=60)return 'B';if(avg>=50)return 'C';if(avg>=40)return 'D';return 'F';}
+function renderResults(){
+ var n=data.results.length;
+ var avg=n?Math.round(data.results.reduce(function(a,r){return a+r.mark;},0)/n):null;
+ document.getElementById('resAvg').textContent=avg===null?'—':bn(avg);
+ document.getElementById('resGrade').textContent=avg===null?'—':grade(avg);
+ document.getElementById('resCount').textContent=bn(n);
+ document.getElementById('resList').innerHTML=n?data.results.map(function(r){return '<li><span>'+esc(r.subject)+'</span><b>'+bn(r.mark)+' · '+grade(r.mark)+'</b></li>';}).join(''):'<li>এখনো ফলাফল যোগ করা হয়নি</li>';
+}
+document.getElementById('resultForm').addEventListener('submit',function(e){e.preventDefault();
+ var mark=Math.max(0,Math.min(100,Number(document.getElementById('res-mark').value)||0));
+ data.results.push({subject:document.getElementById('res-subject').value.trim(),mark:mark});
+ save();renderResults();e.target.reset();
+});
+renderProfile();renderAttendance();renderFees();renderResults();
+})();
 </script>
 </body></html>
