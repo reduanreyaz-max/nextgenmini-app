@@ -228,6 +228,44 @@ html[data-design="3-gold-guardian"] .composer{background:rgba(255,251,235,.96)}
 html[data-design="3-gold-guardian"] .connectsheet,html[data-design="3-gold-guardian"] .attachpreview{background:rgba(255,250,240,.97)}
 html[data-design="3-gold-guardian"] .connectgrid button,html[data-design="3-gold-guardian"] .connectgrid a{background:#fff;color:#3f2d08}
 @media(max-width:430px){.brand h1{font-size:18px}.chathead h3{font-size:19px}.avatar{width:60px;height:60px;flex-basis:60px}#clearChat{display:none}.msg{font-size:16.5px}nav.bottom button{font-size:14px}}
+
+/* ===== v4: match approved Design 1/3 at phone width; no overlay dock ===== */
+*{box-sizing:border-box}
+.wrap{padding:calc(8px + env(safe-area-inset-top)) 12px calc(82px + env(safe-area-inset-bottom))}
+.designbar{gap:8px;margin:0 0 8px}
+.designbar button{flex:1;min-height:42px;font-size:14px;border-radius:999px;padding:8px 6px;white-space:nowrap}
+.chatcard{border-radius:24px}
+.chathead{padding:14px 14px 8px;gap:8px;min-width:0}
+.chathead>div:first-child{min-width:0;flex:1}
+.chathead>div:last-child{flex:0 0 auto}
+.avatar{width:52px;height:52px;flex-basis:52px;border-radius:15px}
+.chathead h3{font-size:clamp(16px,4.6vw,19px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chathead .sub{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46vw}
+.chathead .pill:not(.freepill){display:none}
+.freepill{font-size:12px;padding:6px 10px}
+.keybar{margin:2px 12px 6px;padding:11px 12px;border-radius:16px}
+.keybar label{font-size:13.5px}
+.keybar .row{display:flex;gap:8px;align-items:stretch}
+.keybar input{min-width:0;min-height:46px;font-size:15px;padding:10px 12px;margin:0;border-radius:13px}
+.keybar a.btn{flex:0 0 104px;min-height:46px;font-size:14px;padding:10px 6px;border-radius:13px;display:grid;place-items:center;white-space:nowrap}
+#saveChatKey{min-height:50px;font-size:16.5px;border-radius:15px;margin-top:9px;padding:10px}
+#chatMsgs{flex:1 1 auto;min-height:64px;padding:10px 12px 6px;gap:9px}
+.msg{max-width:88%;padding:11px 14px;border-radius:19px;font-size:15px;line-height:1.5}
+.dock{position:static;transform:none;width:auto;flex:0 0 auto;padding:0 12px 12px}
+.quick{display:grid;grid-template-columns:.72fr 1.55fr .85fr;gap:7px;overflow:visible;padding:2px 0 9px}
+.chip{min-height:40px;font-size:13.5px;padding:8px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.composer{padding:6px;gap:7px}
+.composer textarea{min-height:44px;max-height:96px;font-size:15.5px;padding:10px 4px;resize:none}
+.composer .btn{min-height:46px}
+.composer .iconbtn{width:44px;height:44px;min-height:44px;font-size:22px}
+#sendBtn{width:48px;height:48px;font-size:20px;flex:0 0 48px}
+.connectsheet{max-height:42dvh;overflow-y:auto;margin:0 0 9px;padding:12px}
+.connectgrid button,.connectgrid a{min-height:50px;font-size:14.5px}
+.accessbtn{min-height:56px;font-size:16px}
+nav.bottom{width:min(532px,calc(100vw - 16px));padding:6px;bottom:calc(8px + env(safe-area-inset-bottom))}
+nav.bottom button{min-height:56px;font-size:12.5px;padding:6px 2px;line-height:1.2;min-width:0}
+.btn{min-height:50px;font-size:15px}
+@media(max-width:380px){.wrap{padding-left:9px;padding-right:9px}.avatar{width:46px;height:46px;flex-basis:46px}.chathead{padding:12px 11px 7px}.keybar{margin-left:10px;margin-right:10px}.dock{padding:0 10px 10px}.keybar a.btn{flex-basis:94px}.chip{font-size:12.5px}nav.bottom button{font-size:11.5px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -248,7 +286,7 @@ html[data-design="3-gold-guardian"] .connectgrid button,html[data-design="3-gold
     <div class="chathead">
       <div style="display:flex;gap:11px;align-items:center"><div class="avatar"><img src="icon.svg" alt="Safe Agent logo"></div>
       <div><h3>NextGen Safe Agent</h3><p class="sub" id="chatStatus">মডেল: openrouter/free</p></div></div>
-      <div style="display:flex;gap:8px;align-items:center"><span class="pill" title="মোড"><span class="dot" id="bridgeDot"></span><span id="bridgeText">ওয়েবসাইট মোড</span></span><span class="pill freepill">FREE</span><button class="btn secondary" id="clearChat" style="padding:8px 12px">নতুন চ্যাট</button></div>
+      <div style="display:flex;gap:8px;align-items:center"><span class="pill" title="মোড"><span class="dot" id="bridgeDot"></span><span id="bridgeText">ওয়েবসাইট মোড</span></span><span class="pill freepill">FREE</span></div>
     </div>
     <div class="keybar" id="keyBar">
       <label for="chatKey">🔑 API Key বসান</label>
@@ -272,6 +310,9 @@ html[data-design="3-gold-guardian"] .connectgrid button,html[data-design="3-gold
         <a href="https://www.youtube.com" target="_blank" rel="noopener">▶️ YouTube খুলুন</a>
         <a href="https://github.com" target="_blank" rel="noopener">🐙 GitHub খুলুন</a>
         <button type="button" id="agentTabBtn">🤖 এজেন্ট কাজ</button>
+        <button type="button" data-sheet-q="আমার বটের জন্য একটা সুন্দর পোস্ট লিখে দাও">✍️ পোস্ট লেখো</button>
+        <button type="button" data-sheet-q="আজকের জন্য ৩টা টেক ভিডিওর আইডিয়া দাও">🎬 ভিডিও আইডিয়া</button>
+        <button type="button" id="clearChat">🆕 নতুন চ্যাট</button>
       </div>
       <button type="button" class="btn accessbtn" data-accessibility>♿ Accessibility অনুমতি দিন</button>
       <input type="file" id="fileInput" hidden>
@@ -280,8 +321,7 @@ html[data-design="3-gold-guardian"] .connectgrid button,html[data-design="3-gold
     <div class="quick">
       <button class="chip" data-q="আমার আজকের কাজের তালিকা বানাও">💬 চ্যাট</button>
       <button class="chip" id="planChip">🤖 কাজের পরিকল্পনা</button>
-      <button class="chip" data-q="আমার বটের জন্য একটা সুন্দর পোস্ট লিখে দাও">✍️ পোস্ট লেখো</button>
-      <button class="chip" data-q="আজকের জন্য ৩টা টেক ভিডিওর আইডিয়া দাও">🎬 ভিডিও আইডিয়া</button>
+      <button class="chip" data-q="আমার তথ্য কতটা নিরাপদ থাকবে?">🔒 নিরাপদ</button>
     </div>
     <div class="composer">
       <button class="btn secondary iconbtn" id="plusBtn" title="কানেক্ট / যোগ করুন">＋</button>
@@ -539,6 +579,7 @@ renderChat();refreshChatHead();
 /* ===== + কানেক্ট শিট, অ্যাটাচ, Accessibility এক-ট্যাপ ===== */
 const sheet=$("#connectSheet");
 $("#plusBtn").onclick=()=>sheet.classList.toggle("open");
+document.querySelectorAll("[data-sheet-q]").forEach(b=>b.onclick=()=>{sheet.classList.remove("open");chatInput.value=b.dataset.sheetQ;sendChat()});
 $("#planChip").onclick=()=>document.querySelector('nav.bottom button[data-page="home"]').click();
 $("#agentTabBtn").onclick=()=>{sheet.classList.remove("open");document.querySelector('nav.bottom button[data-page="home"]').click()};
 $("#webBtn").onclick=()=>{sheet.classList.remove("open");chatInput.value="ওয়েবে খুঁজে বলো: ";chatInput.focus()};
