@@ -267,6 +267,21 @@ nav.bottom button{min-height:56px;font-size:12.5px;padding:6px 2px;line-height:1
 .btn{min-height:50px;font-size:15px}
 @media(max-width:380px){.wrap{padding-left:9px;padding-right:9px}.avatar{width:46px;height:46px;flex-basis:46px}.chathead{padding:12px 11px 7px}.keybar{margin-left:10px;margin-right:10px}.dock{padding:0 10px 10px}.keybar a.btn{flex-basis:94px}.chip{font-size:12.5px}nav.bottom button{font-size:11.5px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* ===== v5: NOVARA orb (user's own project design) ===== */
+.orb-stage{flex:0 0 auto;position:relative;margin:2px 12px 8px;height:176px;border-radius:22px;overflow:hidden;border:1px solid rgba(196,181,253,.35);background:radial-gradient(120% 150% at 50% 0%,#2a1b5e 0%,#150d33 48%,#0a0620 100%);box-shadow:inset 0 0 60px rgba(124,58,237,.35),0 14px 34px rgba(10,6,32,.45);transition:height .6s var(--ease)}
+.orb-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.orb-stage::after{content:"";position:absolute;left:0;right:0;bottom:0;height:64px;background:linear-gradient(180deg,transparent,rgba(10,6,32,.88));pointer-events:none}
+.orb-cap{position:absolute;z-index:1;left:0;right:0;bottom:10px;text-align:center;pointer-events:none;color:#ede9fe}
+.orb-cap b{display:block;font-size:16.5px;font-weight:800;letter-spacing:.2px;text-shadow:0 2px 14px rgba(124,58,237,.9)}
+.orb-cap span{display:block;font-size:11.5px;letter-spacing:2.6px;color:rgba(221,214,254,.75);margin-top:2px}
+.orb-live{position:absolute;top:10px;right:12px;display:flex;gap:6px;align-items:center;font-size:11px;color:rgba(237,233,254,.85);pointer-events:none}
+.orb-live i{width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 10px #34d399;animation:pulse 2s infinite}
+body.chat-active .orb-stage{height:104px}
+body.chat-active .orb-cap b{font-size:14px}
+body.chat-active .orb-cap span{display:none}
+@media(max-height:760px){.orb-stage{height:126px}body.chat-active .orb-stage{height:84px}.orb-cap b{font-size:14.5px}.orb-cap span{display:none}}
+@media(max-width:380px){.orb-stage{margin-left:10px;margin-right:10px}}
 </style>
 </head>
 <body>
@@ -287,6 +302,11 @@ nav.bottom button{min-height:56px;font-size:12.5px;padding:6px 2px;line-height:1
       <div style="display:flex;gap:11px;align-items:center"><div class="avatar"><img src="icon.svg" alt="Safe Agent logo"></div>
       <div><h3>NextGen Safe Agent</h3><p class="sub" id="chatStatus">মডেল: openrouter/free</p></div></div>
       <div style="display:flex;gap:8px;align-items:center"><span class="pill" title="মোড"><span class="dot" id="bridgeDot"></span><span id="bridgeText">ওয়েবসাইট মোড</span></span><span class="pill freepill">FREE</span></div>
+    </div>
+    <div class="orb-stage" aria-hidden="true">
+      <canvas id="novaraOrb"></canvas>
+      <div class="orb-live"><i></i>Online</div>
+      <div class="orb-cap"><b>আমাকে কমান্ড দিন</b><span>NOVARA ORB</span></div>
     </div>
     <div class="keybar" id="keyBar">
       <label for="chatKey">🔑 API Key বসান</label>
@@ -612,6 +632,58 @@ btns.forEach(b=>{const on=b.dataset.designBtn===d;b.classList.toggle("active",on
 const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=d==="3-gold-guardian"?"#fffaf0":"#04402a"}
 let saved=null;try{saved=localStorage.getItem(KEY)}catch(e){}
 apply(saved);btns.forEach(b=>b.onclick=()=>apply(b.dataset.designBtn))})();
+
+/* ===== NOVARA orb: lavender particle sphere, slow rotate + breathing ===== */
+(function(){
+const cv=$("#novaraOrb");if(!cv)return;const ctx=cv.getContext("2d");
+const N=1500,pts=[],GA=Math.PI*(3-Math.sqrt(5));
+for(let i=0;i<N;i++){const y=1-(i/(N-1))*2,r=Math.sqrt(Math.max(0,1-y*y)),t=GA*i;
+ pts.push({x:Math.cos(t)*r,y:y,z:Math.sin(t)*r,s:Math.random()*Math.PI*2,f:.6+Math.random()*1.1})}
+const stars=Array.from({length:70},()=>({x:Math.random(),y:Math.random(),r:Math.random()*1.3+.3,p:Math.random()*6.28}));
+const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let W=0,H=0;
+function size(){const dpr=Math.min(devicePixelRatio||1,2),b=cv.getBoundingClientRect();
+ W=b.width;H=b.height;cv.width=Math.max(1,W*dpr);cv.height=Math.max(1,H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0)}
+size();addEventListener("resize",size);
+function draw(now){
+ const t=now/1000,thinking=$("#sendBtn").classList.contains("stopmode");
+ const speed=thinking?2.6:1,ry=t*.16*speed,rx=Math.sin(t*.21)*.34;
+ const breathe=1+Math.sin(t*(thinking?2.4:1.05))*.045;
+ const cx=W/2,cy=H/2-16,R=Math.min(W,H)*.315*breathe;
+ ctx.clearRect(0,0,W,H);
+ for(const s of stars){ctx.globalAlpha=.25+.55*Math.abs(Math.sin(t*.7+s.p));
+  ctx.fillStyle="#ddd6fe";ctx.beginPath();ctx.arc(s.x*W,s.y*H,s.r,0,6.283);ctx.fill()}
+ ctx.globalAlpha=1;
+ const halo=ctx.createRadialGradient(cx,cy,R*.1,cx,cy,R*1.85);
+ halo.addColorStop(0,"rgba(196,181,253,.5)");halo.addColorStop(.55,"rgba(139,92,246,.22)");halo.addColorStop(1,"rgba(139,92,246,0)");
+ ctx.fillStyle=halo;ctx.beginPath();ctx.arc(cx,cy,R*1.85,0,6.283);ctx.fill();
+ const core=ctx.createRadialGradient(cx-R*.25,cy-R*.3,R*.05,cx,cy,R*1.02);
+ core.addColorStop(0,"rgba(237,233,254,.95)");core.addColorStop(.55,"rgba(196,181,253,.75)");core.addColorStop(1,"rgba(124,58,237,.12)");
+ ctx.fillStyle=core;ctx.beginPath();ctx.arc(cx,cy,R,0,6.283);ctx.fill();
+ const cosY=Math.cos(ry),sinY=Math.sin(ry),cosX=Math.cos(rx),sinX=Math.sin(rx),out=[];
+ for(const p of pts){
+  const fluff=1+.10*Math.sin(t*p.f*1.7+p.s)+.05*Math.sin(t*2.3+p.s*3);
+  let x=p.x*fluff,y=p.y*fluff,z=p.z*fluff;
+  let x1=x*cosY+z*sinY,z1=-x*sinY+z*cosY;
+  let y1=y*cosX-z1*sinX,z2=y*sinX+z1*cosX;
+  out.push({sx:cx+x1*R,sy:cy+y1*R,z:z2})}
+ out.sort((a,b)=>a.z-b.z);
+ for(const o of out){const d=(o.z+1)/2;
+  if(d>.5){ctx.globalAlpha=(d-.5)*.5;ctx.strokeStyle="#ddd6fe";ctx.lineWidth=1;
+   ctx.beginPath();ctx.moveTo(cx+(o.sx-cx)*.45,cy+(o.sy-cy)*.45);ctx.lineTo(o.sx,o.sy);ctx.stroke()}
+  ctx.globalAlpha=.14+d*.86;
+  ctx.fillStyle=d>.72?"#f5f3ff":d>.45?"#c4b5fd":"#8b5cf6";
+  ctx.beginPath();ctx.arc(o.sx,o.sy,.6+d*1.6,0,6.283);ctx.fill()}
+ ctx.globalAlpha=1;
+ if(!reduced&&!document.hidden&&cv.offsetParent!==null)requestAnimationFrame(draw);
+ else if(!reduced)setTimeout(()=>requestAnimationFrame(draw),400);
+}
+requestAnimationFrame(draw);
+function orbState(){document.body.classList.toggle("chat-active",chatHistory.length>0)}
+orbState();
+const _renderChat=renderChat;renderChat=function(){_renderChat();orbState()};
+const _persist=persistChat;persistChat=function(){_persist();orbState()};
+})();
 
 refreshBridge();renderLog();
 </script>
