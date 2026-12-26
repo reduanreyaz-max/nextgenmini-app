@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a7a4b"/><stop offset="1" stop-color="#04402a"/></linearGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2d67c"/><stop offset="1" stop-color="#c9971c"/></linearGradient></defs>
+<rect width="512" height="512" fill="url(#g)"/>
+<circle cx="256" cy="256" r="196" fill="none" stroke="#e8c766" stroke-width="10" opacity=".9"/>
+<!-- crescent -->
+<path d="M256 92a34 34 0 1 0 24 58 42 42 0 1 1-24-58z" fill="url(#gold)"/>
+<!-- dome -->
+<path d="M256 150c58 42 92 76 92 122H164c0-46 34-80 92-122z" fill="url(#gold)"/>
+<rect x="150" y="272" width="212" height="18" rx="9" fill="#e8c766"/>
+<!-- building -->
+<path d="M168 290h176v104H168z" fill="#fffaf0"/>
+<path d="M256 318c26 20 38 34 38 52v24h-76v-24c0-18 12-32 38-52z" fill="#075e3a"/>
+<rect x="188" y="322" width="26" height="44" rx="13" fill="#075e3a"/>
+<rect x="298" y="322" width="26" height="44" rx="13" fill="#075e3a"/>
+<!-- minarets -->
+<g fill="#fffaf0"><rect x="116" y="238" width="30" height="156"/><rect x="366" y="238" width="30" height="156"/></g>
+<g fill="url(#gold)"><path d="M131 188l24 50H107z"/><path d="M381 188l24 50H357z"/><rect x="104" y="238" width="54" height="14" rx="7"/><rect x="354" y="238" width="54" height="14" rx="7"/></g>
+<rect x="132" y="394" width="248" height="18" rx="9" fill="#e8c766"/>
+</svg>
