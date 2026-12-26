@@ -9,6 +9,7 @@
 | `requestPermission(stepJson)` | step JSON string | `Promise<boolean>` | risk=mid/high হলে নেটিভ ডায়ালগ বাধ্যতামূলক; ডিফল্ট: না |
 | `performStep(stepJson)` | step JSON string | `Promise<{ok, detail}>` | এক ধাপই চালাবে, পরের ধাপ নয় |
 | `verify(stepJson)` | step JSON string | `Promise<{ok, detail}>` | "হয়ে গেছে" বলার আগে যাচাই |
+| `openAccessibilitySettings()` | — | void | এক ট্যাপে সরাসরি এই অ্যাপের Accessibility সার্ভিস পেজ খুলবে — ব্যবহারকারী শুধু অন করবেন |
 | `stopAll()` | — | void | সঙ্গে সঙ্গে সব বাতিল |
 
 ## Step আকার
