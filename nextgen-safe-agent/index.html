@@ -166,6 +166,68 @@ html[data-design="3-gold-guardian"] .composer textarea{background:transparent}
 html[data-design="3-gold-guardian"] .designbar button{background:rgba(255,255,255,.78);color:#3f2d08;border-color:#d6b25e}
 html[data-design="3-gold-guardian"] .designbar button.active{background:linear-gradient(90deg,#b45309,#f59e0b);color:#fff;border-color:transparent}
 @media(max-width:560px){.designbar{justify-content:center;flex-wrap:wrap}.designbar button{padding:7px 10px;font-size:11.5px}}
+
+/* ===== v3: exact design, BIG switches, no page scroll ===== */
+html,body{height:100dvh;overflow:hidden}
+body{position:fixed;inset:0;width:100%}
+.wrap{height:100dvh;max-width:560px;display:flex;flex-direction:column;padding:calc(10px + env(safe-area-inset-top)) 14px calc(104px + env(safe-area-inset-bottom))}
+header{padding:2px 2px 10px;flex:0 0 auto}
+.brand img{width:58px;height:58px;flex-basis:58px;border-radius:16px}
+.brand h1{font-size:21px}.brand p{font-size:13.5px;display:block!important}
+.designbar{flex:0 0 auto;justify-content:stretch;margin:0 0 12px;gap:10px}
+.designlabel{display:none}
+.designbar button{flex:1;min-height:58px;font-size:16.5px;border-radius:18px;padding:12px 8px}
+section.page.active{display:flex;flex-direction:column;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding-bottom:8px}
+section.page.active::-webkit-scrollbar{display:none}
+#page-chat{overflow:hidden}
+.chatcard{flex:1;min-height:0;display:flex;flex-direction:column;border-radius:30px}
+.chathead{padding:18px 18px 10px;flex:0 0 auto}
+.avatar{width:72px;height:72px;flex-basis:72px;border-radius:20px;overflow:hidden;padding:0;background:none}
+.avatar img{width:100%;height:100%;display:block}
+.chathead h3{font-size:21px;line-height:1.2;white-space:nowrap}
+.chathead .sub{font-size:14px}
+.freepill{font-size:14px;padding:9px 15px}
+#clearChat{min-height:52px;font-size:15px;border-radius:16px;padding:10px 14px}
+.keybar{flex:0 0 auto;margin:4px 16px 8px;padding:14px;border-radius:20px}
+.keybar label{font-size:15px;font-weight:700}
+.keybar input{min-height:64px;font-size:17px;border-radius:16px;padding:14px}
+.keybar a.btn{min-height:64px;font-size:16px;border-radius:16px}
+#saveChatKey{width:100%;min-height:66px;font-size:21px;border-radius:20px;margin-top:12px}
+#chatMsgs .msg:first-child{margin-top:6px}
+#micBtn{display:none!important}
+.keybar a.btn{flex:0 0 132px;white-space:nowrap}
+#bridgeText{display:none!important}
+#chatMsgs{flex:1;min-height:0;height:auto;overflow-y:auto;overscroll-behavior:contain;padding:14px 16px 196px;gap:14px}
+.msg{max-width:88%;padding:16px 19px;border-radius:26px;font-size:17.5px;line-height:1.55}
+.msg .who{display:none}
+.dock{position:fixed;left:50%;transform:translateX(-50%);width:min(532px,calc(100vw - 28px));bottom:calc(104px + env(safe-area-inset-bottom));z-index:26}
+.quick{flex-wrap:nowrap;overflow-x:auto;padding:0 2px 10px;scrollbar-width:none}
+.quick::-webkit-scrollbar{display:none}
+.chip{min-height:54px;font-size:16px;padding:12px 19px;white-space:nowrap;flex:0 0 auto}
+.composer{margin:0;padding:10px;border-radius:999px;gap:8px;align-items:center;background:rgba(10,45,32,.92)}
+.composer textarea{min-height:56px;font-size:17.5px;padding:13px 6px}
+.composer .btn{min-height:64px}
+.composer .iconbtn{width:56px;height:56px;min-height:56px;font-size:26px;padding:0;border-radius:50%}
+#sendBtn{width:64px;height:64px;border-radius:50%;font-size:25px;padding:0}
+#sendBtn.stopmode{width:auto;border-radius:999px;font-size:16px;padding:0 18px}
+.connectsheet{display:none;margin:0 2px 10px;padding:14px;border-radius:24px;border:1px solid var(--line);background:rgba(6,35,24,.96);backdrop-filter:blur(18px);box-shadow:0 18px 44px rgba(0,0,0,.5);animation:rise .35s var(--ease) both}
+.connectsheet.open{display:block}
+.connectgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.connectgrid button,.connectgrid a{min-height:64px;font-size:16.5px;font-weight:800;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.12);color:var(--ink);cursor:pointer;text-decoration:none;display:grid;place-items:center;text-align:center;padding:10px}
+.accessbtn{width:100%;min-height:76px;font-size:20px;border-radius:22px;margin-top:12px}
+.attachpreview{display:none;margin:0 2px 10px;padding:12px 16px;border-radius:18px;background:rgba(6,35,24,.94);border:1px solid var(--line);font-size:15px}
+.attachpreview.show{display:block}
+.hint{display:none}
+nav.bottom{width:min(532px,calc(100vw - 20px));justify-content:space-between;padding:9px;bottom:calc(12px + env(safe-area-inset-bottom))}
+nav.bottom button{flex:1;min-height:68px;font-size:15.5px;border-radius:999px;padding:8px 4px}
+.btn{min-height:62px;font-size:16.5px;border-radius:18px}
+input,textarea{font-size:16.5px}
+.hero{padding:22px;border-radius:28px}.hero h2{font-size:30px}
+.card{border-radius:26px}
+html[data-design="3-gold-guardian"] .composer{background:rgba(255,251,235,.96)}
+html[data-design="3-gold-guardian"] .connectsheet,html[data-design="3-gold-guardian"] .attachpreview{background:rgba(255,250,240,.97)}
+html[data-design="3-gold-guardian"] .connectgrid button,html[data-design="3-gold-guardian"] .connectgrid a{background:#fff;color:#3f2d08}
+@media(max-width:430px){.brand h1{font-size:18px}.chathead h3{font-size:19px}.avatar{width:60px;height:60px;flex-basis:60px}#clearChat{display:none}.msg{font-size:16.5px}nav.bottom button{font-size:14px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -174,58 +236,66 @@ html[data-design="3-gold-guardian"] .designbar button.active{background:linear-g
 <svg viewBox="0 0 1440 320" preserveAspectRatio="none"><path fill="#14532d" d="M0,192 C240,96 480,288 720,192 C960,96 1200,288 1440,160 L1440,320 L0,320 Z"/></svg>
 <svg class="w2" viewBox="0 0 1440 320" preserveAspectRatio="none"><path fill="#1fae62" d="M0,224 C260,128 520,320 780,224 C1040,128 1240,288 1440,208 L1440,320 L0,320 Z"/></svg></div>
 <div class="wrap">
-<header>
-  <div class="brand"><img src="icon.svg" alt="NextGen Safe Agent logo">
-    <div><h1>NextGen Safe Agent</h1><p>আসসালামু আলাইকুম 🌸 অনুমতি ছাড়া কোনো কাজ নয়</p></div>
-  </div>
-  <span class="pill"><span class="dot" id="bridgeDot"></span><span id="bridgeText">ওয়েবসাইট মোড</span></span>
-</header>
 <div class="designbar" role="group" aria-label="ডিজাইন বেছে নিন">
   <span class="designlabel">🎨 ডিজাইন</span>
-  <button type="button" data-design-btn="1-emerald-shield" aria-pressed="true">১ · Emerald Shield</button>
-  <button type="button" data-design-btn="3-gold-guardian" aria-pressed="false">৩ · Gold Guardian</button>
+  <button type="button" data-design-btn="1-emerald-shield" aria-pressed="true">১ · Emerald</button>
+  <button type="button" data-design-btn="3-gold-guardian" aria-pressed="false">৩ · Gold</button>
 </div>
 
 
 <section class="page active" id="page-chat">
   <div class="card chatcard">
     <div class="chathead">
-      <div style="display:flex;gap:11px;align-items:center"><div class="avatar">🛡️</div>
-      <div><h3>আসসালামু আলাইকুম 🌸</h3><p class="sub" id="chatStatus">মডেল: openrouter/free</p></div></div>
-      <div style="display:flex;gap:8px;align-items:center"><span class="pill freepill">FREE</span><button class="btn secondary" id="clearChat" style="padding:8px 12px">নতুন চ্যাট</button></div>
+      <div style="display:flex;gap:11px;align-items:center"><div class="avatar"><img src="icon.svg" alt="Safe Agent logo"></div>
+      <div><h3>NextGen Safe Agent</h3><p class="sub" id="chatStatus">মডেল: openrouter/free</p></div></div>
+      <div style="display:flex;gap:8px;align-items:center"><span class="pill" title="মোড"><span class="dot" id="bridgeDot"></span><span id="bridgeText">ওয়েবসাইট মোড</span></span><span class="pill freepill">FREE</span><button class="btn secondary" id="clearChat" style="padding:8px 12px">নতুন চ্যাট</button></div>
     </div>
     <div class="keybar" id="keyBar">
-      <label for="chatKey">🔑 OpenRouter API Key বসান (একবারই — এই ফোনেই থাকবে)</label>
+      <label for="chatKey">🔑 API Key বসান</label>
       <div class="row" style="margin-top:8px">
         <input id="chatKey" type="password" autocomplete="off" placeholder="sk-or-v1-..." style="flex:2">
-        <button class="btn" id="saveChatKey" style="flex:1">সংরক্ষণ</button>
-        <a class="btn secondary" href="https://openrouter.ai/keys" target="_blank" rel="noopener" style="flex:1">ফ্রি কী নিন</a>
+        
+        <a class="btn secondary" href="https://openrouter.ai/keys" target="_blank" rel="noopener" style="flex:1">ফ্রি কী নিন ›</a>
       </div>
-      <p class="sub" style="margin:8px 0 0">কী না থাকলে উপরের “ফ্রি কী নিন” চাপুন → Create Key → কপি করে এখানে বসান। কাউকে কী পাঠাবেন না।</p>
+      <button class="btn" id="saveChatKey">চ্যাট শুরু করুন</button>
     </div>
     <div id="chatMsgs" aria-live="polite"></div>
+    <div class="dock">
+    <div class="attachpreview" id="attachPreview"></div>
+    <div class="connectsheet" id="connectSheet">
+      <div class="connectgrid">
+        <button type="button" id="attachFileBtn">📎 ফাইল যোগ করুন</button>
+        <button type="button" id="attachImgBtn">🖼️ ছবি যোগ করুন</button>
+        <button type="button" id="voiceBtn2">🎤 ভয়েসে বলুন</button>
+        <button type="button" id="webBtn">🌐 ওয়েবে খুঁজুন</button>
+        <a href="https://web.whatsapp.com" target="_blank" rel="noopener">💬 WhatsApp খুলুন</a>
+        <a href="https://www.youtube.com" target="_blank" rel="noopener">▶️ YouTube খুলুন</a>
+        <a href="https://github.com" target="_blank" rel="noopener">🐙 GitHub খুলুন</a>
+        <button type="button" id="agentTabBtn">🤖 এজেন্ট কাজ</button>
+      </div>
+      <button type="button" class="btn accessbtn" data-accessibility>♿ Accessibility অনুমতি দিন</button>
+      <input type="file" id="fileInput" hidden>
+      <input type="file" id="imgInput" accept="image/*" hidden>
+    </div>
     <div class="quick">
-      <button class="chip" data-q="আসসালামু আলাইকুম, তুমি কে?">সালাম দিই</button>
-      <button class="chip" data-q="আমার বটের জন্য একটা সুন্দর পোস্ট লিখে দাও">পোস্ট লেখো</button>
-      <button class="chip" data-q="আজকের জন্য ৩টা টেক ভিডিওর আইডিয়া দাও">ভিডিও আইডিয়া</button>
+      <button class="chip" data-q="আমার আজকের কাজের তালিকা বানাও">💬 চ্যাট</button>
+      <button class="chip" id="planChip">🤖 কাজের পরিকল্পনা</button>
+      <button class="chip" data-q="আমার বটের জন্য একটা সুন্দর পোস্ট লিখে দাও">✍️ পোস্ট লেখো</button>
+      <button class="chip" data-q="আজকের জন্য ৩টা টেক ভিডিওর আইডিয়া দাও">🎬 ভিডিও আইডিয়া</button>
     </div>
     <div class="composer">
+      <button class="btn secondary iconbtn" id="plusBtn" title="কানেক্ট / যোগ করুন">＋</button>
       <button class="btn secondary iconbtn" id="micBtn" title="ভয়েসে বলুন" hidden>🎤</button>
       <textarea id="chatInput" rows="1" placeholder="মেসেজ লিখুন…"></textarea>
-      <button class="btn" id="sendBtn">পাঠান ➤</button>
+      <button class="btn" id="sendBtn" title="পাঠান">➤</button>
+    </div>
     </div>
   </div>
   <p class="hint">ফোন কন্ট্রোলের কাজের জন্য নিচের “এজেন্ট” ট্যাব — অনুমতি ছাড়া কিছু হবে না ইনশাআল্লাহ।</p>
 </section>
 
 <section class="page" id="page-home">
-  <div class="hero">
-    <span class="pill">🛡️ NOCA-স্টাইল নিরাপদ এজেন্ট</span>
-    <h2>এজেন্ট কাজের পরিকল্পনা করবে,<br>সিদ্ধান্ত নেবেন আপনি।</h2>
-    <p>স্ক্রিন দেখা, ক্লিক, টাইপ — প্রতিটি ঝুঁকিপূর্ণ ধাপে আপনার আলাদা অনুমতি। পাসওয়ার্ড, OTP, PIN এজেন্ট কখনো ছোঁবে না। কাজ শেষ বলার আগে দ্বিতীয়বার যাচাই।</p>
-    <div class="notice" id="modeNotice"><b>সৎ কথা:</b> এই ওয়েবসাইট একা আপনার ফোন কন্ট্রোল করতে পারে না। এখন এটি পরিকল্পনা + স্যান্ডবক্স ডেমো। ডেভেলপার APK বানিয়ে <code>NextGenAgentBridge</code> যোগ করলেই একই ওয়েবসাইট আসল কাজ শুরু করবে ইনশাআল্লাহ।</div>
-  </div>
-  <div class="grid">
+  <div class="card"><h3>🤖 এজেন্ট কাজ</h3><p class="sub" id="modeNotice">ওয়েবসাইট মোডে ফোন কন্ট্রোল হয় না — APK ব্রিজ থাকলে কাজ শুরু হবে।</p><button type="button" class="btn accessbtn" data-accessibility>♿ Accessibility অনুমতি দিন</button><p class="sub" style="margin-top:10px">চাপ দিলেই সরাসরি সেটিংসে নিয়ে যাবে — শুধু অন করে দিন, শেষ।</p></div><div class="grid">
     <div class="card">
       <h3>🎯 কাজ দিন</h3>
       <p class="sub">কী করতে চান লিখুন। এজেন্ট আগে ধাপে ধাপে পরিকল্পনা ও ঝুঁকি দেখাবে — নিজে থেকে কিছু চালাবে না।</p>
@@ -253,14 +323,7 @@ html[data-design="3-gold-guardian"] .designbar button.active{background:linear-g
     </div>
   </div>
   <div class="grid">
-    <div class="card"><h3>🔐 নিরাপত্তা নিয়ম</h3>
-      <ul class="clean">
-        <li><b>অনুমতি প্রতি ধাপে:</b> মেসেজ, কল, পেমেন্ট, পোস্ট, ডিলিট — আলাদা অনুমতি ছাড়া নয়।</li>
-        <li><b>কখনো নয়:</b> পাসওয়ার্ড, OTP, PIN, ব্যাংক তথ্য এজেন্ট দেখবে/লিখবে না।</li>
-        <li><b>STOP বাটন:</b> যেকোনো সময় লাল STOP চাপলেই সব থেমে যাবে।</li>
-        <li><b>দ্বিতীয় যাচাই:</b> “হয়ে গেছে” বলার আগে ফলাফল আবার পরীক্ষা।</li>
-        <li><b>অডিট লগ:</b> প্রতিটি সিদ্ধান্ত লেখা থাকে।</li>
-      </ul></div>
+    
     <div class="card"><h3>🧾 অডিট লগ</h3>
       <p class="sub">শুধু এই ফোন/ব্রাউজারেই থাকে (localStorage)।</p>
       <div class="log" id="auditLog">—</div>
@@ -298,6 +361,7 @@ html[data-design="3-gold-guardian"] .designbar button.active{background:linear-g
     "requestPermission(action)": "→ Promise&lt;boolean&gt;",
     "performStep(step)": "→ Promise&lt;{ok, detail}&gt;",
     "verify(step)": "→ Promise&lt;{ok, detail}&gt;",
+    "openAccessibilitySettings()": "→ সরাসরি Accessibility সেটিংস",
     "stopAll()": "→ void"
   }
 }</pre>
@@ -388,13 +452,13 @@ document.querySelectorAll("nav.bottom button[data-page]").forEach(b=>b.onclick=(
 setInterval(()=>{$("#clock").textContent=new Date().toLocaleTimeString("bn-BD",{hour:"2-digit",minute:"2-digit"})},1000);
 
 /* ===== চ্যাট (OpenRouter) ===== */
-const SYSTEM_PROMPT="তুমি NextGen Safe Agent-এর সহকারী। সবসময় সহজ, মিষ্টি বাংলায় উত্তর দাও। প্রথম উত্তরে আসসালামু আলাইকুম বলতে পারো, কখনো নমস্কার নয়। উত্তর সংক্ষিপ্ত ও কাজের রাখো। তুমি ফোন কন্ট্রোল করতে পারো না — এমন দাবি করবে না; ফোনের কাজের জন্য এজেন্ট ট্যাব ও ব্যবহারকারীর অনুমতি লাগে বলে জানাবে। পাসওয়ার্ড/OTP/PIN কখনো চাইবে না।";
+const SYSTEM_PROMPT="তুমি NextGen Safe Agent-এর সহকারী। সবসময় সহজ, মিষ্টি বাংলায় উত্তর দাও। শুধু ব্যবহারকারী সালাম দিলে উত্তরে সালাম দেবে, নিজে থেকে প্রতি উত্তরে সালাম দেবে না, কখনো নমস্কার নয়। উত্তর সংক্ষিপ্ত ও কাজের রাখো। তুমি ফোন কন্ট্রোল করতে পারো না — এমন দাবি করবে না; ফোনের কাজের জন্য এজেন্ট ট্যাব ও ব্যবহারকারীর অনুমতি লাগে বলে জানাবে। পাসওয়ার্ড/OTP/PIN কখনো চাইবে না।";
 let chatHistory=JSON.parse(localStorage.getItem("ngsa_chat")||"[]");
 let sending=false,abortCtl=null;
 function modelCfg(){const m=JSON.parse(localStorage.getItem("ngsa_model")||"{}");
  return{base:(m.base||"https://openrouter.ai/api/v1").replace(/\/$/,""),model:m.model||"openrouter/free",key:m.key||""}}
 function refreshChatHead(){const c=modelCfg();
- $("#chatStatus").textContent="মডেল: "+c.model+(c.key?" · কী বসানো আছে ✅":" · কী বসানো নেই");
+ $("#chatStatus").textContent=c.model+(c.key?" · অনলাইন ✅":" · কী বসান");
  $("#keyBar").style.display=c.key?"none":"block";
  if(c.key&&!$("#chatKey").value)$("#chatKey").value=c.key}
 function saveKeyFromChat(){const key=$("#chatKey").value.trim().replace(/\s+/g,"");
@@ -410,7 +474,7 @@ function addMsg(role,text){const box=$("#chatMsgs");const d=document.createEleme
  const body=document.createElement("span");body.textContent=text;
  d.append(who,body);box.appendChild(d);box.scrollTop=box.scrollHeight;return body}
 function renderChat(){const box=$("#chatMsgs");box.innerHTML="";
- if(!chatHistory.length)addMsg("ai","আসসালামু আলাইকুম স্যার 🌸 আমি আপনার Safe Agent। নিচে লিখুন, আমি উত্তর দেবো ইনশাআল্লাহ।");
+ if(!chatHistory.length)addMsg("ai","আসসালামু আলাইকুম স্যার 🌸 আমাকে কমান্ড দিন। অনুমতি ছাড়া কোনো কাজ করবো না ইনশাআল্লাহ।");
  chatHistory.forEach(m=>addMsg(m.role==="user"?"user":"ai",m.content))}
 function persistChat(){localStorage.setItem("ngsa_chat",JSON.stringify(chatHistory.slice(-40)))}
 $("#clearChat").onclick=()=>{chatHistory=[];persistChat();renderChat()};
@@ -433,7 +497,7 @@ async function sendChat(){const text=chatInput.value.trim();if(!text||sending)re
  chatHistory.push({role:"user",content:text});persistChat();addMsg("user",text);
  chatInput.value="";chatInput.style.height="auto";
  sending=true;abortCtl=new AbortController();
- const btn=$("#sendBtn");btn.textContent="থামান ✋";btn.classList.add("danger");
+ const btn=$("#sendBtn");btn.textContent="থামান ✋";btn.classList.add("danger","stopmode");
  const body=addMsg("ai","ভাবছি…");body.parentElement.classList.add("typing");
  let answer="";
  try{
@@ -461,7 +525,7 @@ async function sendChat(){const text=chatInput.value.trim();if(!text||sending)re
   else if(e&&e.status!==undefined)addMsg("err",errText(e.status,e.detail));
   else addMsg("err","⚠️ ইন্টারনেট সংযোগ পাইনি স্যার — নেট দেখে আবার পাঠান।");
   log("চ্যাট ব্যর্থ: "+((e&&e.status)||(e&&e.name)||"network"));
- }finally{sending=false;abortCtl=null;btn.textContent="পাঠান ➤";btn.classList.remove("danger");
+ }finally{sending=false;abortCtl=null;btn.textContent="➤";btn.classList.remove("danger","stopmode");
   body.parentElement&&body.parentElement.classList.remove("typing")}}
 /* ভয়েস ইনপুট (থাকলে) */
 (function(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return;
@@ -471,6 +535,34 @@ async function sendChat(){const text=chatInput.value.trim();if(!text||sending)re
    chatInput.dispatchEvent(new Event("input"))};
   rec.onend=()=>mic.textContent="🎤";rec.onerror=()=>mic.textContent="🎤";rec.start()}})();
 renderChat();refreshChatHead();
+
+/* ===== + কানেক্ট শিট, অ্যাটাচ, Accessibility এক-ট্যাপ ===== */
+const sheet=$("#connectSheet");
+$("#plusBtn").onclick=()=>sheet.classList.toggle("open");
+$("#planChip").onclick=()=>document.querySelector('nav.bottom button[data-page="home"]').click();
+$("#agentTabBtn").onclick=()=>{sheet.classList.remove("open");document.querySelector('nav.bottom button[data-page="home"]').click()};
+$("#webBtn").onclick=()=>{sheet.classList.remove("open");chatInput.value="ওয়েবে খুঁজে বলো: ";chatInput.focus()};
+$("#voiceBtn2").onclick=()=>{sheet.classList.remove("open");const m=$("#micBtn");if(!m.hidden)m.click();else alert("এই ব্রাউজারে ভয়েস ইনপুট নেই স্যার — লিখে পাঠান।")};
+$("#attachFileBtn").onclick=()=>$("#fileInput").click();
+$("#attachImgBtn").onclick=()=>$("#imgInput").click();
+function showAttach(txt){const a=$("#attachPreview");a.textContent=txt;a.classList.add("show")}
+$("#fileInput").onchange=async e=>{const f=e.target.files[0];sheet.classList.remove("open");if(!f)return;
+ showAttach("📎 "+f.name+" যোগ হয়েছে");
+ if(f.size<200000&&/text|json|md|csv/.test(f.type+f.name)){try{const t=await f.text();
+  chatInput.value=(chatInput.value+"\n\n["+f.name+"]\n"+t.slice(0,6000)).trim();
+  chatInput.dispatchEvent(new Event("input"))}catch(err){}}
+ chatInput.focus()};
+$("#imgInput").onchange=e=>{const f=e.target.files[0];sheet.classList.remove("open");if(!f)return;
+ showAttach("🖼️ "+f.name+" — ছবি বেছে নিয়েছেন। কী করতে হবে নিচে লিখুন স্যার।");
+ chatInput.value=(chatInput.value+" [ছবি: "+f.name+"] ").trim();chatInput.focus()};
+document.querySelectorAll("[data-accessibility]").forEach(b=>b.onclick=()=>{
+ log("Accessibility সেটিংস খোলা হচ্ছে ♿");
+ const br=bridge();
+ if(br&&br.openAccessibilitySettings){try{br.openAccessibilitySettings();return}catch(e){}}
+ /* Android: সরাসরি Accessibility সেটিংস পেজ */
+ location.href="intent:#Intent;action=android.settings.ACCESSIBILITY_SETTINGS;end";
+ setTimeout(()=>{if(!document.hidden)alert("স্যার, ফোনের Settings → Accessibility-তে গিয়ে NextGen Safe Agent অন করে দিন।")},1200);
+});
 /* ডিজাইন সিলেক্টর: ১ Emerald Shield / ৩ Gold Guardian — পছন্দ এই ফোনেই সেভ থাকে */
 (function(){const KEY="ngsa_design",root=document.documentElement,btns=document.querySelectorAll("[data-design-btn]");
 function apply(d){if(d!=="3-gold-guardian")d="1-emerald-shield";root.dataset.design=d;
