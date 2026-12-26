@@ -1,0 +1,50 @@
+// NextGen Safe Agent — ব্রিজের নমুনা কাঠামো (Kotlin)
+// WebView-তে: webView.addJavascriptInterface(SafeAgentBridge(...), "NextGenAgentBridge")
+// আসল ক্লিক/টাইপ AccessibilityService দিয়ে হবে; এখানে শুধু চুক্তির আকার।
+package com.nextgen.safeagent
+
+import android.webkit.JavascriptInterface
+import org.json.JSONObject
+
+class SafeAgentBridge(
+    private val serviceProvider: () -> SafeAgentAccessibilityService?,
+    private val askUser: (stepJson: String, done: (Boolean) -> Unit) -> Unit,
+    private val onStop: () -> Unit
+) {
+    @JavascriptInterface
+    fun getStatus(): String {
+        val connected = serviceProvider() != null
+        return JSONObject()
+            .put("connected", connected)
+            .put("accessibility", connected)
+            .put("version", "1.0.0")
+            .toString()
+    }
+
+    // ওয়েবসাইট Promise আশা করে; WebView ব্রিজে কলব্যাক প্যাটার্ন ব্যবহার করুন
+    // (Capacitor প্লাগিন হলে সরাসরি Promise ফেরত দেওয়া যায়)।
+    @JavascriptInterface
+    fun requestPermission(stepJson: String) {
+        val step = JSONObject(stepJson)
+        val risk = step.optString("risk", "low")
+        if (risk == "low") return // কম ঝুঁকিতে ডায়ালগ লাগে না
+        askUser(stepJson) { approved ->
+            // ফলাফল ওয়েবসাইটে পাঠান: evaluateJavascript("window.__ngsaPermission($approved)")
+        }
+    }
+
+    @JavascriptInterface
+    fun performStep(stepJson: String) {
+        val step = JSONObject(stepJson)
+        // হার্ড রুল: পাসওয়ার্ড/OTP/PIN ফিল্ড হলে সঙ্গে সঙ্গে থামুন
+        // serviceProvider()?.perform(step) — open_app/click/type/scroll/send/verify
+    }
+
+    @JavascriptInterface
+    fun verify(stepJson: String) {
+        // কাজ সত্যিই হয়েছে কিনা স্ক্রিন পড়ে যাচাই করুন
+    }
+
+    @JavascriptInterface
+    fun stopAll() = onStop() // queue বাতিল, চলমান কাজ বন্ধ
+}
