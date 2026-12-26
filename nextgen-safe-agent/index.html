@@ -6,7 +6,7 @@
 <title>NextGen Safe Agent</title>
 <meta name="description" content="নিরাপদ AI এজেন্ট — অনুমতি ছাড়া কোনো কাজ নয়। ওয়েবসাইট মোডে ফোন কন্ট্রোল হয় না; APK-তে ডেভেলপার ব্রিজ যোগ করলে কাজ শুরু হবে।">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#04402a">
+<meta name="theme-color" content="#07051a">
 <script>try{if(localStorage.getItem("ngsa_design")==="3-gold-guardian")document.documentElement.dataset.design="3-gold-guardian"}catch(e){}</script>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.svg">
@@ -282,6 +282,93 @@ body.chat-active .orb-cap b{font-size:14px}
 body.chat-active .orb-cap span{display:none}
 @media(max-height:760px){.orb-stage{height:126px}body.chat-active .orb-stage{height:84px}.orb-cap b{font-size:14.5px}.orb-cap span{display:none}}
 @media(max-width:380px){.orb-stage{margin-left:10px;margin-right:10px}}
+
+/* ===== v6: NOVARA match (user video) — full dark indigo, big fluffy orb ===== */
+:root{--bg:#07051a;--ink:#f4f1ff;--muted:rgba(226,220,255,.72);--faint:rgba(226,220,255,.5);--line:rgba(196,181,253,.22);--card:rgba(24,17,54,.55);--card2:rgba(139,92,246,.14);--green:#a78bfa;--green2:#c4b5fd;--gold:#c4b5fd}
+body{background:#07051a}
+.bg{background:radial-gradient(130% 90% at 50% -10%,#2b1a63 0%,#150d38 42%,#07051a 78%)}
+.bg svg{display:none}
+.orb.a{background:#7c3aed;opacity:.32}
+.orb.b{background:#4c1d95;opacity:.28}
+a{color:#c4b5fd}
+.wrap{padding-top:calc(6px + env(safe-area-inset-top))}
+.designbar{justify-content:center;gap:6px;margin:0 0 2px}
+.designbar button{flex:0 1 auto;min-height:36px;padding:7px 16px;font-size:13px;border-radius:999px;background:rgba(139,92,246,.10);border:1px solid rgba(196,181,253,.25);color:rgba(237,233,254,.75)}
+.designbar button.active{background:linear-gradient(90deg,#7c3aed,#a78bfa);color:#fff;border-color:transparent;box-shadow:0 6px 18px rgba(124,58,237,.45)}
+.chatcard{background:transparent;border:0;box-shadow:none;backdrop-filter:none;border-radius:0}
+.chathead{padding:8px 4px 0}
+.avatar{width:40px;height:40px;flex-basis:40px;border-radius:12px}
+.chathead h3{font-size:16.5px;letter-spacing:.4px}
+.chathead .sub{font-size:11.5px;color:rgba(196,181,253,.75)}
+.freepill{background:rgba(139,92,246,.18);color:#ddd6fe;border:1px solid rgba(196,181,253,.3)}
+.orb-stage{margin:0 -12px;height:min(37dvh,330px);min-height:238px;border:0;border-radius:0;background:transparent;box-shadow:none;overflow:visible}
+.orb-stage::after{display:none}
+.orb-cap{bottom:10px}
+.orb-cap b{font-size:21px;font-weight:700;color:#fff;text-shadow:0 2px 22px rgba(139,92,246,.85)}
+.orb-cap span{line-height:1.7;padding-bottom:2px;font-size:12.5px;letter-spacing:.3px;text-transform:none;color:rgba(221,214,254,.68);margin-top:3px}
+.orb-live{top:6px;right:16px;color:rgba(221,214,254,.8)}
+body.chat-active .orb-stage{height:150px;min-height:150px}
+body.chat-active .orb-cap b{font-size:15px}
+body.chat-active .orb-cap span{display:none}
+.keybar{margin:16px 0 4px;padding:12px;border:1px solid rgba(196,181,253,.28);background:rgba(24,17,54,.6);border-radius:20px;backdrop-filter:blur(14px)}
+.keybar input{background:rgba(7,5,26,.65);border-color:rgba(196,181,253,.3);color:#f4f1ff}
+.keybar a.btn{background:rgba(139,92,246,.16);border:1px solid rgba(196,181,253,.35);color:#ede9fe}
+#saveChatKey{background:linear-gradient(90deg,#7c3aed,#a78bfa);color:#fff;box-shadow:0 10px 26px rgba(124,58,237,.45)}
+.btn{background:linear-gradient(90deg,#7c3aed,#a78bfa);color:#fff;box-shadow:0 8px 22px rgba(124,58,237,.4)}
+.btn.secondary{background:rgba(139,92,246,.14);border:1px solid rgba(196,181,253,.28);color:#ede9fe;box-shadow:none}
+#chatMsgs{padding:10px 2px 6px}
+.msg.ai{background:rgba(139,92,246,.13);border:1px solid rgba(196,181,253,.16);color:#f0ebff;border-bottom-left-radius:19px}
+.msg.me{background:linear-gradient(135deg,#7c3aed,#9333ea);color:#fff;border-bottom-right-radius:6px}
+.dock{padding:0 0 10px}
+.quick{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px}
+.chip{min-height:42px;padding:9px 16px;font-size:13.5px;background:rgba(20,14,48,.55);border:1px solid rgba(196,181,253,.3);color:rgba(237,233,254,.92)}
+.chip:hover{background:rgba(139,92,246,.2);border-color:rgba(196,181,253,.55)}
+.composer{background:rgba(23,16,54,.82);border:1px solid rgba(196,181,253,.28);border-radius:26px;padding:7px;backdrop-filter:blur(16px)}
+.composer:focus-within{border-color:rgba(167,139,250,.75);box-shadow:0 0 0 3px rgba(139,92,246,.22),0 16px 36px rgba(0,0,0,.5)}
+.composer textarea{color:#f4f1ff}
+.composer textarea::placeholder{color:rgba(221,214,254,.45)}
+.composer .iconbtn{background:rgba(139,92,246,.16);border:1px solid rgba(196,181,253,.25);color:#ddd6fe}
+#sendBtn{background:linear-gradient(145deg,#8b5cf6,#7c3aed);color:#fff;box-shadow:0 8px 22px rgba(124,58,237,.55)}
+.connectsheet{background:rgba(17,11,42,.97);border-color:rgba(196,181,253,.3)}
+.connectgrid button,.connectgrid a{background:rgba(139,92,246,.13);border-color:rgba(196,181,253,.25);color:#ede9fe}
+.attachpreview{background:rgba(17,11,42,.95);border-color:rgba(196,181,253,.3)}
+nav.bottom{background:rgba(13,9,36,.88);border:1px solid rgba(196,181,253,.22);backdrop-filter:blur(18px);box-shadow:0 16px 40px rgba(0,0,0,.6)}
+nav.bottom button{color:rgba(221,214,254,.62);min-height:54px}
+nav.bottom button.active{background:rgba(139,92,246,.22);color:#fff;box-shadow:none;transform:none}
+nav.bottom button.stopnav{color:#fca5a5}
+.card{background:rgba(24,17,54,.55);border-color:rgba(196,181,253,.22)}
+textarea,input{background:rgba(7,5,26,.6);border-color:rgba(196,181,253,.3);color:#f4f1ff}
+textarea:focus,input:focus{border-color:#a78bfa;box-shadow:0 0 0 3px rgba(139,92,246,.25)}
+@media(max-height:760px){.orb-stage{height:228px;min-height:228px}body.chat-active .orb-stage{height:118px;min-height:118px}.orb-cap b{font-size:18px}}
+/* Gold design keeps light page; orb stage stays a dark rounded inset */
+html[data-design="3-gold-guardian"] .bg{background:linear-gradient(165deg,#fffaf0,#f5ead2 60%,#ead9ae)}
+html[data-design="3-gold-guardian"] .chatcard{background:transparent}
+html[data-design="3-gold-guardian"] .orb-stage{margin:6px 0 2px;border-radius:24px;background:radial-gradient(120% 150% at 50% 0%,#2a1b5e 0%,#150d33 48%,#0a0620 100%);overflow:hidden}
+html[data-design="3-gold-guardian"] .keybar{background:#fffbeb;border-color:#d6b25e}
+html[data-design="3-gold-guardian"] .keybar input{background:#fff;color:#3f2d08;border-color:#d6b25e}
+html[data-design="3-gold-guardian"] #saveChatKey{background:linear-gradient(90deg,#b45309,#f59e0b);box-shadow:0 8px 20px rgba(180,83,9,.3)}
+html[data-design="3-gold-guardian"] .msg.ai{background:#fff;color:#3f2d08;border-color:#ead9ae}
+html[data-design="3-gold-guardian"] .msg.me{background:#3f2d08;color:#fef3c7}
+html[data-design="3-gold-guardian"] .chip{background:#fff;border-color:#d6b25e;color:#3f2d08}
+html[data-design="3-gold-guardian"] .composer{background:rgba(255,251,235,.96);border-color:#d6b25e}
+html[data-design="3-gold-guardian"] .composer textarea{color:#3f2d08;background:transparent}
+html[data-design="3-gold-guardian"] #sendBtn{background:linear-gradient(145deg,#d97706,#b45309)}
+html[data-design="3-gold-guardian"] nav.bottom{background:rgba(255,255,255,.9);border-color:#d6b25e}
+html[data-design="3-gold-guardian"] nav.bottom button{color:rgba(63,45,8,.65)}
+html[data-design="3-gold-guardian"] nav.bottom button.active{background:rgba(245,158,11,.22);color:#92400e}
+html[data-design="3-gold-guardian"] .designbar button{background:rgba(255,255,255,.8);color:#3f2d08;border-color:#d6b25e}
+html[data-design="3-gold-guardian"] .designbar button.active{background:linear-gradient(90deg,#b45309,#f59e0b);color:#fff;border-color:transparent}
+
+@media(max-height:760px){.orb-stage{height:178px;min-height:178px}body.chat-active .orb-stage{height:104px;min-height:104px}
+.keybar{margin-top:8px;padding:10px}.keybar input{min-height:42px}.keybar a.btn{min-height:42px}
+#saveChatKey{min-height:44px;margin-top:8px;font-size:15px}
+#chatMsgs{min-height:36px;padding-top:6px}.msg{font-size:14px;padding:9px 12px}
+.chip{min-height:38px}.quick{padding-bottom:7px}.composer{padding:5px}
+.chathead{padding-top:4px}.avatar{width:36px;height:36px;flex-basis:36px}}
+
+html[data-design="3-gold-guardian"] .chathead .sub{color:rgba(146,64,14,.8)}
+html[data-design="3-gold-guardian"] .composer textarea::placeholder{color:rgba(146,64,14,.55)}
+#chatMsgs{padding-left:4px;padding-right:4px}
 </style>
 </head>
 <body>
@@ -291,7 +378,7 @@ body.chat-active .orb-cap span{display:none}
 <div class="wrap">
 <div class="designbar" role="group" aria-label="ডিজাইন বেছে নিন">
   <span class="designlabel">🎨 ডিজাইন</span>
-  <button type="button" data-design-btn="1-emerald-shield" aria-pressed="true">১ · Emerald</button>
+  <button type="button" data-design-btn="1-emerald-shield" aria-pressed="true">১ · NOVARA</button>
   <button type="button" data-design-btn="3-gold-guardian" aria-pressed="false">৩ · Gold</button>
 </div>
 
@@ -306,7 +393,7 @@ body.chat-active .orb-cap span{display:none}
     <div class="orb-stage" aria-hidden="true">
       <canvas id="novaraOrb"></canvas>
       <div class="orb-live"><i></i>Online</div>
-      <div class="orb-cap"><b>আমাকে কমান্ড দিন</b><span>NOVARA ORB</span></div>
+      <div class="orb-cap"><b>আমাকে কমান্ড দিন</b><span>শুনতে, দেখতে আর মনে রাখতে পারি</span></div>
     </div>
     <div class="keybar" id="keyBar">
       <label for="chatKey">🔑 API Key বসান</label>
@@ -347,7 +434,7 @@ body.chat-active .orb-cap span{display:none}
       <button class="btn secondary iconbtn" id="plusBtn" title="কানেক্ট / যোগ করুন">＋</button>
       <button class="btn secondary iconbtn" id="micBtn" title="ভয়েসে বলুন" hidden>🎤</button>
       <textarea id="chatInput" rows="1" placeholder="মেসেজ লিখুন…"></textarea>
-      <button class="btn" id="sendBtn" title="পাঠান">➤</button>
+      <button class="btn" id="sendBtn" title="পাঠান">↑</button>
     </div>
     </div>
   </div>
@@ -585,7 +672,7 @@ async function sendChat(){const text=chatInput.value.trim();if(!text||sending)re
   else if(e&&e.status!==undefined)addMsg("err",errText(e.status,e.detail));
   else addMsg("err","⚠️ ইন্টারনেট সংযোগ পাইনি স্যার — নেট দেখে আবার পাঠান।");
   log("চ্যাট ব্যর্থ: "+((e&&e.status)||(e&&e.name)||"network"));
- }finally{sending=false;abortCtl=null;btn.textContent="➤";btn.classList.remove("danger","stopmode");
+ }finally{sending=false;abortCtl=null;btn.textContent="↑";btn.classList.remove("danger","stopmode");
   body.parentElement&&body.parentElement.classList.remove("typing")}}
 /* ভয়েস ইনপুট (থাকলে) */
 (function(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return;
@@ -629,17 +716,22 @@ document.querySelectorAll("[data-accessibility]").forEach(b=>b.onclick=()=>{
 function apply(d){if(d!=="3-gold-guardian")d="1-emerald-shield";root.dataset.design=d;
 try{localStorage.setItem(KEY,d)}catch(e){}
 btns.forEach(b=>{const on=b.dataset.designBtn===d;b.classList.toggle("active",on);b.setAttribute("aria-pressed",String(on))});
-const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=d==="3-gold-guardian"?"#fffaf0":"#04402a"}
+const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=d==="3-gold-guardian"?"#fffaf0":"#07051a"}
 let saved=null;try{saved=localStorage.getItem(KEY)}catch(e){}
 apply(saved);btns.forEach(b=>b.onclick=()=>apply(b.dataset.designBtn))})();
 
-/* ===== NOVARA orb: lavender particle sphere, slow rotate + breathing ===== */
+/* ===== NOVARA orb v6: fluffy lavender fiber sphere (matches user video) ===== */
 (function(){
 const cv=$("#novaraOrb");if(!cv)return;const ctx=cv.getContext("2d");
-const N=1500,pts=[],GA=Math.PI*(3-Math.sqrt(5));
+const N=2400,pts=[],GA=Math.PI*(3-Math.sqrt(5));
 for(let i=0;i<N;i++){const y=1-(i/(N-1))*2,r=Math.sqrt(Math.max(0,1-y*y)),t=GA*i;
- pts.push({x:Math.cos(t)*r,y:y,z:Math.sin(t)*r,s:Math.random()*Math.PI*2,f:.6+Math.random()*1.1})}
-const stars=Array.from({length:70},()=>({x:Math.random(),y:Math.random(),r:Math.random()*1.3+.3,p:Math.random()*6.28}));
+ pts.push({x:Math.cos(t)*r,y:y,z:Math.sin(t)*r,th:t,ph:Math.acos(Math.max(-1,Math.min(1,y))),
+  s:Math.random()*Math.PI*2,f:.5+Math.random()*1.2,l:.90+Math.random()*.18})}
+const stars=Array.from({length:90},()=>({x:Math.random(),y:Math.random(),r:Math.random()*1.2+.3,p:Math.random()*6.28}));
+const puff=document.createElement("canvas");puff.width=puff.height=96;
+(function(){const g=puff.getContext("2d"),gr=g.createRadialGradient(48,48,2,48,48,48);
+gr.addColorStop(0,"rgba(237,233,254,.9)");gr.addColorStop(.55,"rgba(196,181,253,.38)");gr.addColorStop(1,"rgba(167,139,250,0)");
+g.fillStyle=gr;g.fillRect(0,0,96,96)})();
 const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
 let W=0,H=0;
 function size(){const dpr=Math.min(devicePixelRatio||1,2),b=cv.getBoundingClientRect();
@@ -647,33 +739,47 @@ function size(){const dpr=Math.min(devicePixelRatio||1,2),b=cv.getBoundingClient
 size();addEventListener("resize",size);
 function draw(now){
  const t=now/1000,thinking=$("#sendBtn").classList.contains("stopmode");
- const speed=thinking?2.6:1,ry=t*.16*speed,rx=Math.sin(t*.21)*.34;
- const breathe=1+Math.sin(t*(thinking?2.4:1.05))*.045;
- const cx=W/2,cy=H/2-16,R=Math.min(W,H)*.315*breathe;
+ const speed=thinking?2.4:1,ry=t*.13*speed,rx=Math.sin(t*.18)*.3;
+ const breathe=1+Math.sin(t*(thinking?2.2:.95))*.04;
+ const cx=W/2,cy=H/2-30,R=Math.min(W*.265,H*.37)*breathe;
  ctx.clearRect(0,0,W,H);
- for(const s of stars){ctx.globalAlpha=.25+.55*Math.abs(Math.sin(t*.7+s.p));
-  ctx.fillStyle="#ddd6fe";ctx.beginPath();ctx.arc(s.x*W,s.y*H,s.r,0,6.283);ctx.fill()}
+ for(const st of stars){ctx.globalAlpha=.15+.5*Math.abs(Math.sin(t*.6+st.p));
+  ctx.fillStyle="#ddd6fe";ctx.beginPath();ctx.arc(st.x*W,st.y*H,st.r,0,6.283);ctx.fill()}
  ctx.globalAlpha=1;
- const halo=ctx.createRadialGradient(cx,cy,R*.1,cx,cy,R*1.85);
- halo.addColorStop(0,"rgba(196,181,253,.5)");halo.addColorStop(.55,"rgba(139,92,246,.22)");halo.addColorStop(1,"rgba(139,92,246,0)");
- ctx.fillStyle=halo;ctx.beginPath();ctx.arc(cx,cy,R*1.85,0,6.283);ctx.fill();
- const core=ctx.createRadialGradient(cx-R*.25,cy-R*.3,R*.05,cx,cy,R*1.02);
- core.addColorStop(0,"rgba(237,233,254,.95)");core.addColorStop(.55,"rgba(196,181,253,.75)");core.addColorStop(1,"rgba(124,58,237,.12)");
- ctx.fillStyle=core;ctx.beginPath();ctx.arc(cx,cy,R,0,6.283);ctx.fill();
+ const halo=ctx.createRadialGradient(cx,cy,R*.1,cx,cy,R*2.1);
+ halo.addColorStop(0,"rgba(196,181,253,.42)");halo.addColorStop(.5,"rgba(139,92,246,.16)");halo.addColorStop(1,"rgba(139,92,246,0)");
+ ctx.fillStyle=halo;ctx.beginPath();ctx.arc(cx,cy,R*2.1,0,6.283);ctx.fill();
+ const core=ctx.createRadialGradient(cx-R*.2,cy-R*.25,R*.05,cx,cy,R*1.05);
+ core.addColorStop(0,"rgba(245,243,255,.55)");core.addColorStop(.45,"rgba(196,181,253,.38)");core.addColorStop(.8,"rgba(139,92,246,.16)");core.addColorStop(1,"rgba(124,58,237,0)");
+ ctx.fillStyle=core;ctx.beginPath();ctx.arc(cx,cy,R*1.05,0,6.283);ctx.fill();
  const cosY=Math.cos(ry),sinY=Math.sin(ry),cosX=Math.cos(rx),sinX=Math.sin(rx),out=[];
  for(const p of pts){
-  const fluff=1+.10*Math.sin(t*p.f*1.7+p.s)+.05*Math.sin(t*2.3+p.s*3);
+  /* irregular coral-like silhouette: spatial noise, slowly morphing */
+  const n=.08*Math.sin(p.th*3+t*.35)+.06*Math.sin(p.ph*5-t*.28)+.04*Math.sin((p.th+p.ph)*7+t*.5);
+  const fluff=(1+n+.05*Math.sin(t*p.f*1.6+p.s))*p.l;
   let x=p.x*fluff,y=p.y*fluff,z=p.z*fluff;
   let x1=x*cosY+z*sinY,z1=-x*sinY+z*cosY;
   let y1=y*cosX-z1*sinX,z2=y*sinX+z1*cosX;
-  out.push({sx:cx+x1*R,sy:cy+y1*R,z:z2})}
+  out.push({sx:cx+x1*R,sy:cy+y1*R,z:z2,s:p.s})}
  out.sort((a,b)=>a.z-b.z);
- for(const o of out){const d=(o.z+1)/2;
-  if(d>.5){ctx.globalAlpha=(d-.5)*.5;ctx.strokeStyle="#ddd6fe";ctx.lineWidth=1;
-   ctx.beginPath();ctx.moveTo(cx+(o.sx-cx)*.45,cy+(o.sy-cy)*.45);ctx.lineTo(o.sx,o.sy);ctx.stroke()}
-  ctx.globalAlpha=.14+d*.86;
-  ctx.fillStyle=d>.72?"#f5f3ff":d>.45?"#c4b5fd":"#8b5cf6";
-  ctx.beginPath();ctx.arc(o.sx,o.sy,.6+d*1.6,0,6.283);ctx.fill()}
+ ctx.lineCap="round";
+ /* soft cloud puffs first: blurred sprite = fluffy body, no hard spikes */
+ for(let i=0;i<out.length;i+=2){const o=out[i],d=(o.z+1)/2;if(d<.32)continue;
+  const sz=R*(.22+d*.26);
+  ctx.globalAlpha=.045+d*.085;
+  ctx.drawImage(puff,cx+(o.sx-cx)*.94-sz/2,cy+(o.sy-cy)*.94-sz/2,sz,sz)}
+ for(const o of out){const d=(o.z+1)/2;if(d<.34)continue;
+  const dx=o.sx-cx,dy=o.sy-cy;
+  /* short feathery fiber on the outer shell only, swirled sideways */
+  const bend=Math.sin(o.s+t*.8)*R*.10;
+  const mx=cx+dx*.86-dy/R*bend,my=cy+dy*.86+dx/R*bend;
+  ctx.globalAlpha=.015+d*.11;
+  ctx.strokeStyle=d>.75?"#f5f3ff":d>.5?"#ddd6fe":"#a78bfa";
+  ctx.lineWidth=.6+d*.9;
+  ctx.beginPath();ctx.moveTo(cx+dx*.70,cy+dy*.70);ctx.quadraticCurveTo(mx,my,o.sx,o.sy);ctx.stroke();
+  ctx.globalAlpha=.04+d*.32;
+  ctx.fillStyle=d>.72?"#ffffff":d>.45?"#e9e4ff":"#c4b5fd";
+  ctx.beginPath();ctx.arc(o.sx,o.sy,.4+d*.9,0,6.283);ctx.fill()}
  ctx.globalAlpha=1;
  if(!reduced&&!document.hidden&&cv.offsetParent!==null)requestAnimationFrame(draw);
  else if(!reduced)setTimeout(()=>requestAnimationFrame(draw),400);
