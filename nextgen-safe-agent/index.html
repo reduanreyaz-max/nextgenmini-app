@@ -6,56 +6,115 @@
 <title>NextGen Safe Agent</title>
 <meta name="description" content="নিরাপদ AI এজেন্ট — অনুমতি ছাড়া কোনো কাজ নয়। ওয়েবসাইট মোডে ফোন কন্ট্রোল হয় না; APK-তে ডেভেলপার ব্রিজ যোগ করলে কাজ শুরু হবে।">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#07130e">
+<meta name="theme-color" content="#05100b">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.svg">
 <style>
-:root{--bg:#07130e;--panel:#0d2018;--panel2:#10291e;--line:#1e4032;--text:#eef7f1;--muted:#a9c4b4;--green:#35d07f;--gold:#e8c15a;--red:#ff5d5d;--amber:#ffb84d;--radius:18px}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 500px at 80% -10%,#16402c 0,transparent 60%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Bengali",sans-serif;line-height:1.55}
-a{color:var(--green)}button,input,textarea{font:inherit}.wrap{max-width:1080px;margin:auto;padding:16px 16px 110px}
-header{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px 0 18px}
-.brand{display:flex;gap:12px;align-items:center}.brand img{width:52px;height:52px;border-radius:14px}
-.brand h1{font-size:21px;margin:0}.brand p{margin:0;color:var(--muted);font-size:13px}
-.pill{display:inline-flex;gap:7px;align-items:center;border:1px solid var(--line);background:var(--panel);padding:7px 12px;border-radius:999px;font-size:13px}
-.dot{width:9px;height:9px;border-radius:50%;background:var(--amber)}.dot.on{background:var(--green)}
-.hero{border:1px solid var(--line);background:linear-gradient(145deg,var(--panel2),var(--panel));border-radius:24px;padding:24px}
-.hero h2{font-size:clamp(27px,6vw,44px);line-height:1.18;margin:8px 0}.hero p{color:var(--muted);max-width:720px}
-.notice{border:1px solid #6b5518;background:#241c08;color:#ffe2a0;border-radius:14px;padding:13px 15px;margin-top:16px}
-.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;margin-top:16px}
-.card{border:1px solid var(--line);background:var(--panel);border-radius:var(--radius);padding:18px}
+:root{--bg:#05100b;--ink:#f2f7f0;--muted:#a7bfae;--faint:#7d9687;--line:rgba(190,230,200,.14);--card:rgba(16,38,27,.72);--card2:rgba(22,52,37,.78);--green:#3ddc84;--green2:#1fae62;--gold:#e9c46a;--red:#ff6b6b;--amber:#ffb84d;--r:22px;--spring:cubic-bezier(.34,1.56,.64,1);--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);background:var(--bg);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Bengali",sans-serif;line-height:1.55;overflow-x:hidden;min-height:100dvh}
+a{color:var(--green)}button,input,textarea{font:inherit}
+/* animated aurora waves (Haikei-style, pure CSS/SVG) */
+.bg{position:fixed;inset:0;z-index:-2;overflow:hidden;background:radial-gradient(1100px 620px at 85% -10%,#14532d 0,transparent 55%),radial-gradient(800px 520px at -10% 30%,#0b3d2e 0,transparent 55%),linear-gradient(180deg,#071a10,#04100a 60%,#030b07)}
+.bg svg{position:absolute;left:-10%;width:120%;bottom:-6%;opacity:.55;animation:wave 16s ease-in-out infinite alternate}
+.bg svg.w2{bottom:-14%;opacity:.35;animation-duration:22s;animation-direction:alternate-reverse}
+@keyframes wave{from{transform:translateX(-2.5%) translateY(0)}to{transform:translateX(2.5%) translateY(-14px)}}
+.orb{position:absolute;border-radius:50%;filter:blur(60px);opacity:.5;animation:float 11s ease-in-out infinite alternate}
+.orb.a{width:280px;height:280px;background:#1fae62;top:-90px;right:-60px}
+.orb.b{width:200px;height:200px;background:#b98a2e;bottom:12%;left:-90px;opacity:.28;animation-duration:14s}
+@keyframes float{from{transform:translateY(0) scale(1)}to{transform:translateY(34px) scale(1.08)}}
+.wrap{max-width:920px;margin:auto;padding:calc(12px + env(safe-area-inset-top)) 14px 118px}
+header{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:4px 2px 14px;animation:rise .7s var(--ease) both}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.brand{display:flex;gap:11px;align-items:center;min-width:0}
+.brand img{width:46px;height:46px;border-radius:14px;flex:0 0 46px;box-shadow:0 8px 24px rgba(0,0,0,.45);animation:float 6s ease-in-out infinite alternate}
+.brand h1{font-size:19px;margin:0;letter-spacing:.2px;white-space:nowrap;background:linear-gradient(90deg,#fff,#b7f0cd 55%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand p{margin:0;color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill{display:inline-flex;gap:7px;align-items:center;border:1px solid var(--line);background:rgba(10,28,19,.7);backdrop-filter:blur(10px);padding:7px 12px;border-radius:999px;font-size:12px;white-space:nowrap;flex:0 0 auto}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 0 rgba(255,184,77,.5);animation:pulse 2s infinite}
+.dot.on{background:var(--green)}
+@keyframes pulse{70%{box-shadow:0 0 0 8px transparent}100%{box-shadow:0 0 0 0 transparent}}
+section.page{display:none}
+section.page.active{display:block;animation:rise .55s var(--ease) both}
+.card{border:1px solid var(--line);background:var(--card);backdrop-filter:blur(16px);border-radius:var(--r);padding:18px;box-shadow:0 18px 44px rgba(0,0,0,.35)}
 .card h3{margin:0 0 6px;font-size:18px}.sub{color:var(--muted);font-size:14px;margin:0 0 14px}
-textarea,input{width:100%;background:#081a12;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:12px;margin:6px 0 12px}
+textarea,input{width:100%;background:rgba(4,16,10,.75);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:13px;margin:6px 0 12px;outline:none;transition:border-color .25s,box-shadow .25s}
+textarea:focus,input:focus{border-color:var(--green2);box-shadow:0 0 0 3px rgba(61,220,132,.18)}
 textarea{min-height:92px;resize:vertical}label{font-size:14px;color:var(--muted)}
-.btn{border:0;border-radius:12px;padding:12px 16px;font-weight:700;cursor:pointer;background:var(--green);color:#04150c}
-.btn.secondary{background:transparent;color:var(--text);border:1px solid var(--line)}
-.btn.gold{background:var(--gold);color:#241a02}.btn.danger{background:var(--red);color:#2a0505}
-.btn:disabled{opacity:.45}.row{display:flex;gap:10px;flex-wrap:wrap}.row .btn{flex:1}
-.examples{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.chip{border:1px solid var(--line);background:#081a12;color:var(--muted);border-radius:999px;padding:7px 11px;cursor:pointer;font-size:13px}
-.step{display:flex;gap:12px;border:1px solid var(--line);border-radius:14px;padding:13px;margin:10px 0;background:#0a1d15}
-.num{width:30px;height:30px;flex:0 0 30px;border-radius:50%;display:grid;place-items:center;background:var(--panel2);border:1px solid var(--line);font-weight:800}
-.step.done{border-color:#276b47}.step.blocked{border-color:#7a2d2d}
+.btn{border:0;border-radius:14px;padding:13px 16px;font-weight:800;cursor:pointer;background:linear-gradient(135deg,var(--green),var(--green2));color:#03130a;box-shadow:0 8px 20px rgba(31,174,98,.35);transition:transform .35s var(--spring),box-shadow .25s,filter .25s;text-decoration:none}
+.btn:hover{filter:brightness(1.07);transform:translateY(-2px)}
+.btn:active{transform:scale(.96)}
+.btn.secondary{background:rgba(255,255,255,.05);color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.btn.gold{background:linear-gradient(135deg,#f4d98a,var(--gold));color:#241a02;box-shadow:0 8px 20px rgba(233,196,106,.3)}
+.btn.danger{background:linear-gradient(135deg,#ff8a8a,var(--red));color:#2a0505}
+.btn:disabled{opacity:.45;transform:none}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row .btn{flex:1}
+.notice{border:1px solid rgba(233,196,106,.4);background:rgba(60,45,8,.45);color:#ffe9b0;border-radius:16px;padding:13px 15px;margin-top:16px}
+.hero{border:1px solid var(--line);background:linear-gradient(150deg,rgba(26,66,44,.85),rgba(10,28,19,.8));backdrop-filter:blur(16px);border-radius:28px;padding:26px;box-shadow:0 22px 50px rgba(0,0,0,.4)}
+.hero h2{font-size:clamp(27px,6vw,42px);line-height:1.18;margin:10px 0}
+.hero p{color:var(--muted);max-width:720px}
+.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;margin-top:16px}
+.examples{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.chip{border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);border-radius:999px;padding:9px 14px;cursor:pointer;font-size:13.5px;transition:transform .35s var(--spring),background .25s,border-color .25s}
+.chip:hover{background:rgba(61,220,132,.14);border-color:rgba(61,220,132,.45);transform:translateY(-2px)}
+.chip:active{transform:scale(.95)}
+.step{display:flex;gap:12px;border:1px solid var(--line);border-radius:16px;padding:13px;margin:10px 0;background:rgba(6,20,13,.6);animation:rise .5s var(--ease) both}
+.num{width:30px;height:30px;flex:0 0 30px;border-radius:50%;display:grid;place-items:center;background:var(--card2);border:1px solid var(--line);font-weight:800}
+.step.done{border-color:rgba(61,220,132,.5)}.step.blocked{border-color:rgba(255,107,107,.55)}
 .tag{font-size:12px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
-.tag.high{color:#ffb1b1;border-color:#7a2d2d}.tag.mid{color:#ffd9a0;border-color:#6b5518}.tag.low{color:#a9e8c4;border-color:#276b47}
-.phone{max-width:300px;margin:auto;border:2px solid #2b5542;border-radius:34px;padding:14px;background:#050d09;min-height:430px}
-.screen{border:1px solid var(--line);border-radius:24px;padding:16px;min-height:400px;background:linear-gradient(180deg,#0d2419,#08170f)}
+.tag.high{color:#ffb1b1}.tag.mid{color:#ffd9a0}.tag.low{color:#a9e8c4}
+.phone{max-width:300px;margin:auto;border:2px solid rgba(190,230,200,.25);border-radius:36px;padding:14px;background:rgba(3,10,6,.9);min-height:430px;box-shadow:0 24px 50px rgba(0,0,0,.5)}
+.screen{border:1px solid var(--line);border-radius:26px;padding:16px;min-height:400px;background:linear-gradient(180deg,#0e2a1b,#07170f)}
 .screen .bar{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}
 .appgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px;text-align:center;font-size:12px;color:var(--muted)}
-.app{aspect-ratio:1;border-radius:18px;background:var(--panel2);border:1px solid var(--line);display:grid;place-items:center;font-size:26px;margin-bottom:5px}
-.cursor{margin-top:18px;border:1px dashed var(--gold);border-radius:12px;padding:10px;color:#ffe2a0;font-size:14px;min-height:58px}
-.log{font-family:ui-monospace,monospace;font-size:13px;white-space:pre-wrap;word-break:break-word;background:#050d09;border:1px solid var(--line);border-radius:12px;padding:13px;max-height:300px;overflow:auto}
-code{background:#050d09;border:1px solid var(--line);padding:2px 6px;border-radius:7px}
-pre{background:#050d09;border:1px solid var(--line);border-radius:12px;padding:14px;overflow:auto;font-size:13px}
-section.page{display:none}section.page.active{display:block}
-nav.bottom{position:fixed;left:0;right:0;bottom:0;background:rgba(7,19,14,.96);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 6px calc(9px + env(safe-area-inset-bottom));z-index:20}
-nav.bottom button{background:none;border:0;color:var(--muted);font-size:12px;cursor:pointer;padding:6px 10px;border-radius:10px}
-nav.bottom button.active{color:var(--green);background:var(--panel2)}
-.stopbar{position:fixed;right:16px;bottom:86px;z-index:21}
-.stopbar button{width:74px;height:74px;border-radius:50%;border:3px solid #ffb1b1;background:var(--red);color:#fff;font-weight:900;cursor:pointer}
-ul.clean{padding-left:20px;color:var(--muted)}ul.clean b{color:var(--text)}
-@media(max-width:820px){.grid{grid-template-columns:1fr}.hero{padding:19px}.wrap{padding:12px 12px 110px}}
+.app{aspect-ratio:1;border-radius:19px;background:var(--card2);border:1px solid var(--line);display:grid;place-items:center;font-size:26px;margin-bottom:5px;transition:transform .35s var(--spring)}
+.app:hover{transform:translateY(-4px) scale(1.05)}
+.cursor{margin-top:18px;border:1px dashed rgba(233,196,106,.6);border-radius:14px;padding:10px;color:#ffe9b0;font-size:14px;min-height:58px}
+.log{font-family:ui-monospace,monospace;font-size:13px;white-space:pre-wrap;word-break:break-word;background:rgba(3,10,6,.85);border:1px solid var(--line);border-radius:14px;padding:13px;max-height:300px;overflow:auto}
+code{background:rgba(3,10,6,.85);border:1px solid var(--line);padding:2px 6px;border-radius:7px}
+pre{background:rgba(3,10,6,.85);border:1px solid var(--line);border-radius:14px;padding:14px;overflow:auto;font-size:13px}
+ul.clean{padding-left:20px;color:var(--muted)}ul.clean b{color:var(--ink)}
+/* floating pill nav */
+nav.bottom{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));z-index:30;display:flex;gap:4px;padding:7px;border-radius:999px;background:rgba(8,24,16,.88);backdrop-filter:blur(18px);border:1px solid var(--line);box-shadow:0 18px 44px rgba(0,0,0,.55);max-width:calc(100vw - 16px)}
+nav.bottom button{background:none;border:0;color:var(--muted);font-size:11.5px;font-weight:700;cursor:pointer;padding:8px 13px;border-radius:999px;line-height:1.25;transition:all .35s var(--spring);white-space:nowrap}
+nav.bottom button.active{color:#03130a;background:linear-gradient(135deg,var(--green),var(--green2));transform:translateY(-3px);box-shadow:0 8px 18px rgba(31,174,98,.4)}
+nav.bottom button.stopnav{color:#ffb1b1;font-weight:900}
+nav.bottom button.stopnav:active{transform:scale(.92)}
+/* ===== chat first ===== */
+.chatcard{padding:0;overflow:hidden;border-radius:28px}
+.chathead{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:16px 18px 12px}
+.chathead h3{margin:0;font-size:19px}.chathead .sub{margin:2px 0 0;font-size:12.5px}
+.avatar{width:42px;height:42px;border-radius:50%;flex:0 0 42px;display:grid;place-items:center;font-size:21px;background:radial-gradient(circle at 32% 28%,#57e89b,#14532d 72%);border:2px solid rgba(233,196,106,.65);box-shadow:0 6px 18px rgba(31,174,98,.45);animation:float 5s ease-in-out infinite alternate}
+.keybar{margin:0 14px 6px;padding:14px;border:1px solid rgba(233,196,106,.35);background:rgba(60,45,8,.35);border-radius:18px;animation:rise .6s var(--ease) both}
+.keybar .row{align-items:stretch}.keybar input{margin:0}
+.keybar a.btn{display:grid;place-items:center;text-align:center}
+#chatMsgs{height:min(56dvh,580px);min-height:320px;overflow-y:auto;padding:14px 16px 8px;display:flex;flex-direction:column;gap:11px;scroll-behavior:smooth;scrollbar-width:thin}
+.msg{max-width:86%;padding:11px 15px;border-radius:20px;white-space:pre-wrap;word-break:break-word;font-size:15px;animation:pop .45s var(--spring) both;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:none}}
+.msg.me{align-self:flex-end;background:linear-gradient(135deg,var(--green),var(--green2));color:#03130a;border-bottom-right-radius:6px;font-weight:600}
+.msg.ai{align-self:flex-start;background:rgba(26,56,40,.85);border:1px solid var(--line);border-bottom-left-radius:6px}
+.msg.err{align-self:flex-start;background:rgba(70,20,20,.7);border:1px solid rgba(255,107,107,.5);color:#ffd7d7}
+.msg .who{display:block;font-size:11px;opacity:.75;margin-bottom:3px;font-weight:800;letter-spacing:.3px}
+.msg.typing span:last-child::after{content:"";display:inline-block;width:7px;height:7px;margin-left:6px;border-radius:50%;background:var(--green);animation:bounce .7s ease-in-out infinite alternate}
+@keyframes bounce{from{transform:translateY(2px);opacity:.4}to{transform:translateY(-4px);opacity:1}}
+.quick{display:flex;gap:8px;flex-wrap:wrap;padding:8px 16px 12px}
+.composer{display:flex;gap:9px;margin:0 12px 14px;padding:9px;border-radius:24px;background:rgba(4,16,10,.85);border:1px solid var(--line);align-items:flex-end;transition:border-color .25s,box-shadow .25s}
+.composer:focus-within{border-color:rgba(61,220,132,.55);box-shadow:0 0 0 3px rgba(61,220,132,.16),0 14px 34px rgba(0,0,0,.4)}
+.composer textarea{flex:1;margin:0;min-height:46px;max-height:130px;border:0;background:transparent;box-shadow:none;padding:11px 8px}
+.composer textarea:focus{box-shadow:none;border:0}
+.composer .btn{flex:0 0 auto;min-height:46px;border-radius:17px}
+.composer .iconbtn{width:46px;padding:11px 0}
+.hint{text-align:center;color:var(--faint);font-size:12.5px;margin-top:12px}
+@media(max-width:560px){.brand p{display:none}.brand h1{font-size:17px}#bridgeText{display:none}.msg{max-width:92%}nav.bottom button{padding:8px 10px;font-size:11px}#chatMsgs{height:min(58dvh,580px)}}
+@media(max-width:820px){.grid{grid-template-columns:1fr}.hero{padding:20px}.wrap{padding-left:12px;padding-right:12px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
+<div class="bg" aria-hidden="true"><div class="orb a"></div><div class="orb b"></div>
+<svg viewBox="0 0 1440 320" preserveAspectRatio="none"><path fill="#14532d" d="M0,192 C240,96 480,288 720,192 C960,96 1200,288 1440,160 L1440,320 L0,320 Z"/></svg>
+<svg class="w2" viewBox="0 0 1440 320" preserveAspectRatio="none"><path fill="#1fae62" d="M0,224 C260,128 520,320 780,224 C1040,128 1240,288 1440,208 L1440,320 L0,320 Z"/></svg></div>
 <div class="wrap">
 <header>
   <div class="brand"><img src="icon.svg" alt="NextGen Safe Agent logo">
@@ -64,7 +123,39 @@ ul.clean{padding-left:20px;color:var(--muted)}ul.clean b{color:var(--text)}
   <span class="pill"><span class="dot" id="bridgeDot"></span><span id="bridgeText">ওয়েবসাইট মোড</span></span>
 </header>
 
-<section class="page active" id="page-home">
+
+<section class="page active" id="page-chat">
+  <div class="card chatcard">
+    <div class="chathead">
+      <div style="display:flex;gap:11px;align-items:center"><div class="avatar">🛡️</div>
+      <div><h3>আসসালামু আলাইকুম 🌸</h3><p class="sub" id="chatStatus">মডেল: openrouter/free</p></div></div>
+      <button class="btn secondary" id="clearChat" style="padding:8px 12px">নতুন চ্যাট</button>
+    </div>
+    <div class="keybar" id="keyBar">
+      <label for="chatKey">🔑 OpenRouter API Key বসান (একবারই — এই ফোনেই থাকবে)</label>
+      <div class="row" style="margin-top:8px">
+        <input id="chatKey" type="password" autocomplete="off" placeholder="sk-or-v1-..." style="flex:2">
+        <button class="btn" id="saveChatKey" style="flex:1">সংরক্ষণ</button>
+        <a class="btn secondary" href="https://openrouter.ai/keys" target="_blank" rel="noopener" style="flex:1">ফ্রি কী নিন</a>
+      </div>
+      <p class="sub" style="margin:8px 0 0">কী না থাকলে উপরের “ফ্রি কী নিন” চাপুন → Create Key → কপি করে এখানে বসান। কাউকে কী পাঠাবেন না।</p>
+    </div>
+    <div id="chatMsgs" aria-live="polite"></div>
+    <div class="quick">
+      <button class="chip" data-q="আসসালামু আলাইকুম, তুমি কে?">সালাম দিই</button>
+      <button class="chip" data-q="আমার বটের জন্য একটা সুন্দর পোস্ট লিখে দাও">পোস্ট লেখো</button>
+      <button class="chip" data-q="আজকের জন্য ৩টা টেক ভিডিওর আইডিয়া দাও">ভিডিও আইডিয়া</button>
+    </div>
+    <div class="composer">
+      <button class="btn secondary iconbtn" id="micBtn" title="ভয়েসে বলুন" hidden>🎤</button>
+      <textarea id="chatInput" rows="1" placeholder="এখানে লিখুন…"></textarea>
+      <button class="btn" id="sendBtn">পাঠান ➤</button>
+    </div>
+  </div>
+  <p class="hint">ফোন কন্ট্রোলের কাজের জন্য নিচের “এজেন্ট” ট্যাব — অনুমতি ছাড়া কিছু হবে না ইনশাআল্লাহ।</p>
+</section>
+
+<section class="page" id="page-home">
   <div class="hero">
     <span class="pill">🛡️ NOCA-স্টাইল নিরাপদ এজেন্ট</span>
     <h2>এজেন্ট কাজের পরিকল্পনা করবে,<br>সিদ্ধান্ত নেবেন আপনি।</h2>
@@ -118,11 +209,12 @@ ul.clean{padding-left:20px;color:var(--muted)}ul.clean b{color:var(--text)}
   <div class="card"><h3>🧠 মডেল / API সেটিংস</h3>
     <p class="sub">আপনার নিজের API ব্যবহার করুন। কী শুধু এই ব্রাউজারের localStorage-এ থাকে — GitHub-এ যায় না।</p>
     <label>API Base URL (OpenAI-compatible)</label><input id="apiBase" placeholder="https://openrouter.ai/api/v1">
-    <label>Model</label><input id="apiModel" placeholder="যেমন: openai/gpt-4o-mini">
+    <label>Model (খালি রাখলে ফ্রি মডেল চলবে)</label><input id="apiModel" list="modelList" placeholder="openrouter/free">
+    <datalist id="modelList"><option value="openrouter/free"></option><option value="google/gemma-4-31b-it:free"></option><option value="nvidia/nemotron-3-ultra-550b-a55b:free"></option></datalist>
     <label>API Key (নিজের)</label><input id="apiKey" type="password" autocomplete="off" placeholder="••••••••">
     <div class="row"><button class="btn" id="saveModel">সংরক্ষণ করুন</button><button class="btn secondary" id="testModel">সংযোগ পরীক্ষা</button></div>
     <p class="sub" id="modelStatus" style="margin-top:12px"></p>
-    <div class="notice">কী ছাড়াও পরিকল্পনা ও স্যান্ডবক্স ডেমো চলবে। আসল AI পরিকল্পনার জন্য ডেভেলপার এই সেটিংস ব্যবহার করবেন — চুক্তি docs/BRIDGE_CONTRACT.md-এ আছে।</div>
+    <div class="notice">চ্যাটের জন্য শুধু API Key-ই যথেষ্ট — Model খালি রাখলে <b>openrouter/free</b> (ফ্রি) চলবে আলহামদুলিল্লাহ।</div>
   </div>
 </section>
 
@@ -152,11 +244,12 @@ ul.clean{padding-left:20px;color:var(--muted)}ul.clean b{color:var(--text)}
 </section>
 </div>
 
-<div class="stopbar"><button id="stopBtn">STOP</button></div>
 <nav class="bottom">
-  <button data-page="home" class="active">🏠<br>এজেন্ট</button>
+  <button data-page="chat" class="active">💬<br>চ্যাট</button>
+  <button data-page="home">🏠<br>এজেন্ট</button>
   <button data-page="model">🧠<br>মডেল</button>
   <button data-page="dev">👨‍💻<br>ডেভেলপার</button>
+  <button id="stopBtn" class="stopnav">🛑<br>STOP</button>
 </nav>
 <script>
 "use strict";
@@ -183,7 +276,7 @@ function makePlan(task){const risk=riskOf(task);const steps=[{type:"verify",labe
  return steps.map((s,i)=>({id:i+1,...s,state:"pending"}))}
 function renderPlan(){const box=$("#planBox");if(!currentPlan.length){box.innerHTML="";return}
  box.innerHTML="<h4 style='margin:18px 0 4px'>পরিকল্পনা — ধাপে ধাপে অনুমতি দিন</h4>"+
-  currentPlan.map(s=>`<div class="step ${s.state==="done"?"done":s.state==="blocked"?"blocked":""}"><div class="num">${s.state==="done"?"✓":s.id}</div><div style="flex:1"><div>${s.label}</div><span class="tag ${s.risk}">${s.risk==="high"?"উচ্চ ঝুঁকি":s.risk==="mid"?"মাঝারি ঝুঁকি":"কম ঝুঁকি"}</span> <span class="tag">${s.type}</span></div></div>`).join("")+
+  currentPlan.map((s,i)=>`<div style="animation-delay:${i*70}ms" class="step ${s.state==="done"?"done":s.state==="blocked"?"blocked":""}"><div class="num">${s.state==="done"?"✓":s.id}</div><div style="flex:1"><div>${s.label}</div><span class="tag ${s.risk}">${s.risk==="high"?"উচ্চ ঝুঁকি":s.risk==="mid"?"মাঝারি ঝুঁকি":"কম ঝুঁকি"}</span> <span class="tag">${s.type}</span></div></div>`).join("")+
   `<div class="row" style="margin-top:12px"><button class="btn" id="approveBtn" ${stepIndex>=currentPlan.length?"disabled":""}>✅ এই ধাপে অনুমতি দিলাম</button><button class="btn danger" id="rejectBtn" ${stepIndex>=currentPlan.length?"disabled":""}>✋ থামান</button></div><p class="sub" style="margin-top:10px">${refreshBridge()?"APK ব্রিজে ধাপ পাঠানো হবে।":"ওয়েবসাইট মোড: শুধু স্যান্ডবক্স ডেমো — আসল ফোনে কিছু হবে না।"}</p>`;
  const ab=$("#approveBtn"),rb=$("#rejectBtn");if(ab)ab.onclick=approveStep;
  if(rb)rb.onclick=()=>{stopped=true;log("ব্যবহারকারী থামিয়েছেন ✋");$("#cursorBox").textContent="✋ থামানো হয়েছে।"}}
@@ -212,24 +305,109 @@ $("#stopBtn").onclick=()=>{stopped=true;const b=bridge();try{if(b&&b.stopAll)b.s
  log("🛑 STOP চাপা হয়েছে — সব বন্ধ");$("#cursorBox").textContent="🛑 STOP! সব কাজ বন্ধ।"};
 $("#clearLog").onclick=()=>{localStorage.removeItem("ngsa_log");renderLog()};
 const saved=JSON.parse(localStorage.getItem("ngsa_model")||"{}");
-$("#apiBase").value=saved.base||"https://openrouter.ai/api/v1";$("#apiModel").value=saved.model||"";$("#apiKey").value=saved.key||"";
+$("#apiBase").value=saved.base||"https://openrouter.ai/api/v1";$("#apiModel").value=saved.model||"openrouter/free";$("#apiKey").value=saved.key||"";
 $("#saveModel").onclick=()=>{localStorage.setItem("ngsa_model",JSON.stringify({base:$("#apiBase").value.trim(),model:$("#apiModel").value.trim(),key:$("#apiKey").value.trim()}));
  $("#modelStatus").textContent="✅ সংরক্ষিত (শুধু এই ব্রাউজারে)।";log("মডেল সেটিংস সংরক্ষিত")};
 $("#testModel").onclick=async()=>{const base=$("#apiBase").value.trim().replace(/\/$/,""),key=$("#apiKey").value.trim();
- if(!base){$("#modelStatus").textContent="আগে API Base URL দিন।";return}
+ if(!key){$("#modelStatus").textContent="আগে API Key বসান স্যার 🌸";return}
  $("#modelStatus").textContent="পরীক্ষা চলছে…";
- try{const r=await fetch(base+"/models",{headers:key?{Authorization:"Bearer "+key}:{}});
-  $("#modelStatus").textContent=r.ok?"✅ সংযোগ ঠিক আছে আলহামদুলিল্লাহ।":"⚠️ সার্ভার উত্তর: HTTP "+r.status;
-  log("মডেল সংযোগ পরীক্ষা: HTTP "+r.status)}
- catch(e){$("#modelStatus").textContent="⚠️ সংযোগ হয়নি (নেটওয়ার্ক/CORS হতে পারে)। APK-তে নেটিভ কল ব্যবহার হবে।";log("মডেল সংযোগ ব্যর্থ")}};
+ try{const r=await fetch(base+"/auth/key",{headers:{Authorization:"Bearer "+key}});
+  $("#modelStatus").textContent=r.ok?"✅ কী ঠিক আছে আলহামদুলিল্লাহ — চ্যাট চলবে।":r.status===401?"⚠️ কী ভুল — আবার কপি করে বসান।":"⚠️ সার্ভার উত্তর: HTTP "+r.status;
+  log("কী পরীক্ষা: HTTP "+r.status)}
+ catch(e){$("#modelStatus").textContent="⚠️ সংযোগ হয়নি — ইন্টারনেট দেখে আবার চেষ্টা করুন।";log("কী পরীক্ষা ব্যর্থ")}};
 $("#copyContract").onclick=async()=>{try{const txt=await (await fetch("bridge-contract.json")).text();
   await navigator.clipboard.writeText(txt);$("#copyStatus").textContent="✅ কপি হয়েছে — ডেভেলপারকে পাঠিয়ে দিন।"}
  catch(e){$("#copyStatus").textContent="কপি হয়নি — bridge-contract.json ফাইলটি পাঠান।"}};
-document.querySelectorAll("nav.bottom button").forEach(b=>b.onclick=()=>{
- document.querySelectorAll("nav.bottom button").forEach(x=>x.classList.remove("active"));b.classList.add("active");
+document.querySelectorAll("nav.bottom button[data-page]").forEach(b=>b.onclick=()=>{
+ document.querySelectorAll("nav.bottom button[data-page]").forEach(x=>x.classList.remove("active"));b.classList.add("active");
  document.querySelectorAll("section.page").forEach(p=>p.classList.remove("active"));
  $("#page-"+b.dataset.page).classList.add("active");window.scrollTo(0,0)});
 setInterval(()=>{$("#clock").textContent=new Date().toLocaleTimeString("bn-BD",{hour:"2-digit",minute:"2-digit"})},1000);
+
+/* ===== চ্যাট (OpenRouter) ===== */
+const SYSTEM_PROMPT="তুমি NextGen Safe Agent-এর সহকারী। সবসময় সহজ, মিষ্টি বাংলায় উত্তর দাও। প্রথম উত্তরে আসসালামু আলাইকুম বলতে পারো, কখনো নমস্কার নয়। উত্তর সংক্ষিপ্ত ও কাজের রাখো। তুমি ফোন কন্ট্রোল করতে পারো না — এমন দাবি করবে না; ফোনের কাজের জন্য এজেন্ট ট্যাব ও ব্যবহারকারীর অনুমতি লাগে বলে জানাবে। পাসওয়ার্ড/OTP/PIN কখনো চাইবে না।";
+let chatHistory=JSON.parse(localStorage.getItem("ngsa_chat")||"[]");
+let sending=false,abortCtl=null;
+function modelCfg(){const m=JSON.parse(localStorage.getItem("ngsa_model")||"{}");
+ return{base:(m.base||"https://openrouter.ai/api/v1").replace(/\/$/,""),model:m.model||"openrouter/free",key:m.key||""}}
+function refreshChatHead(){const c=modelCfg();
+ $("#chatStatus").textContent="মডেল: "+c.model+(c.key?" · কী বসানো আছে ✅":" · কী বসানো নেই");
+ $("#keyBar").style.display=c.key?"none":"block";
+ if(c.key&&!$("#chatKey").value)$("#chatKey").value=c.key}
+function saveKeyFromChat(){const key=$("#chatKey").value.trim().replace(/\s+/g,"");
+ if(!key)return false;const m=JSON.parse(localStorage.getItem("ngsa_model")||"{}");
+ m.key=key;m.base=m.base||"https://openrouter.ai/api/v1";m.model=m.model||"openrouter/free";
+ localStorage.setItem("ngsa_model",JSON.stringify(m));$("#apiKey").value=key;refreshChatHead();return true}
+$("#saveChatKey").onclick=()=>{if(saveKeyFromChat()){addMsg("ai","✅ কী সংরক্ষিত আলহামদুলিল্লাহ। এখন নিচে লিখে “পাঠান” চাপুন স্যার 🌸");log("চ্যাটের কী সংরক্ষিত")}
+ else alert("আগে কী বসান স্যার 🌸")};
+function addMsg(role,text){const box=$("#chatMsgs");const d=document.createElement("div");
+ d.className="msg "+(role==="user"?"me":role==="err"?"err":"ai");
+ const who=document.createElement("span");who.className="who";
+ who.textContent=role==="user"?"আপনি":role==="err"?"সমস্যা":"Safe Agent";
+ const body=document.createElement("span");body.textContent=text;
+ d.append(who,body);box.appendChild(d);box.scrollTop=box.scrollHeight;return body}
+function renderChat(){const box=$("#chatMsgs");box.innerHTML="";
+ if(!chatHistory.length)addMsg("ai","আসসালামু আলাইকুম স্যার 🌸 আমি আপনার Safe Agent। নিচে লিখুন, আমি উত্তর দেবো ইনশাআল্লাহ।");
+ chatHistory.forEach(m=>addMsg(m.role==="user"?"user":"ai",m.content))}
+function persistChat(){localStorage.setItem("ngsa_chat",JSON.stringify(chatHistory.slice(-40)))}
+$("#clearChat").onclick=()=>{chatHistory=[];persistChat();renderChat()};
+document.querySelectorAll("[data-q]").forEach(c=>c.onclick=()=>{$("#chatInput").value=c.dataset.q;sendChat()});
+const chatInput=$("#chatInput");
+chatInput.addEventListener("input",()=>{chatInput.style.height="auto";chatInput.style.height=Math.min(chatInput.scrollHeight,130)+"px"});
+chatInput.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendChat()}});
+$("#sendBtn").onclick=()=>{if(sending){if(abortCtl)abortCtl.abort()}else sendChat()};
+function errText(status,detail){
+ if(status===401)return"⚠️ API Key ভুল মনে হচ্ছে স্যার। মডেল ট্যাবে গিয়ে কীটা আবার কপি করে বসান।";
+ if(status===402)return"⚠️ এই মডেলের জন্য ব্যালেন্স লাগবে। মডেল ট্যাবে Model-এ openrouter/free লিখুন।";
+ if(status===404)return"⚠️ এই মডেল পাওয়া যায়নি। মডেল ট্যাবে Model-এ openrouter/free লিখুন।";
+ if(status===429)return"⚠️ ফ্রি মডেলের সীমা শেষ/ব্যস্ত — একটু পরে আবার চেষ্টা করুন স্যার।";
+ return"⚠️ উত্তর আসেনি (HTTP "+status+")। "+(detail||"আবার চেষ্টা করুন।")}
+async function sendChat(){const text=chatInput.value.trim();if(!text||sending)return;
+ if(!modelCfg().key&&!saveKeyFromChat()){
+   addMsg("err","আগে উপরে OpenRouter API Key বসিয়ে “সংরক্ষণ” চাপুন স্যার 🌸 কী না থাকলে “ফ্রি কী নিন” থেকে নিন।");
+   $("#keyBar").style.display="block";$("#chatKey").focus();return}
+ const cfg=modelCfg();
+ chatHistory.push({role:"user",content:text});persistChat();addMsg("user",text);
+ chatInput.value="";chatInput.style.height="auto";
+ sending=true;abortCtl=new AbortController();
+ const btn=$("#sendBtn");btn.textContent="থামান ✋";btn.classList.add("danger");
+ const body=addMsg("ai","ভাবছি…");body.parentElement.classList.add("typing");
+ let answer="";
+ try{
+  const r=await fetch(cfg.base+"/chat/completions",{method:"POST",signal:abortCtl.signal,
+   headers:{"Content-Type":"application/json",Authorization:"Bearer "+cfg.key,
+    "HTTP-Referer":location.origin,"X-Title":"NextGen Safe Agent"},
+   body:JSON.stringify({model:cfg.model,stream:true,
+    messages:[{role:"system",content:SYSTEM_PROMPT},...chatHistory.slice(-20)]})});
+  if(!r.ok){let detail="";try{const j=await r.json();detail=(j.error&&j.error.message)||""}catch(e){}
+   throw{status:r.status,detail}}
+  const reader=r.body.getReader(),dec=new TextDecoder();let buf="";
+  while(true){const{done,value}=await reader.read();if(done)break;
+   buf+=dec.decode(value,{stream:true});const lines=buf.split("\n");buf=lines.pop();
+   for(const line of lines){const t=line.trim();if(!t.startsWith("data:"))continue;
+    const data=t.slice(5).trim();if(data==="[DONE]")continue;
+    try{const j=JSON.parse(data);const delta=j.choices&&j.choices[0]&&j.choices[0].delta;
+     if(delta&&delta.content){answer+=delta.content;body.textContent=answer;
+      $("#chatMsgs").scrollTop=$("#chatMsgs").scrollHeight}}catch(e){}}}
+  if(!answer)throw{status:0,detail:"খালি উত্তর এসেছে — আবার পাঠান।"};
+  chatHistory.push({role:"assistant",content:answer});persistChat();log("চ্যাট উত্তর এসেছে ✅");
+ }catch(e){
+  body.parentElement.remove();
+  if(e&&e.name==="AbortError"){if(answer){chatHistory.push({role:"assistant",content:answer});persistChat();addMsg("ai",answer)}
+   addMsg("err","✋ থামানো হয়েছে।")}
+  else if(e&&e.status!==undefined)addMsg("err",errText(e.status,e.detail));
+  else addMsg("err","⚠️ ইন্টারনেট সংযোগ পাইনি স্যার — নেট দেখে আবার পাঠান।");
+  log("চ্যাট ব্যর্থ: "+((e&&e.status)||(e&&e.name)||"network"));
+ }finally{sending=false;abortCtl=null;btn.textContent="পাঠান ➤";btn.classList.remove("danger");
+  body.parentElement&&body.parentElement.classList.remove("typing")}}
+/* ভয়েস ইনপুট (থাকলে) */
+(function(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return;
+ const mic=$("#micBtn");mic.hidden=false;
+ mic.onclick=()=>{const rec=new SR();rec.lang="bn-BD";rec.interimResults=false;
+  mic.textContent="🔴";rec.onresult=e=>{chatInput.value=e.results[0][0].transcript;
+   chatInput.dispatchEvent(new Event("input"))};
+  rec.onend=()=>mic.textContent="🎤";rec.onerror=()=>mic.textContent="🎤";rec.start()}})();
+renderChat();refreshChatHead();
 refreshBridge();renderLog();
 </script>
 </body>
