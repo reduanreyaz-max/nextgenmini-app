@@ -706,6 +706,61 @@ body{background:radial-gradient(130% 70% at 50% -10%,#2c2c31 0%,#141416 48%,#080
 #pg-home .gcard .play{background:linear-gradient(145deg,#ff5da2,#ff2e7e)!important;color:#fff!important;
  box-shadow:0 8px 18px rgba(255,46,126,.45)!important}
 #pg-home #homeScreenBtn{border-radius:999px!important;font-size:15px!important;padding:13px!important}
+
+/* ===== DEMO UI 2026-12-27: Matte / Light / Cherry, demo home ===== */
+#pg-home .balcard{order:1}#pg-home #demoPlay{order:2}#pg-home .tiles{order:3}
+#pg-home h2.sec:nth-of-type(2){order:4}#pg-home .games{order:5}
+#pg-home .streak{order:6}#pg-home .promorow{order:7}#pg-home .wheelbanner{order:8}
+#pg-home .ticker{order:9}#pg-home h2.sec:nth-of-type(1){order:10}
+#pg-home .themeGrid{order:11;grid-template-columns:repeat(3,1fr)!important}
+#pg-home .dots{display:none!important}#pg-home #homeScreenBtn{order:12}
+#demoPlay{width:100%;padding:17px;font-size:18px;font-weight:800;border-radius:20px;margin-top:14px}
+.demoProg{height:7px;border-radius:99px;background:rgba(127,127,140,.28);margin-top:14px;overflow:hidden;max-width:62%}
+.demoProg i{display:block;height:100%;width:72%;border-radius:99px;background:#e5484d}
+#pg-home .tile{background:#161619!important;color:#f5f5f4!important;border:1px solid #26262c!important}
+body[data-theme="pink"] #pg-home .tile{background:#221116!important;color:#f7ecee!important;border-color:#3a1d24!important}
+/* game rows like demo */
+#pg-home .games{flex-direction:column;overflow:visible}
+#pg-home .gcard{min-width:0;width:100%;min-height:0;display:flex;align-items:center;gap:14px;padding:14px}
+#pg-home .gcard .emo{font-size:44px;flex:none}
+#pg-home .gcard h3{margin-top:0}
+#pg-home .gcard .play{position:static;margin-left:auto;width:auto;height:auto;padding:9px 18px;border-radius:999px;font-size:13.5px;font-weight:800}
+/* Clean Light theme */
+body[data-theme="light"]{background:#f5f5f2!important;color:#17171a!important}
+body[data-theme="light"] .brand{background:none!important;-webkit-text-fill-color:#17171a;color:#17171a!important}
+body[data-theme="light"] .uname,body[data-theme="light"] h2.sec{color:#17171a!important;text-shadow:none!important}
+body[data-theme="light"] .greet,body[data-theme="light"] .balcard .lbl{color:#6f6f76!important}
+body[data-theme="light"] .balcard,body[data-theme="light"] #pg-home .streak,
+body[data-theme="light"] #pg-home .promorow,body[data-theme="light"] #pg-home .wheelbanner,
+body[data-theme="light"] #pg-home .gcard,body[data-theme="light"] .ticker,
+body[data-theme="light"] .tcard{background:#ffffff!important;color:#17171a!important;
+ border:1px solid #e4e4de!important;box-shadow:0 8px 22px rgba(0,0,0,.06)!important}
+body[data-theme="light"] .balcard .today{color:#17171a!important}
+body[data-theme="light"] .balcard .today b{color:#c92a2a!important}
+body[data-theme="light"] #pg-home .tile{background:#ffffff!important;color:#17171a!important;border:1px solid #e4e4de!important}
+body[data-theme="light"] .btn{background:#17171a!important;color:#fff!important;box-shadow:none!important}
+body[data-theme="light"] .btn.ghost{background:#fff!important;color:#17171a!important;border:1px solid #e4e4de!important}
+body[data-theme="light"] #streakBtn,body[data-theme="light"] .wheelbanner .btn,
+body[data-theme="light"] #pg-home .gcard .play{background:#17171a!important;color:#fff!important;box-shadow:none!important}
+body[data-theme="light"] .promorow input{background:#fff!important;color:#17171a!important;border:1px dashed #c9c9c2!important}
+body[data-theme="light"] .promorow .btn{background:#17171a!important;color:#fff!important}
+body[data-theme="light"] .gcard p{color:#6f6f76!important}
+body[data-theme="light"] nav{background:#ffffff!important;border-top:1px solid #e4e4de!important}
+body[data-theme="light"] nav button{color:#6f6f76!important}
+body[data-theme="light"] nav button.on{color:#17171a!important}
+body[data-theme="light"] .sheet{background:#ffffff!important;color:#17171a!important}
+body[data-theme="light"] .sheet .sub{color:#6f6f76!important}
+body[data-theme="light"] .pill{background:#fff!important;color:#17171a!important;border:1px solid #e4e4de!important}
+body[data-theme="light"] .pill.cherry{background:#17171a!important;color:#fff!important}
+body[data-theme="light"] .avatar{background:#fff!important;border:1px solid #e4e4de!important}
+body[data-theme="light"] .sday .circ{color:#17171a!important;border-color:#e4e4de!important}
+
+#pg-home .tile:nth-child(n){background:#161619!important;color:#f5f5f4!important;border:1px solid #26262c!important}
+body[data-theme="pink"] #pg-home .tile:nth-child(n){background:#221116!important;color:#f7ecee!important;border-color:#3a1d24!important}
+body[data-theme="light"] #pg-home .balcard{background:#ffffff!important;color:#17171a!important;border:1px solid #e4e4de!important;box-shadow:0 8px 22px rgba(0,0,0,.06)!important}
+body[data-theme="light"] #pg-home .tile:nth-child(n){background:#ffffff!important;color:#17171a!important;border:1px solid #e4e4de!important}
+#pg-home .gcard h3{flex:none;width:122px}
+#pg-home .gcard p{flex:1}
 </style></head><body>
 <div class="orb a"></div><div class="orb b"></div><div class="orb c"></div>
 <div id="forceJoin" role="dialog" aria-label="চ্যানেল জয়েন">
@@ -739,15 +794,16 @@ body{background:radial-gradient(130% 70% at 50% -10%,#2c2c31 0%,#141416 48%,#080
  <div class="balcard glass"><div class="lbl">🍒 আপনার চেরি</div>
   <div class="amt"><span id="balBig">0</span> 🍒</div>
   <div class="today">আজ <b id="todayAmt">+0</b> · ≈ ৳<span id="balUsd">0.00</span></div>
-  <div class="balMascot mascot-slot"></div>
+  <div class="demoProg"><i></i></div><div class="balMascot mascot-slot"></div>
   <div class="row"><button class="btn" onclick="go('profile',document.querySelector('[data-pg=profile]'))">💸 তুলুন</button>
   <button class="btn ghost" onclick="go('tasks',document.querySelector('[data-pg=tasks]'))">🚀 আরও আয় করুন</button></div></div>
+ <button class="btn" id="demoPlay" onclick="go('games',document.querySelector('nav .center'))">গেম খেলুন</button>
  <button class="btn" id="homeScreenBtn" style="width:100%;margin:12px 0;font-size:17px;padding:16px" onclick="addHomeScreen()">🏠 হোম স্ক্রিনে যোগ করুন</button>
  <div class="tiles">
-  <div class="tile glass" onclick="go('friends',document.querySelector('[data-pg=friends]'))"><div class="tic">👥</div><b>আমন্ত্রণ</b></div>
-  <div class="tile glass" onclick="go('games',document.querySelector('nav .center'))"><div class="tic">🎮</div><b>গেম</b></div>
-  <div class="tile glass" onclick="openHistory()"><div class="tic">🧾</div><b>ইতিহাস</b></div>
-  <div class="tile glass" onclick="go('profile',document.querySelector('[data-pg=profile]'))"><div class="tic">🏅</div><b>ব্যাজ</b></div></div>
+  <div class="tile glass" onclick="go('tasks',document.querySelector('[data-pg=tasks]'))"><div class="tic">📋</div><b>টাস্ক</b></div>
+  <div class="tile glass" onclick="go('friends',document.querySelector('[data-pg=friends]'))"><div class="tic">👥</div><b>রেফার</b></div>
+  <div class="tile glass" onclick="go('profile',document.querySelector('[data-pg=profile]'))"><div class="tic">💸</div><b>উইথড্র</b></div>
+  <div class="tile glass" onclick="openHistory()"><div class="tic">🧾</div><b>ইতিহাস</b></div></div>
  <div class="promorow glass"><b>🎟️ প্রোমো কোড</b>
   <div class="prow" style="margin-top:11px"><input id="promoIn" placeholder="কোড লিখুন (যেমন BLACKCHERRY)">
   <button class="btn" onclick="redeemPromo()">রিডিম</button></div></div>
@@ -1498,17 +1554,16 @@ function redeemPromo(){const code=$('promoIn').value.trim().toUpperCase();if(!co
  else toast('❌ ভুল কোড');}
 /* ===== THEME SAMPLES: tap a card to apply ===== */
 const THEMES=[
- {id:'bw',name:'🖤 Black Cherry',sub:'ব্ল্যাক-অ্যান্ড-হোয়াইট প্রিমিয়াম',prev:'linear-gradient(145deg,#3a3c44,#050506 70%)',bar:'linear-gradient(90deg,#fff,#9ba0aa)'},
- {id:'purple',name:'🌌 Midnight Purple',sub:'গাঢ় বেগুনি + ভায়োলেট গ্লো',prev:'linear-gradient(145deg,#7c3aed,#160a33 72%)',bar:'linear-gradient(90deg,#e9d5ff,#a855f7)'},
- {id:'pink',name:'🍒 Neon Cherry',sub:'নিয়ন গোলাপি, ঝলমলে',prev:'linear-gradient(145deg,#ff4d8d,#2b0516 72%)',bar:'linear-gradient(90deg,#ffd6e7,#ff4d8d)'},
- {id:'emerald',name:'💎 Emerald Gold',sub:'পান্না সবুজ + সোনালি',prev:'linear-gradient(145deg,#059669,#03140d 72%)',bar:'linear-gradient(90deg,#fcd34d,#059669)'}];
+ {id:'bw',name:'১ Matte',sub:'Matte Black',prev:'linear-gradient(145deg,#26262c,#0c0c0e 72%)',bar:'linear-gradient(90deg,#fff,#9c9ca4)'},
+ {id:'light',name:'২ Light',sub:'Clean Light',prev:'linear-gradient(145deg,#ffffff,#e9e9e2 72%)',bar:'linear-gradient(90deg,#17171a,#c92a2a)'},
+ {id:'pink',name:'৩ Cherry',sub:'Deep Cherry',prev:'linear-gradient(145deg,#3a1d24,#170b0e 72%)',bar:'linear-gradient(90deg,#ff8a8e,#e5484d)'}];
 function applyTheme(id){document.body.dataset.theme=id;localStorage.setItem('fp_theme',id);
  document.querySelectorAll('.tcard').forEach(c=>c.classList.toggle('sel',c.dataset.theme===id));hap();}
 document.querySelectorAll('.themeGrid').forEach(gr=>{gr.innerHTML=THEMES.map(t=>
  `<div class="tcard glass" data-theme="${t.id}" onclick="applyTheme('${t.id}')"><span class="tick">✓</span>
   <div class="prev" style="background:${t.prev}"><i style="background:${t.bar}"></i></div>
   <b>${t.name}</b><small>${t.sub} · ট্যাপ করলেই লাগবে</small></div>`).join('');});
-if(!localStorage.getItem('fp_theme_bw20261227')){localStorage.setItem('fp_theme_bw20261227','1');localStorage.setItem('fp_theme','bw');}applyTheme(localStorage.getItem('fp_theme')||'bw');
+if(!localStorage.getItem('fp_theme_bw20261227')){localStorage.setItem('fp_theme_bw20261227','1');localStorage.setItem('fp_theme','bw');}applyTheme(['bw','light','pink'].includes(localStorage.getItem('fp_theme'))?localStorage.getItem('fp_theme'):'bw');
 function addHomeScreen(){try{if(tg&&typeof tg.addToHomeScreen==='function'){tg.addToHomeScreen();toast('🏠 হোম স্ক্রিনে যোগ করার অনুমতি দিন');setTimeout(checkHomeScreen,1500);}else{toast('এই Telegram-এ হোম স্ক্রিন অপশন পাওয়া যাচ্ছে না');}}catch(e){toast('হোম স্ক্রিনে যোগ করা যায়নি');}}
 function checkHomeScreen(){try{if(tg&&typeof tg.checkHomeScreenStatus==='function'){tg.checkHomeScreenStatus(function(st){if(st==='added'){var b=document.getElementById('homeScreenBtn');if(b)b.style.display='none';}});}}catch(e){}}
 setTimeout(checkHomeScreen,800);
