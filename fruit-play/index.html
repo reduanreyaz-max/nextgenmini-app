@@ -628,6 +628,29 @@ body.fs #sodaFx{display:none}
 .fjbtn.verify{background:linear-gradient(135deg,#22c55e,#15803d);color:#fff}
 .fjbtn.later{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.4)}
 .fjnote{font-size:12.5px;opacity:.75;margin-top:11px;line-height:1.5}
+
+/* ===== BW LIVE 2026-12-27 (owner order): Black & White UI, no water =====
+   Removes the water-like blurred orbs + soda tap-ripple, calms glass,
+   smaller popups/toast. Logic untouched. */
+.orb{display:none!important}
+#sodaFx{display:none!important}
+body{background:radial-gradient(130% 70% at 50% -10%,#2c2c31 0%,#141416 48%,#080809 100%)!important}
+.glass,.sheet,nav,.btn.ghost,.pad button,.diff button,input{
+ -webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.balcard,.wheelbanner,.streak{box-shadow:0 16px 36px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.4)!important}
+.btn{transition:transform .14s ease!important}
+.btn:active{transform:scale(.97)!important}
+/* smaller popups */
+.sheet{max-width:400px!important;padding:18px 18px 26px!important;border-radius:26px 26px 0 0!important}
+.sheet h2{font-size:21px!important}
+.sheet .sub{font-size:13.5px!important;margin:5px 0 12px!important}
+.fjcard{max-width:340px!important;padding:18px 16px 16px!important;border-radius:22px!important}
+.fjcard h2{font-size:19px!important}
+.fjcard p{font-size:13.5px!important}
+.fjbtn{padding:12px 14px!important;font-size:14.5px!important;border-radius:14px!important}
+.toast{padding:8px 15px!important;border-radius:999px!important;font-size:13px!important;bottom:100px!important}
+.wheelbox{width:272px!important;height:272px!important}
+#wheel{width:272px!important;height:272px!important}
 </style></head><body>
 <div class="orb a"></div><div class="orb b"></div><div class="orb c"></div>
 <div id="forceJoin" role="dialog" aria-label="চ্যানেল জয়েন">
@@ -1430,7 +1453,7 @@ document.querySelectorAll('.themeGrid').forEach(gr=>{gr.innerHTML=THEMES.map(t=>
  `<div class="tcard glass" data-theme="${t.id}" onclick="applyTheme('${t.id}')"><span class="tick">✓</span>
   <div class="prev" style="background:${t.prev}"><i style="background:${t.bar}"></i></div>
   <b>${t.name}</b><small>${t.sub} · ট্যাপ করলেই লাগবে</small></div>`).join('');});
-applyTheme(localStorage.getItem('fp_theme')||'pink');
+if(!localStorage.getItem('fp_theme_bw20261227')){localStorage.setItem('fp_theme_bw20261227','1');localStorage.setItem('fp_theme','bw');}applyTheme(localStorage.getItem('fp_theme')||'bw');
 function addHomeScreen(){try{if(tg&&typeof tg.addToHomeScreen==='function'){tg.addToHomeScreen();toast('🏠 হোম স্ক্রিনে যোগ করার অনুমতি দিন');setTimeout(checkHomeScreen,1500);}else{toast('এই Telegram-এ হোম স্ক্রিন অপশন পাওয়া যাচ্ছে না');}}catch(e){toast('হোম স্ক্রিনে যোগ করা যায়নি');}}
 function checkHomeScreen(){try{if(tg&&typeof tg.checkHomeScreenStatus==='function'){tg.checkHomeScreenStatus(function(st){if(st==='added'){var b=document.getElementById('homeScreenBtn');if(b)b.style.display='none';}});}}catch(e){}}
 setTimeout(checkHomeScreen,800);
