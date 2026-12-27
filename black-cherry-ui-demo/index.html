@@ -87,6 +87,37 @@ nav a.on .dot{display:block}
 .note{display:none;position:fixed;top:calc(10px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);
  z-index:60;background:rgba(20,20,23,.88);color:#fff;border:1px solid #33333a;border-radius:999px;
  padding:7px 14px;font-size:13px;font-weight:600;white-space:nowrap}
+
+.hero{position:relative;margin-top:16px;border:1px solid #26262c;border-radius:24px;
+ background:radial-gradient(120% 90% at 50% 0%,#2a2a30 0%,#161619 55%,#101012 100%);
+ overflow:hidden;padding:14px 12px 14px;text-align:center;color:#f5f5f4}
+.rays{position:absolute;left:50%;top:42%;width:560px;height:560px;margin:-280px 0 0 -280px;
+ background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.055) 0 7deg,transparent 7deg 16deg);
+ border-radius:50%;animation:spin 46s linear infinite;pointer-events:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.fall{position:absolute;top:-14px;border-radius:50%;animation:fall linear infinite;pointer-events:none}
+@keyframes fall{to{transform:translateY(360px) rotate(300deg)}}
+.hero .cap{position:relative;font-size:11.5px;letter-spacing:2.5px;color:#c9c9d1;font-weight:700}
+.stage{position:relative;height:196px;margin-top:14px}
+.char{position:absolute;bottom:40px;animation:bob 1.15s ease-in-out infinite}
+.char svg{display:block;filter:drop-shadow(0 12px 14px rgba(0,0,0,.65))}
+.c1{left:50%;margin-left:-46px;bottom:74px;z-index:3}
+.c2{left:9%;animation-delay:.18s;z-index:2}
+.c3{right:9%;animation-delay:.36s;z-index:2}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-1.6deg)}50%{transform:translateY(-9px) rotate(1.6deg)}}
+.trophy{position:absolute;left:50%;bottom:162px;margin-left:-20px;z-index:4;animation:lift 1.15s ease-in-out infinite}
+@keyframes lift{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-7px) rotate(2deg)}}
+.podium{position:absolute;left:50%;bottom:0;transform:translateX(-50%);display:flex;align-items:flex-end;z-index:1}
+.step{background:linear-gradient(180deg,#f5f5f4,#b9b9c0);color:#111113;font-weight:900;
+ display:flex;align-items:flex-start;justify-content:center;padding-top:6px;border-radius:8px 8px 0 0}
+.s2{width:70px;height:42px;font-size:16px}.s1{width:82px;height:68px;font-size:21px}.s3{width:70px;height:32px;font-size:15px}
+.cherries{position:absolute;left:0;right:0;bottom:-6px;height:22px;z-index:2;pointer-events:none}
+.join{position:relative;font-size:34px;font-weight:900;letter-spacing:1px;line-height:1.05;margin-top:8px}
+.hero .sub{position:relative;color:#c9c9d1;font-size:13px;margin-top:4px;font-weight:600}
+.progress{position:relative;height:26px;border-radius:999px;background:#26262c;margin:12px 4px 0;overflow:hidden;border:1px solid #33333a}
+.progress i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#8e8e96,#f5f5f4);animation:load 3.2s ease forwards}
+.progress b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:12.5px;color:#111113}
+@keyframes load{0%{width:0}55%{width:75%}100%{width:100%}}
 /* game screen */
 #gameScreen{position:absolute;inset:0;background:var(--bg);z-index:40;display:none;
  flex-direction:column;padding:18px 18px calc(18px + env(safe-area-inset-bottom))}
@@ -130,6 +161,22 @@ nav a.on .dot{display:block}
   </div>
   <button class="play" onclick="openGame('run')">গেম খেলুন</button>
   <div class="quick" id="quick"></div>
+  
+  <div class="hero" id="hero">
+   <div class="rays"></div>
+   <div class="cap">BLACK CHERRY</div>
+   <div class="stage">
+    <div class="trophy" id="trophy"></div>
+    <div class="char c2" data-c="gray"></div>
+    <div class="char c1" data-c="main"></div>
+    <div class="char c3" data-c="white"></div>
+    <div class="podium"><div class="step s2">2</div><div class="step s1">1</div><div class="step s3">3</div></div>
+    <svg class="cherries" id="cherries" viewBox="0 0 380 26" preserveAspectRatio="none"></svg>
+   </div>
+   <div class="join">JOIN NOW</div>
+   <div class="sub">গেম খেলুন, চেরি জিতুন, উইথড্র করুন</div>
+   <div class="progress"><i></i><b id="pct">0%</b></div>
+  </div>
   <div class="sec"><h2>গেম খেলে আয় করুন</h2><span>৩টা গেম</span></div>
   <div id="games"></div>
   <div class="sec"><h2>দৈনিক বোনাস</h2></div>
@@ -235,6 +282,43 @@ document.querySelectorAll('.switch button').forEach(b=>
  b.addEventListener('click',()=>showDesign(b.dataset.d)));
 showDesign(new URLSearchParams(location.search).get('d')||
  localStorage.getItem('bc_ui_demo')||'1');
+
+function cherryChar(body,shade,size,medal){
+ return `<svg width="${size}" height="${size}" viewBox="0 0 120 120">
+ <path d="M70 8c-3 13-11 23-24 30" stroke="#d9d9de" stroke-width="6" fill="none" stroke-linecap="round"/>
+ <path d="M70 8c8-5 18-5 25 2-5 8-15 11-25 8" fill="#f5f5f4"/>
+ <circle cx="60" cy="72" r="42" fill="${body}" stroke="#f5f5f4" stroke-width="2.5"/>
+ <ellipse cx="44" cy="52" rx="13" ry="9" fill="#fff" opacity=".28" transform="rotate(-24 44 52)"/>
+ <rect x="24" y="56" width="72" height="22" rx="11" fill="#0a0a0b"/>
+ <rect x="31" y="61" width="24" height="12" rx="6" fill="#3a3a42"/>
+ <rect x="65" y="61" width="24" height="12" rx="6" fill="#3a3a42"/>
+ <path d="M46 96c5 5 23 5 28 0" stroke="${shade}" stroke-width="5" fill="none" stroke-linecap="round"/>
+ ${medal?`<path d="M40 86l14 12 14-12" stroke="#f5f5f4" stroke-width="4" fill="none" stroke-linecap="round"/>
+ <circle cx="60" cy="104" r="9" fill="#f5f5f4"/><text x="60" y="108.5" text-anchor="middle" font-size="10" font-weight="900" fill="#111">1</text>`:''}
+ </svg>`;}
+document.querySelector('[data-c="main"]').innerHTML=cherryChar('#2e2e35','#f5f5f4',92,true);
+document.querySelector('[data-c="gray"]').innerHTML=cherryChar('#55555e','#f5f5f4',72,false);
+document.querySelector('[data-c="white"]').innerHTML=cherryChar('#e8e8ec','#111113',72,false);
+document.getElementById('trophy').innerHTML=`<svg width="40" height="40" viewBox="0 0 64 64">
+<path d="M18 6h28v10c0 10-6 17-14 17S18 26 18 16Z" fill="#f5f5f4"/>
+<path d="M18 10H8c0 10 5 15 12 16M46 10h10c0 10-5 15-12 16" fill="none" stroke="#d9d9de" stroke-width="4.5"/>
+<rect x="28" y="33" width="8" height="10" fill="#d9d9de"/>
+<rect x="19" y="43" width="26" height="7" rx="2" fill="#f5f5f4"/>
+<circle cx="32" cy="18" r="6.5" fill="#111113"/><circle cx="29.8" cy="15.8" r="2" fill="#fff"/></svg>`;
+let pile='';for(let i=0;i<26;i++){const x=8+i*14.5,y=17+(i%3)*4,r=8+(i%4);
+ pile+=`<circle cx="${x}" cy="${y}" r="${r}" fill="${i%3?'#26262c':'#3a3a42'}"/>
+ <circle cx="${x-r*.35}" cy="${y-r*.35}" r="${r*.28}" fill="#fff" opacity=".75"/>`;}
+document.getElementById('cherries').innerHTML=pile;
+const heroEl=document.getElementById('hero');
+for(let i=0;i<18;i++){const d=document.createElement('span');d.className='fall';
+ const sz=4+Math.random()*6;d.style.width=d.style.height=sz+'px';
+ d.style.left=(Math.random()*96)+'%';d.style.opacity=.35+Math.random()*.6;
+ d.style.background=Math.random()<.5?'#f5f5f4':'#8e8e96';
+ d.style.animationDuration=(2.6+Math.random()*2.8)+'s';
+ d.style.animationDelay=(-Math.random()*4)+'s';heroEl.appendChild(d);}
+let pp=0;const pctEl=document.getElementById('pct');
+const iv2=setInterval(()=>{pp+=pp<75?3:2;if(pp>=100){pp=100;clearInterval(iv2);}
+ pctEl.textContent=pp+'%';},95);
 /* demo balance */
 let bal=12450,today=1350;
 function renderBal(){
