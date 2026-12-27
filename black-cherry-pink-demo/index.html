@@ -109,8 +109,51 @@ nav a.on{color:#fff}
  background:linear-gradient(150deg,#3a3a41,#0a0a0b);display:flex;align-items:center;justify-content:center;
  cursor:pointer;box-shadow:0 12px 24px rgba(0,0,0,.6);border-color:#fff;transition:transform .14s ease}
 .center button:active{transform:scale(.93)}
-.toast{position:fixed;left:50%;transform:translate(-50%,16px);bottom:110px;z-index:70;
- background:#fff;color:#0a0a0b;border-radius:999px;padding:11px 18px;font-size:14px;font-weight:800;
+
+/* spin wheel */
+.wheel-card{margin-top:18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);
+ border-radius:24px;padding:16px;text-align:center}
+.wheel-card .t{font-size:16px;font-weight:800}
+.wheel-card .s{font-size:12.5px;color:#b9b9c0;margin:3px 0 12px}
+.wheel-wrap{position:relative;width:216px;height:216px;margin:0 auto}
+.wheel{width:216px;height:216px;border-radius:50%;position:relative;
+ border:7px solid #fff;box-shadow:0 16px 34px rgba(0,0,0,.55),inset 0 0 0 2px rgba(0,0,0,.25);
+ transition:transform 4.6s cubic-bezier(.12,.8,.08,1)}
+.wheel .seg{position:absolute;left:50%;top:50%;transform-origin:0 0;
+ font-size:13px;font-weight:900;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.wheel .seg.dark{color:#0a0a0b;text-shadow:none}
+.wheel-center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;
+ width:62px;height:62px;border-radius:50%;background:#0a0a0b;border:3px solid #fff;
+ display:flex;align-items:center;justify-content:center;cursor:pointer;
+ box-shadow:0 10px 22px rgba(0,0,0,.55);transition:transform .14s ease}
+.wheel-center:active{transform:translate(-50%,-50%) scale(.93)}
+.wheel-pin{position:absolute;left:50%;top:-7px;transform:translateX(-50%);z-index:4;
+ width:0;height:0;border-left:11px solid transparent;border-right:11px solid transparent;
+ border-top:19px solid #ff2e7e;filter:drop-shadow(0 3px 4px rgba(0,0,0,.5))}
+.spin-btn{margin-top:14px;border:0;border-radius:999px;background:linear-gradient(145deg,#ff5da2,#ff2e7e);
+ color:#fff;font:inherit;font-size:15.5px;font-weight:900;padding:13px 34px;cursor:pointer;
+ transition:transform .14s ease;box-shadow:0 10px 22px rgba(255,46,126,.42)}
+.spin-btn:active{transform:scale(.96)}
+.spin-btn:disabled{opacity:.55}
+/* small popups */
+.pop-mask{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.55);
+ display:flex;align-items:center;justify-content:center;padding:22px;
+ opacity:0;pointer-events:none;transition:opacity .2s ease}
+.pop-mask.show{opacity:1;pointer-events:auto}
+.pop{width:min(264px,86vw);background:#17171b;border:1px solid rgba(255,255,255,.16);
+ border-radius:20px;padding:16px 16px 14px;text-align:center;color:#fff;
+ transform:scale(.88) translateY(8px);transition:transform .22s cubic-bezier(.2,1.4,.4,1);
+ box-shadow:0 20px 44px rgba(0,0,0,.6)}
+.pop-mask.show .pop{transform:scale(1) translateY(0)}
+.pop .ic{font-size:30px;line-height:1.1}
+.pop .pt{font-size:15.5px;font-weight:900;margin-top:5px}
+.pop .ps{font-size:12.5px;color:#b9b9c0;margin-top:3px;line-height:1.45}
+.pop button{margin-top:12px;border:0;border-radius:999px;background:#fff;color:#0a0a0b;
+ font:inherit;font-size:13.5px;font-weight:900;padding:9px 26px;cursor:pointer;
+ transition:transform .14s ease}
+.pop button:active{transform:scale(.95)}
+.toast{position:fixed;left:50%;transform:translate(-50%,16px);bottom:104px;z-index:70;
+ background:#fff;color:#0a0a0b;border-radius:999px;padding:8px 14px;font-size:12.5px;font-weight:800;
  opacity:0;pointer-events:none;transition:all .25s ease;white-space:nowrap;
  box-shadow:0 12px 26px rgba(0,0,0,.4)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
@@ -143,12 +186,32 @@ nav a.on{color:#fff}
    <input id="promoInput" placeholder="প্রোমো কোড লিখুন">
    <button onclick="promo()">Apply</button>
   </div>
+  
+  <div class="wheel-card">
+   <div class="t">🎡 লাকি হুইল</div>
+   <div class="s">হুইল ঘুরিয়ে চেরি জিতুন (ডেমো)</div>
+   <div class="wheel-wrap">
+    <div class="wheel-pin"></div>
+    <div class="wheel" id="wheel"></div>
+    <div class="wheel-center" id="wheelCenter" onclick="spin()"></div>
+   </div>
+   <button class="spin-btn" id="spinBtn" onclick="spin()">ঘোরান</button>
+  </div>
   <div class="sec"><h2>গেম খেলে আয় করুন</h2><span>৩টা গেম</span></div>
   <div id="games"></div>
  </div>
  <nav id="nav"></nav>
 </div>
 <div class="toast" id="toast"></div>
+<div class="pop-mask" id="popMask" onclick="if(event.target===this)closePop()">
+ <div class="pop">
+  <div class="ic" id="popIcon">🍒</div>
+  <div class="pt" id="popTitle"></div>
+  <div class="ps" id="popSub"></div>
+  <button onclick="closePop()">ঠিক আছে</button>
+ </div>
+</div>
+
 <script>
 function pinkCherry(size){
  return `<svg width="${size}" height="${size}" viewBox="0 0 140 140" class="live-cherry">
@@ -221,9 +284,43 @@ document.getElementById('nav').innerHTML=`
 function navTap(el){document.querySelectorAll('nav a').forEach(a=>a.classList.remove('on'));
  el.classList.add('on');}
 function claim(btn){if(btn.disabled)return;btn.disabled=true;btn.textContent='নেওয়া হয়েছে ✅';
- toast('+200 চেরি যোগ হয়েছে (ডেমো)');}
+ showPop('🎁','+200 চেরি যোগ হয়েছে','দৈনিক রিওয়ার্ড নেওয়া হয়েছে (ডেমো)।');}
 function promo(){const v=document.getElementById('promoInput').value.trim();
- toast(v?'প্রোমো কোড যাচাই হচ্ছে (ডেমো)':'আগে কোড লিখুন');}
+ v?showPop('🎟️','প্রোমো কোড যাচাই হচ্ছে','কোড ঠিক থাকলে বোনাস যোগ হবে (ডেমো)।'):showPop('✍️','আগে কোড লিখুন','খালি ঘরে প্রোমো কোড লিখে Apply চাপুন।');}
+
+const PRIZES=[50,200,20,500,100,10,300,150];
+const WCOLORS=['#17171b','#ffffff','#ff2e7e','#3a3a41','#ffffff','#17171b','#ff5da2','#55555e'];
+(function buildWheel(){
+ const w=document.getElementById('wheel');
+ const stops=PRIZES.map((_,i)=>`${WCOLORS[i]} ${i*45}deg ${(i+1)*45}deg`).join(',');
+ w.style.background=`conic-gradient(from -22.5deg,${stops})`;
+ w.innerHTML=PRIZES.map((v,i)=>{
+  const a=i*45;
+  return `<span class="seg${WCOLORS[i]==='#ffffff'?' dark':''}" style="transform:rotate(${a}deg) translate(58px,-50%) rotate(90deg)">${v}🍒</span>`;
+ }).join('');
+ document.getElementById('wheelCenter').innerHTML=pinkCherry(46);
+})();
+let wheelDeg=0,spinning=false;
+function spin(){
+ if(spinning)return;spinning=true;
+ const btn=document.getElementById('spinBtn');btn.disabled=true;btn.textContent='ঘুরছে…';
+ const idx=Math.floor(Math.random()*PRIZES.length);
+ const target=360*6+(360-idx*45);
+ wheelDeg+=target-(wheelDeg%360);
+ const w=document.getElementById('wheel');
+ w.style.transform=`rotate(${wheelDeg}deg)`;
+ setTimeout(()=>{
+  spinning=false;btn.disabled=false;btn.textContent='আবার ঘোরান';
+  showPop('🎉',`+${PRIZES[idx]} চেরি জিতেছেন!`,'ডেমো পুরস্কার — আসল অ্যাপে ব্যালেন্সে যোগ হবে।');
+ },4750);
+}
+function showPop(icon,title,sub){
+ document.getElementById('popIcon').textContent=icon;
+ document.getElementById('popTitle').textContent=title;
+ document.getElementById('popSub').textContent=sub;
+ document.getElementById('popMask').classList.add('show');
+}
+function closePop(){document.getElementById('popMask').classList.remove('show');}
 let toastT;
 function toast(m){const t=document.getElementById('toast');t.textContent=m;
  t.classList.add('show');clearTimeout(toastT);
