@@ -651,6 +651,61 @@ body{background:radial-gradient(130% 70% at 50% -10%,#2c2c31 0%,#141416 48%,#080
 .toast{padding:8px 15px!important;border-radius:999px!important;font-size:13px!important;bottom:100px!important}
 .wheelbox{width:272px!important;height:272px!important}
 #wheel{width:272px!important;height:272px!important}
+
+/* ===== HOME LAYOUT 2026-12-27 (owner: demo layout same-to-same) =====
+   Order: balance card -> 4 menu squares -> rewards -> promo -> wheel
+   -> ticker -> theme -> games. Visual only, all handlers preserved. */
+#pg-home.on{display:flex;flex-direction:column}
+#pg-home .balcard{order:1}
+#pg-home .tiles{order:2}
+#pg-home .streak{order:3}
+#pg-home .promorow{order:4}
+#pg-home .wheelbanner{order:5}
+#pg-home .ticker{order:6}
+#pg-home h2.sec:nth-of-type(1){order:7}
+#pg-home .themeGrid{order:8}
+#pg-home h2.sec:nth-of-type(2){order:9}
+#pg-home .games{order:10}
+#pg-home .dots{order:11}
+#pg-home #homeScreenBtn{order:12}
+/* glossy black balance card, pink accent */
+#pg-home .balcard{background:linear-gradient(145deg,#45454d 0%,#1e1e23 45%,#050506 100%)!important;
+ border:1px solid rgba(255,255,255,.3)!important;border-radius:28px!important;
+ box-shadow:0 18px 38px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.5)!important;overflow:hidden}
+#pg-home .balcard .amt{font-size:52px!important;letter-spacing:-1px}
+#pg-home .balcard .today b{color:#ff5da2}
+#pg-home .balcard .row .btn{border-radius:999px!important}
+#pg-home .balcard .row .btn.ghost{border:1px solid rgba(255,255,255,.55)!important;
+ background:rgba(255,255,255,.14)!important}
+/* 4 menu squares: white / gray / dark / pink */
+#pg-home .tiles{gap:11px!important;margin-top:16px!important}
+#pg-home .tile{border-radius:20px!important;padding:15px 2px 12px!important;border:none!important;
+ box-shadow:0 10px 20px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.45)!important}
+#pg-home .tile:nth-child(1){background:linear-gradient(150deg,#ffffff,#cfcfd6)!important;color:#0a0a0b!important}
+#pg-home .tile:nth-child(2){background:linear-gradient(150deg,#8a8a93,#55555e)!important;color:#fff!important}
+#pg-home .tile:nth-child(3){background:linear-gradient(150deg,#3a3a41,#17171b)!important;color:#fff!important;
+ border:1px solid rgba(255,255,255,.25)!important}
+#pg-home .tile:nth-child(4){background:linear-gradient(150deg,#ff5da2,#ff2e7e)!important;color:#fff!important}
+#pg-home .tile .tic{background:transparent!important;box-shadow:none!important;
+ width:auto!important;height:auto!important;font-size:24px!important;margin-bottom:6px!important}
+/* rewards + promo + wheel cards */
+#pg-home .streak,#pg-home .promorow,#pg-home .wheelbanner{
+ background:rgba(255,255,255,.07)!important;border:1px solid rgba(255,255,255,.13)!important;
+ border-radius:22px!important}
+#pg-home #streakBtn{background:linear-gradient(145deg,#ff5da2,#ff2e7e)!important;color:#fff!important;
+ border-radius:999px!important;box-shadow:0 10px 22px rgba(255,46,126,.42)!important}
+#pg-home .promorow input{border:1px dashed rgba(255,255,255,.45)!important;border-radius:16px!important;
+ background:rgba(255,255,255,.06)!important}
+#pg-home .promorow .btn{background:#fff!important;color:#0a0a0b!important;border-radius:16px!important}
+#pg-home .wheelbanner .btn{background:linear-gradient(145deg,#ff5da2,#ff2e7e)!important;color:#fff!important;
+ border-radius:999px!important;box-shadow:0 10px 22px rgba(255,46,126,.42)!important}
+#pg-home .wheelbanner h2 .num{color:#ff5da2!important;-webkit-text-fill-color:#ff5da2}
+/* game cards: dark rows feel, pink play */
+#pg-home .gcard{background:linear-gradient(150deg,#26262c,#101013)!important;
+ border:1px solid rgba(255,255,255,.14)!important;border-radius:22px!important}
+#pg-home .gcard .play{background:linear-gradient(145deg,#ff5da2,#ff2e7e)!important;color:#fff!important;
+ box-shadow:0 8px 18px rgba(255,46,126,.45)!important}
+#pg-home #homeScreenBtn{border-radius:999px!important;font-size:15px!important;padding:13px!important}
 </style></head><body>
 <div class="orb a"></div><div class="orb b"></div><div class="orb c"></div>
 <div id="forceJoin" role="dialog" aria-label="চ্যানেল জয়েন">
