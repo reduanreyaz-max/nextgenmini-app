@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Black Cherry — UI Demo</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;background:#2a2a2e}
+.sheet{display:flex;gap:28px;justify-content:center;padding:28px}
+.col{width:412px;flex:none}
+.label{color:#fff;font-size:20px;font-weight:700;text-align:center;padding:0 0 14px}
+.label small{display:block;color:#b9b9c0;font-size:14px;font-weight:500;margin-top:3px}
+.phone{width:412px;height:932px;border-radius:36px;overflow:hidden;position:relative;
+ display:flex;flex-direction:column;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.d1{--bg:#0c0c0e;--card:#161619;--card2:#1d1d21;--line:#26262c;--tx:#f5f5f4;--mut:#9c9ca4;
+ --pri:#f5f5f4;--pri-tx:#111113;--acc:#e5484d;--chip:#1d1d21;--nav:#111113}
+.d2{--bg:#f5f5f2;--card:#ffffff;--card2:#f0f0ec;--line:#e4e4de;--tx:#17171a;--mut:#6f6f76;
+ --pri:#17171a;--pri-tx:#ffffff;--acc:#c92a2a;--chip:#f0f0ec;--nav:#ffffff}
+.d3{--bg:#170b0e;--card:#221116;--card2:#2b161d;--line:#3a1d24;--tx:#f7ecee;--mut:#c2a0a8;
+ --pri:#e5484d;--pri-tx:#ffffff;--acc:#ff8a8e;--chip:#2b161d;--nav:#1d0e12}
+.phone{background:var(--bg);color:var(--tx)}
+.scroll{flex:1;overflow:hidden;padding:22px 20px 16px}
+.top{display:flex;align-items:center;gap:12px}
+.avatar{width:46px;height:46px;border-radius:50%;background:var(--card2);border:1px solid var(--line);
+ display:flex;align-items:center;justify-content:center;flex:none}
+.top .hi{font-size:13px;color:var(--mut)}
+.top .name{font-size:17px;font-weight:700;line-height:1.25}
+.bell{margin-left:auto;width:42px;height:42px;border-radius:50%;background:var(--card);
+ border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--tx)}
+.bal{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px}
+.bal .cap{font-size:13px;color:var(--mut);display:flex;align-items:center;gap:7px}
+.bal .amt{font-size:42px;font-weight:800;letter-spacing:-.5px;margin-top:6px;line-height:1.1}
+.bal .amt span{font-size:20px;font-weight:700;color:var(--mut)}
+.bal .row{display:flex;align-items:center;gap:10px;margin-top:14px}
+.today{background:var(--chip);border:1px solid var(--line);border-radius:999px;
+ padding:6px 12px;font-size:13px;font-weight:600}
+.today b{color:var(--acc)}
+.bal .taka{margin-left:auto;font-size:14px;color:var(--mut)}
+.bal .taka b{color:var(--tx)}
+.bar{height:6px;border-radius:99px;background:var(--card2);margin-top:18px;overflow:hidden}
+.bar i{display:block;height:100%;width:62%;border-radius:99px;background:var(--acc)}
+.bal .goal{font-size:12.5px;color:var(--mut);margin-top:8px}
+.play{margin-top:16px;width:100%;border:0;border-radius:18px;background:var(--pri);color:var(--pri-tx);
+ font:inherit;font-size:18px;font-weight:800;padding:18px;cursor:pointer;
+ transition:transform .14s ease,opacity .14s ease}
+.play:active{transform:scale(.975);opacity:.92}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 4px 12px;
+ text-align:center;font-size:13px;font-weight:600;cursor:pointer;
+ transition:transform .14s ease,background .14s ease}
+.q:active{transform:scale(.96)}
+.q svg{display:block;margin:0 auto 7px}
+.sec{display:flex;align-items:baseline;margin:24px 2px 12px}
+.sec h2{font-size:17px;font-weight:800}
+.sec span{margin-left:auto;font-size:13px;color:var(--mut);font-weight:600}
+.game{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);
+ border-radius:20px;padding:14px;margin-bottom:10px;cursor:pointer;
+ transition:transform .14s ease}
+.game:active{transform:scale(.985)}
+.thumb{width:56px;height:56px;border-radius:16px;background:var(--card2);border:1px solid var(--line);
+ display:flex;align-items:center;justify-content:center;flex:none;font-size:27px}
+.game .t{font-size:15.5px;font-weight:700}
+.game .s{font-size:13px;color:var(--mut);margin-top:2px}
+.game .go{margin-left:auto;background:var(--chip);border:1px solid var(--line);border-radius:999px;
+ padding:8px 14px;font-size:13px;font-weight:700;flex:none}
+.streak{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);
+ border-radius:20px;padding:14px 16px}
+.streak .t{font-size:15px;font-weight:700}
+.streak .s{font-size:13px;color:var(--mut)}
+.streak .claim{margin-left:auto;border:0;border-radius:999px;background:var(--pri);color:var(--pri-tx);
+ font:inherit;font-size:13.5px;font-weight:800;padding:10px 16px;cursor:pointer;
+ transition:transform .14s ease}
+.streak .claim:active{transform:scale(.95)}
+nav{display:flex;background:var(--nav);border-top:1px solid var(--line);padding:10px 14px 22px}
+nav a{flex:1;text-align:center;font-size:12px;font-weight:600;color:var(--mut);text-decoration:none;
+ transition:color .14s ease,transform .14s ease}
+nav a:active{transform:scale(.94)}
+nav a svg{display:block;margin:0 auto 4px}
+nav a.on{color:var(--tx)}
+nav a.on .dot{display:block}
+.dot{display:none;width:5px;height:5px;border-radius:99px;background:var(--acc);margin:3px auto 0}
+body.single .sheet{padding:0;gap:0}
+body.single .col{display:none;width:412px}
+body.single .col.show{display:block}
+body.single .label{display:none}
+body.single .phone{border-radius:0;box-shadow:none;height:915px}
+
+.switch{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));
+ z-index:50;display:flex;gap:6px;background:rgba(20,20,23,.92);border:1px solid #33333a;
+ border-radius:999px;padding:6px;backdrop-filter:blur(8px)}
+.switch button{border:0;border-radius:999px;background:transparent;color:#c9c9d1;font:inherit;
+ font-size:14px;font-weight:700;padding:10px 16px;cursor:pointer;transition:all .15s ease}
+.switch button:active{transform:scale(.95)}
+.switch button.on{background:#f5f5f4;color:#111113}
+body.single{background:#101012}
+body.single .sheet{justify-content:center}
+body.single .col{width:min(412px,100vw)}
+body.single .phone{width:min(412px,100vw);height:100dvh}
+.note{position:fixed;top:calc(10px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);
+ z-index:50;background:rgba(20,20,23,.85);color:#fff;border:1px solid #33333a;border-radius:999px;
+ padding:7px 14px;font-size:13px;font-weight:600;white-space:nowrap}
+</style></head>
+<body>
+<div class="note" id="note">ডিজাইন ১ — Matte Black</div><div class="sheet" id="sheet"></div><div class="switch"><button data-d="1" class="on">১ Matte</button><button data-d="2">২ Light</button><button data-d="3">৩ Cherry</button></div>
+<script>
+const cherry=(s=30)=>`<svg width="${s}" height="${s}" viewBox="0 0 64 64" fill="none">
+<path d="M38 6c-2 8-7 14-14 18" stroke="#3f9e4d" stroke-width="4" stroke-linecap="round"/>
+<path d="M38 6c5-3 11-3 15 1-3 5-9 7-15 5" fill="#3f9e4d"/>
+<circle cx="24" cy="42" r="17" fill="#17171a"/>
+<circle cx="45" cy="46" r="14" fill="#26262c"/>
+<rect x="10" y="34" width="28" height="10" rx="5" fill="#000"/>
+<rect x="13" y="36.5" width="10" height="5" rx="2.5" fill="#3a3a42"/>
+<rect x="26" y="36.5" width="10" height="5" rx="2.5" fill="#3a3a42"/>
+<circle cx="18" cy="52" r="3.4" fill="#fff" opacity=".85"/></svg>`;
+const ic={
+ bell:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg>',
+ task:'<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="3"/><path d="m9 13 2 2 4-4"/></svg>',
+ ref:'<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c.8-3.4 3-5 6-5s5.2 1.6 6 5"/><path d="M16 5.5a3.5 3.5 0 0 1 0 5.6M18.5 15.4c1.6.7 2.6 2.2 3 4.6"/></svg>',
+ wd:'<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M7 15h4"/></svg>',
+ hist:'<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 6v5h5"/><path d="M4.5 11a8 8 0 1 1-.6 5"/><path d="M12 8v4l3 2"/></svg>',
+ home:'<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m4 11 8-7 8 7"/><path d="M6 9.5V20h12V9.5"/></svg>',
+ game:'<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3" y="8" width="18" height="10" rx="5"/><path d="M8 11v4M6 13h4"/><circle cx="16" cy="11.5" r="1" fill="currentColor"/><circle cx="18.5" cy="14" r="1" fill="currentColor"/></svg>',
+ user:'<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c1-3.8 3.8-5.5 7.5-5.5s6.5 1.7 7.5 5.5"/></svg>'};
+const designs=[
+ {n:'ডিজাইন ১ — Matte Black',s:'কালো-সাদা, শান্ত প্রিমিয়াম',c:'d1'},
+ {n:'ডিজাইন ২ — Clean Light',s:'সাদা, পরিষ্কার ফিনটেক স্টাইল',c:'d2'},
+ {n:'ডিজাইন ৩ — Deep Cherry',s:'গাঢ় চেরি, লাল অ্যাকসেন্ট',c:'d3'}];
+document.getElementById('sheet').innerHTML=designs.map((d,i)=>`
+<div class="col" data-i="${i+1}">
+ <div class="label">${d.n}<small>${d.s}</small></div>
+ <div class="phone ${d.c}">
+  <div class="scroll">
+   <div class="top">
+    <div class="avatar">${cherry(30)}</div>
+    <div><div class="hi">আসসালামু আলাইকুম</div><div class="name">Reduan Reyaz</div></div>
+    <div class="bell">${ic.bell}</div>
+   </div>
+   <div class="bal">
+    <div class="cap">${cherry(17)} আমার ব্যালেন্স</div>
+    <div class="amt">12,450 <span>চেরি</span></div>
+    <div class="row"><div class="today">আজ <b>+1,350</b></div>
+     <div class="taka">মূল্য <b>৳12.45</b></div></div>
+    <div class="bar"><i></i></div>
+    <div class="goal">উইথড্রর জন্য আর 750 চেরি লাগবে</div>
+   </div>
+   <button class="play">গেম খেলুন</button>
+   <div class="quick">
+    <div class="q">${ic.task}টাস্ক</div>
+    <div class="q">${ic.ref}রেফার</div>
+    <div class="q">${ic.wd}উইথড্র</div>
+    <div class="q">${ic.hist}ইতিহাস</div>
+   </div>
+   <div class="sec"><h2>আজকের গেম</h2><span>সব গেম</span></div>
+   <div class="game"><div class="thumb">🍒</div>
+    <div><div class="t">Cherry Run</div><div class="s">খেলে জিতুন 250 চেরি পর্যন্ত</div></div>
+    <div class="go">খেলুন</div></div>
+   <div class="game"><div class="thumb">🎯</div>
+    <div><div class="t">Cherry Shooter</div><div class="s">খেলে জিতুন 250 চেরি পর্যন্ত</div></div>
+    <div class="go">খেলুন</div></div>
+   <div class="sec"><h2>দৈনিক বোনাস</h2></div>
+   <div class="streak"><div><div class="t">স্ট্রিক: 4 দিন</div>
+    <div class="s">আজকের বোনাস 200 চেরি</div></div>
+    <button class="claim">Claim করুন</button></div>
+  </div>
+  <nav>
+   <a class="on">${ic.home}হোম<span class="dot"></span></a>
+   <a>${ic.game}গেম</a>
+   <a>${ic.task}টাস্ক</a>
+   <a>${ic.user}প্রোফাইল</a>
+  </nav>
+ </div>
+</div>`).join('');
+document.body.classList.add('single');
+const names={'1':'ডিজাইন ১ — Matte Black','2':'ডিজাইন ২ — Clean Light','3':'ডিজাইন ৩ — Deep Cherry'};
+function showDesign(n){
+ document.querySelectorAll('.col').forEach(c=>c.classList.toggle('show',c.dataset.i===n));
+ document.querySelectorAll('.switch button').forEach(b=>b.classList.toggle('on',b.dataset.d===n));
+ document.getElementById('note').textContent=names[n];
+ try{localStorage.setItem('bc_ui_demo',n)}catch(e){}}
+document.querySelectorAll('.switch button').forEach(b=>
+ b.addEventListener('click',()=>showDesign(b.dataset.d)));
+showDesign(new URLSearchParams(location.search).get('d')||
+ localStorage.getItem('bc_ui_demo')||'1');
+</script>
+</body></html>
