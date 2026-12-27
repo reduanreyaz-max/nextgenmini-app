@@ -1,24 +1,21 @@
 <!DOCTYPE html>
 <html lang="bn"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Black Cherry — UI Demo</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;background:#2a2a2e}
-.sheet{display:flex;gap:28px;justify-content:center;padding:28px}
-.col{width:412px;flex:none}
-.label{color:#fff;font-size:20px;font-weight:700;text-align:center;padding:0 0 14px}
-.label small{display:block;color:#b9b9c0;font-size:14px;font-weight:500;margin-top:3px}
-.phone{width:412px;height:932px;border-radius:36px;overflow:hidden;position:relative;
- display:flex;flex-direction:column;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+body{font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;background:#101012;
+ display:flex;justify-content:center}
 .d1{--bg:#0c0c0e;--card:#161619;--card2:#1d1d21;--line:#26262c;--tx:#f5f5f4;--mut:#9c9ca4;
  --pri:#f5f5f4;--pri-tx:#111113;--acc:#e5484d;--chip:#1d1d21;--nav:#111113}
 .d2{--bg:#f5f5f2;--card:#ffffff;--card2:#f0f0ec;--line:#e4e4de;--tx:#17171a;--mut:#6f6f76;
  --pri:#17171a;--pri-tx:#ffffff;--acc:#c92a2a;--chip:#f0f0ec;--nav:#ffffff}
 .d3{--bg:#170b0e;--card:#221116;--card2:#2b161d;--line:#3a1d24;--tx:#f7ecee;--mut:#c2a0a8;
  --pri:#e5484d;--pri-tx:#ffffff;--acc:#ff8a8e;--chip:#2b161d;--nav:#1d0e12}
-.phone{background:var(--bg);color:var(--tx)}
-.scroll{flex:1;overflow:hidden;padding:22px 20px 16px}
+.phone{width:min(412px,100vw);height:100dvh;background:var(--bg);color:var(--tx);
+ display:flex;flex-direction:column;position:relative;overflow:hidden}
+.scroll{flex:1;overflow-y:auto;padding:22px 20px 110px;scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
 .top{display:flex;align-items:center;gap:12px}
 .avatar{width:46px;height:46px;border-radius:50%;background:var(--card2);border:1px solid var(--line);
  display:flex;align-items:center;justify-content:center;flex:none}
@@ -37,7 +34,8 @@ body{font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;backgr
 .bal .taka{margin-left:auto;font-size:14px;color:var(--mut)}
 .bal .taka b{color:var(--tx)}
 .bar{height:6px;border-radius:99px;background:var(--card2);margin-top:18px;overflow:hidden}
-.bar i{display:block;height:100%;width:62%;border-radius:99px;background:var(--acc)}
+.bar i{display:block;height:100%;width:62%;border-radius:99px;background:var(--acc);
+ transition:width .4s ease}
 .bal .goal{font-size:12.5px;color:var(--mut);margin-top:8px}
 .play{margin-top:16px;width:100%;border:0;border-radius:18px;background:var(--pri);color:var(--pri-tx);
  font:inherit;font-size:18px;font-weight:800;padding:18px;cursor:pointer;
@@ -45,19 +43,19 @@ body{font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;backgr
 .play:active{transform:scale(.975);opacity:.92}
 .quick{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
 .q{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 4px 12px;
- text-align:center;font-size:13px;font-weight:600;cursor:pointer;
- transition:transform .14s ease,background .14s ease}
+ text-align:center;font-size:13px;font-weight:600;cursor:pointer;color:var(--tx);
+ transition:transform .14s ease}
 .q:active{transform:scale(.96)}
 .q svg{display:block;margin:0 auto 7px}
 .sec{display:flex;align-items:baseline;margin:24px 2px 12px}
 .sec h2{font-size:17px;font-weight:800}
 .sec span{margin-left:auto;font-size:13px;color:var(--mut);font-weight:600}
 .game{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);
- border-radius:20px;padding:14px;margin-bottom:10px;cursor:pointer;
- transition:transform .14s ease}
+ border-radius:20px;padding:14px;margin-bottom:10px;cursor:pointer;width:100%;text-align:left;
+ font:inherit;color:var(--tx);transition:transform .14s ease}
 .game:active{transform:scale(.985)}
-.thumb{width:56px;height:56px;border-radius:16px;background:var(--card2);border:1px solid var(--line);
- display:flex;align-items:center;justify-content:center;flex:none;font-size:27px}
+.thumb{width:58px;height:58px;border-radius:17px;display:flex;align-items:center;
+ justify-content:center;flex:none;overflow:hidden}
 .game .t{font-size:15.5px;font-weight:700}
 .game .s{font-size:13px;color:var(--mut);margin-top:2px}
 .game .go{margin-left:auto;background:var(--chip);border:1px solid var(--line);border-radius:999px;
@@ -70,47 +68,127 @@ body{font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;backgr
  font:inherit;font-size:13.5px;font-weight:800;padding:10px 16px;cursor:pointer;
  transition:transform .14s ease}
 .streak .claim:active{transform:scale(.95)}
-nav{display:flex;background:var(--nav);border-top:1px solid var(--line);padding:10px 14px 22px}
+nav{display:flex;background:var(--nav);border-top:1px solid var(--line);
+ padding:10px 14px calc(18px + env(safe-area-inset-bottom))}
 nav a{flex:1;text-align:center;font-size:12px;font-weight:600;color:var(--mut);text-decoration:none;
- transition:color .14s ease,transform .14s ease}
+ transition:color .14s ease,transform .14s ease;cursor:pointer}
 nav a:active{transform:scale(.94)}
 nav a svg{display:block;margin:0 auto 4px}
 nav a.on{color:var(--tx)}
-nav a.on .dot{display:block}
 .dot{display:none;width:5px;height:5px;border-radius:99px;background:var(--acc);margin:3px auto 0}
-body.single .sheet{padding:0;gap:0}
-body.single .col{display:none;width:412px}
-body.single .col.show{display:block}
-body.single .label{display:none}
-body.single .phone{border-radius:0;box-shadow:none;height:915px}
-
-.switch{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));
- z-index:50;display:flex;gap:6px;background:rgba(20,20,23,.92);border:1px solid #33333a;
- border-radius:999px;padding:6px;backdrop-filter:blur(8px)}
+nav a.on .dot{display:block}
+.switch{position:fixed;left:50%;transform:translateX(-50%);
+ bottom:calc(86px + env(safe-area-inset-bottom));z-index:60;display:flex;gap:6px;
+ background:rgba(20,20,23,.94);border:1px solid #33333a;border-radius:999px;padding:6px}
 .switch button{border:0;border-radius:999px;background:transparent;color:#c9c9d1;font:inherit;
- font-size:14px;font-weight:700;padding:10px 16px;cursor:pointer;transition:all .15s ease}
+ font-size:14px;font-weight:700;padding:9px 15px;cursor:pointer;transition:all .15s ease}
 .switch button:active{transform:scale(.95)}
 .switch button.on{background:#f5f5f4;color:#111113}
-body.single{background:#101012}
-body.single .sheet{justify-content:center}
-body.single .col{width:min(412px,100vw)}
-body.single .phone{width:min(412px,100vw);height:100dvh}
-.note{position:fixed;top:calc(10px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);
- z-index:50;background:rgba(20,20,23,.85);color:#fff;border:1px solid #33333a;border-radius:999px;
+.note{display:none;position:fixed;top:calc(10px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);
+ z-index:60;background:rgba(20,20,23,.88);color:#fff;border:1px solid #33333a;border-radius:999px;
  padding:7px 14px;font-size:13px;font-weight:600;white-space:nowrap}
+/* game screen */
+#gameScreen{position:absolute;inset:0;background:var(--bg);z-index:40;display:none;
+ flex-direction:column;padding:18px 18px calc(18px + env(safe-area-inset-bottom))}
+#gameScreen.on{display:flex}
+.gtop{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.back{width:42px;height:42px;border-radius:50%;background:var(--card);border:1px solid var(--line);
+ color:var(--tx);font-size:19px;cursor:pointer;transition:transform .14s ease;flex:none}
+.back:active{transform:scale(.93)}
+.gtop .t{font-size:18px;font-weight:800}
+.gtop .score{margin-left:auto;background:var(--chip);border:1px solid var(--line);
+ border-radius:999px;padding:8px 14px;font-size:14px;font-weight:800}
+#cv{width:100%;flex:1;border-radius:22px;border:1px solid var(--line);background:#101014;
+ touch-action:none;display:block}
+.ghint{text-align:center;color:var(--mut);font-size:13.5px;margin-top:12px;min-height:20px}
+.gbtn{margin-top:12px;width:100%;border:0;border-radius:18px;background:var(--pri);color:var(--pri-tx);
+ font:inherit;font-size:17px;font-weight:800;padding:16px;cursor:pointer;
+ transition:transform .14s ease}
+.gbtn:active{transform:scale(.975)}
+.toast{position:fixed;left:50%;transform:translate(-50%,20px);bottom:150px;z-index:70;
+ background:#1c1c20;color:#fff;border:1px solid #38383f;border-radius:999px;padding:11px 18px;
+ font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:all .25s ease;
+ white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
 </style></head>
 <body>
-<div class="note" id="note">ডিজাইন ১ — Matte Black</div><div class="sheet" id="sheet"></div><div class="switch"><button data-d="1" class="on">১ Matte</button><button data-d="2">২ Light</button><button data-d="3">৩ Cherry</button></div>
+<div class="note" id="note">ডিজাইন ১ — Matte Black · ডেমো</div>
+<div class="phone d1" id="phone">
+ <div class="scroll">
+  <div class="top">
+   <div class="avatar" id="avatar"></div>
+   <div><div class="hi">আসসালামু আলাইকুম</div><div class="name">Reduan Reyaz</div></div>
+   <div class="bell" id="bell"></div>
+  </div>
+  <div class="bal">
+   <div class="cap"><span id="capCherry"></span> আমার ব্যালেন্স (ডেমো)</div>
+   <div class="amt"><span id="balAmt">12,450</span> <span>চেরি</span></div>
+   <div class="row"><div class="today">আজ <b id="todayAmt">+1,350</b></div>
+    <div class="taka">মূল্য <b id="takaAmt">৳12.45</b></div></div>
+   <div class="bar"><i id="goalBar"></i></div>
+   <div class="goal" id="goalTxt">উইথড্রর জন্য আর 750 চেরি লাগবে</div>
+  </div>
+  <button class="play" onclick="openGame('run')">গেম খেলুন</button>
+  <div class="quick" id="quick"></div>
+  <div class="sec"><h2>গেম খেলে আয় করুন</h2><span>৩টা গেম</span></div>
+  <div id="games"></div>
+  <div class="sec"><h2>দৈনিক বোনাস</h2></div>
+  <div class="streak"><div><div class="t">স্ট্রিক: 4 দিন</div>
+   <div class="s">আজকের বোনাস 200 চেরি</div></div>
+   <button class="claim" onclick="claimStreak(this)">Claim করুন</button></div>
+ </div>
+ <nav id="nav"></nav>
+ <div id="gameScreen">
+  <div class="gtop">
+   <button class="back" onclick="closeGame()">←</button>
+   <div class="t" id="gTitle">Cherry Run</div>
+   <div class="score" id="gScore">🍒 0</div>
+  </div>
+  <canvas id="cv" width="372" height="520"></canvas>
+  <div class="ghint" id="gHint"></div>
+  <button class="gbtn" id="gBtn" onclick="startGame()">খেলা শুরু করুন</button>
+ </div>
+</div>
+<div class="switch">
+ <button data-d="1" class="on">১ Matte</button>
+ <button data-d="2">২ Light</button>
+ <button data-d="3">৩ Cherry</button>
+</div>
+<div class="toast" id="toast"></div>
 <script>
-const cherry=(s=30)=>`<svg width="${s}" height="${s}" viewBox="0 0 64 64" fill="none">
+const cherrySVG=(s=30)=>`<svg width="${s}" height="${s}" viewBox="0 0 64 64" fill="none">
 <path d="M38 6c-2 8-7 14-14 18" stroke="#3f9e4d" stroke-width="4" stroke-linecap="round"/>
 <path d="M38 6c5-3 11-3 15 1-3 5-9 7-15 5" fill="#3f9e4d"/>
-<circle cx="24" cy="42" r="17" fill="#17171a"/>
-<circle cx="45" cy="46" r="14" fill="#26262c"/>
+<circle cx="24" cy="42" r="17" fill="#17171a"/><circle cx="45" cy="46" r="14" fill="#26262c"/>
 <rect x="10" y="34" width="28" height="10" rx="5" fill="#000"/>
 <rect x="13" y="36.5" width="10" height="5" rx="2.5" fill="#3a3a42"/>
 <rect x="26" y="36.5" width="10" height="5" rx="2.5" fill="#3a3a42"/>
 <circle cx="18" cy="52" r="3.4" fill="#fff" opacity=".85"/></svg>`;
+/* custom game logos — flat SVG, no emoji */
+const LOGO={
+run:`<svg width="58" height="58" viewBox="0 0 58 58"><rect width="58" height="58" fill="#151517"/>
+ <path d="M6 20h13M3 29h16M7 38h11" stroke="#e5484d" stroke-width="3.4" stroke-linecap="round"/>
+ <path d="M40 8c-1.4 5.6-4.9 9.8-9.8 12.6" stroke="#3f9e4d" stroke-width="3" stroke-linecap="round" fill="none"/>
+ <path d="M40 8c3.5-2.1 7.7-2.1 10.5.7-2.1 3.5-6.3 4.9-10.5 3.5" fill="#3f9e4d"/>
+ <circle cx="33" cy="34" r="14" fill="#f5f5f4"/>
+ <rect x="22" y="27" width="22" height="8" rx="4" fill="#111113"/>
+ <rect x="25" y="29" width="7" height="4" rx="2" fill="#45454e"/>
+ <rect x="34" y="29" width="7" height="4" rx="2" fill="#45454e"/>
+ <path d="M27 48l-4 6M38 47l3 6" stroke="#f5f5f4" stroke-width="3.6" stroke-linecap="round"/></svg>`,
+space:`<svg width="58" height="58" viewBox="0 0 58 58"><rect width="58" height="58" fill="#101623"/>
+ <circle cx="12" cy="12" r="1.7" fill="#fff" opacity=".8"/><circle cx="47" cy="9" r="1.4" fill="#fff" opacity=".6"/>
+ <circle cx="50" cy="30" r="1.7" fill="#fff" opacity=".7"/><circle cx="8" cy="38" r="1.3" fill="#fff" opacity=".5"/>
+ <path d="M29 6c6 6 8.5 13 8.5 21l-8.5 6-8.5-6C20.5 19 23 12 29 6Z" fill="#f5f5f4"/>
+ <circle cx="29" cy="19" r="4.6" fill="#e5484d"/><circle cx="29" cy="19" r="2" fill="#fff"/>
+ <path d="M20.5 27 13 36l8-1.5M37.5 27 45 36l-8-1.5" fill="#e5484d"/>
+ <path d="M25 36c0 5 1.6 8.6 4 12 2.4-3.4 4-7 4-12" fill="#ffb020"/></svg>`,
+shooter:`<svg width="58" height="58" viewBox="0 0 58 58"><rect width="58" height="58" fill="#1d1013"/>
+ <circle cx="29" cy="29" r="19" fill="none" stroke="#f5f5f4" stroke-width="3.4"/>
+ <circle cx="29" cy="29" r="11.5" fill="none" stroke="#e5484d" stroke-width="3.4"/>
+ <path d="M29 4v9M29 45v9M4 29h9M45 29h9" stroke="#f5f5f4" stroke-width="3.4" stroke-linecap="round"/>
+ <path d="M35 17c-.8 3.4-3 5.9-5.9 7.6" stroke="#3f9e4d" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+ <circle cx="29" cy="31" r="6.4" fill="#17171a"/>
+ <circle cx="26.8" cy="28.8" r="1.7" fill="#fff" opacity=".9"/></svg>`};
 const ic={
  bell:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg>',
  task:'<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="3"/><path d="m9 13 2 2 4-4"/></svg>',
@@ -120,65 +198,183 @@ const ic={
  home:'<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m4 11 8-7 8 7"/><path d="M6 9.5V20h12V9.5"/></svg>',
  game:'<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3" y="8" width="18" height="10" rx="5"/><path d="M8 11v4M6 13h4"/><circle cx="16" cy="11.5" r="1" fill="currentColor"/><circle cx="18.5" cy="14" r="1" fill="currentColor"/></svg>',
  user:'<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c1-3.8 3.8-5.5 7.5-5.5s6.5 1.7 7.5 5.5"/></svg>'};
-const designs=[
- {n:'ডিজাইন ১ — Matte Black',s:'কালো-সাদা, শান্ত প্রিমিয়াম',c:'d1'},
- {n:'ডিজাইন ২ — Clean Light',s:'সাদা, পরিষ্কার ফিনটেক স্টাইল',c:'d2'},
- {n:'ডিজাইন ৩ — Deep Cherry',s:'গাঢ় চেরি, লাল অ্যাকসেন্ট',c:'d3'}];
-document.getElementById('sheet').innerHTML=designs.map((d,i)=>`
-<div class="col" data-i="${i+1}">
- <div class="label">${d.n}<small>${d.s}</small></div>
- <div class="phone ${d.c}">
-  <div class="scroll">
-   <div class="top">
-    <div class="avatar">${cherry(30)}</div>
-    <div><div class="hi">আসসালামু আলাইকুম</div><div class="name">Reduan Reyaz</div></div>
-    <div class="bell">${ic.bell}</div>
-   </div>
-   <div class="bal">
-    <div class="cap">${cherry(17)} আমার ব্যালেন্স</div>
-    <div class="amt">12,450 <span>চেরি</span></div>
-    <div class="row"><div class="today">আজ <b>+1,350</b></div>
-     <div class="taka">মূল্য <b>৳12.45</b></div></div>
-    <div class="bar"><i></i></div>
-    <div class="goal">উইথড্রর জন্য আর 750 চেরি লাগবে</div>
-   </div>
-   <button class="play">গেম খেলুন</button>
-   <div class="quick">
-    <div class="q">${ic.task}টাস্ক</div>
-    <div class="q">${ic.ref}রেফার</div>
-    <div class="q">${ic.wd}উইথড্র</div>
-    <div class="q">${ic.hist}ইতিহাস</div>
-   </div>
-   <div class="sec"><h2>আজকের গেম</h2><span>সব গেম</span></div>
-   <div class="game"><div class="thumb">🍒</div>
-    <div><div class="t">Cherry Run</div><div class="s">খেলে জিতুন 250 চেরি পর্যন্ত</div></div>
-    <div class="go">খেলুন</div></div>
-   <div class="game"><div class="thumb">🎯</div>
-    <div><div class="t">Cherry Shooter</div><div class="s">খেলে জিতুন 250 চেরি পর্যন্ত</div></div>
-    <div class="go">খেলুন</div></div>
-   <div class="sec"><h2>দৈনিক বোনাস</h2></div>
-   <div class="streak"><div><div class="t">স্ট্রিক: 4 দিন</div>
-    <div class="s">আজকের বোনাস 200 চেরি</div></div>
-    <button class="claim">Claim করুন</button></div>
-  </div>
-  <nav>
-   <a class="on">${ic.home}হোম<span class="dot"></span></a>
-   <a>${ic.game}গেম</a>
-   <a>${ic.task}টাস্ক</a>
-   <a>${ic.user}প্রোফাইল</a>
-  </nav>
- </div>
-</div>`).join('');
-document.body.classList.add('single');
-const names={'1':'ডিজাইন ১ — Matte Black','2':'ডিজাইন ২ — Clean Light','3':'ডিজাইন ৩ — Deep Cherry'};
+document.getElementById('avatar').innerHTML=cherrySVG(30);
+document.getElementById('capCherry').innerHTML=cherrySVG(17);
+document.getElementById('bell').innerHTML=ic.bell;
+const GAMES=[
+ {id:'run',name:'Cherry Run',desc:'দৌড়ে বাধা পেরিয়ে চেরি সংগ্রহ করুন',hint:'স্ক্রিনে চাপ দিলে লাফ দেবে'},
+ {id:'space',name:'Space Blaster',desc:'মহাকাশে শত্রু ধ্বংস করুন',hint:'আঙুল টেনে জাহাজ নাড়ান, গুলি অটো'},
+ {id:'shooter',name:'Cherry Shooter',desc:'টার্গেটে চাপ দিয়ে পয়েন্ট তুলুন',hint:'চেরি টার্গেটে চাপ দিন, 30 সেকেন্ড'}];
+document.getElementById('games').innerHTML=GAMES.map(g=>`
+ <button class="game" onclick="openGame('${g.id}')">
+  <span class="thumb">${LOGO[g.id]}</span>
+  <span><span class="t">${g.name}</span><div class="s">${g.desc}</div></span>
+  <span class="go">খেলুন</span></button>`).join('');
+document.getElementById('quick').innerHTML=
+ [['task','টাস্ক'],['ref','রেফার'],['wd','উইথড্র'],['hist','ইতিহাস']]
+ .map(([k,t])=>`<button class="q" onclick="toast('${t} — ডেমোতে বন্ধ আছে')">${ic[k]}${t}</button>`).join('');
+document.getElementById('nav').innerHTML=
+ [['home','হোম',1],['game','গেম',0],['task','টাস্ক',0],['user','প্রোফাইল',0]]
+ .map(([k,t,on])=>`<a class="${on?'on':''}" onclick="navTap(this,'${t}')">${ic[k]}${t}<span class="dot"></span></a>`).join('');
+function navTap(el,t){document.querySelectorAll('nav a').forEach(a=>a.classList.remove('on'));
+ el.classList.add('on');if(t==='গেম')openGame('run');}
+let toastT;
+function toast(m){const t=document.getElementById('toast');t.textContent=m;
+ t.classList.add('show');clearTimeout(toastT);
+ toastT=setTimeout(()=>t.classList.remove('show'),2200);}
+/* theme switch */
+const names={'1':'ডিজাইন ১ — Matte Black · ডেমো','2':'ডিজাইন ২ — Clean Light · ডেমো',
+ '3':'ডিজাইন ৩ — Deep Cherry · ডেমো'};
 function showDesign(n){
- document.querySelectorAll('.col').forEach(c=>c.classList.toggle('show',c.dataset.i===n));
- document.querySelectorAll('.switch button').forEach(b=>b.classList.toggle('on',b.dataset.d===n));
+ document.getElementById('phone').className='phone d'+n;
+ document.querySelectorAll('.switch button').forEach(b=>
+  b.classList.toggle('on',b.dataset.d===n));
  document.getElementById('note').textContent=names[n];
  try{localStorage.setItem('bc_ui_demo',n)}catch(e){}}
 document.querySelectorAll('.switch button').forEach(b=>
  b.addEventListener('click',()=>showDesign(b.dataset.d)));
 showDesign(new URLSearchParams(location.search).get('d')||
  localStorage.getItem('bc_ui_demo')||'1');
+/* demo balance */
+let bal=12450,today=1350;
+function renderBal(){
+ document.getElementById('balAmt').textContent=bal.toLocaleString();
+ document.getElementById('todayAmt').textContent='+'+today.toLocaleString();
+ document.getElementById('takaAmt').textContent='৳'+(bal/1000).toFixed(2);
+ const need=Math.max(0,13200-bal);
+ document.getElementById('goalBar').style.width=Math.min(100,bal/13200*100)+'%';
+ document.getElementById('goalTxt').textContent=need?
+  'উইথড্রর জন্য আর '+need.toLocaleString()+' চেরি লাগবে':'উইথড্রর জন্য প্রস্তুত ✅';}
+renderBal();
+function claimStreak(btn){if(btn.disabled)return;btn.disabled=true;
+ btn.textContent='নেওয়া হয়েছে ✅';bal+=200;today+=200;renderBal();
+ toast('+200 চেরি যোগ হয়েছে (ডেমো)');}
+/* ===== playable demo games ===== */
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+let cur=null,raf=null,playing=false,score=0,state=null;
+function openGame(id){cur=GAMES.find(g=>g.id===id);
+ document.getElementById('gTitle').textContent=cur.name;
+ document.getElementById('gHint').textContent=cur.hint;
+ document.getElementById('gBtn').textContent='খেলা শুরু করুন';
+ document.getElementById('gameScreen').classList.add('on');
+ score=0;setScore();drawIdle();}
+function closeGame(){stopLoop();playing=false;
+ document.getElementById('gameScreen').classList.remove('on');}
+function setScore(){document.getElementById('gScore').textContent='🍒 '+score;}
+function stopLoop(){if(raf)cancelAnimationFrame(raf);raf=null;}
+function drawIdle(){ctx.fillStyle='#101014';ctx.fillRect(0,0,372,520);
+ ctx.fillStyle='#f5f5f4';ctx.font='800 22px system-ui';ctx.textAlign='center';
+ ctx.fillText(cur?cur.name:'',186,240);
+ ctx.fillStyle='#9c9ca4';ctx.font='500 15px system-ui';
+ ctx.fillText('শুরু করতে নিচের বাটনে চাপ দিন',186,272);}
+function endGame(msg){playing=false;stopLoop();
+ const earn=Math.min(250,score);bal+=earn;today+=earn;renderBal();
+ document.getElementById('gBtn').textContent='আবার খেলুন';
+ document.getElementById('gHint').textContent=msg+' · +'+earn+' চেরি ব্যালেন্সে যোগ হয়েছে (ডেমো)';
+ toast('+'+earn+' চেরি যোগ হয়েছে (ডেমো)');}
+function startGame(){stopLoop();score=0;setScore();playing=true;
+ document.getElementById('gBtn').textContent='খেলা চলছে…';
+ document.getElementById('gHint').textContent=cur.hint;
+ if(cur.id==='run')runInit();else if(cur.id==='space')spaceInit();else shooterInit();}
+/* Cherry Run */
+function runInit(){state={y:430,vy:0,ground:430,obs:[],cherries:[],t:0,speed:4.2,dead:false};
+ const step=()=>{if(!playing)return;const s=state;s.t++;
+  s.vy+=0.75;s.y=Math.min(s.ground,s.y+s.vy);if(s.y===s.ground)s.vy=0;
+  if(s.t%85===0)s.obs.push({x:390,w:26,h:34+Math.random()*26});
+  if(s.t%55===0)s.cherries.push({x:390,y:330+Math.random()*90});
+  s.speed+=0.004;
+  ctx.fillStyle='#101014';ctx.fillRect(0,0,372,520);
+  ctx.fillStyle='#1d1d21';ctx.fillRect(0,462,372,58);
+  ctx.strokeStyle='#33333a';ctx.beginPath();ctx.moveTo(0,462);ctx.lineTo(372,462);ctx.stroke();
+  ctx.strokeStyle='#26262c';for(let i=0;i<6;i++){const x=((i*80-(s.t*s.speed)%80)+372)%372;
+   ctx.beginPath();ctx.moveTo(x,492);ctx.lineTo(x+34,492);ctx.stroke();}
+  s.cherries=s.cherries.filter(c=>c.x>-30);
+  s.cherries.forEach(c=>{c.x-=s.speed;
+   ctx.beginPath();ctx.arc(c.x,c.y,11,0,7);ctx.fillStyle='#e5484d';ctx.fill();
+   ctx.beginPath();ctx.arc(c.x-3.5,c.y-3.5,3.4,0,7);ctx.fillStyle='#fff';ctx.fill();
+   if(Math.abs(c.x-70)<30&&Math.abs(c.y-(s.y+16))<38){c.x=-99;score+=10;setScore();}});
+  s.obs=s.obs.filter(o=>o.x>-40);
+  let hit=false;
+  s.obs.forEach(o=>{o.x-=s.speed;ctx.fillStyle='#f5f5f4';
+   ctx.beginPath();ctx.roundRect(o.x,462-o.h,o.w,o.h,6);ctx.fill();
+   if(o.x<92&&o.x+o.w>48&&s.y+32>462-o.h)hit=true;});
+  /* player cherry */
+  ctx.beginPath();ctx.arc(70,s.y+16,17,0,7);ctx.fillStyle='#f5f5f4';ctx.fill();
+  ctx.fillStyle='#111113';ctx.beginPath();ctx.roundRect(56,s.y+8,28,10,5);ctx.fill();
+  ctx.strokeStyle='#3f9e4d';ctx.lineWidth=3;ctx.beginPath();
+  ctx.moveTo(76,s.y);ctx.quadraticCurveTo(84,s.y-12,94,s.y-14);ctx.stroke();
+  if(hit){endGame('বাধায় ধাক্কা লেগেছে');return;}
+  if(score>=250){endGame('সর্বোচ্চ পুরস্কার পেয়েছেন');return;}
+  raf=requestAnimationFrame(step);};
+ step();}
+function runJump(){if(state&&state.y>=state.ground-1)state.vy=-13.5;}
+/* Space Blaster */
+function spaceInit(){state={x:186,bullets:[],enemies:[],t:0,lives:3};
+ const step=()=>{if(!playing)return;const s=state;s.t++;
+  if(s.t%9===0)s.bullets.push({x:s.x,y:452});
+  if(s.t%46===0)s.enemies.push({x:30+Math.random()*312,y:-24,hp:2});
+  ctx.fillStyle='#0b0f1a';ctx.fillRect(0,0,372,520);
+  ctx.fillStyle='#ffffff';for(let i=0;i<36;i++){const x=(i*67)%372,
+   y=((i*97+s.t*1.6)%520);ctx.globalAlpha=.35+(i%3)*.2;ctx.fillRect(x,y,2,2);}
+  ctx.globalAlpha=1;
+  s.bullets=s.bullets.filter(b=>b.y>-16);
+  s.bullets.forEach(b=>{b.y-=9;ctx.fillStyle='#ffb020';
+   ctx.beginPath();ctx.roundRect(b.x-2,b.y,4,13,2);ctx.fill();});
+  s.enemies=s.enemies.filter(e=>e.y<545&&e.hp>0);
+  let hit=false;
+  s.enemies.forEach(e=>{e.y+=2.1;
+   ctx.beginPath();ctx.arc(e.x,e.y,17,0,7);ctx.fillStyle='#e5484d';ctx.fill();
+   ctx.beginPath();ctx.arc(e.x-5,e.y-5,4.5,0,7);ctx.fillStyle='#fff';ctx.fill();
+   s.bullets.forEach(b=>{if(Math.abs(b.x-e.x)<19&&Math.abs(b.y-e.y)<22){
+    b.y=-99;e.hp--;if(e.hp===0){score+=15;setScore();}}});
+   if(e.y>486){e.hp=0;s.lives--;if(s.lives<=0)hit=true;}});
+  /* ship */
+  ctx.fillStyle='#f5f5f4';ctx.beginPath();
+  ctx.moveTo(s.x,436);ctx.quadraticCurveTo(s.x+17,458,s.x+15,478);
+  ctx.lineTo(s.x-15,478);ctx.quadraticCurveTo(s.x-17,458,s.x,436);ctx.fill();
+  ctx.beginPath();ctx.arc(s.x,456,5.5,0,7);ctx.fillStyle='#e5484d';ctx.fill();
+  ctx.fillStyle='#ffb020';ctx.beginPath();
+  ctx.moveTo(s.x-6,480);ctx.lineTo(s.x,496+Math.random()*7);ctx.lineTo(s.x+6,480);ctx.fill();
+  ctx.fillStyle='#f5f5f4';ctx.font='700 15px system-ui';ctx.textAlign='left';
+  ctx.fillText('❤'.repeat(Math.max(0,s.lives)),14,28);
+  if(hit){endGame('জাহাজ ধ্বংস হয়েছে');return;}
+  if(score>=250){endGame('সর্বোচ্চ পুরস্কার পেয়েছেন');return;}
+  raf=requestAnimationFrame(step);};
+ step();}
+/* Cherry Shooter */
+function shooterInit(){state={targets:[],t:0,end:Date.now()+30000};
+ const spawn=()=>{if(state.targets.length<4)state.targets.push(
+  {x:44+Math.random()*284,y:70+Math.random()*360,r:27,born:Date.now()});};
+ spawn();spawn();
+ const step=()=>{if(!playing)return;const s=state;s.t++;
+  if(s.t%42===0)spawn();
+  const left=Math.max(0,Math.ceil((s.end-Date.now())/1000));
+  ctx.fillStyle='#140d10';ctx.fillRect(0,0,372,520);
+  s.targets=s.targets.filter(t=>Date.now()-t.born<1900);
+  s.targets.forEach(t=>{const age=(Date.now()-t.born)/1900;
+   const r=t.r*(age<.18?age/.18:1);
+   ctx.beginPath();ctx.arc(t.x,t.y,r,0,7);ctx.strokeStyle='#f5f5f4';ctx.lineWidth=3.4;ctx.stroke();
+   ctx.beginPath();ctx.arc(t.x,t.y,r*.62,0,7);ctx.strokeStyle='#e5484d';ctx.stroke();
+   ctx.beginPath();ctx.arc(t.x,t.y+2,r*.34,0,7);ctx.fillStyle='#17171a';ctx.fill();
+   ctx.beginPath();ctx.arc(t.x-r*.12,t.y-r*.1,r*.1,0,7);ctx.fillStyle='#fff';ctx.fill();});
+  ctx.fillStyle='#f5f5f4';ctx.font='800 17px system-ui';ctx.textAlign='center';
+  ctx.fillText('সময়: '+left+' সেকেন্ড',186,34);
+  if(left<=0){endGame('সময় শেষ');return;}
+  raf=requestAnimationFrame(step);};
+ step();}
+function shooterTap(x,y){if(!state)return;
+ const i=state.targets.findIndex(t=>Math.hypot(t.x-x,t.y-y)<t.r+8);
+ if(i>=0){state.targets.splice(i,1);score+=10;setScore();
+  if(score>=250)endGame('সর্বোচ্চ পুরস্কার পেয়েছেন');}}
+/* input */
+function cvPos(e){const r=cv.getBoundingClientRect();
+ const t=e.touches?e.touches[0]:e;
+ return{x:(t.clientX-r.left)/r.width*372,y:(t.clientY-r.top)/r.height*520};}
+cv.addEventListener('pointerdown',e=>{if(!playing)return;const p=cvPos(e);
+ if(cur.id==='run')runJump();
+ else if(cur.id==='shooter')shooterTap(p.x,p.y);
+ else if(state)state.x=Math.max(24,Math.min(348,p.x));});
+cv.addEventListener('pointermove',e=>{if(!playing||cur.id!=='space'||!state)return;
+ state.x=Math.max(24,Math.min(348,cvPos(e).x));});
 </script>
 </body></html>
