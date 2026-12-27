@@ -1324,7 +1324,7 @@ function bcHash(str){let h1=0xdeadbeef,h2=0x41c6ce57;for(let i=0;i<str.length;i+
 let bcDevice=localStorage.getItem('bc_device_id');
 if(!bcDevice||!/^[0-9a-f]{32}$/.test(bcDevice)){bcDevice='';const a=new Uint8Array(16);if(window.crypto&&crypto.getRandomValues){crypto.getRandomValues(a);}else{a.forEach((_,i)=>a[i]=Math.floor(Math.random()*256));}a.forEach(b=>bcDevice+=b.toString(16).padStart(2,'0'));localStorage.setItem('bc_device_id',bcDevice);}
 const bcFp=bcHash([navigator.userAgent,screen.width+'x'+screen.height+'x'+screen.colorDepth,Intl.DateTimeFormat().resolvedOptions().timeZone||'',navigator.language||'',navigator.platform||'',navigator.hardwareConcurrency||'',navigator.maxTouchPoints||'',window.devicePixelRatio||''].join('|'));
-function verifyDevice(){const g=+localStorage.getItem('fp_games')||0;const link='https://t.me/BlackCherryPlayBot?start=dev_'+bcDevice+'_'+bcFp+'_'+g+'_'+adsWatchedTotal()+pendSuffix()+adSyncSuffix();
+function verifyDevice(){const g=+localStorage.getItem('fp_games')||0;const link='https://t.me/BlackCherryPlayBot?start=dev_'+bcDevice+'_'+bcFp+'_'+g+'_'+adsWatchedTotal()+pendSuffix()+adSyncSuffix()+gamesSuffix();
  if(tg?.openTelegramLink){tg.openTelegramLink(link);}else{window.open(link,'_blank');}
  toast('বটে গিয়ে Start চাপ দিলেই যাচাই হবে 🛡️');}
 
@@ -1334,6 +1334,25 @@ let lastCollectHap=0;
 const collectHap=()=>{const n=performance.now();if(n-lastCollectHap<70)return;lastCollectHap=n;
  try{tg?.HapticFeedback?.impactOccurred('light');}catch(e){}
  try{if(navigator.vibrate)navigator.vibrate(18);}catch(e){}};
+/* Account-bind local earnings (2026-12-27): localStorage is shared
+   when Telegram accounts switch on one phone, so pending/history/
+   ad-log/games from one account were syncing into another. On a
+   uid change, clear account-local earning state; server balance
+   in the bot is untouched and reloads for the current account. */
+try{const _bcUid=tg?.initDataUnsafe?.user?.id?String(tg.initDataUnsafe.user.id):'';
+ if(_bcUid){const _owner=localStorage.getItem('bc_local_owner');
+  if(_owner&&_owner!==_bcUid){
+   ['fp_bal','fp_earned','fp_today','fp_games','fp_streak',
+    'fp_history','fp_legacy_bal','fp_legacy_gap','fp_ad_log',
+    'fp_ad_cum','fp_ads_day','fp_ads_total','fp_pending_claim',
+    'fp_wheel_pending','fp_paid_turns','fp_game_gate',
+    'fp_spins_day','fp_wdreq','fp_pending_wd','fp_chdone',
+    'fp_taskprog','bc_task_clicks','fp_wallet',
+    'fp_welcome_local','fp_sync_sent'].forEach(k=>
+     localStorage.removeItem(k));
+   Object.keys(localStorage).filter(k=>k.startsWith('best_')||
+    k.startsWith('fp_promo_')).forEach(k=>localStorage.removeItem(k));}
+  localStorage.setItem('bc_local_owner',_bcUid);}}catch(e){}
 /* Economy v2 (2026-12-13) historical; rate since 2026-12-24: 1,000 🍒 = ৳1.
    Ad reward 150 🍒 = 18 paisa (owner keeps ~5 paisa of ~23).
    Existing local balances x10 once so taka value is preserved. */
@@ -1443,7 +1462,7 @@ if(!hist.length&&localStorage.getItem('fp_bal')!==null&&bal>0){
    On sync/withdraw the bot credits those entries into the same
    balance, so bot chat and Mini App always agree. Welcome/task/
    referral are bot-paid and never added locally again. */
-let serverBal=null,serverEarned=null,creditedThrough=0,lastConfigMs=0;
+let serverBal=null,serverEarned=null,creditedThrough=0,lastConfigMs=0,serverGames=null;
 const legacyBal=(()=>{let v=localStorage.getItem('fp_legacy_bal');
  if(v===null){v=String(bal);localStorage.setItem('fp_legacy_bal',v);}
  return +v||0;})();
@@ -1471,6 +1490,10 @@ function pendSuffix(){try{const p=Math.min(999999,Math.max(0,Math.floor(pendingL
  const t=pendingThrough();return p>0&&t>0?'_p'+p+'_'+t+'_'+creditedThrough:'';}catch(e){return'';}}
 function ctCheck(){const n=Math.floor(creditedThrough/1000)%1679616;
  return n.toString(36).padStart(4,'0');}
+/* Games suffix (2026-12-27): every bot deep link carries the local
+   games count, so bot checklist stops showing stale 0/2. */
+function gamesSuffix(){try{return '_g'+Math.min(999999,
+ Math.max(0,Math.floor(gamesPlayed||0)));}catch(e){return '_g0';}}
 function pendingWdAmt(){try{const q=JSON.parse(
   localStorage.getItem('fp_pending_wd')||'null');
  if(!q)return 0;
@@ -1490,6 +1513,13 @@ async function applyServerBalance(cfg){try{
  if(!Array.isArray(e))return;
  if(upd)lastConfigMs=upd;
  serverBal=+e[0]||0;serverEarned=+e[1]||0;creditedThrough=+e[2]||0;
+ serverGames=e.length>3?(+e[3]||0):null;
+ if(serverGames!==null){
+  if(serverGames>gamesPlayed){gamesPlayed=serverGames;
+   localStorage.setItem('fp_games',gamesPlayed);}
+  if(gamesPlayed>=2&&serverGames<2&&!window._gameSyncWarned){
+   window._gameSyncWarned=1;
+   setTimeout(()=>toast('🎮 গেম খেলা হয়েছে — বটে count পাঠাতে প্রোফাইল থেকে “বটে ইতিহাস সিঙ্ক করুন” চাপুন'),600);}}
  if(creditedThrough>0&&legacyGap){legacyGap=0;
   localStorage.setItem('fp_legacy_gap','0');}
  recomputeBal();localStorage.setItem('fp_bal',bal);render();
@@ -1526,8 +1556,10 @@ function openHistory(){go('profile',document.querySelector('[data-pg=profile]'))
  renderHistory();
  setTimeout(()=>$('histCard')?.scrollIntoView({behavior:'smooth'}),120);}
 function syncHistoryToBot(){hap('medium');
- toast('🤖 বটে সিঙ্ক হচ্ছে — অ্যাপ বন্ধ হয়ে বটে ইতিহাস খুলবে');
- const link='https://t.me/BlackCherryPlayBot?start=adsync'+pendSuffix()+adSyncSuffix();
+ try{localStorage.setItem('fp_sync_sent',JSON.stringify({
+  through:pendingThrough(),amt:pendingLocal(),ts:Date.now()}));}catch(e){}
+ toast('🤖 বটে sync হচ্ছে — বটে Start চাপলেই গেম count ও ব্যালেন্স মিলবে');
+ const link='https://t.me/BlackCherryPlayBot?start=adsync'+pendSuffix()+adSyncSuffix()+gamesSuffix();
  const inline=new URLSearchParams(location.search).get('inline')==='1';
  if(inline||!tg?.sendData){
   if(tg?.openTelegramLink)tg.openTelegramLink(link);
@@ -1545,7 +1577,7 @@ const tips=['🎮 গেম খেলে পুরস্কার ক্লে�
 $('tick').textContent=tips.join('   ·   ')+'   ·   '+tips.join('   ·   ');
 function myRefLink(){return 'https://t.me/BlackCherryPlayBot?start=ref_'+(user?.id||'guest');}
 function copyBioLink(){navigator.clipboard?.writeText(myRefLink());toast('লিংক কপি হয়েছে ✅');hap();}
-function bioVerifyBot(){const u='https://t.me/BlackCherryPlayBot?start=bio_verify'+pendSuffix()+adSyncSuffix();
+function bioVerifyBot(){const u='https://t.me/BlackCherryPlayBot?start=bio_verify'+pendSuffix()+adSyncSuffix()+gamesSuffix();
  toast('🤖 বটে যাচাই হচ্ছে — বায়োতে লিংক থাকলে ✅ আসবে');
  if(tg?.openTelegramLink)tg.openTelegramLink(u);else window.open(u,'_blank');}
 /* Bio gate strict (owner 2026-12-23): NO self-confirm bypass.
@@ -1963,7 +1995,7 @@ function gameOverAd(){/* Mini Ads interstitial at a natural break
  const ad=miniAdsInit();if(!ad||typeof ad.show!=='function')return;
  lastInterstitial=Date.now();
  try{ad.show({type:'interstitial'}).then(()=>{
-   logAd('miniads',true,'interstitial','non_rewarded');})
+   logAd('miniads',false,'interstitial','non_rewarded');})
   .catch(()=>{logAd('miniads',false,'interstitial',lastAdReason||'no_fill');});}
  catch(e){}}
 /* Entry ad: ONE interstitial on first entry per session, then NO
@@ -2262,6 +2294,7 @@ function startGame(){if(playing||!cur||gateBusy)return;
     so the 2-game withdraw gate stayed 0/2 despite playing. Reward
     still requires finishing + full ad claim, so no farm gain. */
  gamesPlayed++;localStorage.setItem('fp_games',gamesPlayed);render();
+ if(gamesPlayed===2)setTimeout(()=>toast('🎮 ২টা গেম count হয়েছে — উইথড্রর আগে প্রোফাইল থেকে বটে sync করুন'),700);
  cancelAnimationFrame(raf);
  $('startOverlay').style.display='none';
  if(cur.id==='run'||cur.id==='space'||cur.id==='shooter')document.body.classList.add('fs');
@@ -3299,7 +3332,7 @@ function claimCh(i){const c=CHANNELS[i];if(!c)return;hap();
  /* Claim is verified by the bot (join auto-check / timer / screenshot);
     cherries land in the bot balance. */
  const u='https://t.me/BlackCherryPlayBot?start=task_'+c.id+'_'+
-  (taskClickSummary()[c.id]||0)+pendSuffix()+adSyncSuffix();
+  (taskClickSummary()[c.id]||0)+pendSuffix()+adSyncSuffix()+gamesSuffix();
  toast('🤖 বটে যাচাই হচ্ছে — চেরি বট ব্যালান্সে যোগ হবে');
  if(tg?.openTelegramLink)tg.openTelegramLink(u);else window.open(u,'_blank');}
 /* ===== Force-join entry gate (owner 2026-12-14) =====
@@ -3330,7 +3363,7 @@ function startForcePoll(){/* Bot verifies live, but the result reaches
 function forceClose(){hap();const el=document.getElementById('forceJoin');if(el)el.classList.remove('on');try{sessionStorage.setItem('bc_force_closed','1')}catch(e){}toast('🎮 গেম খেলুন! উইথড্রর আগে চ্যানেলে জয়েন করে নেবেন 🌸');maybeAutoIp();}
 function forceVerify(){hap();
  toast('🤖 বটে গিয়ে Start/✅ যাচাই চাপুন, তারপর অ্যাপে ফিরুন — পপআপ নিজে বন্ধ হবে');
- const u='https://t.me/BlackCherryPlayBot?start=force_verify'+pendSuffix()+adSyncSuffix();
+ const u='https://t.me/BlackCherryPlayBot?start=force_verify'+pendSuffix()+adSyncSuffix()+gamesSuffix();
  if(tg?.openTelegramLink)tg.openTelegramLink(u);else window.open(u,'_blank');
  startForcePoll();}
 async function maybeShowForce(){
@@ -3445,7 +3478,7 @@ async function maybeAutoIp(){
  if(!localStorage.getItem('fp_welcome_local')){
   localStorage.setItem('fp_welcome_local','1');
   setTimeout(loadChannels,5000);}
- const link='https://t.me/BlackCherryPlayBot?start=dev_'+bcDevice+'_'+bcFp+'_'+gamesPlayed+'_'+adsWatchedTotal()+pendSuffix()+adSyncSuffix();
+ const link='https://t.me/BlackCherryPlayBot?start=dev_'+bcDevice+'_'+bcFp+'_'+gamesPlayed+'_'+adsWatchedTotal()+pendSuffix()+adSyncSuffix()+gamesSuffix();
  const inline=new URLSearchParams(location.search).get('inline')==='1';
  if(!inline&&tg&&tg.sendData){
   /* Keyboard launch: sendData reaches the bot and closes the app.
@@ -3810,6 +3843,16 @@ function withdraw(){if(payMethod==='nagad'&&!wdWaived())return toast('📢 ন�
  if(m==='usdt'){if(!/^0x[a-fA-F0-9]{40}$/.test(addr))return toast('সঠিক BEP20 ঠিকানা দিন (0x...)');}
  else if(!/^01[3-9]\d{8}$/.test(addr))return toast('সঠিক '+PAY[m].name+' নম্বর দিন (01XXXXXXXXX)');
  localStorage.setItem(PAY[m].key,addr);
+ /* Sync-first (2026-12-27): w2 withdraw link cannot carry the
+    ad log (64-char limit), so large pending must sync via
+    adsync first where bot can check ad evidence + games. */
+ try{const _pend=pendingLocal(),_through=pendingThrough();
+  const _sent=JSON.parse(localStorage.getItem('fp_sync_sent')||'null');
+  const _synced=_sent&&_through&&_sent.through>=_through&&
+   Date.now()-_sent.ts<1800000;
+  if(_pend>2950&&!_synced){
+   toast('🤖 আগে বটে sync করুন — sync শেষ হলে আবার উইথড্র চাপুন');
+   syncHistoryToBot();return;}}catch(e){}
  const req={method:m,amount:amt,fee:r.fee,payout:pay,value:wdValue(m,pay),account:addr,
   date:new Date().toLocaleString('bn-BD',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}),status:'checking',ts:Date.now()};
  const reqs=JSON.parse(localStorage.getItem('fp_wdreq')||'[]');reqs.push(req);
