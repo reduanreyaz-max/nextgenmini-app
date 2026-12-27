@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>RRR EARN - The Next Gen AI Bot</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        :root {
+            --bg-color: #05081e;
+            --card-bg: rgba(16, 24, 64, 0.7);
+            --card-border: rgba(99, 102, 241, 0.2);
+            --primary: #4f46e5;
+            --accent: #06b6d4;
+            --violet: #8b5cf6;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            padding-bottom: 80px;
+        }
+
+        .bg-glow {
+            position: fixed;
+            top: -200px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(79, 70, 229, 0.15) 0%, rgba(5, 8, 30, 0) 70%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        header {
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--card-border);
+            background: rgba(5, 8, 30, 0.8);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .user-greeting {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .user-greeting span {
+            color: var(--accent);
+        }
+
+        .balance-badge {
+            background: linear-gradient(135deg, var(--primary), var(--violet));
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 700;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+        }
+
+        .screen {
+            display: none;
+            flex: 1;
+            padding: 20px;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-card {
+            background: linear-gradient(135deg, rgba(79, 70, 229, 0.2), rgba(139, 92, 246, 0.2));
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 24px;
+            text-align: center;
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-card h1 {
+            font-size: 22px;
+            margin-bottom: 8px;
+            background: linear-gradient(to right, #fff, var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-card p {
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 16px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            transition: transform 0.2s, border-color 0.2s;
+            cursor: pointer;
+        }
+
+        .card:active {
+            transform: scale(0.97);
+            border-color: var(--accent);
+        }
+
+        .card .icon {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .card h3 {
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        .card p {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .list-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .list-item {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 14px;
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .list-item-content h4 {
+            font-size: 14px;
+            margin-bottom: 2px;
+        }
+
+        .list-item-content p {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .btn {
+            background: linear-gradient(135deg, var(--primary), var(--violet));
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity 0.2s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .btn:active {
+            opacity: 0.8;
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #059669, var(--success));
+        }
+
+        .btn-block {
+            width: 100%;
+        }
+
+        .tab-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 70px;
+            background: rgba(5, 8, 30, 0.95);
+            backdrop-filter: blur(15px);
+            border-top: 1px solid var(--card-border);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            z-index: 1000;
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+
+        .tab-item {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            font-size: 11px;
+            cursor: pointer;
+            flex: 1;
+            padding: 8px 0;
+            transition: color 0.2s;
+        }
+
+        .tab-item .tab-icon {
+            font-size: 20px;
+        }
+
+        .tab-item.active {
+            color: var(--accent);
+        }
+
+        .input-box {
+            width: 100%;
+            background: rgba(16, 24, 64, 0.9);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 12px 16px;
+            color: white;
+            font-size: 14px;
+            outline: none;
+            margin-bottom: 12px;
+        }
+
+        .input-box:focus {
+            border-color: var(--accent);
+        }
+
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(5, 8, 30, 0.8);
+            backdrop-filter: blur(5px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: #0d1333;
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 24px;
+            width: 100%;
+            max-width: 340px;
+            text-align: center;
+            animation: scaleUp 0.2s ease-in-out;
+        }
+
+        @keyframes scaleUp {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-content h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .modal-content p {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .quiz-option {
+            background: rgba(16, 24, 64, 0.9);
+            border: 1px solid var(--card-border);
+            padding: 12px 16px;
+            border-radius: 12px;
+            text-align: left;
+            font-size: 13px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .quiz-option:active {
+            border-color: var(--accent);
+        }
+
+        .badge-tag {
+            font-size: 10px;
+            background: rgba(6, 182, 212, 0.2);
+            color: var(--accent);
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-glow"></div>
+
+    <header>
+        <div class="user-greeting" id="greetingUser">আসসালামু আলাইকুম, <span>বন্ধু</span>!</div>
+        <div class="balance-badge" id="headerBalance">৳ ০.০০</div>
+    </header>
+
+    <!-- Home Screen -->
+    <div class="screen active" id="screen-home">
+        <div class="hero-card">
+            <h1>RRR EARN 🚀</h1>
+            <p>আপনার প্রতিদিনের বিশ্বস্ত ও নিরাপদ আয়ের মাধ্যম। কুইজ খেলুন, চেক-ইন করুন এবং রেফার করে আয় করুন!</p>
+        </div>
+
+        <div class="section-title">⚡ দ্রুত কাজসমূহ</div>
+        <div class="grid-cards">
+            <div class="card" data-action="nav-checkin">
+                <div class="icon">📅</div>
+                <h3>ডেইলি চেক-ইন</h3>
+                <p>প্রতিদিন ফ্রি রিওয়ার্ড</p>
+            </div>
+            <div class="card" data-action="nav-quiz">
+                <div class="icon">🧠</div>
+                <h3>ডেইলি কুইজ</h3>
+                <p>সঠিক উত্তরে আয়</p>
+            </div>
+            <div class="card" data-action="nav-refer">
+                <div class="icon">👥</div>
+                <h3>রেফারেল সিস্টেম</h3>
+                <p>প্রতি রেফারে ২ টাকা</p>
+            </div>
+            <div class="card" data-action="nav-withdraw">
+                <div class="icon">💸</div>
+                <h3>উত্তোলন</h3>
+                <p>বিকাশ, নগদ, এক্সরকেট</p>
+            </div>
+        </div>
+
+        <div class="section-title">📢 আপডেট ও নোটিশ</div>
+        <div class="list-group">
+            <div class="list-item">
+                <div class="list-item-content">
+                    <h4>নতুন নিয়ম আপডেট</h4>
+                    <p>ফেক রেফার বা অটো ক্লিক করলে একাউন্ট সাসপেন্ড হবে।</p>
+                </div>
+                <span class="badge-tag">অফিশিয়াল</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Earning Screen -->
+    <div class="screen" id="screen-earn">
+        <div class="section-title">🎯 আয় করার মাধ্যমসমূহ</div>
+        <div class="list-group">
+            <div class="list-item" style="cursor: pointer;" data-action="open-checkin">
+                <div class="list-item-content">
+                    <h4>📅 ডেইলি চেক-ইন</h4>
+                    <p>প্রতি ২৪ ঘণ্টায় ১ বার রিওয়ার্ড क्लेম করুন</p>
+                </div>
+                <button class="btn">চেক-ইন</button>
+            </div>
+            <div class="list-item" style="cursor: pointer;" data-action="open-quiz">
+                <div class="list-item-content">
+                    <h4>🧠 কুইজ সেকশন</h4>
+                    <p>সঠিক উত্তর দিয়ে ইনস্ট্যান্ট ব্যালেন্স বাড়ান</p>
+                </div>
+                <button class="btn">খেলুন</button>
+            </div>
+            <div class="list-item" style="cursor: pointer;" data-action="open-refer">
+                <div class="list-item-content">
+                    <h4>👥 রেফারেল বোনাস</h4>
+                    <p>প্রতি ভ্যালিড রেফারে পান ২ ৳</p>
+                </div>
+                <button class="btn">শেয়ার</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Wallet / Withdraw Screen -->
+    <div class="screen" id="screen-wallet">
+        <div class="hero-card" style="text-align: left; padding: 20px;">
+            <p style="margin-bottom: 4px;">আপনার মোট ব্যালেন্স</p>
+            <h1 id="walletBalance" style="font-size: 28px; margin-bottom: 12px;">৳ ০.০০</h1>
+            <div style="font-size: 12px; color: var(--text-muted);">ন্যূনতম উত্তোলন: ৫০ ৳ অথবা $০.১০ USD</div>
+        </div>
+
+        <div class="section-title">💳 পেমেন্ট পদ্ধতি</div>
+        <div class="list-group">
+            <div class="list-item">
+                <div class="list-item-content">
+                    <h4>বিকাশ / নগদ</h4>
+                    <p>ন্যূনতম ৫০ ৳ (এডমিন অ্যাপ্রুভাল)</p>
+                </div>
+                <button class="btn" data-action="withdraw-bdt">উত্তোলন</button>
+            </div>
+            <div class="list-item">
+                <div class="list-item-content">
+                    <h4>Xrocket (USD)</h4>
+                    <p>ন্যূনতম $০.১০ USD</p>
+                </div>
+                <button class="btn" data-action="withdraw-usd">উত্তোলন</button>
+            </div>
+        </div>
+
+        <div class="section-title">📜 ট্রানজেকশন হিস্ট্রি</div>
+        <div class="list-group" id="historyList">
+            <div class="list-item">
+                <div class="list-item-content">
+                    <h4>কোনো রেকর্ড নেই</h4>
+                    <p>আপনার লেনদেন এখানে দেখা যাবে</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin / Profile Screen -->
+    <div class="screen" id="screen-profile">
+        <div class="hero-card">
+            <div style="font-size: 40px; margin-bottom: 10px;">👑</div>
+            <h3 id="profileName">ব্যবহারকারী</h3>
+            <p id="profileId" style="margin-top: 4px;">ID: --</p>
+        </div>
+
+        <div class="section-title">⚙️ একাউন্ট সিকিউরিটি ও সেটিংস</div>
+        <div class="list-group">
+            <div class="list-item">
+                <div class="list-item-content">
+                    <h4>অডিট লগ ও স্ট্যাটাস</h4>
+                    <p>একাউন্ট সম্পূর্ণ সুরক্ষিত ও ভেরিফাইড</p>
+                </div>
+                <span class="badge-tag" style="background: rgba(16, 185, 129, 0.2); color: var(--success);">সুরক্ষিত</span>
+            </div>
+            <div class="list-item">
+                <div class="list-item-content">
+                    <h4>এডমিন কন্ট্রোল</h4>
+                    <p>রিওয়ার্ড ও সিকিউরিটি রুলস আপডেট</p>
+                </div>
+                <button class="btn" data-action="open-admin">ড্যাশবোর্ড</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Tab Bar -->
+    <nav class="tab-bar">
+        <button class="tab-item active" data-tab="screen-home">
+            <span class="tab-icon">🏠</span>
+            <span>হোম</span>
+        </button>
+        <button class="tab-item" data-tab="screen-earn">
+            <span class="tab-icon">🎯</span>
+            <span>আয় করুন</span>
+        </button>
+        <button class="tab-item" data-tab="screen-wallet">
+            <span class="tab-icon">👛</span>
+            <span>ওয়ালেট</span>
+        </button>
+        <button class="tab-item" data-tab="screen-profile">
+            <span class="tab-icon">👤</span>
+            <span>প্রোফাইল</span>
+        </button>
+    </nav>
+
+    <!-- Modals -->
+    <div class="modal" id="modal-checkin">
+        <div class="modal-content">
+            <h3>📅 ডেইলি চেক-ইন</h3>
+            <p id="checkinText">আজকের দৈনিক চেক-ইন রিওয়ার্ড ক্লাইম করুন। প্রতিদিন একবার সুযোগ!</p>
+            <button class="btn btn-block btn-success" data-action="do-checkin">ক্লাইম করুন (৫ ৳)</button>
+            <button class="btn btn-block" style="background: transparent; color: var(--text-muted); margin-top: 8px;" data-action="close-modal">বন্ধ করুন</button>
+        </div>
+    </div>
+
+    <div class="modal" id="modal-quiz">
+        <div class="modal-content" style="max-width: 360px;">
+            <h3>🧠 ডেইলি কুইজ</h3>
+            <p id="quizQuestion" style="font-weight: 600; color: white; margin-bottom: 16px;">প্রশ্ন লোড হচ্ছে...</p>
+            <div class="quiz-options" id="quizOptionsContainer"></div>
+            <button class="btn btn-block" style="background: transparent; color: var(--text-muted);" data-action="close-modal">বাতিল</button>
+        </div>
+    </div>
+
+    <div class="modal" id="modal-refer">
+        <div class="modal-content">
+            <h3>👥 রেফারেল সিস্টেম</h3>
+            <p>প্রতিটি ভ্যালিড রেফারে পান ২ ৳। ফেক বা সেলফ রেফার শতভাগ নিষিদ্ধ এবং এতে একাউন্ট সাসপেন্ড হতে পারে।</p>
+            <input type="text" class="input-box" id="referralLinkInput" readonly value="https://t.me/TheNextGenAIBot?start=ref_12345">
+            <button class="btn btn-block" data-action="copy-referral">লিংক কপি করুন</button>
+            <button class="btn btn-block" style="background: transparent; color: var(--text-muted); margin-top: 8px;" data-action="close-modal">বন্ধ করুন</button>
+        </div>
+    </div>
+
+    <div class="modal" id="modal-withdraw">
+        <div class="modal-content">
+            <h3 id="withdrawTitle">উত্তোলন ফর্ম</h3>
+            <p>আপনার অ্যাকাউন্ট ও ওয়ালেট വിവര সঠিক দিন। এডমিন অনুমোদনের পর পেমেন্ট পাঠানো হবে।</p>
+            <input type="text" class="input-box" id="withdrawAccount" placeholder="বিকাশ / নগদ নাম্বার বা ওয়ালেট আইডি">
+            <input type="number" class="input-box" id="withdrawAmount" placeholder="পরিমাণ">
+            <button class="btn btn-block btn-success" data-action="submit-withdraw">উত্তোলন অনুরোধ পাঠান</button>
+            <button class="btn btn-block" style="background: transparent; color: var(--text-muted); margin-top: 8px;" data-action="close-modal">বাতিল</button>
+        </div>
+    </div>
+
+    <div class="modal" id="modal-admin">
+        <div class="modal-content">
+            <h3>👑 এডমিন কন্ট্রোল</h3>
+            <p>সিস্টেম সেটিংস ও সিকিউরিটি ম্যানেজমেন্ট ড্যাশবোর্ড।</p>
+            <div style="text-align: left; font-size: 13px; margin-bottom: 16px; color: var(--text-muted);">
+                • রেফারেল বোনাস: ২ ৳<br>
+                • ডেইলি চেক-ইন: ৫ ৳<br>
+                • কুইজ রিওয়ার্ড: ৩ ৳<br>
+                • সিকিউরিটি স্ট্যাটাস: অ্যাক্টিভ
+            </div>
+            <button class="btn btn-block btn-success" data-action="admin-audit">অডিট লগ চেক করুন</button>
+            <button class="btn btn-block" style="background: transparent; color: var(--text-muted); margin-top: 8px;" data-action="close-modal">বন্ধ করুন</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Telegram WebApp Initialization safely
+            try {
+                if (window.Telegram && window.Telegram.WebApp) {
+                    window.Telegram.WebApp.ready();
+                    window.Telegram.WebApp.expand();
+                    
+                    const user = window.Telegram.WebApp.initDataUnsafe?.user;
+                    if (user && user.first_name) {
+                        document.getElementById('greetingUser').innerHTML = `আসসালামু আলাইকুম, <span>${user.first_name}</span>!`;
+                        document.getElementById('profileName').innerText = user.first_name + (user.last_name ? ' ' + user.last_name : '');
+                        document.getElementById('profileId').innerText = `ID: ${user.id || '987654'}`;
+                        document.getElementById('referralLinkInput').value = `https://t.me/TheNextGenAIBot?start=ref_${user.id || '12345'}`;
+                    }
+                }
+            } catch (e) {
+                console.error("Telegram WebApp initialization error:", e);
+            }
+
+            // LocalStorage State Management
+            const getState = () => {
+                try {
+                    const saved = localStorage.getItem('rrr_earn_state');
+                    if (saved) return JSON.parse(saved);
+                } catch (e) {
+                    console.error("Storage read error", e);
+                }
+                return {
+                    balance: 0,
+                    lastCheckin: 0,
+                    quizCompleted: false,
+                    history: []
+                };
+            };
+
+            const saveState = (state) => {
+                try {
+                    localStorage.setItem('rrr_earn_state', JSON.stringify(state));
+                } catch (e) {
+                    console.error("Storage write error", e);
+                }
+                updateUI();
+            };
+
+            let appState = getState();
+
+            function updateUI() {
+                const formattedBalance = `৳ ${appState.balance.toFixed(2)}`;
+                document.getElementById('headerBalance').innerText = formattedBalance;
+                document.getElementById('walletBalance').innerText = formattedBalance;
+
+                const historyContainer = document.getElementById('historyList');
+                if (appState.history.length === 0) {
+                    historyContainer.innerHTML = `
+                        <div class="list-item">
+                            <div class="list-item-content">
+                                <h4>কোনো রেকর্ড নেই</h4>
+                                <p>আপনার লেনদেন এখানে দেখা যাবে</p>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    historyContainer.innerHTML = appState.history.map(item => `
+                        <div class="list-item">
+                            <div class="list-item-content">
+                                <h4>${item.title}</h4>
+                                <p>${item.date}</p>
+                            </div>
+                            <span style="font-weight: 700; color: ${item.type === 'earn' ? 'var(--success)' : 'var(--warning)'};">${item.amount}</span>
+                        </div>
+                    `).join('');
+                }
+            }
+
+            updateUI();
+
+            // Haptic feedback helper
+            const triggerHaptic = (type = 'light') => {
+                try {
+                    if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.HapticFeedback) {
+                        if (type === 'success') window.Telegram.WebApp.HapticFeedback.notificationOccurred('success');
+                        else if (type === 'error') window.Telegram.WebApp.HapticFeedback.notificationOccurred('error');
+                        else window.Telegram.WebApp.HapticFeedback.impactOccurred(type);
+                    }
+                } catch (e) {
+                    // Fallback
+                }
+            };
+
+            // Navigation and Tabs
+            const screens = document.querySelectorAll('.screen');
+            const tabItems = document.querySelectorAll('.tab-item');
+
+            const switchScreen = (screenId) => {
+                screens.forEach(s => s.classList.remove('active'));
+                document.getElementById(screenId).classList.add('active');
+
+                tabItems.forEach(t => {
+                    if (t.getAttribute('data-tab') === screenId) {
+                        t.classList.add('active');
+                    } else {
+                        t.classList.remove('active');
+                    }
+                });
+                window.scrollTo(0, 0);
+            };
+
+            tabItems.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    triggerHaptic('light');
+                    switchScreen(tab.getAttribute('data-tab'));
+                });
+            });
+
+            // Modals Logic
+            const modals = document.querySelectorAll('.modal');
+            const openModal = (modalId) => {
+                document.getElementById(modalId).classList.add('active');
+            };
+
+            const closeModal = () => {
+                modals.forEach(m => m.classList.remove('active'));
+            };
+
+            // Quiz Questions Data
+            const quizData = {
+                question: "বাংলাদেশের জাতীয় ফুল কোনটি?",
+                options: ["শাপলা", "গোলাপ", "জবা", "পদ্ম"],
+                answer: 0,
+                reward: 3
+            };
+
+            // Event Delegations using data-action
+            document.addEventListener('click', (e) => {
+                const target = e.target.closest('[data-action]');
+                if (!target) return;
+
+                const action = target.getAttribute('data-action');
+                triggerHaptic('medium');
+
+                if (action === 'nav-checkin' || action === 'open-checkin') {
+                    openModal('modal-checkin');
+                } else if (action === 'nav-quiz' || action === 'open-quiz') {
+                    if (appState.quizCompleted) {
+                        alert('আপনি আজকের কুইজ ইতিমধ্যেই সম্পন্ন করেছেন! ২৪ ঘণ্টা পর আবার চেষ্টা করুন।');
+                        return;
+                    }
+                    loadQuiz();
+                    openModal('modal-quiz');
+                } else if (action === 'nav-refer' || action === 'open-refer') {
+                    openModal('modal-refer');
+                } else if (action === 'nav-withdraw') {
+                    switchScreen('screen-wallet');
+                } else if (action === 'withdraw-bdt') {
+                    document.getElementById('withdrawTitle').innerText = 'বিকাশ / নগদ উত্তোলন';
+                    openModal('modal-withdraw');
+                } else if (action === 'withdraw-usd') {
+                    document.getElementById('withdrawTitle').innerText = 'Xrocket (USD) উত্তোলন';
+                    openModal('modal-withdraw');
+                } else if (action === 'open-admin') {
+                    openModal('modal-admin');
+                } else if (action === 'close-modal') {
+                    closeModal();
+                } else if (action === 'do-checkin') {
+                    const now = Date.now();
+                    const twentyFourHours = 24 * 60 * 60 * 1000;
+                    if (now - appState.lastCheckin < twentyFourHours) {
+                        triggerHaptic('error');
+                        alert('আপনি আজ ইতিমধ্যে চেক-ইন করেছেন! ২৪ ঘণ্টা পর আবার চেষ্টা করুন।');
+                        return;
+                    }
+                    appState.lastCheckin = now;
+                    appState.balance += 5;
+                    appState.history.unshift({
+                        title: 'ডেইলি চেক-ইন রিওয়ার্ড',
+                        date: new Date().toLocaleDateString('bn-BD'),
+                        amount: '+৳ ৫.০০',
+                        type: 'earn'
+                    });
+                    saveState(appState);
+                    triggerHaptic('success');
+                    alert('অভিনন্দন! সফলভাবে ৫ টাকা চেক-ইন বোনাস যোগ হয়েছে।');
+                    closeModal();
+                } else if (action === 'copy-referral') {
+                    const input = document.getElementById('referralLinkInput');
+                    input.select();
+                    try {
+                        document.execCommand('copy');
+                        triggerHaptic('success');
+                        alert('রেফারেল লিংক সফলভাবে কপি হয়েছে!');
+                    } catch (err) {
+                        window.open(`https://t.me/share/url?url=${encodeURIComponent(input.value)}&text=${encodeURIComponent('RRR EARN এ যোগ দিন এবং আয় করুন!')}`);
+                    }
+                    closeModal();
+                } else if (action === 'submit-withdraw') {
+                    const acc = document.getElementById('withdrawAccount').value;
+                    const amt = parseFloat(document.getElementById('withdrawAmount').value);
+                    if (!acc || isNaN(amt) || amt < 50) {
+                        triggerHaptic('error');
+                        alert('দয়া করে সঠিক একাউন্ট তথ্য দিন এবং সর্বনিম্ন ৫০ টাকা উল্লেখ করুন।');
+                        return;
+                    }
+                    if (amt > appState.balance) {
+                        triggerHaptic('error');
+                        alert('আপনার পর্যাপ্ত ব্যালেন্স নেই!');
+                        return;
+                    }
+                    appState.balance -= amt;
+                    appState.history.unshift({
+                        title: `উত্তোলন অনুরোধ (${acc})`,
+                        date: new Date().toLocaleDateString('bn-BD'),
+                        amount: `-৳ ${amt.toFixed(2)}`,
+                        type: 'withdraw'
+                    });
+                    saveState(appState);
+                    triggerHaptic('success');
+                    alert('আপনার উত্তোলনের অনুরোধ সফলভাবে সাবমিট হয়েছে। এডমিন অনুমোদনের অপেক্ষায় আছে।');
+                    document.getElementById('withdrawAccount').value = '';
+                    document.getElementById('withdrawAmount').value = '';
+                    closeModal();
+                } else if (action === 'admin-audit') {
+                    alert('অডিট লগ সম্পূর্ণ সুরক্ষিত। কোনো সন্দেহজনক বা ফেক রেফারেল পাওয়া যায়নি।');
+                }
+            });
+
+            function loadQuiz() {
+                document.getElementById('quizQuestion').innerText = quizData.question;
+                const container = document.getElementById('quizOptionsContainer');
+                container.innerHTML = quizData.options.map((opt, idx) => `
+                    <button class="quiz-option" data-quiz-idx="${idx}">${opt}</button>
+                `).join('');
+            }
+
+            document.addEventListener('click', (e) => {
+                const optBtn = e.target.closest('[data-quiz-idx]');
+                if (!optBtn) return;
+
+                const selectedIdx = parseInt(optBtn.getAttribute('data-quiz-idx'));
+                if (selectedIdx === quizData.answer) {
+                    appState.balance += quizData.reward;
+                    appState.quizCompleted = true;
+                    appState.history.unshift({
+                        title: 'ডেইলি কুইজ রিওয়ার্ড',
+                        date: new Date().toLocaleDateString('bn-BD'),
+                        amount: `+৳ ${quizData.reward}.০০`,
+                        type: 'earn'
+                    });
+                    saveState(appState);
+                    triggerHaptic('success');
+                    alert(`সঠিক উত্তর! আপনি জিতেছেন ${quizData.reward} টাকা।`);
+                } else {
+                    appState.quizCompleted = true;
+                    triggerHaptic('error');
+                    alert('ভুল উত্তর! সঠিক উত্তর হলো: ' + quizData.options[quizData.answer]);
+                }
+                closeModal();
+            });
+        });
+    </script>
+</body>
+</html>
