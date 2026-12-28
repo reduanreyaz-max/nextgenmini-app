@@ -1,0 +1,217 @@
+<!doctype html><html lang="bn"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Black Cherry — Full Demo</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,'Noto Sans Bengali',sans-serif;background:#070812;color:#fff;overflow:hidden}
+#app{max-width:480px;margin:0 auto;height:100dvh;display:flex;flex-direction:column;position:relative;
+ background:radial-gradient(120% 60% at 50% -10%,#3b1d5e 0%,#14102e 45%,#070812 100%)}
+body.day #app{background:radial-gradient(120% 60% at 50% -10%,#bfe6ff 0%,#eaf6ff 45%,#d7ecfb 100%);color:#10131f}
+header{padding:16px 18px 8px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:21px;font-weight:900;letter-spacing:.2px}
+.logo small{display:block;font-size:11px;opacity:.65;font-weight:600}
+.pill{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);color:inherit;
+ padding:9px 13px;border-radius:999px;font-weight:800;font-size:14px;backdrop-filter:blur(8px)}
+body.day .pill{background:rgba(255,255,255,.65);border-color:rgba(0,0,0,.08)}
+main{flex:1;overflow-y:auto;padding:6px 18px 96px;scrollbar-width:none}
+main::-webkit-scrollbar{display:none}
+.page{display:none}.page.on{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hero{position:relative;border-radius:28px;padding:22px;overflow:hidden;margin:8px 0 16px;
+ background:linear-gradient(135deg,#1b1038,#3d0f2e 55%,#12081f);border:1px solid rgba(255,255,255,.14);
+ box-shadow:0 24px 50px rgba(0,0,0,.45)}
+body.day .hero{background:linear-gradient(135deg,#ffffff,#ffe9f2 60%,#e8f4ff);color:#14101f}
+.hero:before{content:"";position:absolute;inset:-40%;background:radial-gradient(circle at 75% 20%,rgba(255,45,120,.45),transparent 45%),
+ radial-gradient(circle at 15% 90%,rgba(80,140,255,.35),transparent 45%);animation:glow 7s ease-in-out infinite alternate}
+@keyframes glow{from{transform:translate(-3%,-2%)}to{transform:translate(3%,2%)}}
+.hero>*{position:relative}
+.bal{font-size:13px;opacity:.75;font-weight:700}
+.balBig{font-size:40px;font-weight:950;line-height:1.1}
+.balBig span{font-size:20px}
+.usd{opacity:.8;font-weight:700;font-size:14px}
+.cherry3d{position:absolute;right:16px;top:14px;width:96px;height:96px;border-radius:50%;
+ background:radial-gradient(circle at 32% 26%,#8a8fa8 0,#2a2c3d 28%,#05060c 72%);
+ box-shadow:inset -14px -18px 30px rgba(0,0,0,.8),0 18px 34px rgba(0,0,0,.5),0 0 44px rgba(255,45,120,.35);
+ animation:bob 3.2s ease-in-out infinite}
+.cherry3d:after{content:"🍃";position:absolute;top:-22px;right:6px;font-size:30px;transform:rotate(18deg)}
+.cherry3d i{position:absolute;left:24px;top:18px;width:20px;height:13px;border-radius:50%;
+ background:rgba(255,255,255,.9);transform:rotate(-24deg);filter:blur(1px)}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.progress{height:9px;border-radius:99px;background:rgba(255,255,255,.16);margin:16px 0 8px;overflow:hidden}
+.progress b{display:block;height:100%;width:62%;border-radius:99px;background:linear-gradient(90deg,#ff2d78,#ffb02e)}
+.playBig{width:100%;margin-top:14px;border:0;border-radius:20px;padding:17px;font-size:19px;font-weight:950;color:#fff;
+ background:linear-gradient(135deg,#ff2d78,#ff7a18);box-shadow:0 14px 30px rgba(255,45,120,.4);cursor:pointer}
+.playBig:active{transform:scale(.98)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.qa{border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.07);color:inherit;border-radius:20px;
+ padding:14px 4px;font-weight:800;font-size:13px;cursor:pointer;backdrop-filter:blur(8px)}
+body.day .qa{background:rgba(255,255,255,.7);border-color:rgba(0,0,0,.06)}
+.qa b{display:block;font-size:24px;margin-bottom:5px}
+h2{font-size:18px;margin:20px 2px 12px}
+.game{display:flex;gap:14px;align-items:center;width:100%;text-align:left;color:inherit;cursor:pointer;
+ border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);border-radius:24px;padding:13px;margin-bottom:12px}
+body.day .game{background:rgba(255,255,255,.75);border-color:rgba(0,0,0,.06)}
+.art{width:76px;height:76px;border-radius:20px;flex:none;display:grid;place-items:center;font-size:38px;
+ box-shadow:inset 0 -14px 24px rgba(0,0,0,.35),0 12px 24px rgba(0,0,0,.3)}
+.game h3{margin:0 0 4px;font-size:17px}.game p{margin:0;opacity:.7;font-size:13px;line-height:1.45}
+.go{margin-left:auto;flex:none;background:linear-gradient(135deg,#ff2d78,#ff7a18);color:#fff;border-radius:999px;
+ padding:10px 15px;font-weight:900}
+.card{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);border-radius:24px;padding:18px;margin-bottom:12px}
+body.day .card{background:rgba(255,255,255,.78);border-color:rgba(0,0,0,.06)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.claim{border:0;border-radius:999px;padding:10px 16px;font-weight:900;color:#fff;background:linear-gradient(135deg,#18c37a,#0ea5e9);cursor:pointer}
+.claim:disabled{opacity:.45}
+input,select{width:100%;padding:15px;border-radius:16px;border:1px solid rgba(255,255,255,.18);
+ background:rgba(255,255,255,.08);color:inherit;font-size:16px;margin:8px 0}
+body.day input,body.day select{background:#fff;border-color:rgba(0,0,0,.1)}
+nav{position:absolute;left:14px;right:14px;bottom:14px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;
+ padding:9px;border-radius:26px;background:rgba(10,10,24,.72);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(16px)}
+body.day nav{background:rgba(255,255,255,.82);border-color:rgba(0,0,0,.07)}
+nav button{border:0;background:transparent;color:inherit;border-radius:18px;padding:9px 2px;font-weight:800;font-size:12px;cursor:pointer;opacity:.65}
+nav button b{display:block;font-size:21px}
+nav button.on{opacity:1;background:linear-gradient(135deg,rgba(255,45,120,.9),rgba(255,122,24,.9));color:#fff}
+.modal{position:fixed;inset:0;background:rgba(3,4,12,.82);display:none;place-items:center;z-index:9;padding:16px}
+.modal.on{display:grid}
+.sheet{width:min(440px,100%);max-height:92dvh;overflow:auto;border-radius:28px;padding:22px;text-align:center;
+ background:linear-gradient(160deg,#1d1438,#0c0a1e);border:1px solid rgba(255,255,255,.16);color:#fff}
+.sheet iframe{width:100%;height:68dvh;border:0;border-radius:20px;background:#000}
+.close{width:100%;margin-top:14px;border:0;border-radius:16px;padding:14px;font-weight:900;font-size:16px;cursor:pointer}
+#tapCherry{font-size:110px;background:none;border:0;cursor:pointer;transition:transform .08s}
+#tapCherry:active{transform:scale(.9)}
+#wheel{width:230px;height:230px;margin:14px auto;border-radius:50%;display:grid;place-items:center;font-size:54px;
+ background:conic-gradient(#ff2d78 0 45deg,#ffb02e 45deg 90deg,#18c37a 90deg 135deg,#0ea5e9 135deg 180deg,#8b5cf6 180deg 225deg,#ff2d78 225deg 270deg,#ffb02e 270deg 315deg,#18c37a 315deg 360deg);
+ box-shadow:0 20px 44px rgba(0,0,0,.5),inset 0 0 0 12px rgba(255,255,255,.16);transition:transform 3.4s cubic-bezier(.12,.8,.16,1)}
+#toast{position:fixed;left:50%;bottom:104px;transform:translate(-50%,20px);background:#111827;color:#fff;
+ padding:12px 18px;border-radius:999px;font-weight:800;opacity:0;pointer-events:none;transition:.3s;z-index:20;max-width:92%}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+.note{font-size:12px;opacity:.65;text-align:center;margin-top:10px}
+</style></head><body>
+<div id="app">
+<header><div class="logo">🖤🍒 Black Cherry<small>ডেমো — সব চেক করে দেখুন</small></div>
+<button class="pill" id="modeBtn">🌙 রাত</button></header>
+<main>
+<section class="page on" id="pg-home">
+ <div class="hero"><div class="cherry3d"><i></i></div>
+  <div class="bal">আপনার ব্যালেন্স (ডেমো)</div>
+  <div class="balBig"><span>🍒</span> <span id="bal">12,450</span></div>
+  <div class="usd">≈ ৳<span id="bdt">12.45</span> · উইথড্র লক্ষ্য 25,000🍒</div>
+  <div class="progress"><b id="prog"></b></div>
+  <button class="playBig" onclick="openGame()">▶ গেম খেলুন — Cinematic Run</button>
+ </div>
+ <div class="grid">
+  <button class="qa" onclick="go('earn')"><b>✅</b>টাস্ক</button>
+  <button class="qa" onclick="go('earn')"><b>👥</b>রেফার</button>
+  <button class="qa" onclick="go('wallet')"><b>💸</b>উইথড্র</button>
+  <button class="qa" onclick="openWheel()"><b>🎡</b>হুইল</button>
+ </div>
+ <h2>🔥 জনপ্রিয় গেম</h2>
+ <div id="gameList"></div>
+ <div class="card row"><div><b>🔥 ৭ দিনের স্ট্রিক</b><div style="opacity:.7;font-size:13px">আজ ক্লেইম করলে +৫০০🍒</div></div>
+ <button class="claim" id="streakBtn" onclick="claim(this,500,'স্ট্রিক বোনাস')">ক্লেইম</button></div>
+</section>
+
+<section class="page" id="pg-games"><h2>🎮 সব গেম</h2><div id="gameList2"></div>
+<p class="note">ডেমোতে গেম খেললে ব্যালেন্সে ডেমো চেরি যোগ হবে</p></section>
+
+<section class="page" id="pg-earn"><h2>✅ টাস্ক করে আর্ন</h2>
+ <div class="card row"><div><b>Hub চ্যানেলে জয়েন</b><div style="opacity:.7;font-size:13px">+৪২০🍒</div></div>
+ <button class="claim" onclick="claim(this,420,'টাস্ক')">ক্লেইম</button></div>
+ <div class="card row"><div><b>বিজ্ঞাপন দেখুন</b><div style="opacity:.7;font-size:13px">পুরো দেখলে +১৫০🍒</div></div>
+ <button class="claim" onclick="claim(this,150,'বিজ্ঞাপন')">দেখুন</button></div>
+ <div class="card"><b>👥 বন্ধুকে রেফার করুন</b>
+ <p style="opacity:.75;font-size:14px">বন্ধু জয়েন করে টাস্ক শেষ করলে আপনি পাবেন ২,৫০০🍒 = ৳২.৫০</p>
+ <input readonly value="https://t.me/BlackCherryPlayBot?start=demo">
+ <button class="playBig" onclick="toast('রেফার লিংক কপি হয়েছে (ডেমো)')">লিংক কপি করুন</button></div>
+</section>
+
+<section class="page" id="pg-wallet"><h2>💸 উইথড্র (ডেমো)</h2>
+ <div class="card"><b>ব্যালেন্স: 🍒 <span class="balCopy">12,450</span></b>
+ <select><option>bKash — মিনিমাম 25,000🍒 (৳২০ + ৳৫ ফি)</option>
+ <option>USDT BEP20 — মিনিমাম 13,200🍒 (0.10 + 0.01 ফি)</option></select>
+ <input placeholder="নম্বর / ওয়ালেট ঠিকানা">
+ <button class="playBig" onclick="toast('ডেমো: আসল অ্যাপে এখান থেকে রিকোয়েস্ট যাবে')">উইথড্র রিকোয়েস্ট</button>
+ <p class="note">আগে অন্তত ২টা গেম খেলতে হবে · Nagad বন্ধ</p></div>
+ <h2>🧾 ইতিহাস</h2>
+ <div class="card row"><span>🎮 Cinematic Run</span><b>+৩২০🍒</b></div>
+ <div class="card row"><span>👥 রেফার বোনাস</span><b>+২,৫০০🍒</b></div>
+ <div class="card row"><span>📺 বিজ্ঞাপন</span><b>+১৫০🍒</b></div>
+</section>
+</main>
+<nav>
+ <button class="on" data-pg="home" onclick="go('home')"><b>🏠</b>হোম</button>
+ <button data-pg="games" onclick="go('games')"><b>🎮</b>গেম</button>
+ <button data-pg="earn" onclick="go('earn')"><b>💰</b>আর্ন</button>
+ <button data-pg="wallet" onclick="go('wallet')"><b>👛</b>ওয়ালেট</button>
+</nav>
+</div>
+
+<div class="modal" id="gameModal"><div class="sheet">
+ <h3 style="margin:0 0 12px">🖤🍒 Cinematic Run</h3>
+ <iframe id="gameFrame" title="Cinematic Run"></iframe>
+ <button class="close" onclick="closeGame()">বন্ধ করুন · +৩২০🍒 ডেমো আর্ন</button>
+</div></div>
+
+<div class="modal" id="tapModal"><div class="sheet">
+ <h3>🍒 চেরি ট্যাপ</h3><p>১০ সেকেন্ডে যত পারুন ট্যাপ করুন!</p>
+ <div style="font-size:28px;font-weight:950" id="tapScore">0</div>
+ <button id="tapCherry" onclick="tapHit()">🍒</button>
+ <button class="close" onclick="closeTap()">শেষ করুন</button>
+</div></div>
+
+<div class="modal" id="wheelModal"><div class="sheet">
+ <h3>🎡 লাকি হুইল</h3><div id="wheel">🍒</div>
+ <div id="wheelOut" style="font-weight:900;min-height:24px"></div>
+ <button class="playBig" onclick="spin()">ঘোরান</button>
+ <button class="close" onclick="wheelModal.classList.remove('on')">বন্ধ করুন</button>
+</div></div>
+<div id="toast"></div>
+
+<script>
+let balance=12450,day=false,wheelDeg=0,taps=0,tapTimer=null;
+const $=id=>document.getElementById(id);
+const games=[
+ ['🏙️','linear-gradient(135deg,#1e1b4b,#ff2d78)','Cinematic Run','সিনেমাটিক শহরে দৌড় — দিন/রাত, লাফ, কম্বো','openGame()'],
+ ['🍒','linear-gradient(135deg,#7f1d3a,#ff7a18)','চেরি ট্যাপ','১০ সেকেন্ডে দ্রুত ট্যাপ করে আর্ন','openTap()'],
+ ['🎡','linear-gradient(135deg,#0f766e,#0ea5e9)','লাকি হুইল','ঘুরিয়ে জিতুন ৫০–১,০০০🍒','openWheel()'],
+ ['🃏','linear-gradient(135deg,#312e81,#8b5cf6)','মেমোরি ম্যাচ','কার্ড মিলিয়ে বোনাস (ডেমোতে শীঘ্রই)',"toast('ডেমোতে এই গেমটা পরের ধাপে আসবে')"],
+];
+const gameHTML=games.map(g=>`<button class="game" onclick="${g[4]}">
+ <span class="art" style="background:${g[1]}">${g[0]}</span>
+ <span><h3>${g[2]}</h3><p>${g[3]}</p></span><span class="go">খেলুন</span></button>`).join('');
+$('gameList').innerHTML=gameHTML;$('gameList2').innerHTML=gameHTML;
+function fmt(n){return n.toLocaleString('en-US')}
+function render(){$('bal').textContent=fmt(balance);
+ $('bdt').textContent=(balance/1000).toFixed(2);
+ document.querySelectorAll('.balCopy').forEach(e=>e.textContent=fmt(balance));
+ $('prog').style.width=Math.min(100,balance/250)+'%';}
+function add(n,label){balance+=n;render();toast('✅ '+label+' +'+fmt(n)+'🍒 যোগ হয়েছে');}
+function claim(btn,n,label){btn.disabled=true;btn.textContent='হয়ে গেছে ✓';add(n,label);}
+function go(pg){document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
+ $('pg-'+pg).classList.add('on');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.pg===pg));
+ document.querySelector('main').scrollTop=0;}
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');
+ clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600);}
+function openGame(){$('gameFrame').src='../black-cherry-cinematic-demo/?v=fulldemo'+(day?'&mode=day':'&mode=night');
+ $('gameModal').classList.add('on');}
+function closeGame(){$('gameModal').classList.remove('on');$('gameFrame').src='about:blank';add(320,'গেম আর্ন');}
+function openTap(){taps=0;$('tapScore').textContent='0';$('tapModal').classList.add('on');
+ clearTimeout(tapTimer);tapTimer=setTimeout(closeTap,10000);}
+function tapHit(){taps++;$('tapScore').textContent=taps;}
+function closeTap(){if(!$('tapModal').classList.contains('on'))return;
+ $('tapModal').classList.remove('on');clearTimeout(tapTimer);if(taps>0)add(taps*5,'চেরি ট্যাপ');}
+function openWheel(){$('wheelModal').classList.add('on');}
+function spin(){const prizes=[50,100,150,250,500,1000,75,200];
+ const i=Math.floor(Math.random()*prizes.length);
+ wheelDeg+=1440+(i*45);$('wheel').style.transform='rotate('+wheelDeg+'deg)';
+ $('wheelOut').textContent='ঘুরছে…';
+ setTimeout(()=>{$('wheelOut').textContent='🎉 জিতলেন '+prizes[i]+'🍒';add(prizes[i],'হুইল');},3500);}
+function setMode(d){day=d;document.body.classList.toggle('day',d);
+ $('modeBtn').textContent=d?'☀️ দিন':'🌙 রাত';}
+const q=new URLSearchParams(location.search).get('mode');
+if(q==='day')setMode(true);else if(q==='night')setMode(false);
+else{const h=+new Date().toLocaleString('en-US',{timeZone:'Asia/Dhaka',hour:'numeric',hour12:false});
+ setMode(h>=6&&h<18);}
+$('modeBtn').onclick=()=>setMode(!day);
+render();
+</script></body></html>
