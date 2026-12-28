@@ -330,7 +330,7 @@ function endInnings(){
  $('congratsModal').classList.add('on');
 }
 function confirmBat(){
- const name=$('newBatIn').value.trim();rememberPlayer(name);||('ব্যাটসম্যান '+(S.bats.length+1));
+ const name=$('newBatIn').value.trim()||('ব্যাটসম্যান '+(S.bats.length+1));rememberPlayer(name);
  S.bats.push({n:name,r:0,b:0,f:0,s:0,out:false});
  S.striker=S.bats.length-1;S.partnership=0;
  $('newBatIn').value='';$('batModal').classList.remove('on');render();
