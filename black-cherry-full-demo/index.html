@@ -103,6 +103,16 @@ button:active{transform:scale(.94);filter:brightness(1.12)}
 nav .ic{width:25px;height:25px;margin-bottom:2px}
 .art svg{width:52px;height:52px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.4))}
 .logoMark{width:38px;height:38px;vertical-align:-9px;margin-right:2px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
+
+.fly{position:fixed;font-weight:950;color:#ff2d78;pointer-events:none;z-index:30;
+ animation:flyUp .8s ease-out forwards;text-shadow:0 2px 8px rgba(255,255,255,.7)}
+@keyframes flyUp{to{transform:translateY(-74px) scale(1.25);opacity:0}}
+.memGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+.memCard{aspect-ratio:.82;border:0;border-radius:16px;font-size:30px;cursor:pointer;color:#fff;
+ background:linear-gradient(145deg,#312e81,#7c3aed);box-shadow:0 10px 20px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.4);
+ transition:transform .35s ease}
+.memCard.open{background:linear-gradient(145deg,#fff,#ffe4ef);transform:rotateY(180deg)}
+.memCard.done{background:linear-gradient(145deg,#34d399,#059669);opacity:.85}
 </style></head><body>
 <div id="app">
 <header><div class="logo"><svg class="logoMark" viewBox="0 0 48 48" fill="none"><defs><linearGradient id="gL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f3f52"/><stop offset="1" stop-color="#05060c"/></linearGradient></defs><path d="M29 4c-1 9-5 15-11 20M29 4c1 8 4 14 9 18" stroke="#16a34a" stroke-width="3.2" fill="none" stroke-linecap="round"/><path d="M29 4c5-4 12-4 15 1-4 5-11 5-15-1z" fill="#22c55e"/><circle cx="17" cy="35" r="12" fill="url(#gL)"/><circle cx="38" cy="33" r="11" fill="url(#gL)"/><circle cx="12" cy="30" r="3.6" fill="rgba(255,255,255,.9)"/><circle cx="33" cy="28" r="3.2" fill="rgba(255,255,255,.9)"/></svg>Black Cherry<small>ডেমো — সব চেক করে দেখুন</small></div>
@@ -182,6 +192,11 @@ nav .ic{width:25px;height:25px;margin-bottom:2px}
  <button class="playBig" onclick="spin()">ঘোরান</button>
  <button class="close" onclick="wheelModal.classList.remove('on')">বন্ধ করুন</button>
 </div></div>
+<div class="modal" id="memModal"><div class="sheet">
+ <h3>🃏 মেমোরি ম্যাচ</h3><p id="memInfo">একই জোড়া মিলিয়ে ফেলুন — সব মিললে +৪০০🍒</p>
+ <div class="memGrid" id="memGrid"></div>
+ <button class="close" onclick="memModal.classList.remove('on')">বন্ধ করুন</button>
+</div></div>
 <div id="toast"></div>
 
 <script>
@@ -191,7 +206,7 @@ const games=[
  [`<svg class="ic" viewBox="0 0 48 48" fill="none"><rect x="7" y="18" width="11" height="24" rx="2" fill="#a5b4fc"/><rect x="20" y="8" width="12" height="34" rx="2" fill="#e0e7ff"/><rect x="34" y="22" width="9" height="20" rx="2" fill="#f9a8d4"/><path d="M11 24h3M11 30h3M24 15h4M24 21h4M24 27h4M37 28h3" stroke="#312e81" stroke-width="2.4" stroke-linecap="round"/></svg>`,'linear-gradient(135deg,#1e1b4b,#ff2d78)','Cinematic Run','সিনেমাটিক শহরে দৌড় — দিন/রাত, লাফ, কম্বো','openGame()'],
  [`<svg class="ic" viewBox="0 0 48 48" fill="none"><defs><linearGradient id="gC" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fb7185"/><stop offset="1" stop-color="#be123c"/></linearGradient></defs><path d="M28 6c-2 10-7 17-14 22M28 6c1 9 4 15 9 20" stroke="#16a34a" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M28 6c5-4 12-4 15 1-4 5-11 5-15-1z" fill="#22c55e"/><circle cx="14" cy="35" r="10" fill="url(#gC)"/><circle cx="37" cy="34" r="11" fill="url(#gC)"/><circle cx="10" cy="31" r="3" fill="rgba(255,255,255,.85)"/><circle cx="33" cy="30" r="3.4" fill="rgba(255,255,255,.85)"/></svg>`,'linear-gradient(135deg,#7f1d3a,#ff7a18)','চেরি ট্যাপ','১০ সেকেন্ডে দ্রুত ট্যাপ করে আর্ন','openTap()'],
  [`<svg class="ic" viewBox="0 0 48 48" fill="none"><defs><linearGradient id="gWh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f472b6"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs><circle cx="24" cy="24" r="18" fill="url(#gWh)"/><circle cx="24" cy="24" r="6" fill="#fff"/><path d="M24 6v12M24 30v12M6 24h12M30 24h12M11 11l9 9M28 28l9 9M37 11l-9 9M20 28l-9 9" stroke="rgba(255,255,255,.75)" stroke-width="3"/></svg>`,'linear-gradient(135deg,#0f766e,#0ea5e9)','লাকি হুইল','ঘুরিয়ে জিতুন ৫০–১,০০০🍒','openWheel()'],
- [`<svg class="ic" viewBox="0 0 48 48" fill="none"><defs><linearGradient id="gCd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#5b21b6"/></linearGradient></defs><rect x="8" y="12" width="24" height="32" rx="5" fill="#c4b5fd" transform="rotate(-9 20 28)"/><rect x="18" y="8" width="24" height="32" rx="5" fill="url(#gCd)" transform="rotate(8 30 24)"/><text x="30" y="30" text-anchor="middle" font-size="17" font-weight="900" fill="#fff">?</text></svg>`,'linear-gradient(135deg,#312e81,#8b5cf6)','মেমোরি ম্যাচ','কার্ড মিলিয়ে বোনাস (ডেমোতে শীঘ্রই)',"toast('ডেমোতে এই গেমটা পরের ধাপে আসবে')"],
+ [`<svg class="ic" viewBox="0 0 48 48" fill="none"><defs><linearGradient id="gCd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#5b21b6"/></linearGradient></defs><rect x="8" y="12" width="24" height="32" rx="5" fill="#c4b5fd" transform="rotate(-9 20 28)"/><rect x="18" y="8" width="24" height="32" rx="5" fill="url(#gCd)" transform="rotate(8 30 24)"/><text x="30" y="30" text-anchor="middle" font-size="17" font-weight="900" fill="#fff">?</text></svg>`,'linear-gradient(135deg,#312e81,#8b5cf6)','মেমোরি ম্যাচ','কার্ড মিলিয়ে +৪০০🍒 বোনাস',openMemory()],
 ];
 const gameHTML=games.map(g=>`<button class="game" onclick="${g[4]}">
  <span class="art" style="background:${g[1]}">${g[0]}</span>
@@ -254,5 +269,38 @@ document.addEventListener('pointerdown',e=>{
  rip.style.top=(e.clientY-r.top-d/2)+'px';
  b.appendChild(rip);setTimeout(()=>rip.remove(),600);
 });
+
+/* realistic game touches */
+function tapHitFx(e){
+ const f=document.createElement('span');f.className='fly';f.textContent='+৫🍒';
+ f.style.left=(e.clientX-14)+'px';f.style.top=(e.clientY-10)+'px';
+ document.body.appendChild(f);setTimeout(()=>f.remove(),850);
+}
+const _tapHit=tapHit;
+tapHit=function(e){_tapHit();if(e)tapHitFx(e);};
+$('tapCherry').onclick=tapHit;
+let memOpen=[],memDone=0,memLock=false;
+function openMemory(){
+ const faces=['🍒','🍓','🍇','🍋','🍒','🍓','🍇','🍋'].sort(()=>Math.random()-.5);
+ memOpen=[];memDone=0;memLock=false;
+ $('memInfo').textContent='একই জোড়া মিলিয়ে ফেলুন — সব মিললে +৪০০🍒';
+ $('memGrid').innerHTML=faces.map((f,i)=>
+  `<button class="memCard" data-f="${f}" onclick="flipCard(this)">?</button>`).join('');
+ $('memModal').classList.add('on');
+}
+function flipCard(c){
+ if(memLock||c.classList.contains('open')||c.classList.contains('done'))return;
+ c.classList.add('open');c.textContent=c.dataset.f;memOpen.push(c);
+ if(memOpen.length<2)return;
+ const[a,b]=memOpen;memOpen=[];
+ if(a.dataset.f===b.dataset.f){
+  a.classList.add('done');b.classList.add('done');memDone++;
+  if(navigator.vibrate)navigator.vibrate([25,40,25]);
+  if(memDone===4){$('memInfo').textContent='🎉 সব মিলেছে! +৪০০🍒';
+   setTimeout(()=>{$('memModal').classList.remove('on');add(400,'মেমোরি ম্যাচ');},900);}
+ }else{memLock=true;setTimeout(()=>{
+  a.classList.remove('open');b.classList.remove('open');
+  a.textContent='?';b.textContent='?';memLock=false;},750);}
+}
 render();
 </script></body></html>
