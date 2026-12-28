@@ -1,0 +1,131 @@
+<!doctype html><html lang="bn"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Cricket Scorer — ডেমো</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,'Noto Sans Bengali',sans-serif;background:#eef3ee;color:#142014}
+#app{max-width:480px;margin:0 auto;min-height:100dvh;background:#f7faf7}
+header{background:linear-gradient(135deg,#1b7a35,#14532d);color:#fff;padding:18px;font-size:24px;font-weight:900}
+header small{display:block;font-size:12px;font-weight:600;opacity:.85}
+main{padding:18px}
+.card{background:#fff;border-radius:20px;padding:18px;margin-bottom:14px;box-shadow:0 8px 22px rgba(20,60,30,.10)}
+label{font-weight:800;color:#1b7a35;display:block;margin:12px 0 6px}
+input{width:100%;padding:13px;border:1.5px solid #cfe3d2;border-radius:13px;font-size:16px}
+.seg{display:flex;gap:8px}.seg button{flex:1;padding:11px;border-radius:12px;border:1.5px solid #cfe3d2;background:#fff;font-weight:800;cursor:pointer}
+.seg button.on{background:#1b7a35;color:#fff;border-color:#1b7a35}
+.big{width:100%;padding:15px;border:0;border-radius:16px;background:linear-gradient(135deg,#22a04a,#14532d);color:#fff;font-size:18px;font-weight:900;cursor:pointer}
+.score{text-align:center}
+.teams{font-size:15px;font-weight:800;color:#52705a}
+.runs{font-size:56px;font-weight:950;line-height:1.1}
+.overs{font-size:17px;font-weight:800;color:#1b7a35}
+.target{font-size:14px;font-weight:700;color:#b45309;min-height:20px}
+.pad{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.pad button{padding:17px 0;border:0;border-radius:16px;font-size:19px;font-weight:900;cursor:pointer;background:#fff;box-shadow:0 6px 16px rgba(20,60,30,.12)}
+.pad button:active{transform:scale(.94)}
+.pad .four{background:#dbeafe}.pad .six{background:#dcfce7}.pad .wicket{background:#fee2e2;color:#b91c1c}
+.pad .extra{background:#fef3c7;font-size:15px}
+.balls{display:flex;gap:7px;flex-wrap:wrap;min-height:34px}
+.ball{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#e7f2e9;font-weight:900;font-size:13px}
+.ball.w{background:#dc2626;color:#fff}.ball.b{background:#2563eb;color:#fff}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:8px 4px;border-bottom:1px solid #e5eee6;text-align:right}
+td:first-child,th:first-child{text-align:left}
+.row{display:flex;gap:10px}.row button{flex:1;padding:12px;border-radius:13px;border:1.5px solid #cfe3d2;background:#fff;font-weight:900;cursor:pointer}
+#setup{display:block}#match{display:none}
+.note{text-align:center;font-size:12px;color:#7a8a7d;margin-top:12px}
+</style></head><body><div id="app">
+<header>🏏 Cricket Scorer<small>ডেমো — বাংলায় স্কোর করুন</small></header>
+<main>
+<section id="setup">
+ <div class="card"><label>হোস্ট টিম</label><input id="t1" value="মনকাসাইর">
+ <label>ভিজিটর টিম</label><input id="t2" value="কেয়াইর">
+ <label>টস জিতেছে?</label><div class="seg" id="tossSeg">
+  <button class="on" data-v="0">হোস্ট টিম</button><button data-v="1">ভিজিটর টিম</button></div>
+ <label>সিদ্ধান্ত</label><div class="seg" id="decSeg">
+  <button class="on" data-v="bat">ব্যাট</button><button data-v="bowl">বোলিং</button></div>
+ <label>ওভার</label><input id="oversIn" type="number" value="12" min="1" max="50"></div>
+ <button class="big" onclick="startMatch()">▶ ম্যাচ শুরু করুন</button>
+ <p class="note">ডেমো: স্কোর এই ফোনেই থাকবে</p>
+</section>
+<section id="match">
+ <div class="card score"><div class="teams" id="teamsLine"></div>
+ <div class="runs" id="runsLine">0/0</div>
+ <div class="overs" id="oversLine">ওভার 0.0</div>
+ <div class="target" id="targetLine"></div></div>
+ <div class="card"><b>এই ওভার</b><div class="balls" id="balls" style="margin-top:10px"></div></div>
+ <div class="pad" id="pad"></div>
+ <div class="card" style="margin-top:14px"><b>ব্যাটসম্যান</b>
+ <table><tr><th>নাম</th><th>R</th><th>B</th><th>4s</th><th>6s</th><th>SR</th></tr>
+ <tbody id="batBody"></tbody></table></div>
+ <div class="row"><button onclick="undo()">↩️ আগের বল বাতিল</button>
+ <button onclick="location.reload()">🔄 নতুন ম্যাচ</button></div>
+</section>
+</main></div>
+<script>
+let toss=0,dec='bat',teams=[],maxOvers=12,inn=0,target=null;
+let S=null,history=[];
+function seg(id,fn){document.querySelectorAll('#'+id+' button').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('#'+id+' button').forEach(x=>x.classList.remove('on'));
+ b.classList.add('on');fn(b.dataset.v);});}
+seg('tossSeg',v=>toss=+v);seg('decSeg',v=>dec=v);
+function newInn(){return{runs:0,wkts:0,balls:0,thisOver:[],
+ bats:[{n:'ব্যাটসম্যান ১',r:0,b:0,f:0,s:0,out:false},{n:'ব্যাটসম্যান ২',r:0,b:0,f:0,s:0,out:false}],
+ striker:0,nextBat:3};}
+function startMatch(){
+ teams=[document.getElementById('t1').value||'হোস্ট',document.getElementById('t2').value||'ভিজিটর'];
+ maxOvers=Math.max(1,+document.getElementById('oversIn').value||12);
+ const batFirst=dec==='bat'?toss:1-toss;
+ teams=[teams[batFirst],teams[1-batFirst]];
+ inn=0;target=null;S=newInn();history=[];
+ document.getElementById('setup').style.display='none';
+ document.getElementById('match').style.display='block';
+ buildPad();render();
+}
+function buildPad(){
+ const items=[[0,'0'],[1,'1'],[2,'2'],[3,'3'],[4,'4','four'],[6,'6','six'],
+  ['W','আউট','wicket'],['WD','ওয়াইড','extra'],['NB','নো-বল','extra'],[5,'5']];
+ document.getElementById('pad').innerHTML=items.map(i=>
+  `<button class="${i[2]||''}" onclick="ball('${i[0]}')">${i[1]}</button>`).join('');
+}
+function ball(v){
+ history.push(JSON.stringify({S,inn,target}));
+ const bat=S.bats[S.striker];
+ if(v==='WD'||v==='NB'){S.runs+=1;S.thisOver.push(v);}
+ else if(v==='W'){S.wkts++;S.balls++;bat.b++;bat.out=true;S.thisOver.push('W');
+  if(S.wkts<10)S.bats.push({n:'ব্যাটসম্যান '+S.nextBat++,r:0,b:0,f:0,s:0,out:false}),
+   S.striker=S.bats.length-1;}
+ else{const r=+v;S.runs+=r;S.balls++;bat.r+=r;bat.b++;
+  if(r===4)bat.f++;if(r===6)bat.s++;
+  S.thisOver.push(String(r));
+  if(r%2===1)S.striker=1-S.striker===S.striker?S.striker:otherBat();}
+ if(S.balls%6===0&&v!=='WD'&&v!=='NB'){S.thisOver=[];swap();}
+ render();checkEnd();
+}
+function otherBat(){const o=S.bats.findIndex((b,i)=>i!==S.striker&&!b.out);return o<0?S.striker:o;}
+function swap(){S.striker=otherBat();}
+function undo(){const h=history.pop();if(!h)return;
+ const o=JSON.parse(h);S=o.S;inn=o.inn;target=o.target;render();}
+function checkEnd(){
+ const done=S.wkts>=10||S.balls>=maxOvers*6;
+ if(inn===0&&done){target=S.runs+1;inn=1;const first=S.runs;S=newInn();
+  alert('প্রথম ইনিংস শেষ: '+first+' রান। টার্গেট '+target);render();return;}
+ if(inn===1&&(S.runs>=target||done)){
+  const msg=S.runs>=target?teams[1]+' জিতেছে '+(10-S.wkts)+' উইকেটে! 🎉'
+   :teams[0]+' জিতেছে '+(target-1-S.runs)+' রানে! 🎉';
+  document.getElementById('targetLine').textContent=msg;alert(msg);}
+}
+function render(){
+ document.getElementById('teamsLine').textContent=
+  teams[0]+' বনাম '+teams[1]+' · '+(inn===0?'প্রথম':'দ্বিতীয়')+' ইনিংস: '+teams[inn];
+ document.getElementById('runsLine').textContent=S.runs+'/'+S.wkts;
+ document.getElementById('oversLine').textContent=
+  'ওভার '+Math.floor(S.balls/6)+'.'+(S.balls%6)+' / '+maxOvers;
+ document.getElementById('targetLine').textContent=
+  target?('টার্গেট '+target+' · দরকার '+(target-S.runs)+' রান'):document.getElementById('targetLine').textContent;
+ document.getElementById('balls').innerHTML=S.thisOver.map(b=>
+  `<span class="ball ${b==='W'?'w':(b==='4'||b==='6')?'b':''}">${b}</span>`).join('')||'<span style="color:#999">নতুন ওভার</span>';
+ document.getElementById('batBody').innerHTML=S.bats.map((b,i)=>
+  `<tr><td>${b.n}${i===S.striker&&!b.out?' *':''}${b.out?' (আউট)':''}</td>
+   <td>${b.r}</td><td>${b.b}</td><td>${b.f}</td><td>${b.s}</td>
+   <td>${b.b?(b.r/b.b*100).toFixed(1):'0.0'}</td></tr>`).join('');
+}
+</script></body></html>
