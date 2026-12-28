@@ -32,6 +32,17 @@ td:first-child,th:first-child{text-align:left}
 .row{display:flex;gap:10px}.row button{flex:1;padding:12px;border-radius:13px;border:1.5px solid #cfe3d2;background:#fff;font-weight:900;cursor:pointer}
 #setup{display:block}#match{display:none}
 .note{text-align:center;font-size:12px;color:#7a8a7d;margin-top:12px}
+
+body{background:linear-gradient(160deg,#0b2e1a,#14532d 45%,#0a1f33)}
+#app{background:transparent}
+header{background:transparent;padding:22px 20px 6px}
+main{padding:14px 16px 30px}
+.card{background:rgba(255,255,255,.96);border-radius:24px;box-shadow:0 20px 40px rgba(0,0,0,.35)}
+.score{background:linear-gradient(145deg,#ffffff,#eafff1)}
+.runs{color:#14532d;text-shadow:0 4px 16px rgba(34,160,74,.3)}
+.pad button{border-radius:18px;box-shadow:0 10px 22px rgba(0,0,0,.28)}
+.big{box-shadow:0 16px 32px rgba(0,0,0,.35)}
+.note{color:rgba(255,255,255,.75)}
 </style></head><body><div id="app">
 <header>🏏 Cricket Scorer<small>ডেমো — বাংলায় স্কোর করুন</small></header>
 <main>
@@ -53,7 +64,13 @@ td:first-child,th:first-child{text-align:left}
  <div class="target" id="targetLine"></div></div>
  <div class="card"><b>এই ওভার</b><div class="balls" id="balls" style="margin-top:10px"></div></div>
  <div class="pad" id="pad"></div>
- <div class="card" style="margin-top:14px"><b>ব্যাটসম্যান</b>
+ <div class="card" style="margin-top:14px"><b>🎯 বোলার</b>
+ <div class="row" style="margin-top:10px">
+ <input id="bowlerName" value="বোলার ১" style="flex:2">
+ <button onclick="changeBowler()" style="flex:1">বোলার বদলান</button></div>
+ <table><tr><th>নাম</th><th>ওভার</th><th>রান</th><th>উইকেট</th><th>ইকোনমি</th></tr>
+ <tbody id="bowlBody"></tbody></table></div>
+ <div class="card"><b>ব্যাটসম্যান</b>
  <table><tr><th>নাম</th><th>R</th><th>B</th><th>4s</th><th>6s</th><th>SR</th></tr>
  <tbody id="batBody"></tbody></table></div>
  <div class="row"><button onclick="undo()">↩️ আগের বল বাতিল</button>
@@ -69,7 +86,7 @@ function seg(id,fn){document.querySelectorAll('#'+id+' button').forEach(b=>b.onc
 seg('tossSeg',v=>toss=+v);seg('decSeg',v=>dec=v);
 function newInn(){return{runs:0,wkts:0,balls:0,thisOver:[],
  bats:[{n:'ব্যাটসম্যান ১',r:0,b:0,f:0,s:0,out:false},{n:'ব্যাটসম্যান ২',r:0,b:0,f:0,s:0,out:false}],
- striker:0,nextBat:3};}
+ striker:0,nextBat:3,bowlers:[{n:'বোলার ১',balls:0,runs:0,wkts:0}],bowler:0};}
 function startMatch(){
  teams=[document.getElementById('t1').value||'হোস্ট',document.getElementById('t2').value||'ভিজিটর'];
  maxOvers=Math.max(1,+document.getElementById('oversIn').value||12);
@@ -88,12 +105,12 @@ function buildPad(){
 }
 function ball(v){
  history.push(JSON.stringify({S,inn,target}));
- const bat=S.bats[S.striker];
- if(v==='WD'||v==='NB'){S.runs+=1;S.thisOver.push(v);}
- else if(v==='W'){S.wkts++;S.balls++;bat.b++;bat.out=true;S.thisOver.push('W');
+ const bat=S.bats[S.striker];const bw=S.bowlers[S.bowler];
+ if(v==='WD'||v==='NB'){S.runs+=1;bw.runs+=1;S.thisOver.push(v);}
+ else if(v==='W'){S.wkts++;S.balls++;bw.balls++;bw.wkts++;bat.b++;bat.out=true;S.thisOver.push('W');
   if(S.wkts<10)S.bats.push({n:'ব্যাটসম্যান '+S.nextBat++,r:0,b:0,f:0,s:0,out:false}),
    S.striker=S.bats.length-1;}
- else{const r=+v;S.runs+=r;S.balls++;bat.r+=r;bat.b++;
+ else{const r=+v;S.runs+=r;S.balls++;bw.balls++;bw.runs+=r;bat.r+=r;bat.b++;
   if(r===4)bat.f++;if(r===6)bat.s++;
   S.thisOver.push(String(r));
   if(r%2===1)S.striker=1-S.striker===S.striker?S.striker:otherBat();}
@@ -102,6 +119,13 @@ function ball(v){
 }
 function otherBat(){const o=S.bats.findIndex((b,i)=>i!==S.striker&&!b.out);return o<0?S.striker:o;}
 function swap(){S.striker=otherBat();}
+
+function changeBowler(){
+ const name=document.getElementById('bowlerName').value.trim()||('বোলার '+(S.bowlers.length+1));
+ let i=S.bowlers.findIndex(b=>b.n===name);
+ if(i<0){S.bowlers.push({n:name,balls:0,runs:0,wkts:0});i=S.bowlers.length-1;}
+ S.bowler=i;render();
+}
 function undo(){const h=history.pop();if(!h)return;
  const o=JSON.parse(h);S=o.S;inn=o.inn;target=o.target;render();}
 function checkEnd(){
@@ -123,6 +147,10 @@ function render(){
   target?('টার্গেট '+target+' · দরকার '+(target-S.runs)+' রান'):document.getElementById('targetLine').textContent;
  document.getElementById('balls').innerHTML=S.thisOver.map(b=>
   `<span class="ball ${b==='W'?'w':(b==='4'||b==='6')?'b':''}">${b}</span>`).join('')||'<span style="color:#999">নতুন ওভার</span>';
+ document.getElementById('bowlBody').innerHTML=S.bowlers.map((b,i)=>
+  `<tr><td>${b.n}${i===S.bowler?' *':''}</td>
+   <td>${Math.floor(b.balls/6)}.${b.balls%6}</td><td>${b.runs}</td><td>${b.wkts}</td>
+   <td>${b.balls?(b.runs/(b.balls/6)).toFixed(1):'0.0'}</td></tr>`).join('');
  document.getElementById('batBody').innerHTML=S.bats.map((b,i)=>
   `<tr><td>${b.n}${i===S.striker&&!b.out?' *':''}${b.out?' (আউট)':''}</td>
    <td>${b.r}</td><td>${b.b}</td><td>${b.f}</td><td>${b.s}</td>
