@@ -178,7 +178,7 @@ function refreshPlayerList(){
  document.getElementById('playerNames').innerHTML=
   all.map(n=>`<option value="${n}">`).join('');
 }
-refreshPlayerList();
+
 
 /* teams, history, ratings, congrats */
 let allInnings=[];
@@ -233,6 +233,7 @@ function showRatings(){
  $('ratingsModal').classList.add('on');
 }
 let teams=[],maxOvers=16,inn=0,target=null,S=null,history=[],pickedBowler=null;
+refreshPlayerList();
 const $=id=>document.getElementById(id);
 function tossRadios(){
  const a=$('t1').value||'হোস্ট',b=$('t2').value||'ভিজিটর';
