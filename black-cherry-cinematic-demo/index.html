@@ -23,8 +23,8 @@ canvas{display:block;width:100%;height:100%}
  padding:5px 9px;border-radius:999px;backdrop-filter:blur(6px)}
 </style></head><body>
 <div id="wrap">
- <div id="hud"><div><h1>🖤🍒 Cinematic Run</h1><small>বামে / ডানে ট্যাপ করুন — লেন বদলান</small></div>
- <div id="score">🍒 0</div></div>
+ <div id="hud"><div><h1>🖤🍒 Cinematic Run</h1><small>বামে-ডানে ট্যাপ: লেন · উপরে সোয়াইপ: লাফ</small></div>
+ <div style="display:flex;gap:8px;pointer-events:auto"><button id="modeBtn" style="background:rgba(8,10,24,.55);border:1px solid rgba(255,255,255,.22);color:#fff;padding:9px 13px;border-radius:999px;font-weight:800;font-size:15px;backdrop-filter:blur(8px)">🌙</button><div id="score">🍒 0</div></div></div>
  <div id="grade"></div>
  <div id="msg"><b>ট্যাপ করে শুরু করুন</b><p>চেরি সংগ্রহ করুন, ব্যারিয়ার এড়িয়ে চলুন।<br>ভেজা রাস্তা, নিয়ন আলো, সিনেমাটিক শহর।</p></div>
  <div id="tech"><span>Procedural city</span><span>PBR look</span><span>Wet reflections</span>
@@ -51,12 +51,13 @@ ren.setPixelRatio(Math.min(devicePixelRatio,2));
 wrap.prepend(ren.domElement);
 const sky=new THREE.Mesh(new THREE.SphereGeometry(180,24,16),
  new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,
+ uniforms:{top:{value:new THREE.Color(0x0d1440)},hor:{value:new THREE.Color(0xf9732e)},bot:{value:new THREE.Color(0x1a0f33)}},
  vertexShader:'varying vec3 v;void main(){v=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
- fragmentShader:'varying vec3 v;void main(){float h=normalize(v).y*.5+.5;'+
- 'vec3 c=mix(vec3(.98,.45,.22),vec3(.05,.08,.28),smoothstep(.42,.85,h));'+
- 'c=mix(vec3(.10,.06,.20),c,smoothstep(.18,.45,h));gl_FragColor=vec4(c,1.);}'}));
+ fragmentShader:'varying vec3 v;uniform vec3 top;uniform vec3 hor;uniform vec3 bot;'+
+ 'void main(){float h=normalize(v).y*.5+.5;vec3 c=mix(hor,top,smoothstep(.42,.85,h));'+
+ 'c=mix(bot,c,smoothstep(.18,.45,h));gl_FragColor=vec4(c,1.);}'}));
 scene.add(sky);
-scene.add(new THREE.HemisphereLight(0x8fb4ff,0x1a1026,.85));
+const hemi=new THREE.HemisphereLight(0x8fb4ff,0x1a1026,.85);scene.add(hemi);
 const sun=new THREE.DirectionalLight(0xffb37a,1.15);sun.position.set(-18,26,-40);scene.add(sun);
 const moon=new THREE.PointLight(0x7aa2ff,.7,90);moon.position.set(14,18,-30);scene.add(moon);
 const road=new THREE.Mesh(new THREE.PlaneGeometry(11,240),
@@ -195,17 +196,25 @@ function spawn(kind,z){
  g.userData.kind=kind;scene.add(g);items.push(g);
 }
 for(let i=0;i<14;i++)spawn(i%3===2?'barrier':'cherry',-24-i*13);
-let lane=1,px=0,score=0,playing=false,over=false,speed=16,t=0;
+let lane=1,px=0,score=0,playing=false,over=false,speed=16,t=0,jy=0,jv=0,dist=0,combo=0;
 const scoreEl=document.getElementById('score'),msg=document.getElementById('msg');
 function setMsg(b,p){msg.innerHTML='<b>'+b+'</b><p>'+p+'</p>';msg.style.display='block';}
+let touchY=null;
+wrap.addEventListener('touchstart',e=>{touchY=e.touches[0].clientY;},{passive:true});
+wrap.addEventListener('touchend',e=>{
+ if(touchY===null)return;
+ const dy=touchY-e.changedTouches[0].clientY;touchY=null;
+ if(playing&&dy>45&&jy===0)jv=8.6;
+},{passive:true});
 wrap.addEventListener('pointerdown',e=>{
- if(!playing){playing=true;over=false;score=0;speed=16;scoreEl.textContent='🍒 0';msg.style.display='none';return;}
+ if(!playing){playing=true;over=false;score=0;speed=16;scoreEl.textContent='🍒 0';dist=0;combo=0;msg.style.display='none';return;}
  const r=wrap.getBoundingClientRect();
  lane=Math.max(0,Math.min(2,lane+((e.clientX-r.left)<r.width/2?-1:1)));
 });
 addEventListener('keydown',e=>{
  if(e.key==='ArrowLeft')lane=Math.max(0,lane-1);
  if(e.key==='ArrowRight')lane=Math.min(2,lane+1);
+ if((e.key==='ArrowUp'||e.key===' ')&&playing&&jy===0)jv=8.6;
  if(!playing&&(e.key===' '||e.key.startsWith('Arrow'))){playing=true;msg.style.display='none';}
 });
 function recycle(arr,step,fn){for(const o of arr){o.position.z+=step;if(o.position.z>14)fn(o);}}
@@ -217,7 +226,10 @@ function animate(){
  const mv=(playing&&!over)?speed*dt:dt*2.2;
  px+=(lanes[lane]-px)*Math.min(1,dt*9);
  player.position.x=px;
- player.position.y=Math.abs(Math.sin(t*9))*.14;
+ if(jv!==0||jy>0){jy+=jv*dt;jv-=24*dt;if(jy<=0){jy=0;jv=0;}}
+ player.position.y=jy+Math.abs(Math.sin(t*9))*.14;
+ if(playing&&!over){dist+=speed*dt;
+  if(Math.floor(dist)%50===0)scoreEl.textContent='🍒 '+score+' · '+Math.floor(dist)+'m';}
  player.rotation.z=(lanes[lane]-px)*-.16;
  player.rotation.y=(lanes[lane]-px)*-.1;
  leaf.rotation.z=-.3+Math.sin(t*6)*.14;
@@ -236,8 +248,8 @@ function animate(){
  for(const g of items){
   g.position.z+=mv;
   if(g.userData.kind==='cherry'){g.rotation.y+=dt*3;g.position.y=Math.sin(t*4+g.position.z)*.08;}
-  if(playing&&!over&&Math.abs(g.position.z)<.9&&Math.abs(g.position.x-px)<1.05){
-   if(g.userData.kind==='cherry'){score+=10;scoreEl.textContent='🍒 '+score;
+  if(playing&&!over&&Math.abs(g.position.z)<.9&&Math.abs(g.position.x-px)<1.05&&(g.userData.kind==='cherry'||jy<.55)){
+   if(g.userData.kind==='cherry'){combo++;score+=10+Math.min(combo,10);scoreEl.textContent='🍒 '+score+' · '+Math.floor(dist)+'m';
     g.position.z-=190;g.position.x=lanes[Math.floor(Math.random()*3)];}
    else{over=true;playing=false;setMsg('খেলা শেষ! 🍒 '+score,'ব্যারিয়ারে লেগেছে। আবার খেলতে ট্যাপ করুন।');}
   }
@@ -245,6 +257,43 @@ function animate(){
  }
  ren.render(scene,cam);
 }
+
+/* day/night by real Dhaka time + manual toggle */
+let isDay=false;
+function setMode(day){
+ isDay=day;
+ document.getElementById('modeBtn').textContent=day?'☀️ দিন':'🌙 রাত';
+ const u=sky.material.uniforms;
+ if(day){
+  u.top.value.set(0x3d9be9);u.hor.value.set(0xcfeeff);u.bot.value.set(0x8fc7e8);
+  scene.fog.color.set(0xbfe3f5);scene.fog.density=.010;
+  hemi.color.set(0xcfe8ff);hemi.groundColor.set(0x6b7a5a);hemi.intensity=1.05;
+  sun.color.set(0xfff2d8);sun.intensity=1.5;moon.intensity=0;
+  road.material.color.set(0x2c3038);side.material.color.set(0x5d7a52);
+  streaks.forEach(m=>m.material.opacity=.06);
+  lamps.forEach(g=>{g.children[2].material.opacity=.12;g.children[3].material.opacity=.02;});
+  windows.material.opacity=.35;windows.material.transparent=true;
+ }else{
+  u.top.value.set(0x0d1440);u.hor.value.set(0xf9732e);u.bot.value.set(0x1a0f33);
+  scene.fog.color.set(0x0a1028);scene.fog.density=.016;
+  hemi.color.set(0x8fb4ff);hemi.groundColor.set(0x1a1026);hemi.intensity=.85;
+  sun.color.set(0xffb37a);sun.intensity=1.15;moon.intensity=.7;
+  road.material.color.set(0x11131d);side.material.color.set(0x141826);
+  streaks.forEach(m=>m.material.opacity=.30);
+  lamps.forEach(g=>{g.children[2].material.opacity=.95;g.children[3].material.opacity=.10;});
+  windows.material.opacity=1;windows.material.transparent=false;
+ }
+}
+const qMode=new URLSearchParams(location.search).get('mode');
+if(qMode==='day')setMode(true);
+else if(qMode==='night')setMode(false);
+else{
+ const dhakaHour=+new Date().toLocaleString('en-US',{timeZone:'Asia/Dhaka',hour:'numeric',hour12:false});
+ setMode(dhakaHour>=6&&dhakaHour<18);
+}
+document.getElementById('modeBtn').addEventListener('pointerdown',e=>{
+ e.stopPropagation();setMode(!isDay);
+});
 animate();
 addEventListener('resize',()=>{
  cam.aspect=wrap.clientWidth/wrap.clientHeight;cam.updateProjectionMatrix();
