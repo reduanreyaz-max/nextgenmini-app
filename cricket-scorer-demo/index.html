@@ -174,7 +174,7 @@ function rememberPlayer(name){
 }
 function refreshPlayerList(){
  const all=[...new Set([...knownPlayers,
-  ...(S?S.bats.map(b=>b.n):[]),...(S?S.bowlers.map(b=>b.n):[])])];
+  ...((typeof S!=='undefined'&&S)?S.bats.map(b=>b.n):[]),...((typeof S!=='undefined'&&S)?S.bowlers.map(b=>b.n):[])])];
  document.getElementById('playerNames').innerHTML=
   all.map(n=>`<option value="${n}">`).join('');
 }
