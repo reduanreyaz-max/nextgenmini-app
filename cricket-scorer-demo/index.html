@@ -48,6 +48,17 @@ th{color:#7a8a7d;font-weight:700}
 .bowlerPick button.on{background:#1e8a3c;color:#fff}
 section{display:none}section.on{display:block}
 .note{text-align:center;color:#7a8a7d;font-size:12px;margin-top:12px}
+
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(480px,100%);
+ display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border-top:1px solid #dfe8df;z-index:8}
+nav button{border:0;background:#fff;padding:11px 2px;font-weight:900;color:#7a8a7d;cursor:pointer;font-size:13px}
+nav button b{display:block;font-size:20px}
+nav button.on{color:#1e8a3c}
+main{padding-bottom:86px}
+.histItem{border-bottom:1px solid #e6eee7;padding:11px 2px}
+.congrats{text-align:center}
+.congrats .trophy{font-size:74px;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 </style></head><body><div id="app">
 <header>🏏 Cricket <small>scorer · বিজ্ঞাপন ছাড়া</small></header>
 <main>
@@ -102,7 +113,39 @@ section{display:none}section.on{display:block}
  </div>
  <p class="note">রান বাটন চাপলেই বল হিসাব হবে · ওভার শেষে বোলার বাছাই আসবে</p>
 </section>
-</main></div>
+
+<section id="pg-teams">
+ <h3>আমার টিম</h3>
+ <div class="card"><input id="teamNameIn" placeholder="টিমের নাম">
+ <input id="teamPlayersIn" placeholder="খেলোয়াড়দের নাম, কমা দিয়ে" style="margin-top:12px">
+ <button class="big" style="margin-top:16px" onclick="saveTeam()">টিম সেভ করুন</button></div>
+ <div class="card" id="teamList"></div>
+</section>
+<section id="pg-history">
+ <h3>ম্যাচ হিস্টরি</h3>
+ <div class="card" id="historyList"></div>
+</section>
+</main>
+<nav>
+ <button class="on" data-pg="pg-setup" onclick="navGo('pg-setup',this)"><b>🏏</b>New Match</button>
+ <button data-pg="pg-teams" onclick="navGo('pg-teams',this)"><b>👥</b>Teams</button>
+ <button data-pg="pg-history" onclick="navGo('pg-history',this)"><b>🕘</b>History</button>
+</nav></div>
+<div class="modal" id="congratsModal"><div class="sheet congrats">
+ <div class="trophy">🏆</div>
+ <h2 id="congratsTitle">Congratulations!</h2>
+ <p id="congratsSub" style="font-weight:800;color:#52705a"></p>
+ <div id="momLine" style="font-weight:900;color:#b45309;margin:12px 0"></div>
+ <button class="big" onclick="document.getElementById('congratsModal').classList.remove('on');showRatings()">⭐ রেটিং দেখুন</button>
+ <button class="big" style="margin-top:10px;background:#fff;color:#14532d;border:2px solid #1e8a3c"
+  onclick="location.reload()">নতুন ম্যাচ</button>
+</div></div>
+<div class="modal" id="ratingsModal"><div class="sheet">
+ <h2>⭐ প্লেয়ার রেটিং</h2>
+ <div id="ratingsBody"></div>
+ <button class="big" style="margin-top:14px" onclick="document.getElementById('ratingsModal').classList.remove('on')">বন্ধ করুন</button>
+</div></div>
+
 
 <div class="modal" id="bowlerModal"><div class="sheet">
  <h2>🎯 পরের ওভারের বোলার</h2>
@@ -136,6 +179,59 @@ function refreshPlayerList(){
   all.map(n=>`<option value="${n}">`).join('');
 }
 refreshPlayerList();
+
+/* teams, history, ratings, congrats */
+let allInnings=[];
+function navGo(id,btn){
+ show(id);
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b===btn));
+ if(id==='pg-teams')renderTeams();
+ if(id==='pg-history')renderHistory();
+}
+function saveTeam(){
+ const name=$('teamNameIn').value.trim();if(!name)return alert('টিমের নাম দিন');
+ const players=$('teamPlayersIn').value.split(',').map(x=>x.trim()).filter(Boolean);
+ players.forEach(rememberPlayer);
+ const teamsSaved=JSON.parse(localStorage.getItem('cs_teams')||'[]');
+ teamsSaved.push({name,players});
+ localStorage.setItem('cs_teams',JSON.stringify(teamsSaved));
+ $('teamNameIn').value='';$('teamPlayersIn').value='';renderTeams();
+ alert('টিম সেভ হয়েছে ✅');
+}
+function renderTeams(){
+ const list=JSON.parse(localStorage.getItem('cs_teams')||'[]');
+ $('teamList').innerHTML=list.length?list.map(t=>
+  `<div class="histItem"><b>👥 ${t.name}</b><br><small>${t.players.join(', ')||'খেলোয়াড় নেই'}</small></div>`).join('')
+  :'এখনো কোনো টিম সেভ করা হয়নি';
+}
+function renderHistory(){
+ const list=JSON.parse(localStorage.getItem('cs_history')||'[]');
+ $('historyList').innerHTML=list.length?list.slice().reverse().map(h=>
+  `<div class="histItem"><b>${h.teams}</b><br>${h.result}<br><small>${h.date}</small></div>`).join('')
+  :'এখনো কোনো ম্যাচ শেষ হয়নি';
+}
+function playerRatings(){
+ const map={};
+ allInnings.forEach(innS=>{
+  innS.bats.forEach(b=>{map[b.n]=map[b.n]||{n:b.n,bat:0,bowl:0};
+   map[b.n].bat+=b.r+(b.b?(b.r/b.b*50):0)+b.f*2+b.s*3;});
+  innS.bowlers.forEach(b=>{map[b.n]=map[b.n]||{n:b.n,bat:0,bowl:0};
+   map[b.n].bowl+=b.wkts*25+(b.balls?Math.max(0,30-b.runs/(b.balls/6)*3):0);});
+ });
+ const arr=Object.values(map).map(p=>({...p,total:p.bat+p.bowl}))
+  .sort((a,b)=>b.total-a.total);
+ const sum=arr.reduce((a,p)=>a+p.total,0)||1;
+ arr.forEach(p=>p.mom=Math.round(p.total/sum*100));
+ return arr;
+}
+function showRatings(){
+ const arr=playerRatings();
+ $('ratingsBody').innerHTML=
+  '<table><tr><th>খেলোয়াড়</th><th>ব্যাটিং</th><th>বোলিং</th><th>MoM সম্ভাবনা</th></tr>'+
+  arr.map(p=>`<tr><td>${p.n}</td><td>${p.bat.toFixed(0)}</td><td>${p.bowl.toFixed(0)}</td><td>${p.mom}%</td></tr>`).join('')+
+  '</table>';
+ $('ratingsModal').classList.add('on');
+}
 let teams=[],maxOvers=16,inn=0,target=null,S=null,history=[],pickedBowler=null;
 const $=id=>document.getElementById(id);
 function tossRadios(){
@@ -207,7 +303,7 @@ function ball(runs){
 function inningsDone(){return S.wkts>=10||S.balls>=maxOvers*6||
  (inn===1&&target&&S.runs>=target);}
 function endInnings(){
- if(inn===0){target=S.runs+1;inn=1;
+ if(inn===0){allInnings=[JSON.parse(JSON.stringify(S))];target=S.runs+1;inn=1;
   alert('প্রথম ইনিংস শেষ। টার্গেট '+target+' রান।\nএবার ওপেনিং ব্যাটসম্যান ও বোলার দিন।');
   $('strikerIn').value='';$('nonStrikerIn').value='';$('bowlerIn').value='';
   show('pg-opening');
@@ -218,9 +314,20 @@ function endInnings(){
             $('bowlerIn').value.trim()||'বোলার');
    show('pg-match');render();};
   return;}
+ allInnings.push(JSON.parse(JSON.stringify(S)));
+ const winner=S.runs>=target?teams[1]:teams[0];
  const msg=S.runs>=target?teams[1]+' জিতেছে '+(10-S.wkts)+' উইকেটে! 🎉'
   :teams[0]+' জিতেছে '+(target-1-S.runs)+' রানে! 🎉';
- $('targetLine').textContent=msg;alert(msg);
+ $('targetLine').textContent=msg;
+ const hist=JSON.parse(localStorage.getItem('cs_history')||'[]');
+ hist.push({teams:teams[0]+' বনাম '+teams[1],result:msg,
+  date:new Date().toLocaleString('bn-BD')});
+ localStorage.setItem('cs_history',JSON.stringify(hist));
+ const mom=playerRatings()[0];
+ $('congratsTitle').textContent='🎉 Congratulations '+winner+'!';
+ $('congratsSub').textContent=msg;
+ $('momLine').textContent=mom?('⭐ ম্যান অব দ্য ম্যাচের সম্ভাবনা সবচেয়ে বেশি: '+mom.n+' ('+mom.mom+'%)'):'';
+ $('congratsModal').classList.add('on');
 }
 function confirmBat(){
  const name=$('newBatIn').value.trim();rememberPlayer(name);||('ব্যাটসম্যান '+(S.bats.length+1));
