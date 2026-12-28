@@ -223,7 +223,37 @@ main,header{position:relative;z-index:1}
 <script>
 let balance=12450,day=false,wheelDeg=0,taps=0,tapTimer=null;
 const $=id=>document.getElementById(id);
-const games=['হুইল');},3500);}
+const games=[
+ ['🏙️','linear-gradient(135deg,#1e1b4b,#ff2d78)','Cinematic Run','সিনেমাটিক শহরে দৌড় — দিন/রাত, লাফ, কম্বো','openGame()'],
+ ['🎡','linear-gradient(135deg,#0f766e,#0ea5e9)','লাকি হুইল','ঘুরিয়ে জিতুন ৫০–১,০০০🍒','openWheel()'],
+ ['🃏','linear-gradient(135deg,#312e81,#8b5cf6)','মেমোরি ম্যাচ','কার্ড মিলিয়ে +৪০০🍒 বোনাস','openMemory()'],
+];
+const gameHTML=games.map(g=>`<button class="game" onclick="${g[4]}">
+ <span class="art" style="background:${g[1]}">${g[0]}</span>
+ <span><h3>${g[2]}</h3><p>${g[3]}</p></span><span class="go">খেলুন</span></button>`).join('');
+$('gameList').innerHTML=gameHTML;$('gameList2').innerHTML=gameHTML;
+function fmt(n){return n.toLocaleString('en-US')}
+function render(){$('bal').textContent=fmt(balance);
+ $('bdt').textContent=(balance/1000).toFixed(2);
+ document.querySelectorAll('.balCopy').forEach(e=>e.textContent=fmt(balance));
+ $('prog').style.width=Math.min(100,balance/250)+'%';}
+function add(n,label){balance+=n;render();toast('✅ '+label+' +'+fmt(n)+'🍒 যোগ হয়েছে');}
+function claim(btn,n,label){btn.disabled=true;btn.textContent='হয়ে গেছে ✓';add(n,label);}
+function go(pg){document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
+ $('pg-'+pg).classList.add('on');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.pg===pg));
+ document.querySelector('main').scrollTop=0;}
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');
+ clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600);}
+function openGame(){$('gameFrame').src='../black-cherry-cinematic-demo/?v=fulldemo'+(day?'&mode=day':'&mode=night');
+ $('gameModal').classList.add('on');}
+function closeGame(){$('gameModal').classList.remove('on');$('gameFrame').src='about:blank';add(320,'গেম আর্ন');}
+function openWheel(){$('wheelModal').classList.add('on');}
+function spin(){const prizes=[50,100,150,250,500,1000,75,200];
+ const i=Math.floor(Math.random()*prizes.length);
+ wheelDeg+=1440+(i*45);$('wheel').style.transform='rotate('+wheelDeg+'deg)';
+ $('wheelOut').textContent='ঘুরছে…';
+ setTimeout(()=>{$('wheelOut').textContent='🎉 জিতলেন '+prizes[i]+'🍒';add(prizes[i],'হুইল');},3500);}
 function setMode(d){day=d;document.body.classList.toggle('day',d);
  $('modeBtn').textContent=d?'☀️ দিন':'🌙 রাত';}
 const q=new URLSearchParams(location.search).get('mode');
@@ -261,9 +291,6 @@ function tapHitFx(e){
  f.style.left=(e.clientX-14)+'px';f.style.top=(e.clientY-10)+'px';
  document.body.appendChild(f);setTimeout(()=>f.remove(),850);
 }
-const _tapHit=tapHit;
-tapHit=function(e){_tapHit();if(e)tapHitFx(e);};
-$('tapCherry').onclick=tapHit;
 let memOpen=[],memDone=0,memLock=false;
 function openMemory(){
  const faces=['🍒','🍓','🍇','🍋','🍒','🍓','🍇','🍋'].sort(()=>Math.random()-.5);
