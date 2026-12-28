@@ -85,9 +85,27 @@ nav button.on{opacity:1;background:linear-gradient(135deg,rgba(255,45,120,.9),rg
  padding:12px 18px;border-radius:999px;font-weight:800;opacity:0;pointer-events:none;transition:.3s;z-index:20;max-width:92%}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 .note{font-size:12px;opacity:.65;text-align:center;margin-top:10px}
+
+/* premium buttons + press vibe */
+button{position:relative;overflow:hidden;transition:transform .12s ease,box-shadow .2s ease,filter .2s ease}
+button:active{transform:scale(.94);filter:brightness(1.12)}
+.playBig,.go,.claim{box-shadow:0 12px 26px rgba(255,45,120,.38),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -3px 0 rgba(0,0,0,.18)}
+.playBig:after,.go:after{content:"";position:absolute;top:0;left:-80%;width:55%;height:100%;
+ background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);
+ animation:shine 3.4s ease-in-out infinite}
+@keyframes shine{0%,55%{left:-80%}85%,100%{left:130%}}
+.qa,.game,nav button{box-shadow:0 8px 20px rgba(0,0,0,.14),inset 0 1px 0 rgba(255,255,255,.35)}
+.qa:active,.game:active{box-shadow:0 3px 10px rgba(0,0,0,.2),inset 0 2px 8px rgba(0,0,0,.15)}
+.ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.55);transform:scale(0);
+ animation:rip .55s ease-out forwards;pointer-events:none}
+@keyframes rip{to{transform:scale(2.6);opacity:0}}
+.ic{width:34px;height:34px;display:block;margin:0 auto 5px;filter:drop-shadow(0 5px 8px rgba(0,0,0,.28))}
+nav .ic{width:25px;height:25px;margin-bottom:2px}
+.art svg{width:52px;height:52px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.4))}
+.logoMark{width:38px;height:38px;vertical-align:-9px;margin-right:2px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
 </style></head><body>
 <div id="app">
-<header><div class="logo">🖤🍒 Black Cherry<small>ডেমো — সব চেক করে দেখুন</small></div>
+<header><div class="logo"><svg class="logoMark" viewBox="0 0 48 48" fill="none"><defs><linearGradient id="gL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f3f52"/><stop offset="1" stop-color="#05060c"/></linearGradient></defs><path d="M29 4c-1 9-5 15-11 20M29 4c1 8 4 14 9 18" stroke="#16a34a" stroke-width="3.2" fill="none" stroke-linecap="round"/><path d="M29 4c5-4 12-4 15 1-4 5-11 5-15-1z" fill="#22c55e"/><circle cx="17" cy="35" r="12" fill="url(#gL)"/><circle cx="38" cy="33" r="11" fill="url(#gL)"/><circle cx="12" cy="30" r="3.6" fill="rgba(255,255,255,.9)"/><circle cx="33" cy="28" r="3.2" fill="rgba(255,255,255,.9)"/></svg>Black Cherry<small>ডেমো — সব চেক করে দেখুন</small></div>
 <button class="pill" id="modeBtn">🌙 রাত</button></header>
 <main>
 <section class="page on" id="pg-home">
@@ -99,10 +117,10 @@ nav button.on{opacity:1;background:linear-gradient(135deg,rgba(255,45,120,.9),rg
   <button class="playBig" onclick="openGame()">▶ গেম খেলুন — Cinematic Run</button>
  </div>
  <div class="grid">
-  <button class="qa" onclick="go('earn')"><b>✅</b>টাস্ক</button>
-  <button class="qa" onclick="go('earn')"><b>👥</b>রেফার</button>
-  <button class="qa" onclick="go('wallet')"><b>💸</b>উইথড্র</button>
-  <button class="qa" onclick="openWheel()"><b>🎡</b>হুইল</button>
+  <button class="qa" onclick="go('earn')"><svg class="ic" viewBox="0 0 48 48" fill="none"><defs><linearGradient id="gTask" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34d399"/><stop offset="1" stop-color="#059669"/></linearGradient></defs><rect x="6" y="6" width="36" height="36" rx="12" fill="url(#gTask)"/><path d="M15 24.5l6 6L33 18" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>টাস্ক</button>
+  <button class="qa" onclick="go('earn')"><svg class="ic" viewBox="0 0 48 48" fill="none"><defs><linearGradient id="gRef" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#60a5fa"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs><circle cx="18" cy="17" r="8" fill="url(#gRef)"/><path d="M4 42c2-8 7-12 14-12s12 4 14 12z" fill="url(#gRef)"/><circle cx="34" cy="19" r="6" fill="#7dd3fc"/><path d="M33 30c6 0 10 4 11 12H34z" fill="#38bdf8"/></svg>রেফার</button>
+  <button class="qa" onclick="go('wallet')"><svg class="ic" viewBox="0 0 48 48" fill="none"><defs><linearGradient id="gW" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#10b981"/><stop offset="1" stop-color="#047857"/></linearGradient></defs><rect x="5" y="12" width="38" height="27" rx="9" fill="url(#gW)"/><path d="M5 20h38" stroke="rgba(255,255,255,.5)" stroke-width="3"/><circle cx="35" cy="30" r="4" fill="#fff"/><path d="M14 12V9a4 4 0 014-4h18" stroke="#34d399" stroke-width="4" stroke-linecap="round"/></svg>উইথড্র</button>
+  <button class="qa" onclick="openWheel()"><svg class="ic" viewBox="0 0 48 48" fill="none"><defs><linearGradient id="gWh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f472b6"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs><circle cx="24" cy="24" r="18" fill="url(#gWh)"/><circle cx="24" cy="24" r="6" fill="#fff"/><path d="M24 6v12M24 30v12M6 24h12M30 24h12M11 11l9 9M28 28l9 9M37 11l-9 9M20 28l-9 9" stroke="rgba(255,255,255,.75)" stroke-width="3"/></svg>হুইল</button>
  </div>
  <h2>🔥 জনপ্রিয় গেম</h2>
  <div id="gameList"></div>
@@ -138,10 +156,10 @@ nav button.on{opacity:1;background:linear-gradient(135deg,rgba(255,45,120,.9),rg
 </section>
 </main>
 <nav>
- <button class="on" data-pg="home" onclick="go('home')"><b>🏠</b>হোম</button>
- <button data-pg="games" onclick="go('games')"><b>🎮</b>গেম</button>
- <button data-pg="earn" onclick="go('earn')"><b>💰</b>আর্ন</button>
- <button data-pg="wallet" onclick="go('wallet')"><b>👛</b>ওয়ালেট</button>
+ <button class="on" data-pg="home" onclick="go('home')"><svg class="ic" viewBox="0 0 48 48" fill="none"><defs><linearGradient id="gH" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fb7185"/><stop offset="1" stop-color="#f97316"/></linearGradient></defs><path d="M7 23L24 7l17 16v15a4 4 0 01-4 4H11a4 4 0 01-4-4z" fill="url(#gH)"/><path d="M18 42V29h12v13" fill="#fff" opacity=".9"/></svg>হোম</button>
+ <button data-pg="games" onclick="go('games')"><svg class="ic" viewBox="0 0 48 48" fill="none"><defs><linearGradient id="gG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#818cf8"/><stop offset="1" stop-color="#6d28d9"/></linearGradient></defs><path d="M14 15h20a11 11 0 0111 11c0 6-4 10-9 10-3 0-5-2-7-4H19c-2 2-4 4-7 4-5 0-9-4-9-10a11 11 0 0111-11z" fill="url(#gG)"/><path d="M15 22v8M11 26h8" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><circle cx="33" cy="23" r="2.6" fill="#fff"/><circle cx="38" cy="28" r="2.6" fill="#fff"/></svg>গেম</button>
+ <button data-pg="earn" onclick="go('earn')"><svg class="ic" viewBox="0 0 48 48" fill="none"><defs><linearGradient id="gE" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbbf24"/><stop offset="1" stop-color="#f97316"/></linearGradient></defs><circle cx="24" cy="24" r="19" fill="url(#gE)"/><circle cx="24" cy="24" r="14" stroke="rgba(255,255,255,.65)" stroke-width="2.5" fill="none"/><text x="24" y="31" text-anchor="middle" font-size="19" font-weight="900" fill="#fff">৳</text></svg>আর্ন</button>
+ <button data-pg="wallet" onclick="go('wallet')"><svg class="ic" viewBox="0 0 48 48" fill="none"><defs><linearGradient id="gWa" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f472b6"/><stop offset="1" stop-color="#db2777"/></linearGradient></defs><path d="M8 15a6 6 0 016-6h24v7H14a4 4 0 00-4 4v16a6 6 0 006 6h27V20H14" fill="url(#gWa)"/><circle cx="36" cy="31" r="3.4" fill="#fff"/></svg>ওয়ালেট</button>
 </nav>
 </div>
 
@@ -170,10 +188,10 @@ nav button.on{opacity:1;background:linear-gradient(135deg,rgba(255,45,120,.9),rg
 let balance=12450,day=false,wheelDeg=0,taps=0,tapTimer=null;
 const $=id=>document.getElementById(id);
 const games=[
- ['🏙️','linear-gradient(135deg,#1e1b4b,#ff2d78)','Cinematic Run','সিনেমাটিক শহরে দৌড় — দিন/রাত, লাফ, কম্বো','openGame()'],
- ['🍒','linear-gradient(135deg,#7f1d3a,#ff7a18)','চেরি ট্যাপ','১০ সেকেন্ডে দ্রুত ট্যাপ করে আর্ন','openTap()'],
- ['🎡','linear-gradient(135deg,#0f766e,#0ea5e9)','লাকি হুইল','ঘুরিয়ে জিতুন ৫০–১,০০০🍒','openWheel()'],
- ['🃏','linear-gradient(135deg,#312e81,#8b5cf6)','মেমোরি ম্যাচ','কার্ড মিলিয়ে বোনাস (ডেমোতে শীঘ্রই)',"toast('ডেমোতে এই গেমটা পরের ধাপে আসবে')"],
+ [`<svg class="ic" viewBox="0 0 48 48" fill="none"><rect x="7" y="18" width="11" height="24" rx="2" fill="#a5b4fc"/><rect x="20" y="8" width="12" height="34" rx="2" fill="#e0e7ff"/><rect x="34" y="22" width="9" height="20" rx="2" fill="#f9a8d4"/><path d="M11 24h3M11 30h3M24 15h4M24 21h4M24 27h4M37 28h3" stroke="#312e81" stroke-width="2.4" stroke-linecap="round"/></svg>`,'linear-gradient(135deg,#1e1b4b,#ff2d78)','Cinematic Run','সিনেমাটিক শহরে দৌড় — দিন/রাত, লাফ, কম্বো','openGame()'],
+ [`<svg class="ic" viewBox="0 0 48 48" fill="none"><defs><linearGradient id="gC" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fb7185"/><stop offset="1" stop-color="#be123c"/></linearGradient></defs><path d="M28 6c-2 10-7 17-14 22M28 6c1 9 4 15 9 20" stroke="#16a34a" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M28 6c5-4 12-4 15 1-4 5-11 5-15-1z" fill="#22c55e"/><circle cx="14" cy="35" r="10" fill="url(#gC)"/><circle cx="37" cy="34" r="11" fill="url(#gC)"/><circle cx="10" cy="31" r="3" fill="rgba(255,255,255,.85)"/><circle cx="33" cy="30" r="3.4" fill="rgba(255,255,255,.85)"/></svg>`,'linear-gradient(135deg,#7f1d3a,#ff7a18)','চেরি ট্যাপ','১০ সেকেন্ডে দ্রুত ট্যাপ করে আর্ন','openTap()'],
+ [`<svg class="ic" viewBox="0 0 48 48" fill="none"><defs><linearGradient id="gWh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f472b6"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs><circle cx="24" cy="24" r="18" fill="url(#gWh)"/><circle cx="24" cy="24" r="6" fill="#fff"/><path d="M24 6v12M24 30v12M6 24h12M30 24h12M11 11l9 9M28 28l9 9M37 11l-9 9M20 28l-9 9" stroke="rgba(255,255,255,.75)" stroke-width="3"/></svg>`,'linear-gradient(135deg,#0f766e,#0ea5e9)','লাকি হুইল','ঘুরিয়ে জিতুন ৫০–১,০০০🍒','openWheel()'],
+ [`<svg class="ic" viewBox="0 0 48 48" fill="none"><defs><linearGradient id="gCd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#5b21b6"/></linearGradient></defs><rect x="8" y="12" width="24" height="32" rx="5" fill="#c4b5fd" transform="rotate(-9 20 28)"/><rect x="18" y="8" width="24" height="32" rx="5" fill="url(#gCd)" transform="rotate(8 30 24)"/><text x="30" y="30" text-anchor="middle" font-size="17" font-weight="900" fill="#fff">?</text></svg>`,'linear-gradient(135deg,#312e81,#8b5cf6)','মেমোরি ম্যাচ','কার্ড মিলিয়ে বোনাস (ডেমোতে শীঘ্রই)',"toast('ডেমোতে এই গেমটা পরের ধাপে আসবে')"],
 ];
 const gameHTML=games.map(g=>`<button class="game" onclick="${g[4]}">
  <span class="art" style="background:${g[1]}">${g[0]}</span>
@@ -213,5 +231,28 @@ if(q==='day')setMode(true);else if(q==='night')setMode(false);
 else{const h=+new Date().toLocaleString('en-US',{timeZone:'Asia/Dhaka',hour:'numeric',hour12:false});
  setMode(h>=6&&h<18);}
 $('modeBtn').onclick=()=>setMode(!day);
+
+/* press vibe: ripple + haptic + soft click */
+let audioCtx=null;
+function clickSound(){try{
+ audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+ const o=audioCtx.createOscillator(),g=audioCtx.createGain();
+ o.type='sine';o.frequency.setValueAtTime(620,audioCtx.currentTime);
+ o.frequency.exponentialRampToValueAtTime(340,audioCtx.currentTime+.09);
+ g.gain.setValueAtTime(.12,audioCtx.currentTime);
+ g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+.11);
+ o.connect(g).connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+.12);
+}catch(e){}}
+document.addEventListener('pointerdown',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(navigator.vibrate)navigator.vibrate(18);
+ clickSound();
+ const r=b.getBoundingClientRect(),d=Math.max(r.width,r.height);
+ const rip=document.createElement('span');rip.className='ripple';
+ rip.style.width=rip.style.height=d+'px';
+ rip.style.left=(e.clientX-r.left-d/2)+'px';
+ rip.style.top=(e.clientY-r.top-d/2)+'px';
+ b.appendChild(rip);setTimeout(()=>rip.remove(),600);
+});
 render();
 </script></body></html>
