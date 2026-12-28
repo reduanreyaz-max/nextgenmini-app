@@ -64,9 +64,9 @@ section{display:none}section.on{display:block}
 </section>
 
 <section id="pg-opening">
- <h3>স্ট্রাইকার</h3><div class="card"><input id="strikerIn" placeholder="খেলোয়াড়ের নাম"></div>
- <h3>নন-স্ট্রাইকার</h3><div class="card"><input id="nonStrikerIn" placeholder="খেলোয়াড়ের নাম"></div>
- <h3>ওপেনিং বোলার</h3><div class="card"><input id="bowlerIn" placeholder="খেলোয়াড়ের নাম"></div>
+ <h3>স্ট্রাইকার</h3><div class="card"><input id="strikerIn" list="playerNames" autocomplete="off" placeholder="খেলোয়াড়ের নাম"></div>
+ <h3>নন-স্ট্রাইকার</h3><div class="card"><input id="nonStrikerIn" list="playerNames" autocomplete="off" placeholder="খেলোয়াড়ের নাম"></div>
+ <h3>ওপেনিং বোলার</h3><div class="card"><input id="bowlerIn" list="playerNames" autocomplete="off" placeholder="খেলোয়াড়ের নাম"></div>
  <button class="big" onclick="startMatch()">▶ ম্যাচ শুরু করুন</button>
 </section>
 
@@ -108,17 +108,34 @@ section{display:none}section.on{display:block}
  <h2>🎯 পরের ওভারের বোলার</h2>
  <p style="color:#52705a;margin:4px 0">আগের বোলার বাছলে তার আগের হিসাবই চলবে</p>
  <div class="bowlerPick" id="bowlerPick"></div>
- <input id="newBowlerIn" placeholder="নতুন বোলারের নাম">
+ <input id="newBowlerIn" list="playerNames" autocomplete="off" placeholder="নতুন বোলারের নাম">
  <button class="big" style="margin-top:16px" onclick="confirmBowler()">এই বোলারই বল করবে</button>
 </div></div>
 
 <div class="modal" id="batModal"><div class="sheet">
  <h2>🏏 নতুন ব্যাটসম্যান</h2>
- <input id="newBatIn" placeholder="খেলোয়াড়ের নাম">
+ <input id="newBatIn" list="playerNames" autocomplete="off" placeholder="খেলোয়াড়ের নাম">
  <button class="big" style="margin-top:16px" onclick="confirmBat()">মাঠে নামুন</button>
 </div></div>
 
+<datalist id="playerNames"></datalist>
 <script>
+
+/* player name suggestions everywhere */
+let knownPlayers=JSON.parse(localStorage.getItem('cs_players')||'[]');
+function rememberPlayer(name){
+ name=(name||'').trim();if(!name)return;
+ if(!knownPlayers.includes(name)){knownPlayers.push(name);
+  localStorage.setItem('cs_players',JSON.stringify(knownPlayers));}
+ refreshPlayerList();
+}
+function refreshPlayerList(){
+ const all=[...new Set([...knownPlayers,
+  ...(S?S.bats.map(b=>b.n):[]),...(S?S.bowlers.map(b=>b.n):[])])];
+ document.getElementById('playerNames').innerHTML=
+  all.map(n=>`<option value="${n}">`).join('');
+}
+refreshPlayerList();
 let teams=[],maxOvers=16,inn=0,target=null,S=null,history=[],pickedBowler=null;
 const $=id=>document.getElementById(id);
 function tossRadios(){
@@ -149,6 +166,7 @@ function startMatch(){
  S=newInn($('strikerIn').value.trim()||'স্ট্রাইকার',
           $('nonStrikerIn').value.trim()||'নন-স্ট্রাইকার',
           $('bowlerIn').value.trim()||'বোলার');
+ ['strikerIn','nonStrikerIn','bowlerIn'].forEach(id=>rememberPlayer($(id).value));
  buildPad();show('pg-match');render();
 }
 function buildPad(){
@@ -205,7 +223,7 @@ function endInnings(){
  $('targetLine').textContent=msg;alert(msg);
 }
 function confirmBat(){
- const name=$('newBatIn').value.trim()||('ব্যাটসম্যান '+(S.bats.length+1));
+ const name=$('newBatIn').value.trim();rememberPlayer(name);||('ব্যাটসম্যান '+(S.bats.length+1));
  S.bats.push({n:name,r:0,b:0,f:0,s:0,out:false});
  S.striker=S.bats.length-1;S.partnership=0;
  $('newBatIn').value='';$('batModal').classList.remove('on');render();
@@ -226,7 +244,7 @@ function pickBowler(i,btn){pickedBowler=i;$('newBowlerIn').value='';
  document.querySelectorAll('#bowlerPick button').forEach(b=>b.classList.remove('on'));
  btn.classList.add('on');}
 function confirmBowler(){
- const name=$('newBowlerIn').value.trim();
+ const name=$('newBowlerIn').value.trim();rememberPlayer(name);
  if(name){let i=S.bowlers.findIndex(b=>b.n===name);
   if(i<0){S.bowlers.push({n:name,balls:0,runs:0,wkts:0,maidens:0,overRuns:0});i=S.bowlers.length-1;}
   S.bowler=i;}
@@ -237,7 +255,7 @@ function undo(){const h=history.pop();if(!h)return;
  const o=JSON.parse(h);S=o.S;inn=o.inn;target=o.target;render();}
 function showPartnership(){alert('বর্তমান জুটি: '+S.partnership+' রান');}
 function showExtras(){alert('মোট এক্সট্রা: '+S.extras+' রান');}
-function render(){
+function render(){refreshPlayerList();
  $('innLine').textContent=teams[inn]+', '+(inn===0?'১ম':'২য়')+' ইনিংস';
  $('runsLine').innerHTML=S.runs+' - '+S.wkts+
   ' <span style="font-size:22px;color:#7a8a7d">('+Math.floor(S.balls/6)+'.'+(S.balls%6)+')</span>';
