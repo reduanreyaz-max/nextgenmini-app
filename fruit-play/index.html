@@ -837,7 +837,7 @@ body[data-theme="light"] #pg-tasks .adcard,body[data-theme="light"] #pg-tasks .n
 <header>
  <div class="avatar glass"><span class="mascot-slot"></span><span class="lvl">7</span></div>
  <div><div class="brand">BLACK CHERRY</div><div class="uname" id="uname">খেলোয়াড়</div><div class="greet" id="greet">শুভ সন্ধ্যা</div></div>
- <div class="pills"><span class="pill glass">🔥 <span id="flame">0</span></span><span class="pill cherry">🍒 <span id="bal">0</span></span></div>
+ <div class="pills"><button id="langBtn" onclick="toggleLang()" style="border:1px solid var(--line);background:transparent;color:inherit;border-radius:999px;padding:6px 10px;font-weight:900;font-size:12px;cursor:pointer">EN</button><span class="pill glass">🔥 <span id="flame">0</span></span><span class="pill cherry">🍒 <span id="bal">0</span></span></div>
 </header>
 
 <div class="page on" id="pg-home">
@@ -3858,6 +3858,44 @@ function doAdTask(tab,i){const t=ADTASKS[tab][i],k=tab+i;hap();
  if((taskProg[k]||0)>=t[3])return toast('আজকের সীমা শেষ 🌙');
  toast('📺 এই টাস্ক শীঘ্রই আসবে ইনশাআল্লাহ — এখন পুরস্কার নেই');}
 renderTasks();loadChannels();
+
+/* ===== Language toggle BN/EN (owner 2026-12-29) ===== */
+const LANG_MAP={'হোম':'Home','টাস্ক':'Tasks','গেম':'Games','বন্ধু':'Friends','প্রোফাইল':'Profile',
+'সোশ্যাল':'Social','দৈনিক':'Daily','এক্সক্লুসিভ':'Exclusive','পার্টনার':'Partner',
+'বিজ্ঞাপন টাস্ক':'Ad Tasks','চ্যানেল টাস্ক':'Channel Tasks','খুলুন':'Open','যাচাই করুন':'Verify',
+'দেখুন':'Watch','হয়ে গেছে':'Done','টাস্ক যোগ করুন':'Add Task','আপনার চেরি':'Your Cherries',
+'থিম বেছে নিন':'Choose Theme','জনপ্রিয় গেম':'Popular Games','সব গেম':'All Games',
+'বন্ধুদের আমন্ত্রণ করুন':'Invite Friends','লিংক কপি করুন':'Copy Link','ব্যালান্স':'Balance',
+'তুলুন':'Withdraw','উইথড্র / পেমেন্ট তুলুন':'Withdraw / Payout','উইথড্র রিকোয়েস্ট পাঠান':'Send Withdraw Request',
+'যাচাই':'Verification','আয়ের ইতিহাস':'Earning History','পেআউট প্রমাণ':'Payout Proof',
+'লিডারবোর্ড':'Leaderboard','অর্জন':'Achievements','মোট আয়':'Total Earned','গেম খেলেছেন':'Games Played',
+'সেরা স্ট্রিক':'Best Streak','হোম স্ক্রিনে যোগ করুন':'Add to Home Screen','আরও আয় করুন':'Earn More',
+'খেলোয়াড়':'Player','বন্ধ করুন':'Close','পরে করবো':'Later','আমাদের চ্যানেলে জয়েন করুন':'Join Our Channel',
+'জয়েন করে ✅ চাপ দিলে অটো-যাচাই হবে':'Join, then tap ✅ for auto-verify',
+'Mini Ads বিজ্ঞাপন':'Mini Ads','Mini Ads বিজ্ঞাপন পুরো দেখুন, চেরি পান':'Watch a full Mini Ads ad, earn cherries',
+'Monetag বিজ্ঞাপন পুরো দেখুন, চেরি পান':'Watch a full Monetag ad, earn cherries'};
+let curLang=localStorage.getItem('bc_lang')||'bn';
+function applyLang(){
+ const rev={};Object.entries(LANG_MAP).forEach(([k,v])=>rev[v]=k);
+ const map=curLang==='en'?LANG_MAP:rev;
+ const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+ const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+ nodes.forEach(n=>{const t=n.nodeValue.trim();
+  // strip leading emoji/symbols for lookup, keep them
+  const key=t.replace(/^[^\p{L}]+/u,'').trim();
+  if(map[key])n.nodeValue=n.nodeValue.replace(key,map[key]);
+  else if(map[t])n.nodeValue=n.nodeValue.replace(t,map[t]);});
+ const b=document.getElementById('langBtn');if(b)b.textContent=curLang==='en'?'বাংলা':'EN';
+ document.documentElement.lang=curLang;}
+function toggleLang(){curLang=curLang==='en'?'bn':'en';
+ localStorage.setItem('bc_lang',curLang);applyLang();hap();
+ toast(curLang==='en'?'🌐 Language: English':'🌐 ভাষা: বাংলা');}
+let langObsT=null;
+new MutationObserver(()=>{if(curLang!=='en')return;
+ clearTimeout(langObsT);langObsT=setTimeout(applyLang,250);})
+ .observe(document.getElementById('taskList'),{childList:true});
+setTimeout(applyLang,400);
+
 setInterval(loadChannels,60000);
 document.addEventListener('visibilitychange',()=>{
  if(!document.hidden)loadChannels();});
