@@ -18,7 +18,7 @@ try{var tg=window.Telegram&&window.Telegram.WebApp;if(tg){
  if(typeof tg.showConfirm==='function'){var sc=tg.showConfirm.bind(tg);
   tg.showConfirm=function(m,cb){if(bad(m)){if(cb)try{cb(false);}catch(e){}return;}return sc(m,cb);};}}
 }catch(e){}})();</script>
-<!-- Monetag SDK removed 2026-12-29 (owner: Mini Ads 100%, no Monetag serving) -->
+<link rel="preconnect" href="https://libtl.com"><script async src='//libtl.com/sdk.js' data-zone='12482444' data-sdk='show_12482444'></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Outfit:wght@500;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Hind Siliguri','Segoe UI',system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
@@ -318,7 +318,7 @@ body[data-theme="purple"] .balcard,body[data-theme="pink"] .balcard,body[data-th
 .netic.adsgram{background:linear-gradient(145deg,#38bdf8,#2563eb);color:#fff;font-size:34px}
 .netic.gigapub{background:#101408;color:#a3e635;font-size:13px;line-height:1.05;text-align:center;letter-spacing:.5px}
 .netic.gigapub span{color:#fff}
-.netic.monetag{background:linear-gradient(145deg,#bef264,#84cc16);color:#1a2e05;font-size:12.5px}
+.netic.monetag{background:linear-gradient(145deg,#bef264,#84cc16);color:#1a2e05;font-size:11px;font-weight:900;line-height:1.05;text-align:center;padding:4px;overflow:visible;word-break:break-word}
 .netic.miniads{background:linear-gradient(145deg,#f9a8d4,#db2777);color:#fff;font-size:14px}
 .netic.miniads{background:linear-gradient(145deg,#0ea5e9,#1d4ed8);color:#fff;font-size:12.5px;line-height:1.05;text-align:center}
 .netic.adexium{background:linear-gradient(145deg,#ffffff,#dbeafe);color:#0284c7;font-size:32px}
@@ -990,7 +990,7 @@ body[data-theme="light"] #pg-tasks .adcard,body[data-theme="light"] #pg-tasks .n
  <button class="btn ghost" style="width:100%;margin-top:9px" onclick="payoutLater()">পরে করব</button></div></div>
 
 <div class="modal" id="winModal"><div class="sheet"><button class="x" type="button" aria-label="বন্ধ করুন" onclick="closeM('winModal')">✕</button><div class="heroMascot mascot-slot"></div>
- <h2 id="winAmt" style="font-family:Outfit;margin-top:8px">+150 🍒</h2><p class="sub">অভিনন্দন! পুরস্কার জিতেছেন 🎉</p>
+ <h2 id="winAmt" style="font-family:Outfit;margin-top:8px">+100 🍒</h2><p class="sub">অভিনন্দন! পুরস্কার জিতেছেন 🎉</p>
  <button class="btn" style="width:100%" onclick="closeM('winModal')">নিন</button></div></div>
 
 <div class="modal" id="wdModal"><div class="sheet"><button class="x" type="button" aria-label="বন্ধ করুন" onclick="closeM('wdModal')">✕</button>
@@ -1538,7 +1538,7 @@ try{const _bcUid=tg?.initDataUnsafe?.user?.id?String(tg.initDataUnsafe.user.id):
     k.startsWith('fp_promo_')).forEach(k=>localStorage.removeItem(k));}
   localStorage.setItem('bc_local_owner',_bcUid);}}catch(e){}
 /* Economy v2 (2026-12-13) historical; rate since 2026-12-24: 1,000 🍒 = ৳1.
-   Ad reward 150 🍒 = 18 paisa (owner keeps ~5 paisa of ~23).
+   Ad reward 100 🍒 (owner 2026-12-29, was 150) = 18 paisa (owner keeps ~5 paisa of ~23).
    Existing local balances x10 once so taka value is preserved. */
 if(localStorage.getItem('fp_bal')!==null&&!localStorage.getItem('fp_econ_v2')){
  const x10=k=>{const v=localStorage.getItem(k);if(v!==null)localStorage.setItem(k,+v*10);};
@@ -1547,7 +1547,7 @@ if(localStorage.getItem('fp_bal')!==null&&!localStorage.getItem('fp_econ_v2')){
  localStorage.setItem('fp_econ_v2','1');}
 /* Economy: owner price panel (💰 দাম ঠিক করুন) -> channels.json economy.
    Defaults below; loadChannels() overwrites from the bot's settings. */
-let ECON={rate_cherries:120000,rate_bdt:120,ad_reward:150,refer_bonus:2500,
+let ECON={rate_cherries:120000,rate_bdt:120,ad_reward:100,refer_bonus:2500,
  welcome_bonus:833,task_defaults:{tg_join:1000,tg_group_msg:1000,yt_sub:420,
  yt_watch:1200,tt_follow:420,tt_watch:600,fb_follow:420,fb_like:420}};
 const takaOf=c=>c*ECON.rate_bdt/ECON.rate_cherries;
@@ -1654,7 +1654,7 @@ let legacyGap=(()=>{let v=localStorage.getItem('fp_legacy_gap');
   v=String(Math.max(0,legacyBal-pos));
   localStorage.setItem('fp_legacy_gap',v);}
  return +v||0;})();
-const LOCAL_CAPS=()=>({ad:Math.max(150,ECON.ad_reward),game:250,
+const LOCAL_CAPS=()=>({ad:Math.max(100,ECON.ad_reward),game:250,
  wheel:300,streak:500});
 function pendingLocal(){const caps=LOCAL_CAPS();let sum=legacyGap;
  for(const e of hist){const amt=+e.amt||0;
@@ -1810,8 +1810,8 @@ let adBusy=false,lastInterstitial=0;
    2) NO automatic ads while browsing afterwards — ads only after
       game over / reward unlock / revive, or rewarded tasks the user
       chooses. In-app auto-interstitial frequency is DISABLED.
-   3) Reward strictly per completed ad: 1 ad = ad_reward (150),
-      2 ads = 300. Every completed rewarded ad is counted; daily cap
+   3) Reward strictly per completed ad: 1 ad = ad_reward (100),
+      2 ads = 200. Every completed rewarded ad is counted; daily cap
       100 rewarded ads. No completed ad = no reward. */
 const AD_DAILY_CAP=200;
 function adsToday(){try{const d=JSON.parse(localStorage.getItem('fp_ads_day')||'{}');
@@ -1835,7 +1835,14 @@ function adCum(){try{let c=JSON.parse(localStorage.getItem('fp_ad_cum')||'null')
   const k=e.net+'_'+(e.ok?'ok':'fail');c[k]=(c[k]||0)+1;});
  localStorage.setItem('fp_ad_cum',JSON.stringify(c));return c;
  }catch(e){return{};}}
-function logAd(net,ok,ctx,reason){try{adCum();
+function logAd(net,ok,ctx,reason){try{
+ if(ctx!=='entry'&&ctx!=='interstitial'){
+  const _st=adServed();
+  if(ok&&net==='miniads')_st.mini++;
+  else if(ok&&net==='monetag')_st.mon++;
+  else if(!ok&&net==='miniads'&&reason!=='early_close')_st.miniFail++;
+  adServedSave(_st);}
+ adCum();
  const a=JSON.parse(localStorage.getItem('fp_ad_log')||'[]');
  a.push({net,ok:ok?1:0,ctx:ctx||'',reason:reason||(ok?'completed':''),ts:Date.now()});
  localStorage.setItem('fp_ad_log',JSON.stringify(a.slice(-200)));
@@ -1871,7 +1878,7 @@ function adStatusHtml(){const h=adHealth();
   else t='✅ প্রস্তুত';
   return name+' '+t;};
  return '<div class="taskhead" style="font-size:13px">📺 '
-  +one('miniads','Mini Ads')+'</div>';}
+  +one('miniads','Mini Ads')+' · '+one('monetag','Monetag')+'</div>';}
 function creditAdReward(net,ctx){
  /* Entry interstitial is NON-rewarded (owner 2026-12-23): never credit,
     never count toward ad cap/games. Game/watch/card rewards unchanged. */
@@ -2021,8 +2028,7 @@ function _waitMonetagSdk(ms){return new Promise(r=>{
  const t0=Date.now();const iv=setInterval(()=>{
   if(typeof window.show_12482444==='function'){clearInterval(iv);r(true);}
   else if(Date.now()-t0>ms){clearInterval(iv);r(false);}},400);});}
-async function _showMonetagAd(){lastAdReason='disabled';return false;/* Monetag disabled 2026-12-29 */
-
+async function _showMonetagAd(){
  /* SDK slow/blocked used to fail all 3 retries in ~3s (no_sdk).
     Wait up to 8s + reload the SDK script once first. */
  if(typeof window.show_12482444!=='function')
@@ -2078,7 +2084,8 @@ function showAdexiumAd(){if(window.BC_TEST){lastAdNet='demo';return showDemoAd(t
  return _showAdexiumAd().then(ok=>{if(ok)lastAdNet='adexium';
   setAdHealth('adexium',ok,lastAdReason);
   logAd('adexium',ok,'',lastAdReason);return ok;});}
-function showMonetagAd(){lastAdReason='disabled';return Promise.resolve(false);}function _showMonetagAdDormant(){if(window.BC_TEST){lastAdNet='demo';return showDemoAd(true).then(v=>{lastAdReason=v?'completed':'early_close';logAd('demo',v,'monetag-card',lastAdReason);return v;});}
+function showMonetagAd(){if(window.BC_TEST){lastAdNet='demo';return showDemoAd(true).then(v=>{lastAdReason=v?'completed':'early_close';logAd('demo',v,'monetag-card',lastAdReason);return v;});}
+ if(!monetagAllowed()){lastAdReason='ratio_cap';logAd('monetag',false,'','ratio_cap');return Promise.resolve(false);}
  return _showMonetagAd().then(ok=>{if(ok)lastAdNet='monetag';
   setAdHealth('monetag',ok,lastAdReason);
   logAd('monetag',ok,'',lastAdReason);return ok;});}
@@ -2100,6 +2107,19 @@ const AD_FN={monetag:showMonetagAd,adsgram:showAdsgramAd,adexium:showAdexiumAd,m
    deadlock — fallback completions can shift the realised ratio
    a little, it is approximate, never exact. Early close stops
    the chain; reward only on a fully watched ad; never a click. */
+/* Strict served ratio (owner 2026-12-29): 9 Mini Ads : 1 Monetag.
+   Count COMPLETED rewarded ads per day (persisted). Monetag may
+   serve only as the 10th, 20th, ... completed ad — fallback can
+   no longer flood Monetag when Mini Ads no-fills. One exception:
+   if Mini Ads failed 3+ times today and no Monetag served yet,
+   a single Monetag is allowed so games/gates never deadlock. */
+function adServed(){try{const d=todayKey();
+ let st=JSON.parse(localStorage.getItem('fp_ad_served')||'{}');
+ if(!st||st.d!==d)st={d:d,mini:0,mon:0,miniFail:0};return st;}
+ catch(e){return{d:todayKey(),mini:0,mon:0,miniFail:0};}}
+function adServedSave(st){try{localStorage.setItem('fp_ad_served',JSON.stringify(st));}catch(e){}}
+function monetagAllowed(){const st=adServed();
+ return st.mini>=9*(st.mon+1)||(st.mon===0&&st.miniFail>=3);}
 function adRatioPrimary(){
  try{
   const d=todayKey();
@@ -2114,7 +2134,7 @@ function adRatioPrimary(){
   }catch(e){}
   const slot=(seed+s.n)%10;
   s.n++;localStorage.setItem('fp_ad_ratio',JSON.stringify(s));
-  return 'miniads';/* 100% Mini Ads 2026-12-29 */
+  return slot===9?'monetag':'miniads';
  }catch(e){return 'miniads';}}
 function adChain(preferred){
  /* 'preferred' (tapped card / game buttons) no longer overrides
@@ -2122,9 +2142,12 @@ function adChain(preferred){
     ratio slot, whichever button started it. Chain: 2 tries on
     the slot's network, then up to 3 bounded fallback tries on
     the other network. One ad at a time (adBusy), no loop. */
- /* Owner 2026-12-29: Mini Ads 100% — Monetag disabled entirely.
-    Bounded Mini Ads retries only; no other network ever shows. */
- return ['miniads','miniads','miniads']
+ /* Owner 2026-12-29: 90/10 — 9 Mini Ads : 1 Monetag, enforced on
+    COMPLETED ads by monetagAllowed() inside showMonetagAd, so
+    fallback retries can never exceed the ratio. */
+ const primary=adRatioPrimary();
+ const other=primary==='miniads'?'monetag':'miniads';
+ return [primary,primary,other,other,other]
   .map(n=>({net:n,fn:AD_FN[n]}));}
 function adFallbackToast(net){
  toast(lastAdReason==='block_inactive'
@@ -3775,9 +3798,9 @@ function channelCards(){
 const NETADS=[{key:'miniads',name:'Mini Ads বিজ্ঞাপন',
  limit:10,ic:'miniads',glyph:'Mini',
  desc:'Mini Ads বিজ্ঞাপন পুরো দেখুন, চেরি পান'}]
- .concat([2,3,4,5,6].map(i=>({key:'miniads'+i,name:'Mini Ads বিজ্ঞাপন '+i,
- limit:40,ic:'miniads',glyph:'Mini',
- desc:'Mini Ads বিজ্ঞাপন পুরো দেখুন, চেরি পান'})));
+ .concat([1,2,3,4,5].map(i=>({key:'monetag'+i,name:'Monetag বিজ্ঞাপন '+i,
+ limit:40,ic:'monetag',glyph:'Monetag',
+ desc:'Monetag বিজ্ঞাপন পুরো দেখুন, চেরি পান'})));
 const ADTASKS={
  daily:[],
  exclusive:[['🔗','Short Link সম্পূর্ণ করুন',150,20,'খুলুন']],
