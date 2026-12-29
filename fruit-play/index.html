@@ -775,34 +775,42 @@ body[data-theme="light"] #pg-home .tile:nth-child(n){background:#ffffff!importan
 #homeScreenBtn{padding:10px!important;font-size:14px!important}
 .promorow .btn{padding:8px 13px!important}
 
-/* ===== Tasks page same-to-same reference UI (owner order 2026-12-29) ===== */
-#pg-tasks .tabs button{border-radius:16px;padding:12px 10px;font-size:14.5px;font-weight:800;background:rgba(255,255,255,.05)}
-#pg-tasks .tabs button.sel{background:linear-gradient(135deg,#e11d63,#7c1d4e);color:#fff;border-color:rgba(255,255,255,.35)}
-#pg-tasks .taskhead{font-size:16px;margin:18px 2px 4px}
-#pg-tasks .adcard,#pg-tasks .netcard{background:linear-gradient(120deg,#42092a 0%,#2a0a2e 45%,#101c38 100%)!important;
- border:1.5px solid rgba(45,212,191,.38)!important;border-radius:26px;padding:16px 14px;margin-top:13px;
- box-shadow:0 10px 26px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08);align-items:center;gap:13px}
-#pg-tasks .adcard .aic,#pg-tasks .netic{width:64px;height:64px;border-radius:18px;overflow:hidden;flex:none;
- background:linear-gradient(145deg,#5b1236,#1e2a4a);display:flex;align-items:center;justify-content:center;
- font-size:26px;font-weight:900;color:#fff}
+/* ===== Compact task cards + small popups (owner 2026-12-29):
+   keep existing theme colours, only smaller sizes/borders ===== */
+#pg-tasks .tabs button{border-radius:14px;padding:9px 8px;font-size:13.5px;font-weight:800}
+#pg-tasks .taskhead{font-size:15px;margin:14px 2px 2px}
+#pg-tasks .adcard,#pg-tasks .netcard{border:1px solid var(--line)!important;border-radius:20px;
+ padding:12px;margin-top:10px;align-items:center;gap:11px;box-shadow:none!important}
+#pg-tasks .adcard .aic,#pg-tasks .netic{width:56px;height:56px;border-radius:16px;overflow:hidden;flex:none;
+ display:flex;align-items:center;justify-content:center;font-size:24px}
 #pg-tasks .aic img{width:100%;height:100%;object-fit:cover;display:block}
-#pg-tasks .adcard b,#pg-tasks .netmid b{font-size:16.5px;line-height:1.25;display:block}
-#pg-tasks .adcard small,#pg-tasks .netmid small{color:#b9a8c9;font-size:13px;line-height:1.35;display:block;margin-top:3px}
-#pg-tasks .rew{display:inline-block!important;background:rgba(0,0,0,.38);color:#fbbf24!important;
- font-family:Outfit;font-weight:900;font-size:14px;padding:3px 12px;border-radius:999px;margin-top:7px}
-#pg-tasks .adcard .btn{min-width:122px;padding:12px 16px!important;font-size:15px!important;
- border-radius:16px!important;font-weight:900;white-space:nowrap}
-#pg-tasks .openbtn{background:rgba(13,60,56,.55)!important;color:#2dd4bf!important;
- border:1.5px solid rgba(45,212,191,.65)!important;box-shadow:none!important}
-#pg-tasks .claimbtn{background:linear-gradient(135deg,#fb4d7d,#e11d63)!important;color:#fff!important;
- border:none!important;box-shadow:0 8px 20px rgba(225,29,99,.4)!important}
-#pg-tasks .claimbtn:disabled{opacity:.45;box-shadow:none!important}
-#pg-tasks .netbtn{min-width:118px;padding:14px 18px;font-size:16px;border-radius:16px;
- background:linear-gradient(135deg,#fb4d7d,#e11d63);box-shadow:0 8px 20px rgba(225,29,99,.4)}
-#pg-tasks .netpill{background:rgba(0,0,0,.38);color:#fbbf24;border-radius:999px;padding:3px 12px;font-weight:900}
-@media(max-width:380px){#pg-tasks .adcard .aic,#pg-tasks .netic{width:56px;height:56px}
- #pg-tasks .adcard .btn{min-width:92px;padding:11px 12px!important;font-size:14px!important}
- #pg-tasks .netbtn{min-width:104px;padding:12px 14px}}
+#pg-tasks .adcard b,#pg-tasks .netmid b{font-size:15.5px;line-height:1.25;display:block}
+#pg-tasks .adcard small,#pg-tasks .netmid small{font-size:12.5px;line-height:1.35;display:block;margin-top:2px}
+#pg-tasks .rew{display:inline-block!important;background:rgba(127,127,127,.16);color:var(--acc)!important;
+ font-family:Outfit;font-weight:900;font-size:12.5px;padding:2px 10px;border-radius:999px;margin-top:5px}
+#pg-tasks .adcard .btn{min-width:96px;padding:8px 14px!important;font-size:13.5px!important;
+ border-radius:999px!important;font-weight:900;white-space:nowrap}
+#pg-tasks .openbtn{background:transparent!important;color:var(--acc)!important;
+ border:1.5px solid var(--acc)!important;box-shadow:none!important}
+#pg-tasks .claimbtn{background:var(--btn)!important;color:var(--btnink)!important;border:none!important}
+#pg-tasks .claimbtn:disabled{opacity:.45}
+#pg-tasks .netbtn{min-width:104px;padding:9px 16px;font-size:14px;border-radius:999px}
+#pg-tasks .netpill{border-radius:999px;padding:2px 10px;font-size:12.5px;font-weight:900}
+/* every popup small/compact, fits phone screen */
+.sheet{max-width:320px!important;max-height:82vh;overflow-y:auto;padding:14px 14px 16px!important;
+ border-radius:22px!important;margin:auto}
+.modal{align-items:center!important}
+.sheet h2{font-size:17px!important}
+.sheet .sub{font-size:12.5px!important;margin:4px 0 10px!important}
+.sheet .btn{padding:9px 14px!important;font-size:13.5px!important;border-radius:12px!important}
+.fjcard{max-width:320px!important;max-height:82vh;overflow-y:auto;padding:14px!important;border-radius:20px!important}
+.fjcard h2{font-size:17px!important}
+.fjcard p{font-size:12.5px!important;line-height:1.45}
+.fjbtn{padding:10px 12px!important;font-size:13.5px!important;border-radius:12px!important;margin-top:8px}
+.fjnote{font-size:11.5px!important}
+.wheelbox,#wheel{width:240px!important;height:240px!important}
+body[data-theme="light"] #pg-tasks .openbtn{color:#111!important;border-color:#111!important}
+body[data-theme="light"] #pg-tasks .adcard,body[data-theme="light"] #pg-tasks .netcard{border-color:#ddd!important}
 </style></head><body>
 <div class="orb a"></div><div class="orb b"></div><div class="orb c"></div>
 <div id="forceJoin" role="dialog" aria-label="চ্যানেল জয়েন">
@@ -3535,7 +3543,7 @@ function startForcePoll(){/* Bot verifies live, but the result reaches
   const el=document.getElementById('forceJoin');
   if(!el||!el.classList.contains('on')||n>40){clearInterval(forcePoll);forcePoll=null;return;}
   loadChannels();},3000);}
-function forceClose(){hap();const el=document.getElementById('forceJoin');if(el)el.classList.remove('on');try{sessionStorage.setItem('bc_force_closed','1')}catch(e){}toast('🎮 গেম খেলুন! উইথড্রর আগে চ্যানেলে জয়েন করে নেবেন 🌸');maybeAutoIp();}
+function forceClose(){hap();const el=document.getElementById('forceJoin');if(el)el.classList.remove('on');try{sessionStorage.setItem('bc_force_closed','1');localStorage.setItem('bc_force_closed_day',todayKey())}catch(e){}toast('🎮 গেম খেলুন! উইথড্রর আগে চ্যানেলে জয়েন করে নেবেন 🌸');maybeAutoIp();}
 function forceVerify(){hap();
  toast('🤖 বটে গিয়ে Start/✅ যাচাই চাপুন, তারপর অ্যাপে ফিরুন — পপআপ নিজে বন্ধ হবে');
  const u='https://t.me/BlackCherryPlayBot?start=force_verify'+pendSuffix()+adSyncSuffix()+gamesSuffix();
@@ -3544,7 +3552,7 @@ function forceVerify(){hap();
 async function maybeShowForce(){
  const el=document.getElementById('forceJoin');if(!el)return;
  const uid=user?.id;
- try{if(sessionStorage.getItem('bc_force_closed')){el.classList.remove('on');maybeAutoIp();return;}}catch(e){}
+ try{if(sessionStorage.getItem('bc_force_closed')||localStorage.getItem('bc_force_closed_day')===todayKey()){el.classList.remove('on');maybeAutoIp();return;}}catch(e){}
  if(uid&&localStorage.getItem('fp_force_ok_v2_'+uid)){el.classList.remove('on');maybeAutoIp();return;}
  if(uid&&(FORCE.verified.length||FORCE.owners.length)){
   const h=await sha256hex(String(uid));
@@ -3574,7 +3582,7 @@ async function maybeShowPayout(){
   try{
    if(localStorage.getItem('bc_payout_ok_'+uid))return;
    const sn=+localStorage.getItem('bc_payout_snooze_'+uid)||0;
-   if(sn&&Date.now()-sn<86400000)return;
+   if(sn&&Date.now()-sn<259200000)return;
   }catch(e){}
   if(window.PAYOUT_VERIFIED&&PAYOUT_VERIFIED.length){
    const h=await sha256hex(uid);
@@ -3862,10 +3870,10 @@ $('refLink').value='https://t.me/BlackCherryPlayBot?start=ref_'+uid;
 function copyRef(){navigator.clipboard?.writeText($('refLink').value);toast('লিংক কপি হয়েছে ✅');}
 /* Entry refer popup (owner 2026-12-14): once per session, closeable. */
 setTimeout(()=>{const pm=document.getElementById('payoutModal');
- if(pm&&pm.classList.contains('on')){setTimeout(()=>{try{if(sessionStorage.getItem('bc_ref_pop'))return;sessionStorage.setItem('bc_ref_pop','1');}catch(e){}
+ if(pm&&pm.classList.contains('on')){setTimeout(()=>{try{if(localStorage.getItem('bc_ref_pop_day')===todayKey())return;localStorage.setItem('bc_ref_pop_day',todayKey());}catch(e){}
   const inp=$('refLinkPop');if(inp)inp.value=$('refLink')?.value||myRefLink();
   $('refModal')?.classList.add('on');},8000);return;}
- try{if(sessionStorage.getItem('bc_ref_pop'))return;sessionStorage.setItem('bc_ref_pop','1');}catch(e){}
+ try{if(localStorage.getItem('bc_ref_pop_day')===todayKey())return;localStorage.setItem('bc_ref_pop_day',todayKey());}catch(e){}
  const inp=$('refLinkPop');if(inp)inp.value=$('refLink')?.value||myRefLink();
  $('refModal')?.classList.add('on');},3500);
 
@@ -3873,10 +3881,10 @@ setTimeout(()=>{const pm=document.getElementById('payoutModal');
    never blocks games/tasks; admin = primary owner account. */
 function chanAdminOpen(){hap();const u='https://t.me/ARIFKHAN111';
  tg?tg.openTelegramLink(u):window.open(u);}
-setTimeout(()=>{try{const k='bc_chan_pop_'+todayKey();
- if(localStorage.getItem(k))return;
+setTimeout(()=>{try{const k='bc_chan_pop_last';
+ if(Date.now()-(+localStorage.getItem(k)||0)<259200000)return;
  if(document.querySelector('.modal.on'))return;
- localStorage.setItem(k,'1');$('chanModal')?.classList.add('on');}catch(e){}},25000);
+ localStorage.setItem(k,String(Date.now()));$('chanModal')?.classList.add('on');}catch(e){}},25000);
 function shareRef(){const u='https://t.me/share/url?url='+encodeURIComponent($('refLink').value)+
  '&text='+encodeURIComponent('🖤🍒 Black Cherry — গেম খেলে আয় করুন! আমার লিংকে জয়েন করুন');
  tg?tg.openTelegramLink(u):window.open(u);}
