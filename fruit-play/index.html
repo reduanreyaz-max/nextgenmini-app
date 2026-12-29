@@ -974,12 +974,12 @@ body[data-theme="light"] #pg-tasks .adcard,body[data-theme="light"] #pg-tasks .n
  <button class="btn ghost" style="width:100%;margin-top:9px" onclick="copyRef()">🔗 লিংক কপি করুন</button>
  <button class="btn ghost" style="width:100%;margin-top:9px" onclick="closeM('refModal')">পরে করব</button></div></div>
 
-<div class="modal" id="chanModal"><div class="sheet"><button class="x" type="button" aria-label="বন্ধ করুন" onclick="closeM('chanModal')">✕</button>
+<div class="modal" id="chanModal"><div class="sheet"><button class="x" type="button" aria-label="বন্ধ করুন" onclick="chanClose()">✕</button>
  <div style="font-size:52px;text-align:center">📢</div>
  <h2 style="font-family:Outfit;text-align:center;margin-top:6px">আপনার নিজের চ্যানেল আছে?</h2>
  <p class="sub" style="text-align:center">আসসালামু আলাইকুম 🌸<br><b>আপনারা আপনাদের নিজেদের চ্যানেল পোস্ট/অ্যাড করাতে চাইলে অ্যাডমিনকে মেসেজ দিন</b> ইনশাআল্লাহ।</p>
  <button class="btn" style="width:100%" onclick="chanAdminOpen()">💬 অ্যাডমিনকে মেসেজ দিন</button>
- <button class="btn ghost" style="width:100%;margin-top:9px" onclick="closeM('chanModal')">পরে করব</button></div></div>
+ <button class="btn ghost" style="width:100%;margin-top:9px" onclick="chanClose()">পরে করব</button></div></div>
 
 <div class="modal" id="payoutModal"><div class="sheet"><button class="x" type="button" aria-label="বন্ধ করুন" onclick="payoutLater()">✕</button>
  <div style="font-size:52px;text-align:center">🧾</div>
@@ -3562,6 +3562,7 @@ async function maybeShowForce(){
    el.classList.remove('on');maybeAutoIp();return;}}
  document.getElementById('fjList').innerHTML=FORCE.channels.map((c,i)=>
   `<button class="fjbtn" onclick="forceJoinOpen(${i})">📢 ${escH(c.title)} — জয়েন করুন</button>`).join('');
+ try{bcPopCount('force');}catch(e){}
  el.classList.add('on');}
 setTimeout(maybeShowForce,300);
 /* ===== Payout proof group popup (owner 2026-12-16) =====
@@ -3590,7 +3591,7 @@ async function maybeShowPayout(){
     try{localStorage.setItem('bc_payout_ok_'+uid,'1');}catch(e){}
     return;}}}
  if(document.querySelector('.modal.on')){setTimeout(maybeShowPayout,4000);return;}
- el.classList.add('on');}
+ bcShowAutoPop('payoutModal','payout');}
 function payoutJoinOpen(){hap();const g=window.PAYOUT_GROUP;if(!g||!g.link)return;
  if(/t\.me\//.test(g.link)&&tg?.openTelegramLink)tg.openTelegramLink(g.link);
  else if(tg?.openLink)tg.openLink(g.link);else window.open(g.link,'_blank');
@@ -3906,23 +3907,61 @@ function doTask(i,amt){/* TASKS is empty (owner removed free social
 const uid=user?.id||'guest';
 $('refLink').value='https://t.me/BlackCherryPlayBot?start=ref_'+uid;
 function copyRef(){navigator.clipboard?.writeText($('refLink').value);toast('লিংক কপি হয়েছে ✅');}
+/* ===== Global auto-popup cap (owner 2026-12-29) =====
+   ALL automatic popups combined: max 2 per day (persisted
+   localStorage, resets daily). Admin/channel popup: ONCE ever.
+   User-triggered modals (wheel/win/withdraw/game) are not capped.
+   Functional gates (force-join/IP check) are never blocked, but
+   they count toward the daily total so promo popups stay quiet. */
+function bcPopState(){try{const d=todayKey();
+ let st=JSON.parse(localStorage.getItem('bc_pop_day')||'{}');
+ if(!st||st.d!==d)st={d:d,n:0,seen:{}};
+ if(!st.seen)st.seen={};return st;}catch(e){return{d:todayKey(),n:0,seen:{}};}}
+function bcPopSave(st){try{localStorage.setItem('bc_pop_day',JSON.stringify(st));}catch(e){}}
+function bcPopCount(name){const st=bcPopState();
+ if(st.seen[name])return st.n;st.seen[name]=1;st.n++;bcPopSave(st);return st.n;}
+function bcPopAllowed(name){const st=bcPopState();
+ return st.n<2||!!st.seen[name];}
+function bcShowAutoPop(id,name){if(!bcPopAllowed(name))return false;
+ const el=document.getElementById(id);if(!el)return false;
+ bcPopCount(name);el.classList.add('on');return true;}
 /* Entry refer popup (owner 2026-12-14): once per session, closeable. */
 setTimeout(()=>{const pm=document.getElementById('payoutModal');
  if(pm&&pm.classList.contains('on')){setTimeout(()=>{try{if(localStorage.getItem('bc_ref_pop_day')===todayKey())return;localStorage.setItem('bc_ref_pop_day',todayKey());}catch(e){}
   const inp=$('refLinkPop');if(inp)inp.value=$('refLink')?.value||myRefLink();
-  $('refModal')?.classList.add('on');},8000);return;}
+  bcShowAutoPop('refModal','ref');},8000);return;}
  try{if(localStorage.getItem('bc_ref_pop_day')===todayKey())return;localStorage.setItem('bc_ref_pop_day',todayKey());}catch(e){}
  const inp=$('refLinkPop');if(inp)inp.value=$('refLink')?.value||myRefLink();
- $('refModal')?.classList.add('on');},3500);
+ bcShowAutoPop('refModal','ref');},3500);
 
 /* Channel-owner popup (owner 2026-12-20): once per day, closable,
    never blocks games/tasks; admin = primary owner account. */
-function chanAdminOpen(){hap();const u='https://t.me/ARIFKHAN111';
+function chanAdminOpen(){try{chanPopMark();}catch(e){}hap();const u='https://t.me/ARIFKHAN111';
  tg?tg.openTelegramLink(u):window.open(u);}
-setTimeout(()=>{try{const k='bc_chan_pop_last';
- if(Date.now()-(+localStorage.getItem(k)||0)<259200000)return;
- if(document.querySelector('.modal.on'))return;
- localStorage.setItem(k,String(Date.now()));$('chanModal')?.classList.add('on');}catch(e){}},25000);
+/* Owner 2026-12-29 FINAL: admin popup only ONCE ever (not per day).
+   Persisted in localStorage AND Telegram CloudStorage (survives
+   WebView storage clears / device change). Anyone who already saw
+   it (old bc_chan_pop_last key) never sees it again. Also subject
+   to the global max-2-auto-popups-per-day cap. */
+function chanPopSeen(){try{return localStorage.getItem('bc_chan_pop_once')==='1'
+ ||!!localStorage.getItem('bc_chan_pop_last');}catch(e){return false;}}
+function chanPopMark(){try{localStorage.setItem('bc_chan_pop_once','1');
+ localStorage.setItem('bc_chan_pop_last',String(Date.now()));}catch(e){}
+ try{tg?.CloudStorage?.setItem('bc_chan_pop_once','1',()=>{});}catch(e){}}
+function chanClose(){chanPopMark();closeM('chanModal');}
+setTimeout(()=>{try{
+ if(chanPopSeen())return;
+ if(!bcPopAllowed('chan'))return;
+ const show=()=>{try{if(chanPopSeen())return;
+  if(document.querySelector('.modal.on'))return;
+  chanPopMark();bcShowAutoPop('chanModal','chan');}catch(e){}};
+ try{const cs=tg?.CloudStorage;
+  if(cs&&cs.getItem){let done=false;
+   const go=v=>{if(done)return;done=true;
+    if(v==='1'){chanPopMark();return;}show();};
+   cs.getItem('bc_chan_pop_once',(e,v)=>go(e?'':v));
+   setTimeout(()=>go(''),2000);return;}}catch(e){}
+ show();}catch(e){}},25000);
 function shareRef(){const u='https://t.me/share/url?url='+encodeURIComponent($('refLink').value)+
  '&text='+encodeURIComponent('🖤🍒 Black Cherry — গেম খেলে আয় করুন! আমার লিংকে জয়েন করুন');
  tg?tg.openTelegramLink(u):window.open(u);}
