@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T12:42:54.085077+06:00",
+ "updated": "2026-12-29T12:44:31.106052+06:00",
  "channels": [
   {
    "id": 21,
@@ -86,15 +86,6 @@
    "id": 16,
    "title": "𝑺𝒖𝒑𝒑𝒐𝒓𝒕 𝑯𝒆𝒍𝒑",
    "link": "https://t.me/freeworldhubq",
-   "reward": 420,
-   "type": "tg_join",
-   "watch_secs": 30,
-   "auto_verify": true
-  },
-  {
-   "id": 18,
-   "title": "CASH EARN BY ABIR",
-   "link": "https://t.me/CASHEARNBYMAHIN",
    "reward": 420,
    "type": "tg_join",
    "watch_secs": 30,
