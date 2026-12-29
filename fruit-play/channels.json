@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T12:44:31.106052+06:00",
+ "updated": "2026-12-29T12:47:41.029340+06:00",
  "channels": [
   {
    "id": 21,
@@ -90,24 +90,6 @@
    "type": "tg_join",
    "watch_secs": 30,
    "auto_verify": true
-  },
-  {
-   "id": 19,
-   "title": "𝑺𝒖𝒑𝒑𝒐𝒓𝒕 𝑯𝒆𝒍𝒑 𝟐",
-   "link": "https://t.me/nerivosuport2",
-   "reward": 420,
-   "type": "tg_join",
-   "watch_secs": 30,
-   "auto_verify": false
-  },
-  {
-   "id": 20,
-   "title": "𝗕𝗘𝗦𝗧 𝗘𝗔𝗥𝗡 𝗡𝗘𝗧𝗪𝗢𝗥𝗞",
-   "link": "https://t.me/BEST_ERAN_NETWORK",
-   "reward": 420,
-   "type": "tg_join",
-   "watch_secs": 30,
-   "auto_verify": false
   },
   {
    "id": 4,
