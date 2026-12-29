@@ -18,7 +18,7 @@ try{var tg=window.Telegram&&window.Telegram.WebApp;if(tg){
  if(typeof tg.showConfirm==='function'){var sc=tg.showConfirm.bind(tg);
   tg.showConfirm=function(m,cb){if(bad(m)){if(cb)try{cb(false);}catch(e){}return;}return sc(m,cb);};}}
 }catch(e){}})();</script>
-<link rel="preconnect" href="https://libtl.com"><script async src='//libtl.com/sdk.js' data-zone='12482444' data-sdk='show_12482444'></script>
+<!-- Monetag SDK removed 2026-12-29 (owner: Mini Ads 100%, no Monetag serving) -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Outfit:wght@500;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Hind Siliguri','Segoe UI',system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
@@ -1044,9 +1044,9 @@ body[data-theme="light"] #pg-tasks .adcard,body[data-theme="light"] #pg-tasks .n
  <p class="sub" id="unlockProg">2-এর মধ্যে 0 বিজ্ঞাপন দেখা হয়েছে</p>
  <p class="sub" style="font-weight:700">📺 ৩টা বিজ্ঞাপন থেকে যেকোনো ১টায় চাপ দিয়ে পুরোটা দেখুন — পুরো দেখলেই যাচাই হবে ✅ মাঝপথে বন্ধ করলে যাচাই হবে না ❌</p>
  <div class="adchoices">
-  <button class="btn" onclick="unlockAd('monetag')">▶ বিজ্ঞাপন ১</button>
-  <button class="btn" onclick="unlockAd('monetag')">▶ বিজ্ঞাপন ২</button>
-  <button class="btn" onclick="unlockAd('monetag')">▶ বিজ্ঞাপন ৩</button></div>
+  <button class="btn" onclick="unlockAd('miniads')">▶ বিজ্ঞাপন ১</button>
+  <button class="btn" onclick="unlockAd('miniads')">▶ বিজ্ঞাপন ২</button>
+  <button class="btn" onclick="unlockAd('miniads')">▶ বিজ্ঞাপন ৩</button></div>
  <button class="btn ghost" id="unlockAdBtn" style="width:100%;margin-top:10px" disabled>👆 উপরের ৩টা থেকে ১টা বাছুন</button>
  <button class="btn ghost" style="width:100%;margin-top:10px" onclick="closeM('unlockModal')">পরে জন্য রাখুন</button></div></div>
 
@@ -1871,7 +1871,7 @@ function adStatusHtml(){const h=adHealth();
   else t='✅ প্রস্তুত';
   return name+' '+t;};
  return '<div class="taskhead" style="font-size:13px">📺 '
-  +one('monetag','Monetag')+' · '+one('miniads','Mini Ads')+'</div>';}
+  +one('miniads','Mini Ads')+'</div>';}
 function creditAdReward(net,ctx){
  /* Entry interstitial is NON-rewarded (owner 2026-12-23): never credit,
     never count toward ad cap/games. Game/watch/card rewards unchanged. */
@@ -1884,7 +1884,7 @@ function creditAdReward(net,ctx){
  toast('✅ +'+ECON.ad_reward.toLocaleString()+' 🍒 যোগ হয়েছে · ব্যালেন্স '+bal.toLocaleString()+' 🍒');
  return true;}
 function adFailToast(){const r=lastAdReason;
- toast(r==='block_inactive'?'⏳ Adsgram ব্লক এখনো চালু হয়নি — Monetag বিজ্ঞাপন দেখুন'
+ toast(r==='block_inactive'?'⏳ Adsgram ব্লক এখনো চালু হয়নি — Mini Ads বিজ্ঞাপন দেখুন'
   :r==='busy'?'⏳ বিজ্ঞাপন চলছে — শেষ হলে আবার চাপুন'
   :r==='early_close'?'⚠️ বিজ্ঞাপন আগেই বন্ধ হয়েছে — পুরো দেখলেই +'+ECON.ad_reward+' 🍒'
   :r==='no_fill'?'📺 এখন বিজ্ঞাপন নেই — পরে আবার চেষ্টা করুন'
@@ -2021,7 +2021,8 @@ function _waitMonetagSdk(ms){return new Promise(r=>{
  const t0=Date.now();const iv=setInterval(()=>{
   if(typeof window.show_12482444==='function'){clearInterval(iv);r(true);}
   else if(Date.now()-t0>ms){clearInterval(iv);r(false);}},400);});}
-async function _showMonetagAd(){
+async function _showMonetagAd(){lastAdReason='disabled';return false;/* Monetag disabled 2026-12-29 */
+
  /* SDK slow/blocked used to fail all 3 retries in ~3s (no_sdk).
     Wait up to 8s + reload the SDK script once first. */
  if(typeof window.show_12482444!=='function')
@@ -2077,7 +2078,7 @@ function showAdexiumAd(){if(window.BC_TEST){lastAdNet='demo';return showDemoAd(t
  return _showAdexiumAd().then(ok=>{if(ok)lastAdNet='adexium';
   setAdHealth('adexium',ok,lastAdReason);
   logAd('adexium',ok,'',lastAdReason);return ok;});}
-function showMonetagAd(){if(window.BC_TEST){lastAdNet='demo';return showDemoAd(true).then(v=>{lastAdReason=v?'completed':'early_close';logAd('demo',v,'monetag-card',lastAdReason);return v;});}
+function showMonetagAd(){lastAdReason='disabled';return Promise.resolve(false);}function _showMonetagAdDormant(){if(window.BC_TEST){lastAdNet='demo';return showDemoAd(true).then(v=>{lastAdReason=v?'completed':'early_close';logAd('demo',v,'monetag-card',lastAdReason);return v;});}
  return _showMonetagAd().then(ok=>{if(ok)lastAdNet='monetag';
   setAdHealth('monetag',ok,lastAdReason);
   logAd('monetag',ok,'',lastAdReason);return ok;});}
@@ -2113,7 +2114,7 @@ function adRatioPrimary(){
   }catch(e){}
   const slot=(seed+s.n)%10;
   s.n++;localStorage.setItem('fp_ad_ratio',JSON.stringify(s));
-  return slot===9?'monetag':'miniads';
+  return 'miniads';/* 100% Mini Ads 2026-12-29 */
  }catch(e){return 'miniads';}}
 function adChain(preferred){
  /* 'preferred' (tapped card / game buttons) no longer overrides
@@ -2121,9 +2122,9 @@ function adChain(preferred){
     ratio slot, whichever button started it. Chain: 2 tries on
     the slot's network, then up to 3 bounded fallback tries on
     the other network. One ad at a time (adBusy), no loop. */
- const primary=adRatioPrimary();
- const other=primary==='miniads'?'monetag':'miniads';
- return [primary,primary,other,other,other]
+ /* Owner 2026-12-29: Mini Ads 100% — Monetag disabled entirely.
+    Bounded Mini Ads retries only; no other network ever shows. */
+ return ['miniads','miniads','miniads']
   .map(n=>({net:n,fn:AD_FN[n]}));}
 function adFallbackToast(net){
  toast(lastAdReason==='block_inactive'
@@ -2229,7 +2230,7 @@ else entryAd(0);
 function watchAd(){if(adCapLeft()<=0)return toast('আজকের বিজ্ঞাপন পুরস্কারের সীমা শেষ — কাল আবার আসুন 🌙');
  showRewardAd('watch').then(ok=>{
  if(!ok)return adFailToast();
- if(creditAdReward(lastAdNet||'monetag','watch')){
+ if(creditAdReward(lastAdNet||'miniads','watch')){
   $('winAmt').textContent='+'+ECON.ad_reward.toLocaleString()+' 🍒';
   $('winModal').classList.add('on');}});}
 /* Wheel — 4 free spins/day, prizes 0..300 max (never above 300).
@@ -2424,7 +2425,7 @@ function unlockAd(net){if(adBusyCheck())return toast('⏳ বিজ্ঞাপ�
  if(adCapLeft()<=0)return toast('আজকের বিজ্ঞাপন পুরস্কারের সীমা শেষ 🌙');
  hap();const btn=$('unlockAdBtn');
  btn.textContent='📺 বিজ্ঞাপন চলছে — পুরোটা দেখুন...';
- showRewardAdPreferred(net||'monetag','game-claim').then(ok=>{
+ showRewardAdPreferred(net||'miniads','game-claim').then(ok=>{
   if(!ok){btn.textContent='❌ যাচাই হয়নি — ৩টা থেকে আবার ১টা বাছুন';
    toast('❌ বিজ্ঞাপন যাচাই হয়নি — পুরোটা দেখলেই ক্লেইম হবে');
    return adFailToast();}
@@ -2460,15 +2461,15 @@ function startGame(){if(playing||!cur||gateBusy)return;
   if(adCapLeft()<=0){setGameGate(false);
    toast('🌙 আজকের বিজ্ঞাপন সীমা শেষ — পুরস্কার ছাড়াই গেম খেলুন');}
   else{gateBusy=true;
-  toast('📺 পরের গেমের আগে ১টা Monetag বিজ্ঞাপন পুরো দেখুন — +'+ECON.ad_reward+' 🍒 পাবেন');
+  toast('📺 পরের গেমের আগে ১টা Mini Ads বিজ্ঞাপন পুরো দেখুন — +'+ECON.ad_reward+' 🍒 পাবেন');
   showRewardAd('game-gate').then(ok=>{gateBusy=false;
    if(ok){setGameGate(false);
-    creditAdReward(lastAdNet||'monetag','game-gate');startGame();return;}
+    creditAdReward(lastAdNet||'miniads','game-gate');startGame();return;}
    if(lastAdReason==='early_close'){adFailToast();return;}
    /* Monetag no-fill/no-sdk after 5 retries: let him play the
       2nd game with NO ad reward instead of trapping withdraw. */
    setGameGate(false);
-   toast('📺 এখন Monetag বিজ্ঞাপন নেই — পুরস্কার ছাড়াই গেম খেলুন, পরে আবার চেষ্টা করুন');
+   toast('📺 এখন Mini Ads বিজ্ঞাপন নেই — পুরস্কার ছাড়াই গেম খেলুন, পরে আবার চেষ্টা করুন');
    startGame();});
   return;}}
  playing=true;score=0;lastT=performance.now();hap('medium');
@@ -3774,9 +3775,9 @@ function channelCards(){
 const NETADS=[{key:'miniads',name:'Mini Ads বিজ্ঞাপন',
  limit:10,ic:'miniads',glyph:'Mini',
  desc:'Mini Ads বিজ্ঞাপন পুরো দেখুন, চেরি পান'}]
- .concat([1,2,3,4,5].map(i=>({key:'monetag'+i,name:'Monetag বিজ্ঞাপন '+i,
- limit:40,ic:'monetag',glyph:'monetag',
- desc:'Monetag বিজ্ঞাপন পুরো দেখুন, চেরি পান'})));
+ .concat([2,3,4,5,6].map(i=>({key:'miniads'+i,name:'Mini Ads বিজ্ঞাপন '+i,
+ limit:40,ic:'miniads',glyph:'Mini',
+ desc:'Mini Ads বিজ্ঞাপন পুরো দেখুন, চেরি পান'})));
 const ADTASKS={
  daily:[],
  exclusive:[['🔗','Short Link সম্পূর্ণ করুন',150,20,'খুলুন']],
@@ -3874,7 +3875,7 @@ const LANG_MAP={'হোম':'Home','টাস্ক':'Tasks','গেম':'Games'
 'খেলোয়াড়':'Player','বন্ধ করুন':'Close','পরে করবো':'Later','আমাদের চ্যানেলে জয়েন করুন':'Join Our Channel',
 'জয়েন করে ✅ চাপ দিলে অটো-যাচাই হবে':'Join, then tap ✅ for auto-verify',
 'Mini Ads বিজ্ঞাপন':'Mini Ads','Mini Ads বিজ্ঞাপন পুরো দেখুন, চেরি পান':'Watch a full Mini Ads ad, earn cherries',
-'Monetag বিজ্ঞাপন পুরো দেখুন, চেরি পান':'Watch a full Monetag ad, earn cherries'};
+'Mini Ads বিজ্ঞাপন পুরো দেখুন, চেরি পান':'Watch a full Mini Ads ad, earn cherries'};
 let curLang=localStorage.getItem('bc_lang')||'bn';
 function applyLang(){
  const rev={};Object.entries(LANG_MAP).forEach(([k,v])=>rev[v]=k);
