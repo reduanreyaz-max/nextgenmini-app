@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T12:23:19.100353+06:00",
+ "updated": "2026-12-29T12:26:00.103579+06:00",
  "channels": [
   {
    "id": 12,
@@ -117,6 +117,15 @@
    "type": "yt_sub",
    "watch_secs": 30,
    "auto_verify": false
+  },
+  {
+   "id": 21,
+   "title": "CRYPTO EARNING BD",
+   "link": "https://t.me/ALL_CRYPTO_EARN",
+   "reward": 420,
+   "type": "tg_join",
+   "watch_secs": 30,
+   "auto_verify": true
   },
   {
    "id": 10,
