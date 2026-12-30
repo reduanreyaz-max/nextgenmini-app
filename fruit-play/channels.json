@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T22:46:21.777674+06:00",
+ "updated": "2026-12-30T23:32:51.799188+06:00",
  "channels": [
   {
    "id": 21,
@@ -149,6 +149,15 @@
    "id": 25,
    "title": "⛏️ Nautilus Mine Bot — খুলে Start করুন",
    "link": "https://t.me/NautilusMineBot/play?startapp=8878564985",
+   "reward": 420,
+   "type": "bot_open",
+   "watch_secs": 30,
+   "auto_verify": false
+  },
+  {
+   "id": 26,
+   "title": "🖱️ Adclickers Bot — খুলে Start করুন",
+   "link": "https://t.me/adclickersbot?start=8617838975",
    "reward": 420,
    "type": "bot_open",
    "watch_secs": 30,
