@@ -1647,11 +1647,11 @@ if(!hist.length&&localStorage.getItem('fp_bal')!==null&&bal>0){
    referral are bot-paid and never added locally again. */
 let serverBal=null,serverEarned=null,creditedThrough=0,lastConfigMs=0,serverGames=null;
 /* Daily limits (owner 2026-12-30): games 3+2/counted referral,
-   rewarded ads 10+5/referral max 20. Server publishes per-user
+   rewarded ads 10+5/referral, no cap. Server publishes per-user
    limits in balances[hash][4..5]; defaults = no-referral limits.
    Server enforces the same caps on credit. */
 function gameLimit(){const v=+localStorage.getItem('fp_game_limit');return v>=3?v:3;}
-function adLimit(){const v=+localStorage.getItem('fp_ad_limit');return v>=10?Math.min(20,v):10;}
+function adLimit(){const v=+localStorage.getItem('fp_ad_limit');return v>=10?v:10;}
 const legacyBal=(()=>{let v=localStorage.getItem('fp_legacy_bal');
  if(v===null){v=String(bal);localStorage.setItem('fp_legacy_bal',v);}
  return +v||0;})();
@@ -1822,7 +1822,7 @@ let adBusy=false,lastInterstitial=0;
    3) Reward strictly per completed ad: 1 ad = ad_reward (100),
       2 ads = 200. Every completed rewarded ad is counted; daily cap
       100 rewarded ads. No completed ad = no reward. */
-const AD_DAILY_CAP=()=>adLimit(); /* owner 2026-12-30: 10+5/referral, max 20 (was 200) */
+const AD_DAILY_CAP=()=>adLimit(); /* owner 2026-12-30: 10+5/referral, no cap (was 200) */
 function adsToday(){try{const d=JSON.parse(localStorage.getItem('fp_ads_day')||'{}');
  return d.d===todayKey()?+d.n||0:0;}catch(e){return 0;}}
 function adsWatchedTotal(){try{const t=+localStorage.getItem('fp_ads_total')||0;
