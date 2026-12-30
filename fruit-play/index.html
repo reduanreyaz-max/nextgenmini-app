@@ -1019,7 +1019,7 @@ body[data-theme="light"] #pg-tasks .adcard,body[data-theme="light"] #pg-tasks .n
  <h2 id="gameTitle" style="font-family:Outfit"></h2>
  <p class="sub" id="gameHow" style="margin-bottom:4px"></p></div>
  <div class="stats"><div class="stat glass"><b id="stBest">0</b><small>সেরা স্কোর</small></div>
- <div class="stat glass"><b id="paidTurns">5/5</b><small>PAID TURNS</small><span class="ptdots" id="ptDots"></span></div>
+ <div class="stat glass"><b id="paidTurns">3/3</b><small>PAID TURNS</small><span class="ptdots" id="ptDots"></span></div>
  <div class="stat glass"><b id="stMax" class="gold">+250</b><small>সর্বোচ্চ পুরস্কার</small></div></div>
  <button class="btn" id="claimBtn" style="width:100%" onclick="claimReward()">🎁 পুরস্কার ক্লেইম করুন 🍒 +150 · 1 বিজ্ঞাপন</button>
  <div class="difflbl">কঠিনতা বাছুন</div>
@@ -1646,6 +1646,12 @@ if(!hist.length&&localStorage.getItem('fp_bal')!==null&&bal>0){
    balance, so bot chat and Mini App always agree. Welcome/task/
    referral are bot-paid and never added locally again. */
 let serverBal=null,serverEarned=null,creditedThrough=0,lastConfigMs=0,serverGames=null;
+/* Daily limits (owner 2026-12-30): games 3+2/counted referral,
+   rewarded ads 10+5/referral max 20. Server publishes per-user
+   limits in balances[hash][4..5]; defaults = no-referral limits.
+   Server enforces the same caps on credit. */
+function gameLimit(){const v=+localStorage.getItem('fp_game_limit');return v>=3?v:3;}
+function adLimit(){const v=+localStorage.getItem('fp_ad_limit');return v>=10?Math.min(20,v):10;}
 const legacyBal=(()=>{let v=localStorage.getItem('fp_legacy_bal');
  if(v===null){v=String(bal);localStorage.setItem('fp_legacy_bal',v);}
  return +v||0;})();
@@ -1697,6 +1703,9 @@ async function applyServerBalance(cfg){try{
  if(upd)lastConfigMs=upd;
  serverBal=+e[0]||0;serverEarned=+e[1]||0;creditedThrough=+e[2]||0;
  serverGames=e.length>3?(+e[3]||0):null;
+ if(e.length>5){localStorage.setItem('fp_game_limit',+e[4]||3);
+  localStorage.setItem('fp_ad_limit',+e[5]||10);
+  if(window.renderPaid)renderPaid();}
  if(serverGames!==null){
   if(serverGames>gamesPlayed){gamesPlayed=serverGames;
    localStorage.setItem('fp_games',gamesPlayed);}
@@ -1813,7 +1822,7 @@ let adBusy=false,lastInterstitial=0;
    3) Reward strictly per completed ad: 1 ad = ad_reward (100),
       2 ads = 200. Every completed rewarded ad is counted; daily cap
       100 rewarded ads. No completed ad = no reward. */
-const AD_DAILY_CAP=200;
+const AD_DAILY_CAP=()=>adLimit(); /* owner 2026-12-30: 10+5/referral, max 20 (was 200) */
 function adsToday(){try{const d=JSON.parse(localStorage.getItem('fp_ads_day')||'{}');
  return d.d===todayKey()?+d.n||0:0;}catch(e){return 0;}}
 function adsWatchedTotal(){try{const t=+localStorage.getItem('fp_ads_total')||0;
@@ -1822,7 +1831,7 @@ function adsWatchedTotal(){try{const t=+localStorage.getItem('fp_ads_total')||0;
 function countCompletedAd(){const n=adsToday()+1;
  localStorage.setItem('fp_ads_day',JSON.stringify({d:todayKey(),n}));
  localStorage.setItem('fp_ads_total',adsWatchedTotal()+1);return n;}
-function adCapLeft(){return Math.max(0,AD_DAILY_CAP-adsToday());}
+function adCapLeft(){return Math.max(0,AD_DAILY_CAP()-adsToday());}
 /* Owner rule: reward ONLY on verified success callback.
    Log every attempt (network, success/fail, context) locally;
    summary piggybacks to bot DB on withdraw/device-verify
@@ -1884,7 +1893,7 @@ function creditAdReward(net,ctx){
     never count toward ad cap/games. Game/watch/card rewards unchanged. */
  if(ctx==='entry'){logAd(net,false,'entry','non_rewarded');return false;}
  if(adCapLeft()<=0){logAd(net,false,ctx,'daily_cap');
-  toast('আজকের বিজ্ঞাপন পুরস্কারের সীমা শেষ — কাল আবার আসুন 🌙');return false;}
+  toast('আজকের বিজ্ঞাপন সীমা শেষ ('+adLimit()+'টা) · Daily ad limit reached — রেফারেল বাড়ালে সীমা বাড়বে 🌙');return false;}
  countCompletedAd();
  add(ECON.ad_reward,'ad',(NET_NAME[net]||net)+' বিজ্ঞাপন পুরো দেখা');
  confetti();hap('medium');render();
@@ -2348,13 +2357,19 @@ $('gameCards').innerHTML=GAMES.map(card).join('');$('gameCards2').innerHTML=GAME
 let cur=null,diff=1,raf=null,score=0,playing=false,lastT=0;
 const diffReward=[100,150,250];
 const diffAds=[1,1,2];
-function paidLeft(){try{const q=JSON.parse(localStorage.getItem('fp_paid_turns')||'{}');
- if(q.d!==todayKey())return 5;return Math.max(0,Math.min(5,q.left));}catch(e){return 5;}}
+function paidUsed(){try{const q=JSON.parse(localStorage.getItem('fp_paid_turns')||'{}');
+ if(q.d!==todayKey())return 0;
+ if(q.used!==undefined)return Math.max(0,+q.used||0);
+ return Math.max(0,(+q.lim||5)-(+q.left||0));}catch(e){return 0;}}
+function paidLeft(){return Math.max(0,gameLimit()-paidUsed());}
 function usePaidTurn(){localStorage.setItem('fp_paid_turns',
- JSON.stringify({d:todayKey(),left:Math.max(0,paidLeft()-1)}));renderPaid();}
-function renderPaid(){const l=paidLeft();const b=$('paidTurns');if(!b)return;
- b.textContent=l+'/5';
- $('ptDots').innerHTML=[0,1,2,3,4].map(i=>'<i class="'+(i<l?'on':'')+'"></i>').join('');}
+ JSON.stringify({d:todayKey(),used:paidUsed()+1}));renderPaid();}
+function gameStartsToday(){try{const q=JSON.parse(localStorage.getItem('fp_game_starts')||'{}');
+ return q.d===todayKey()?Math.max(0,+q.n||0):0;}catch(e){return 0;}}
+function renderPaid(){const l=paidLeft(),lim=gameLimit();const b=$('paidTurns');if(!b)return;
+ b.textContent=l+'/'+lim;
+ const dots=Math.min(lim,20);
+ $('ptDots').innerHTML=Array.from({length:dots},(_,i)=>'<i class="'+(i<Math.min(l,dots)?'on':'')+'"></i>').join('');}
 const cv=$('cv'),ctx=cv.getContext('2d');
 /* Pending game claim (owner 2026-12-16): claim button stays UP and
    visible; the next game cannot start until the pending reward is
@@ -2408,7 +2423,7 @@ function endGame(pts,msg){playing=false;cancelAnimationFrame(raf);if(window.__cl
  gameBase=Math.max(0,Math.min(Math.floor(pts)||0,diffReward[diff]));
  $('gameMsg').textContent=(msg||'খেলা শেষ!')+' স্কোর '+score+
   (gameBase>0?(paidLeft()>0?' · 🎁 ক্লেইমে '+diffAds[diff]+' বিজ্ঞাপন দেখলেই +'+gameBase+' 🍒'
-   :' · আজকের PAID TURNS শেষ — ক্লেইম কাল 🌙'):'');
+   :' · আজকের গেম সীমা শেষ · Daily game limit reached — রেফারেল বাড়ালে সীমা বাড়বে 🌙'):'');
  if(gameBase>0)savePendingClaim();renderClaimBtn();
  if(gameBase>0)setTimeout(()=>{const sh=document.querySelector('#gameModal .sheet');
   if(sh)sh.scrollTop=0;$('claimBtn').scrollIntoView({behavior:'smooth',block:'center'});},350);
@@ -2437,7 +2452,7 @@ function openHow(){$('howTitle').textContent=(cur?cur.name:'Cherry Run')+' ক�
  document.querySelectorAll('#howModal .step span').forEach((el,i)=>{if(st[i])el.innerHTML=st[i];});
  $('howModal').classList.add('on');hap();}
 function claimReward(){if(gameBase<=0)return toast('আগে গেম খেলুন — পুরস্কার বিজ্ঞাপন দেখলেই মিলবে 🎮');
- if(paidLeft()<=0)return toast('আজকের PAID TURNS (5/5) শেষ — কাল আবার ক্লেইম করুন 🌙');
+ if(paidLeft()<=0)return toast('আজকের গেম সীমা শেষ ('+gameLimit()+'টা) · Daily game limit reached — রেফারেল বাড়ালে সীমা বাড়বে, কাল আবার 🌙');
  unlockAds=0;unlockNeed=diffAds[diff];unlockAmt=gameBase;hap('medium');
  $('unlockAmt').textContent='+'+unlockAmt+' 🍒';
  $('unlockSub').textContent='📺 '+unlockNeed+' বিজ্ঞাপন শেষ করলেই +'+unlockAmt+' 🍒 ব্যালেন্সে যাবে';
@@ -2475,6 +2490,8 @@ function reviveYes(){closeM('reviveModal');
 function reviveNo(){closeM('reviveModal');if(reviveEndCb)reviveEndCb();}
 let gateBusy=false;
 function startGame(){if(playing||!cur||gateBusy)return;
+ if(gameStartsToday()>=gameLimit()||paidLeft()<=0)
+  return toast('আজকের গেম সীমা শেষ ('+gameLimit()+'টা) · Daily game limit reached — বন্ধুকে রেফার করলে সীমা বাড়বে 👥');
  const _pq=pendingClaim();
  if(_pq&&paidLeft()>0){gameBase=+_pq.amt;diff=+_pq.diff||diff;renderClaimBtn();
   /* Claim is optional: no-fill must not deadlock the 2nd game /
@@ -2500,7 +2517,8 @@ function startGame(){if(playing||!cur||gateBusy)return;
     at endGame meant closing mid-game / revive screen never counted,
     so the 2-game withdraw gate stayed 0/2 despite playing. Reward
     still requires finishing + full ad claim, so no farm gain. */
- gamesPlayed++;localStorage.setItem('fp_games',gamesPlayed);render();
+ gamesPlayed++;localStorage.setItem('fp_games',gamesPlayed);
+ localStorage.setItem('fp_game_starts',JSON.stringify({d:todayKey(),n:gameStartsToday()+1}));render();
  if(gamesPlayed===2)setTimeout(()=>toast('🎮 ২টা গেম count হয়েছে — উইথড্রর আগে প্রোফাইল থেকে বটে sync করুন'),700);
  cancelAnimationFrame(raf);
  $('startOverlay').style.display='none';
