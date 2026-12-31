@@ -1660,7 +1660,7 @@ let legacyGap=(()=>{let v=localStorage.getItem('fp_legacy_gap');
   v=String(Math.max(0,legacyBal-pos));
   localStorage.setItem('fp_legacy_gap',v);}
  return +v||0;})();
-const LOCAL_CAPS=()=>({ad:Math.max(100,ECON.ad_reward),game:250,
+const LOCAL_CAPS=()=>({ad:Math.max(150,ECON.ad_reward),game:250,
  wheel:300,streak:500});
 function pendingLocal(){const caps=LOCAL_CAPS();let sum=legacyGap;
  for(const e of hist){const amt=+e.amt||0;
@@ -1837,6 +1837,22 @@ function adCapLeft(){return Math.max(0,AD_DAILY_CAP()-adsToday());}
    summary piggybacks to bot DB on withdraw/device-verify
    (Telegram sendData closes the app, so no per-ad send). */
 let lastAdNet='',lastAdReason='';
+/* Mini Ads open bonus (owner 2026-12-31, Mini Empire support
+   confirmed in writing rewards may scale with ads opened):
+   completed Mini Ads view 50, opened (main CTA / 2nd-step card /
+   video CTA tap) +100 extra, max 5 bonuses/day. Monetag/other
+   networks unchanged 100/view, NO click bonus there. */
+const MINI_VIEW=50,MINI_OPEN_BONUS=100,MINI_OPEN_MAX_DAY=5;
+let lastAdOpened=false,lastAdHidden=false,lastAdHiddenTs=0,lastCreditedAdAmt=0;
+function miniOpenBonusToday(){try{const d=JSON.parse(
+ localStorage.getItem('fp_mini_open_bonus')||'{}');
+ return d.d===todayKey()?Math.max(0,+d.n||0):0;}catch(e){return 0;}}
+function countMiniOpenBonus(){const n=miniOpenBonusToday()+1;
+ try{localStorage.setItem('fp_mini_open_bonus',
+  JSON.stringify({d:todayKey(),n}));
+  const c=adCum();c.miniads_open_bonus=(c.miniads_open_bonus||0)+1;
+  localStorage.setItem('fp_ad_cum',JSON.stringify(c));}catch(e){}
+ return n;}
 function adCum(){try{let c=JSON.parse(localStorage.getItem('fp_ad_cum')||'null');
  if(c&&typeof c==='object')return c;
  /* migrate: seed cumulative counters from the existing log once */
@@ -1853,7 +1869,11 @@ function logAd(net,ok,ctx,reason){try{
   adServedSave(_st);}
  adCum();
  const a=JSON.parse(localStorage.getItem('fp_ad_log')||'[]');
- a.push({net,ok:ok?1:0,ctx:ctx||'',reason:reason||(ok?'completed':''),ts:Date.now()});
+ const _e={net,ok:ok?1:0,ctx:ctx||'',reason:reason||(ok?'completed':''),ts:Date.now()};
+ if(net==='miniads'&&ctx!=='entry'&&ctx!=='interstitial'){
+  _e.opened=lastAdOpened?1:0;_e.hidden=lastAdHidden?1:0;
+  if(lastAdHiddenTs)_e.hidden_ts=lastAdHiddenTs;}
+ a.push(_e);
  localStorage.setItem('fp_ad_log',JSON.stringify(a.slice(-200)));
  /* Cumulative counters never shrink (log window is capped at
     200), so the bot delta-sync never saturates or replays. */
@@ -1895,14 +1915,24 @@ function creditAdReward(net,ctx){
  if(adCapLeft()<=0){logAd(net,false,ctx,'daily_cap');
   toast('আজকের বিজ্ঞাপন সীমা শেষ ('+adLimit()+'টা) · Daily ad limit reached — রেফারেল বাড়ালে সীমা বাড়বে 🌙');return false;}
  countCompletedAd();
- add(ECON.ad_reward,'ad',(NET_NAME[net]||net)+' বিজ্ঞাপন পুরো দেখা');
+ let amt=ECON.ad_reward,label=(NET_NAME[net]||net)+' বিজ্ঞাপন পুরো দেখা',brk='';
+ if(net==='miniads'){
+  amt=MINI_VIEW;brk=MINI_VIEW+' দেখা';
+  if(lastAdOpened&&miniOpenBonusToday()<MINI_OPEN_MAX_DAY){
+   countMiniOpenBonus();amt+=MINI_OPEN_BONUS;
+   brk=MINI_VIEW+' দেখা + '+MINI_OPEN_BONUS+' খোলা';
+   label='Mini Ads বিজ্ঞাপন দেখা + খোলা বোনাস';}
+  else label='Mini Ads বিজ্ঞাপন পুরো দেখা';}
+ lastCreditedAdAmt=amt;
+ add(amt,'ad',label);
  confetti();hap('medium');render();
- toast('✅ +'+ECON.ad_reward.toLocaleString()+' 🍒 যোগ হয়েছে · ব্যালেন্স '+bal.toLocaleString()+' 🍒');
- return true;}
+ toast('✅ +'+amt.toLocaleString()+' 🍒'+(brk?' ('+brk+')':'')+
+  ' যোগ হয়েছে · ব্যালেন্স '+bal.toLocaleString()+' 🍒');
+ return amt;}
 function adFailToast(){const r=lastAdReason;
  toast(r==='block_inactive'?'⏳ Adsgram ব্লক এখনো চালু হয়নি — Mini Ads বিজ্ঞাপন দেখুন'
   :r==='busy'?'⏳ বিজ্ঞাপন চলছে — শেষ হলে আবার চাপুন'
-  :r==='early_close'?'⚠️ বিজ্ঞাপন আগেই বন্ধ হয়েছে — পুরো দেখলেই +'+ECON.ad_reward+' 🍒'
+  :r==='early_close'?'⚠️ বিজ্ঞাপন আগেই বন্ধ হয়েছে — পুরো দেখলেই পুরস্কার 🍒'
   :r==='no_fill'?'📺 এখন বিজ্ঞাপন নেই — পরে আবার চেষ্টা করুন'
   :r==='timeout'?'⚠️ বিজ্ঞাপন আটকে গেছে — আবার চেষ্টা করুন'
   :AD_UNAVAILABLE_MSG);}
@@ -1925,6 +1955,8 @@ function adSyncSuffix(){try{const c=adCum();
  let enc='';
  for(const net in codes){const ok=c[net+'_ok']||0,f=c[net+'_fail']||0;
   if(ok||f)enc+=codes[net]+b36(ok)+b36(f);}
+ const ob=c.miniads_open_bonus||0;
+ if(ob)enc+='O'+b36(ob)+'00';
  return enc?'_ad'+enc:'';}catch(e){return'';}}
 /* ===== Adsgram rewarded ads (Block 65457, Platform 61068) =====
    Waterfall fallback: Monetag first, Adsgram if Monetag has no fill /
@@ -2071,7 +2103,28 @@ function miniAdsInit(){if(miniAdsCtrl)return miniAdsCtrl;
 function _showMiniAdsAd(){return new Promise(res=>{
  const ad=miniAdsInit();
  if(!ad||typeof ad.show!=='function'){lastAdReason='no_sdk';return res(false);}
- let done=false;const fin=v=>{if(done)return;done=true;clearTimeout(to);res(v);};
+ /* Open detection (owner 2026-12-31): SDK result has no opened
+    field, but the ad DOM renders in this page. Capture-phase tap
+    on the advertiser CTA only (.mha-open main button, .mha-chat
+    2nd-step card, video .mhv-go/.mhv-pt/.mhv-big) marks opened.
+    Close X, promo strip, brand pill, sound never count (not in
+    selector). Secondary audit signal: visibilitychange->hidden
+    (Telegram opened advertiser chat / app minimized) is logged
+    with timestamp but NEVER credits alone (fakeable). Listener
+    lives only while this rewarded show() is in flight. */
+ lastAdOpened=false;lastAdHidden=false;lastAdHiddenTs=0;
+ const onTap=e=>{try{const t=e.target;
+  if(t&&t.closest&&t.closest('.mha-open,.mha-chat,.mhv-go,.mhv-pt,.mhv-big'))
+   lastAdOpened=true;}catch(err){}};
+ const onVis=()=>{if(document.hidden&&!lastAdHidden){
+  lastAdHidden=true;lastAdHiddenTs=Date.now();}};
+ document.addEventListener('click',onTap,true);
+ document.addEventListener('visibilitychange',onVis);
+ let done=false;const fin=v=>{if(done)return;done=true;clearTimeout(to);
+  document.removeEventListener('click',onTap,true);
+  document.removeEventListener('visibilitychange',onVis);
+  if(!v)lastAdOpened=false;
+  res(v);};
  const to=setTimeout(()=>{lastAdReason='timeout';fin(false);},120000);
  try{ad.show().then(r=>{if(r&&r.done===true){lastAdReason='completed';fin(true);}
    else{lastAdReason='early_close';fin(false);}})
@@ -2263,7 +2316,7 @@ function watchAd(){if(adCapLeft()<=0)return toast('আজকের বিজ্�
  showRewardAd('watch').then(ok=>{
  if(!ok)return adFailToast();
  if(creditAdReward(lastAdNet||'miniads','watch')){
-  $('winAmt').textContent='+'+ECON.ad_reward.toLocaleString()+' 🍒';
+  $('winAmt').textContent='+'+lastCreditedAdAmt.toLocaleString()+' 🍒';
   $('winModal').classList.add('on');}});}
 /* Wheel — 4 free spins/day, prizes 0..300 max (never above 300).
    Economy: claim needs 2 successful ads (~46 paisa owner income est.)
@@ -2501,7 +2554,7 @@ function startGame(){if(playing||!cur||gateBusy)return;
   if(adCapLeft()<=0){setGameGate(false);
    toast('🌙 আজকের বিজ্ঞাপন সীমা শেষ — পুরস্কার ছাড়াই গেম খেলুন');}
   else{gateBusy=true;
-  toast('📺 পরের গেমের আগে ১টা Mini Ads বিজ্ঞাপন পুরো দেখুন — +'+ECON.ad_reward+' 🍒 পাবেন');
+  toast('📺 পরের গেমের আগে ১টা বিজ্ঞাপন পুরো দেখুন — Mini Ads দেখলে +৫০🍒, খুললে +১০০🍒 বোনাস (দিনে ৫টা)');
   showRewardAd('game-gate').then(ok=>{gateBusy=false;
    if(ok){setGameGate(false);
     creditAdReward(lastAdNet||'miniads','game-gate');startGame();return;}
@@ -3815,7 +3868,7 @@ function channelCards(){
    daily. Gigapub is a demo slot until owner signup — no free reward. */
 const NETADS=[{key:'miniads',name:'Mini Ads বিজ্ঞাপন',
  limit:10,ic:'miniads',glyph:'Mini',
- desc:'Mini Ads বিজ্ঞাপন পুরো দেখুন, চেরি পান'}]
+ desc:'Mini Ads দেখলে ৫০🍒 · খুললে +১০০🍒 বোনাস (দিনে সর্বোচ্চ ৫টা)'}]
  .concat([1,2,3,4,5].map(i=>({key:'monetag'+i,name:'Monetag বিজ্ঞাপন '+i,
  limit:40,ic:'monetag',glyph:'Monetag',
  desc:'Monetag বিজ্ঞাপন পুরো দেখুন, চেরি পান'})));
@@ -3835,7 +3888,7 @@ function netDone(key){taskProg=loadTaskProg();return Math.min(
 function netCard(n){const done=netDone(n.key),full=done>=n.limit;
  return `<div class="netcard"><div class="netic ${n.ic}">${n.glyph}</div>
   <div class="netmid"><b>${n.name}</b><small>${n.desc}</small>
-  <div class="netpills"><span class="netpill">🍒 +${ECON.ad_reward.toLocaleString()}</span>
+  <div class="netpills"><span class="netpill">${n.key==='miniads'?'🍒 +৫০ দেখা · +১০০ খোলা':'🍒 +'+ECON.ad_reward.toLocaleString()}</span>
   <span class="netpill cnt">🕐 ${done}/${n.limit}</span></div></div>
   <button class="netbtn" id="netbtn-${n.key}" ${full?'disabled':''} onclick="doNetAd('${n.key}')">${full?'✅ শেষ':'▶ দেখুন'}</button></div>`;}
 function ytCard(){return `<div class="netcard yt"><div class="netic yt">${LOGO_YT}</div>
@@ -3916,7 +3969,8 @@ const LANG_MAP={'হোম':'Home','টাস্ক':'Tasks','গেম':'Games'
 'খেলোয়াড়':'Player','বন্ধ করুন':'Close','পরে করবো':'Later','আমাদের চ্যানেলে জয়েন করুন':'Join Our Channel',
 'জয়েন করে ✅ চাপ দিলে অটো-যাচাই হবে':'Join, then tap ✅ for auto-verify',
 'Mini Ads বিজ্ঞাপন':'Mini Ads','Mini Ads বিজ্ঞাপন পুরো দেখুন, চেরি পান':'Watch a full Mini Ads ad, earn cherries',
-'Mini Ads বিজ্ঞাপন পুরো দেখুন, চেরি পান':'Watch a full Mini Ads ad, earn cherries'};
+'Mini Ads বিজ্ঞাপন পুরো দেখুন, চেরি পান':'Watch a full Mini Ads ad, earn cherries',
+'Mini Ads দেখলে ৫০🍒 · খুললে +১০০🍒 বোনাস (দিনে সর্বোচ্চ ৫টা)':'Mini Ads: 50🍒 view · +100🍒 open bonus (max 5/day)'};
 let curLang=localStorage.getItem('bc_lang')||'bn';
 function applyLang(){
  const rev={};Object.entries(LANG_MAP).forEach(([k,v])=>rev[v]=k);
