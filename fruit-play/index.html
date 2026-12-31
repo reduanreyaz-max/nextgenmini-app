@@ -1660,7 +1660,7 @@ let legacyGap=(()=>{let v=localStorage.getItem('fp_legacy_gap');
   v=String(Math.max(0,legacyBal-pos));
   localStorage.setItem('fp_legacy_gap',v);}
  return +v||0;})();
-const LOCAL_CAPS=()=>({ad:Math.max(150,ECON.ad_reward),game:250,
+const LOCAL_CAPS=()=>({ad:Math.max(100,ECON.ad_reward),game:250,
  wheel:300,streak:500});
 function pendingLocal(){const caps=LOCAL_CAPS();let sum=legacyGap;
  for(const e of hist){const amt=+e.amt||0;
@@ -1840,9 +1840,9 @@ let lastAdNet='',lastAdReason='';
 /* Mini Ads open bonus (owner 2026-12-31, Mini Empire support
    confirmed in writing rewards may scale with ads opened):
    completed Mini Ads view 50, opened (main CTA / 2nd-step card /
-   video CTA tap) +100 extra, max 5 bonuses/day. Monetag/other
+   video CTA tap) +50 extra (total 100, owner correction 2026-12-31), max 5 bonuses/day. Monetag/other
    networks unchanged 100/view, NO click bonus there. */
-const MINI_VIEW=50,MINI_OPEN_BONUS=100,MINI_OPEN_MAX_DAY=5;
+const MINI_VIEW=50,MINI_OPEN_BONUS=50,MINI_OPEN_MAX_DAY=5;
 let lastAdOpened=false,lastAdHidden=false,lastAdHiddenTs=0,lastCreditedAdAmt=0;
 function miniOpenBonusToday(){try{const d=JSON.parse(
  localStorage.getItem('fp_mini_open_bonus')||'{}');
@@ -2554,7 +2554,7 @@ function startGame(){if(playing||!cur||gateBusy)return;
   if(adCapLeft()<=0){setGameGate(false);
    toast('🌙 আজকের বিজ্ঞাপন সীমা শেষ — পুরস্কার ছাড়াই গেম খেলুন');}
   else{gateBusy=true;
-  toast('📺 পরের গেমের আগে ১টা বিজ্ঞাপন পুরো দেখুন — Mini Ads দেখলে +৫০🍒, খুললে +১০০🍒 বোনাস (দিনে ৫টা)');
+  toast('📺 পরের গেমের আগে ১টা বিজ্ঞাপন পুরো দেখুন — Mini Ads দেখলে +৫০🍒, খুললে +৫০🍒 বোনাস (দিনে ৫টা)');
   showRewardAd('game-gate').then(ok=>{gateBusy=false;
    if(ok){setGameGate(false);
     creditAdReward(lastAdNet||'miniads','game-gate');startGame();return;}
@@ -3868,7 +3868,7 @@ function channelCards(){
    daily. Gigapub is a demo slot until owner signup — no free reward. */
 const NETADS=[{key:'miniads',name:'Mini Ads বিজ্ঞাপন',
  limit:10,ic:'miniads',glyph:'Mini',
- desc:'Mini Ads দেখলে ৫০🍒 · খুললে +১০০🍒 বোনাস (দিনে সর্বোচ্চ ৫টা)'}]
+ desc:'Mini Ads দেখলে ৫০🍒 · খুললে +৫০🍒 বোনাস (দিনে সর্বোচ্চ ৫টা)'}]
  .concat([1,2,3,4,5].map(i=>({key:'monetag'+i,name:'Monetag বিজ্ঞাপন '+i,
  limit:40,ic:'monetag',glyph:'Monetag',
  desc:'Monetag বিজ্ঞাপন পুরো দেখুন, চেরি পান'})));
@@ -3888,7 +3888,7 @@ function netDone(key){taskProg=loadTaskProg();return Math.min(
 function netCard(n){const done=netDone(n.key),full=done>=n.limit;
  return `<div class="netcard"><div class="netic ${n.ic}">${n.glyph}</div>
   <div class="netmid"><b>${n.name}</b><small>${n.desc}</small>
-  <div class="netpills"><span class="netpill">${n.key==='miniads'?'🍒 +৫০ দেখা · +১০০ খোলা':'🍒 +'+ECON.ad_reward.toLocaleString()}</span>
+  <div class="netpills"><span class="netpill">${n.key==='miniads'?'🍒 +৫০ দেখা · +৫০ খোলা':'🍒 +'+ECON.ad_reward.toLocaleString()}</span>
   <span class="netpill cnt">🕐 ${done}/${n.limit}</span></div></div>
   <button class="netbtn" id="netbtn-${n.key}" ${full?'disabled':''} onclick="doNetAd('${n.key}')">${full?'✅ শেষ':'▶ দেখুন'}</button></div>`;}
 function ytCard(){return `<div class="netcard yt"><div class="netic yt">${LOGO_YT}</div>
@@ -3970,7 +3970,7 @@ const LANG_MAP={'হোম':'Home','টাস্ক':'Tasks','গেম':'Games'
 'জয়েন করে ✅ চাপ দিলে অটো-যাচাই হবে':'Join, then tap ✅ for auto-verify',
 'Mini Ads বিজ্ঞাপন':'Mini Ads','Mini Ads বিজ্ঞাপন পুরো দেখুন, চেরি পান':'Watch a full Mini Ads ad, earn cherries',
 'Mini Ads বিজ্ঞাপন পুরো দেখুন, চেরি পান':'Watch a full Mini Ads ad, earn cherries',
-'Mini Ads দেখলে ৫০🍒 · খুললে +১০০🍒 বোনাস (দিনে সর্বোচ্চ ৫টা)':'Mini Ads: 50🍒 view · +100🍒 open bonus (max 5/day)'};
+'Mini Ads দেখলে ৫০🍒 · খুললে +৫০🍒 বোনাস (দিনে সর্বোচ্চ ৫টা)':'Mini Ads: 50🍒 view · +50🍒 open bonus (max 5/day)'};
 let curLang=localStorage.getItem('bc_lang')||'bn';
 function applyLang(){
  const rev={};Object.entries(LANG_MAP).forEach(([k,v])=>rev[v]=k);
