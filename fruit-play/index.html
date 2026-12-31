@@ -844,6 +844,7 @@ body[data-theme="light"] #pg-tasks .adcard,body[data-theme="light"] #pg-tasks .n
  <div class="balcard glass"><div class="lbl">🍒 আপনার চেরি</div>
   <div class="amt"><span id="balBig">0</span> 🍒</div>
   <div class="today">আজ <b id="todayAmt">+0</b> · ≈ ৳<span id="balUsd">0.00</span></div>
+  <div class="today" id="pendNote" style="display:none;opacity:.85"></div>
   <div class="demoProg"><i></i></div><div class="balMascot mascot-slot"></div>
   <div class="row"><button class="btn" onclick="go('profile',document.querySelector('[data-pg=profile]'))">💸 তুলুন</button>
   <button class="btn ghost" onclick="go('tasks',document.querySelector('[data-pg=tasks]'))">🚀 আরও আয় করুন</button></div></div>
@@ -1580,6 +1581,10 @@ function render(){recomputeBal();
  $('balBig').textContent=bal.toLocaleString();$('bal2').textContent=bal.toLocaleString();
  const usd=takaOf(bal).toFixed(2); /* taka, owner rate */$('balUsd').textContent=usd;$('balUsd2').textContent=usd;
  $('todayAmt').textContent='+'+todayEarn.amt.toLocaleString();
+ try{const _pn=$('pendNote');const _pend=(serverBal===null?0:pendingLocal());
+  if(_pn){if(_pend>0){_pn.style.display='block';
+   _pn.innerHTML='🍒 বট ব্যালেন্স <b>'+(serverBal||0).toLocaleString()+'</b> · ⏳ সিঙ্ক বাকি <b>'+_pend.toLocaleString()+'</b> (যাচাই শেষে যোগ হবে)';
+  }else{_pn.style.display='none';}}}catch(e){}
  $('spinCnt').textContent=spins;$('spinLeft').textContent=spins;if(window.renderWheelClaim)renderWheelClaim();
  $('streakN').textContent=streak.n;
  $('streakDays').innerHTML=STREAK_R.map((r,i)=>
