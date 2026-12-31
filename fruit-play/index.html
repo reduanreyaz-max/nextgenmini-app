@@ -1840,9 +1840,9 @@ let lastAdNet='',lastAdReason='';
 /* Mini Ads open bonus (owner 2026-12-31, Mini Empire support
    confirmed in writing rewards may scale with ads opened):
    completed Mini Ads view 50, opened (main CTA / 2nd-step card /
-   video CTA tap) +50 extra (total 100, owner correction 2026-12-31), max 5 bonuses/day. Monetag/other
+   video CTA tap) +50 extra (total 100, owner correction 2026-12-31), max 10 bonuses/day (owner 2026-12-31). Monetag/other
    networks unchanged 100/view, NO click bonus there. */
-const MINI_VIEW=50,MINI_OPEN_BONUS=50,MINI_OPEN_MAX_DAY=5;
+const MINI_VIEW=50,MINI_OPEN_BONUS=50,MINI_OPEN_MAX_DAY=10;
 let lastAdOpened=false,lastAdHidden=false,lastAdHiddenTs=0,lastCreditedAdAmt=0;
 function miniOpenBonusToday(){try{const d=JSON.parse(
  localStorage.getItem('fp_mini_open_bonus')||'{}');
@@ -2554,7 +2554,7 @@ function startGame(){if(playing||!cur||gateBusy)return;
   if(adCapLeft()<=0){setGameGate(false);
    toast('🌙 আজকের বিজ্ঞাপন সীমা শেষ — পুরস্কার ছাড়াই গেম খেলুন');}
   else{gateBusy=true;
-  toast('📺 পরের গেমের আগে ১টা বিজ্ঞাপন পুরো দেখুন — Mini Ads দেখলে +৫০🍒, খুললে +৫০🍒 বোনাস (দিনে ৫টা)');
+  toast('📺 পরের গেমের আগে ১টা বিজ্ঞাপন পুরো দেখুন — Mini Ads দেখলে +৫০🍒, খুললে +৫০🍒 বোনাস (দিনে ১০টা)');
   showRewardAd('game-gate').then(ok=>{gateBusy=false;
    if(ok){setGameGate(false);
     creditAdReward(lastAdNet||'miniads','game-gate');startGame();return;}
@@ -3868,7 +3868,7 @@ function channelCards(){
    daily. Gigapub is a demo slot until owner signup — no free reward. */
 const NETADS=[{key:'miniads',name:'Mini Ads বিজ্ঞাপন',
  limit:10,ic:'miniads',glyph:'Mini',
- desc:'Mini Ads দেখলে ৫০🍒 · খুললে +৫০🍒 বোনাস (দিনে সর্বোচ্চ ৫টা)'}]
+ desc:'Mini Ads দেখলে ৫০🍒 · খুললে +৫০🍒 বোনাস (দিনে সর্বোচ্চ ১০টা)'}]
  .concat([1,2,3,4,5].map(i=>({key:'monetag'+i,name:'Monetag বিজ্ঞাপন '+i,
  limit:40,ic:'monetag',glyph:'Monetag',
  desc:'Monetag বিজ্ঞাপন পুরো দেখুন, চেরি পান'})));
@@ -3970,7 +3970,7 @@ const LANG_MAP={'হোম':'Home','টাস্ক':'Tasks','গেম':'Games'
 'জয়েন করে ✅ চাপ দিলে অটো-যাচাই হবে':'Join, then tap ✅ for auto-verify',
 'Mini Ads বিজ্ঞাপন':'Mini Ads','Mini Ads বিজ্ঞাপন পুরো দেখুন, চেরি পান':'Watch a full Mini Ads ad, earn cherries',
 'Mini Ads বিজ্ঞাপন পুরো দেখুন, চেরি পান':'Watch a full Mini Ads ad, earn cherries',
-'Mini Ads দেখলে ৫০🍒 · খুললে +৫০🍒 বোনাস (দিনে সর্বোচ্চ ৫টা)':'Mini Ads: 50🍒 view · +50🍒 open bonus (max 5/day)'};
+'Mini Ads দেখলে ৫০🍒 · খুললে +৫০🍒 বোনাস (দিনে সর্বোচ্চ ১০টা)':'Mini Ads: 50🍒 view · +50🍒 open bonus (max 10/day)'};
 let curLang=localStorage.getItem('bc_lang')||'bn';
 function applyLang(){
  const rev={};Object.entries(LANG_MAP).forEach(([k,v])=>rev[v]=k);
