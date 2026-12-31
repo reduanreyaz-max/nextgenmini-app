@@ -881,7 +881,7 @@ body[data-theme="light"] #pg-tasks .adcard,body[data-theme="light"] #pg-tasks .n
 <div class="page" id="pg-games"><h2 class="sec">🎮 সব গেম</h2><div class="games" id="gameCards2" style="flex-wrap:wrap;overflow:visible"></div></div>
 <div class="page" id="pg-friends"><h2 class="sec">👥 বন্ধুদের আমন্ত্রণ করুন</h2>
  <div class="card glass"><p>প্রতি বন্ধুর জন্য <b id="refBonusTxt">2,500 🍒</b> বোনাস (প্রায় <span id="refBonusTk">৳2.50</span>)!</p>
- <p style="color:var(--mut);font-size:13.5px;margin-top:6px">বন্ধু ক্যাপচা শেষ করে ৩টা চ্যানেল টাস্ক পূরণ করলেই রেফারেল গণনা হবে আর বোনাস আসবে ইনশাআল্লাহ।</p>
+ <p style="color:var(--mut);font-size:13.5px;margin-top:6px">বন্ধু ক্যাপচা শেষ করে ৩টা চ্যানেল টাস্ক পূরণ করলেই রেফারেল গণনা হবে আর বোনাস আসবে ইনশাআল্লাহ।<span id="refPromoNote"></span></p>
  <input id="refLink" readonly><button class="btn" style="width:100%" onclick="copyRef()">🔗 লিংক কপি করুন</button>
  <button class="btn ghost" style="width:100%;margin-top:10px" onclick="shareRef()">📤 Telegram-এ শেয়ার করুন</button></div></div>
 <div class="page" id="pg-profile"><h2 class="sec">👤 প্রোফাইল</h2>
@@ -967,8 +967,8 @@ body[data-theme="light"] #pg-tasks .adcard,body[data-theme="light"] #pg-tasks .n
 
 <div class="modal" id="refModal"><div class="sheet"><button class="x" type="button" aria-label="বন্ধ করুন" onclick="closeM('refModal')">✕</button>
  <div style="font-size:52px;text-align:center">🎁</div>
- <h2 style="font-family:Outfit;text-align:center;margin-top:6px">বন্ধুকে রেফার করুন — প্রতি রেফারে 2,500 🍒!</h2>
- <p class="sub" style="text-align:center">বন্ধু ক্যাপচা শেষ করে ৩টা চ্যানেল টাস্ক পূরণ করলেই পাবেন <b>2,500 🍒 (≈ ৳2.50)</b> ইনশাআল্লাহ।</p>
+ <h2 style="font-family:Outfit;text-align:center;margin-top:6px" id="refModalTitle">বন্ধুকে রেফার করুন — প্রতি রেফারে 2,500 🍒!</h2>
+ <p class="sub" style="text-align:center" id="refModalTxt">বন্ধু ক্যাপচা শেষ করে ৩টা চ্যানেল টাস্ক পূরণ করলেই পাবেন <b>2,500 🍒 (≈ ৳2.50)</b> ইনশাআল্লাহ।</p>
  <input id="refLinkPop" readonly style="width:100%;margin:10px 0">
  <button class="btn" style="width:100%" onclick="shareRef()">📤 বন্ধুকে শেয়ার করুন</button>
  <button class="btn ghost" style="width:100%;margin-top:9px" onclick="copyRef()">🔗 লিংক কপি করুন</button>
@@ -3511,10 +3511,22 @@ function applyEconomy(e){try{
  if(e.task_defaults)Object.assign(ECON.task_defaults,e.task_defaults);
  /* brand-new user who opened before config arrived: top welcome up/down */
  /* welcome credited only after automatic IP/device check */
+ /* Owner promo 2026-12-31: friends JOINING 31 Dec 2026 / 1 Jan 2027
+    (Dhaka) pay 5,000; earlier joiners stay 2,500 even if counted now.
+    Display only here; bot pays by join date. Auto-reverts after. */
+ const dhakaDay=new Date(Date.now()+6*3600*1000).toISOString().slice(0,10);
+ const refPromo=(dhakaDay==='2026-12-31'||dhakaDay==='2027-01-01');
+ const refShow=refPromo?5000:ECON.refer_bonus;
  const rb=document.getElementById('refBonusTxt');
- if(rb)rb.textContent=ECON.refer_bonus.toLocaleString()+' 🍒';
+ if(rb)rb.textContent=refShow.toLocaleString()+' 🍒';
  const rt=document.getElementById('refBonusTk');
- if(rt)rt.textContent='৳'+takaOf(ECON.refer_bonus).toFixed(2);
+ if(rt)rt.textContent='৳'+takaOf(refShow).toFixed(2);
+ const pn=document.getElementById('refPromoNote');
+ if(pn)pn.textContent=refPromo?' 🎉 বিশেষ অফার: আজ ৩১ ডিসেম্বর ও কাল ১ জানুয়ারি নতুন জয়েন করা বন্ধুর জন্য 5,000 🍒 (৳5)! আগে জয়েন করা বন্ধু আজ গণনা হলেও 2,500 🍒।':'';
+ const mt=document.getElementById('refModalTitle');
+ if(mt)mt.textContent='বন্ধুকে রেফার করুন — প্রতি রেফারে '+refShow.toLocaleString()+' 🍒!';
+ const mx=document.getElementById('refModalTxt');
+ if(mx)mx.innerHTML='বন্ধু ক্যাপচা শেষ করে ৩টা চ্যানেল টাস্ক পূরণ করলেই পাবেন <b>'+refShow.toLocaleString()+' 🍒 (≈ ৳'+takaOf(refShow).toFixed(2)+')</b> ইনশাআল্লাহ।'+(refPromo?'<br>🎉 শুধু আজ ৩১ ডিসেম্বর ও কাল ১ জানুয়ারি নতুন জয়েন করা বন্ধুর জন্য; আগে জয়েন করা বন্ধুতে 2,500 🍒।':'');
  /* ad task cards + exclusive YT use panel prices */
  ADTASKS.exclusive.forEach(t=>{if(t[1].includes('Short Link'))t[2]=ECON.ad_reward;});
  if(window.renderTasks)renderTasks();
