@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- v20270101premium8 midnight-cherry --><html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<!-- v20270101premium9 midnight-cherry --><html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Black Cherry 🖤🍒</title><script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script src="https://app.miniempire.app/mads/sdk.js"></script>
 <script>/* Adsgram raw-error guard (2026-12-14): the SDK pops its own
@@ -1206,6 +1206,83 @@ button:active,.btn:active{transform:scale(.96)}
 .langSwitch button.on{background:linear-gradient(145deg,#fde68a,#f59e0b)!important;color:#451a03!important;border-color:#fff7ed!important}
 #langModal .sheet{text-align:center}
 #langModal .langBig{display:block;width:100%;padding:18px;margin-top:12px;border-radius:20px;font-size:20px;font-weight:900;cursor:pointer;color:#fff}
+
+/* ===== Premium9: uniform buttons + press feel + jewel palette + wow ===== */
+:root{
+ --btn-h-lg:54px;--btn-h-md:46px;--btn-h-sm:38px;
+ --acc-tasks:#10b981;--acc-tasks2:#0d9488;--acc-ads:#8b5cf6;--acc-ads2:#6366f1;
+ --acc-ref:#14b8a6;--acc-ref2:#06b6d4;--acc-vip:#f59e0b;--acc-vip2:#fbbf24;
+ --acc-streak:#f97316;--acc-wheel:#db2777;--acc-redeem:#f59e0b;
+ --spring:cubic-bezier(.34,1.56,.64,1);
+}
+/* --- uniform size system: every button one of L/M/S --- */
+.btn,.fjbtn,.netbtn,.howbtn{min-height:var(--btn-h-md)!important;height:auto!important;
+ padding:0 20px!important;border-radius:16px!important;font-size:15px!important;font-weight:800!important;
+ display:inline-flex!important;align-items:center;justify-content:center;gap:8px;line-height:1.15}
+.btn{transition:transform .18s var(--spring),box-shadow .18s ease,filter .18s ease!important}
+#demoPlay,#playBtn,#claimBtn,#spinBtn,#streakBtn,.wheelbanner .btn,
+button[onclick*="withdrawAsk"],button[onclick*="claimDaily"]{
+ min-height:var(--btn-h-lg)!important;padding:0 24px!important;border-radius:18px!important;font-size:16px!important}
+.gcard .play,.tabs button,#langBtn,.adcard .btn,.task button,.pill button{
+ min-height:var(--btn-h-sm)!important;padding:0 16px!important;border-radius:999px!important;font-size:13.5px!important}
+.task button,.adcard .btn{flex:none}
+.tiles .tile{min-height:84px!important}
+.payBtn{min-height:92px!important}
+.diff button{min-height:var(--btn-h-lg)!important}
+.pad button{width:56px!important;height:56px!important;border-radius:50%!important}
+.sheet .x,.modal .x{width:44px!important;height:44px!important;border-radius:50%!important}
+button:disabled,.btn:disabled{filter:saturate(.35) brightness(.75)!important;box-shadow:none!important}
+/* --- press feel: sink + shadow collapse + spring release + shine --- */
+.btn,.fjbtn,.netbtn,.howbtn,.tile,.gcard,.payBtn,.diff button,.tabs button{
+ -webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.btn:active,.fjbtn:active,.netbtn:active,.howbtn:active,.tabs button:active{
+ transform:scale(.96) translateY(1px)!important;transition-duration:.12s!important;
+ box-shadow:0 4px 12px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.35)!important;filter:brightness(1.08)}
+.tile:active,.payBtn:active,.diff button:active{transform:scale(.97) translateY(1px)!important;transition-duration:.12s!important}
+.gcard:active{transform:scale(.98)!important;transition-duration:.12s!important}
+.btn{position:relative;overflow:hidden}
+.btn::after{content:'';position:absolute;top:0;bottom:0;left:-70%;width:45%;pointer-events:none;
+ background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);
+ transform:skewX(-20deg);transition:left .35s ease}
+.btn:active::after{left:130%}
+/* --- jewel section accents (varied but matched, gold edge everywhere) --- */
+#pg-tasks h2.sec,#pg-tasks .sec{color:#6ee7b7!important}
+#pg-tasks .tabs button.sel{background:linear-gradient(135deg,var(--acc-tasks),var(--acc-tasks2))!important;color:#fff!important;border-color:#a7f3d0!important}
+#pg-tasks .claimbtn,#pg-tasks .task button{background:linear-gradient(135deg,var(--acc-tasks),var(--acc-tasks2))!important;color:#fff!important}
+.adcard .btn,.netbtn{background:linear-gradient(135deg,var(--acc-ads),var(--acc-ads2))!important;color:#fff!important}
+#pg-friends h2.sec,#pg-friends .sec{color:#5eead4!important}
+#pg-friends .btn{background:linear-gradient(135deg,var(--acc-ref),var(--acc-ref2))!important;color:#fff!important}
+#pg-friends .btn.ghost{background:rgba(20,184,166,.16)!important;color:#99f6e4!important;border:1.5px solid rgba(45,212,191,.6)!important}
+.gcard{box-shadow:0 16px 36px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.5),0 0 22px rgba(244,63,94,.22)!important}
+.gcard:nth-child(1){box-shadow:0 16px 36px rgba(0,0,0,.55),0 0 24px rgba(245,158,11,.45)!important}
+.gcard:nth-child(2){box-shadow:0 16px 36px rgba(0,0,0,.55),0 0 24px rgba(139,92,246,.5)!important}
+.gcard:nth-child(3){box-shadow:0 16px 36px rgba(0,0,0,.55),0 0 24px rgba(236,72,153,.45)!important}
+.gcard:nth-child(4){box-shadow:0 16px 36px rgba(0,0,0,.55),0 0 24px rgba(225,29,72,.5)!important}
+.gcard:nth-child(5){box-shadow:0 16px 36px rgba(0,0,0,.55),0 0 24px rgba(45,212,191,.4)!important}
+.gcard:nth-child(6){box-shadow:0 16px 36px rgba(0,0,0,.55),0 0 24px rgba(251,191,36,.45)!important}
+/* --- wow: entrance stagger (transform/opacity only) --- */
+@keyframes bcRise{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+.page.on .balcard,.page.on .tile,.page.on .gcard,.page.on .wheelbanner,.page.on .promorow,
+.page.on .streak,.page.on .card,.page.on .task,.page.on .adcard{
+ animation:bcRise .26s cubic-bezier(.34,1.4,.64,1) both}
+.page.on .tile:nth-child(2),.page.on .gcard:nth-child(2){animation-delay:.04s}
+.page.on .tile:nth-child(3),.page.on .gcard:nth-child(3){animation-delay:.08s}
+.page.on .tile:nth-child(4),.page.on .gcard:nth-child(4){animation-delay:.12s}
+.page.on .gcard:nth-child(5){animation-delay:.16s}
+.page.on .gcard:nth-child(6){animation-delay:.2s}
+.page.on .wheelbanner,.page.on .promorow{animation-delay:.1s}
+/* bottom-sheet popups + gold toast */
+.modal{align-items:flex-end!important}
+.modal.on .sheet{animation:bcSheet .24s cubic-bezier(.32,1.2,.64,1) both}
+@keyframes bcSheet{from{transform:translateY(46px);opacity:.4}to{transform:none;opacity:1}}
+#toast{border:1.5px solid rgba(251,191,36,.85)!important;
+ box-shadow:0 16px 38px rgba(0,0,0,.65),0 0 22px rgba(245,158,11,.35),inset 0 1px 0 rgba(255,255,255,.6)!important}
+.amt,#balBig,#bal,#bal2{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){
+ .page.on .balcard,.page.on .tile,.page.on .gcard,.page.on .wheelbanner,.page.on .promorow,
+ .page.on .streak,.page.on .card,.page.on .task,.page.on .adcard,.modal.on .sheet{animation:none!important}
+ .btn::after{display:none!important}
+}
 </style></head><body><script>/* Midnight migration v2: force once for everyone */try{if(!localStorage.getItem('fp_theme_midnight20270101b')){localStorage.setItem('fp_theme_midnight20270101b','1');localStorage.setItem('fp_theme','midnight');}var _t=localStorage.getItem('fp_theme');document.body.dataset.theme=['midnight','bw','pink'].indexOf(_t)>=0?_t:'midnight';}catch(e){document.body.dataset.theme='midnight';}</script>
 <div class="orb a"></div><div class="orb b"></div><div class="orb c"></div>
 <div id="forceJoin" role="dialog" aria-label="চ্যানেল জয়েন">
@@ -5262,6 +5339,79 @@ function run3d(THREE){
    x.fillStyle='rgba(255,255,255,'+(.7-s.t)+')';x.fill()}}
  raf=requestAnimationFrame(frame);
  document.addEventListener('visibilitychange',()=>{lastT=performance.now()});
+})();
+</script>
+
+<script>
+/* Premium9 feel layer: tiered haptics (delegated, guarded) + balance count-up.
+   Display/feedback only — never touches balance, sync, ads or reward logic. */
+(function(){
+ try{
+  var tg9=(window.Telegram&&window.Telegram.WebApp)||null;
+  function haptic(kind){
+   try{
+    if(!tg9||!tg9.HapticFeedback)return;
+    if(tg9.isVersionAtLeast&&!tg9.isVersionAtLeast('6.1'))return;
+    var H=tg9.HapticFeedback;
+    if(kind==='success'){if(H.notificationOccurred)H.notificationOccurred('success');}
+    else if(kind==='error'){if(H.notificationOccurred)H.notificationOccurred('error');}
+    else if(kind==='select'){if(H.selectionChanged)H.selectionChanged();}
+    else if(H.impactOccurred)H.impactOccurred(kind);
+   }catch(e){}
+  }
+  document.addEventListener('click',function(ev){
+   try{
+    var t=ev.target;if(!t||!t.closest)return;
+    var el=t.closest('button,.btn,.tile,.gcard,.payBtn,.fjbtn,.netbtn,.howbtn,.play,nav button,.tabs button,.diff button');
+    if(!el||el.disabled)return;
+    var oc=el.getAttribute&&el.getAttribute('onclick')||'';
+    if(el.id==='langBtn'||/toggleLang|setLang|applyTheme|pickTheme/.test(oc)||
+       el.closest('.tabs,.diff,.payBtn,.themeGrid')){haptic('select');return;}
+    if(el.id==='playBtn'||el.id==='claimBtn'||el.id==='spinBtn'||el.id==='streakBtn'||
+       el.id==='demoPlay'||el.classList.contains('play')||el.classList.contains('gcard')||
+       /claimReward|claimDaily|withdrawAsk|redeemPromo|spin\(|startGame/.test(oc)){haptic('medium');return;}
+    haptic('light');
+   }catch(e){}
+  },true);
+  /* success/error haptic paired with existing toasts (wrapper, logic untouched) */
+  if(typeof window.toast==='function'&&!window.__bcToast9){
+   window.__bcToast9=1;var _toast9=window.toast;
+   window.toast=function(m){
+    try{
+     var str=String(m||'');
+     if(/✅|🎉|সফল|যোগ হয়েছে|claimed|success/i.test(str))haptic('success');
+     else if(/❌|ব্যর্থ|failed|error/i.test(str))haptic('error');
+    }catch(e){}
+    return _toast9.apply(this,arguments);
+   };
+  }
+  /* balance count-up: display only, observes rendered text */
+  var reduced=false;
+  try{reduced=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){}
+  if(!reduced&&window.MutationObserver){
+   ['balBig','bal','bal2'].forEach(function(id){
+    var el=document.getElementById(id);if(!el)return;
+    var shown=null,anim=false;
+    function num(txt){var n=parseInt(String(txt).replace(/[^0-9-]/g,''),10);return isNaN(n)?null:n;}
+    var mo=new MutationObserver(function(){
+     if(anim)return;
+     var target=num(el.textContent);if(target===null)return;
+     if(shown===null){shown=target;return;}
+     if(target===shown)return;
+     var from=shown;shown=target;
+     if(Math.abs(target-from)<2)return;
+     anim=true;var t0=performance.now(),dur=600;
+     (function step(now){
+      var k=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-k,3);
+      el.textContent=Math.round(from+(target-from)*e).toLocaleString();
+      if(k<1)requestAnimationFrame(step);
+      else{el.textContent=target.toLocaleString();anim=false;}
+     })(t0);
+    });
+    mo.observe(el,{childList:true,characterData:true,subtree:true});
+   });
+  }
+ }catch(e){}
 })();
 </script>
 </body></html>
