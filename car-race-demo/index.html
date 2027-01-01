@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="bn"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Black Cherry — Car Race Demo v3</title>
+<title>Black Cherry — Car Race Demo v4</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
 html,body{margin:0;height:100%;background:#7ec8f7;overflow:hidden;font-family:'Hind Siliguri',system-ui,sans-serif;color:#fff}
@@ -36,6 +36,11 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .hidden{display:none!important}
 #count{position:absolute;inset:0;z-index:9;display:flex;align-items:center;justify-content:center;font-size:110px;font-weight:900;font-style:italic;text-shadow:0 8px 40px rgba(255,45,150,.8);pointer-events:none}
 #toast{position:absolute;top:18%;left:0;right:0;text-align:center;font-size:26px;font-weight:900;font-style:italic;color:#ffd166;text-shadow:0 3px 18px rgba(0,0,0,.7);z-index:8;pointer-events:none;opacity:0;transition:opacity .25s}
+#gearbox{position:absolute;right:14px;bottom:calc(222px + env(safe-area-inset-bottom));z-index:7;display:flex;align-items:center;gap:6px}
+.gearbtn{width:46px;height:52px;border-radius:16px;border:2px solid #fff;background:linear-gradient(180deg,#ff5cab,#e0126f);color:#fff;font-size:20px;font-weight:900;box-shadow:0 8px 20px rgba(224,18,111,.45);touch-action:none}
+.gearbtn:active{transform:scale(.92)}
+#gearDisp{width:44px;height:52px;border-radius:16px;background:rgba(10,40,80,.82);border:2px solid #7ee7ff;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+#gearDisp b{font-size:24px}#gearDisp small{font-size:8px;letter-spacing:.14em}
 #vig{position:absolute;inset:0;pointer-events:none;z-index:4;background:radial-gradient(95% 80% at 50% 45%,transparent 68%,rgba(20,70,140,.18));}
 </style></head><body>
 <div id="wrap"><div id="stage">
@@ -45,15 +50,16 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
  <div class="pill" style="text-align:right"><small>কয়েন Coins</small><b>🪙 <span id="coins">0</span></b></div>
 </div>
 <div id="toast"></div><div id="count" class="hidden">3</div>
-<div id="speedo"><b id="kmh">0</b><small>KM/H</small><div id="nitrobar"><div id="nitrofill"></div></div></div>
+<div id="speedo"><b id="kmh">0</b><small>KM/H · GEAR <span id="gearHud">1</span></small><div id="nitrobar"><div id="nitrofill"></div></div></div>
 <div class="ctrl" id="steer"><div class="btn" id="left">◀</div><div class="btn" id="right">▶</div></div>
 <button id="nitro">NITRO<br>⚡</button>
+<div id="gearbox"><button class="gearbtn" id="gearDown" aria-label="gear down">▼</button><div id="gearDisp"><small>GEAR</small><b id="gearNum">1</b></div><button class="gearbtn" id="gearUp" aria-label="gear up">▲</button></div>
 <div class="ctrl" id="pedals"><div class="btn" id="brake"><span>🛑</span>ব্রেক</div><div class="btn" id="gas"><span>▲</span>গ্যাস</div></div>
 <div class="overlay" id="menu">
  <div style="font-size:52px">🏎️</div>
  <h1>BLACK <em>RACE</em></h1>
  <p>রোদেলা দিনে শহরের রাস্তায় রেস!<br>গাড়ি এড়িয়ে চলুন, কয়েন তুলুন, নাইট্রো মারুন ⚡</p>
- <p style="font-size:13px;opacity:.8">◀ ▶ স্টিয়ারিং · স্ক্রিন টেনেও ঘোরানো যায় · গ্যাস চেপে ধরুন</p>
+ <p style="font-size:13px;opacity:.8">◀ ▶ / হাত টেনে / ফোন হেলিয়ে স্টিয়ারিং<br>ডানদিকে ▲ গিয়ার বাড়ান · ▼ গিয়ার কমান · গ্যাস চেপে ধরুন</p>
  <button class="big" id="start">▶ রেস শুরু</button>
 </div>
 <div class="overlay hidden" id="over">
@@ -109,16 +115,33 @@ function buildRoad(){segments=[];
 }
 const CARCOLORS=[['#e11d48','#7f1d2d'],['#2563eb','#172554'],['#f59e0b','#78350f'],['#10b981','#064e3b'],['#a855f7','#581c87'],['#e5e7eb','#6b7280'],['#06b6d4','#164e63']];
 let traffic=[];
-function resetTraffic(){traffic=[];for(let i=0;i<18;i++){const z=(0.12+i/18+rand(-0.012,0.012))*trackLen;
- traffic.push({z,off:[-0.55,0,0.55][i%3]+rand(-0.08,0.08),speed:MAXSPEED*rand(0.13,0.22),color:CARCOLORS[i%CARCOLORS.length],w:0.50,passed:false})}}
+const TRAFFIC_N=14;
+function relZ(z,from){return ((z-from+trackLen*1.5)%trackLen)-trackLen/2}
+function needsRecycle(rel){return rel<-SEG*4||rel>SEG*(DRAW+30)}
+function spawnAhead(car,minSeg=48,maxSeg=108){
+ for(let tries=0;tries<24;tries++){
+  const z=(position+PLAYERZ+rand(minSeg,maxSeg)*SEG)%trackLen;
+  const off=[-0.55,0,0.55][Math.random()*3|0]+rand(-0.07,0.07);
+  const clash=traffic.some(o=>o!==car&&Math.abs(relZ(o.z,z))<SEG*7&&Math.abs(o.off-off)<0.5);
+  if(!clash||tries===23){car.z=z;car.off=off;car.passed=false;return car}
+ }
+ return car;
+}
+function resetTraffic(){traffic=[];for(let i=0;i<TRAFFIC_N;i++){
+ const car={z:0,off:0,speed:MAXSPEED*rand(0.12,0.20),color:CARCOLORS[i%CARCOLORS.length],w:0.56,passed:false};
+ traffic.push(car);spawnAhead(car,34+i*5,40+i*5);}}
 function findSeg(z){return segments[Math.floor(z/SEG)%segments.length]}
 // ---------- state ----------
 let state='menu',position=0,playerX=0,speed=0,score=0,coins=0,nitro=0.6,steerVis=0,skyOff=0,hillOff=0,shake=0,time=0,countT=0,nearCd=0;
+let gear=1,tiltSteer=0,tiltNeutral=null;const GEAR_CAPS=[0.30,0.47,0.64,0.83,1.0],GEAR_ACCEL=[0.30,0.26,0.22,0.19,0.16];
+function shiftGear(d){const g=clamp(gear+d,1,5);if(g!==gear){gear=g;toast('⚙️ গিয়ার '+gear)}}
+function enableTilt(){try{if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function')DeviceOrientationEvent.requestPermission().catch(()=>{})}catch(e){}}
+addEventListener('deviceorientation',e=>{if(e.gamma===null||e.gamma===undefined)return;if(tiltNeutral===null)tiltNeutral=e.gamma;const d=e.gamma-tiltNeutral;tiltSteer=Math.abs(d)<2.5?0:clamp(d/17,-1,1)});
 const keys={};
 let dragX=null;
 const $=id=>document.getElementById(id);
 function toast(t){const e=$('toast');e.textContent=t;e.style.opacity=1;clearTimeout(e._t);e._t=setTimeout(()=>e.style.opacity=0,1100)}
-function startGame(){buildRoad();resetTraffic();position=0;playerX=0;speed=0;score=0;coins=0;nitro=0.6;time=0;
+function startGame(){enableTilt();buildRoad();position=0;resetTraffic();playerX=0;speed=0;score=0;coins=0;nitro=0.6;time=0;gear=1;tiltNeutral=null;
  $('menu').classList.add('hidden');$('over').classList.add('hidden');
  state='count';countT=3.2;$('count').classList.remove('hidden');}
 $('start').onclick=startGame;$('again').onclick=startGame;
@@ -128,11 +151,12 @@ function gameOver(){state='over';shake=18;
 function bindBtn(id,key){const e=$(id);const on=ev=>{ev.preventDefault();keys[key]=true;e.classList.add('on')};
  const off=ev=>{ev.preventDefault();keys[key]=false;e.classList.remove('on')};
  e.addEventListener('pointerdown',on);e.addEventListener('pointerup',off);e.addEventListener('pointerleave',off);e.addEventListener('pointercancel',off);}
+$('gearUp').addEventListener('pointerdown',e=>{e.preventDefault();shiftGear(1)});$('gearDown').addEventListener('pointerdown',e=>{e.preventDefault();shiftGear(-1)});
 bindBtn('left','left');bindBtn('right','right');bindBtn('gas','gas');bindBtn('brake','brake');bindBtn('nitro','nitro');
-addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if(e.key===' ')keys.nitro=true});
+addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if(e.key===' ')keys.nitro=true;if(e.key.toLowerCase()==='e')shiftGear(1);if(e.key.toLowerCase()==='q')shiftGear(-1)});
 addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false;if(e.key===' ')keys.nitro=false});
 cv.addEventListener('pointerdown',e=>dragX=e.clientX);
-addEventListener('pointermove',e=>{if(dragX!==null&&state==='race'){playerX=clamp(playerX+(e.clientX-dragX)/W*1.5,-ROAD_LIMIT,ROAD_LIMIT);steerVis=clamp((e.clientX-dragX)/40,-1,1);dragX=e.clientX}});
+addEventListener('pointermove',e=>{if(dragX!==null&&state==='race'){playerX=clamp(playerX+(e.clientX-dragX)/W*2.0,-ROAD_LIMIT,ROAD_LIMIT);steerVis=clamp((e.clientX-dragX)/28,-1,1);dragX=e.clientX}});
 addEventListener('pointerup',()=>dragX=null);
 // ---------- drawing helpers ----------
 function poly(x1,y1,x2,y2,x3,y3,x4,y4,c){ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.lineTo(x3,y3);ctx.lineTo(x4,y4);ctx.closePath();ctx.fill()}
@@ -245,6 +269,7 @@ function drawCarRear(x,y,w,color,opts={}){
  ctx.moveTo(-w*0.50,-h*0.10);ctx.quadraticCurveTo(-w*0.53,-h*0.52,-w*0.42,-h*0.62);
  ctx.lineTo(w*0.42,-h*0.62);ctx.quadraticCurveTo(w*0.53,-h*0.52,w*0.50,-h*0.10);
  ctx.quadraticCurveTo(w*0.30,0,0,0);ctx.quadraticCurveTo(-w*0.30,0,-w*0.50,-h*0.10);ctx.fill();
+ ctx.strokeStyle='rgba(10,20,40,.55)';ctx.lineWidth=Math.max(1.5,w*0.014);ctx.stroke();
  // cabin / rear window
  g=ctx.createLinearGradient(0,-h*1.02,0,-h*0.55);g.addColorStop(0,'#9fd4f2');g.addColorStop(.45,'#3d6f9e');g.addColorStop(1,'#16283f');
  ctx.fillStyle=g;ctx.beginPath();
@@ -416,14 +441,14 @@ function render(){
    const s1=seg;if(!s1.sx1&&s1.sx1!==0)continue;
    const sx=lerp(s1.sx1,s1.sx2,pct)+lerp(s1.sw1,s1.sw2,pct)*car.off;
    const sy=lerp(s1.sy1,s1.sy2,pct);
-   const w=lerp(s1.sw1,s1.sw2,pct)*car.w*2;
+   const w=lerp(s1.sw1,s1.sw2,pct)*car.w*2*1.16;
    if(w<3||sy>H*1.05)continue;
    drawCarRear(sx,sy,w,car.color,{plate:'ঢাকা-'+(1000+((car.z/SEG)|0)%9000)});
    // headlight glow on wet road ahead of traffic (toward camera reflection)
  }
  // player car
  const bounce=Math.sin(time*22)*Math.min(1,speed/MAXSPEED)*1.6;
- const carW=W*0.74,carX=W/2+steerVis*W*0.02,carY=H*0.982+bounce;
+ const carW=W*0.67,carX=W/2+steerVis*W*0.02,carY=H*0.908+bounce;
  ctx.save();ctx.translate(carX,carY);ctx.rotate(steerVis*0.035);ctx.translate(-carX,-carY);
  drawCarRear(carX,carY,carW,['#ff2d96','#7a0c46'],{plate:'BLACK 🖤',flame:keys.nitro&&nitro>0&&speed>0});
  ctx.restore();
@@ -464,13 +489,16 @@ function frame(now){
    let steer=0;
    if(keys.left||keys.arrowleft||keys.a)steer-=1;
    if(keys.right||keys.arrowright||keys.d)steer+=1;
+   if(!steer&&Math.abs(tiltSteer)>0.08)steer=tiltSteer;
    if(state==='race'){playerX+=dx*steer*0.95;steerVis=lerp(steerVis,steer,dt*9);
      playerX-=dx*speedPct*playerSeg.curve*CENTRIFUGAL;}
    else steerVis=lerp(steerVis,0,dt*6);
    const gas=keys.gas||keys.arrowup||keys.w,brake=keys.brake||keys.arrowdown||keys.s;
    const boosting=keys.nitro&&nitro>0&&gas;
    if(state==='race'){
-     if(gas)speed+=MAXSPEED*(boosting?0.45:0.20)*dt;
+     const gearCap=MAXSPEED*GEAR_CAPS[gear-1]*(boosting?1.18:1);
+     if(gas&&speed<gearCap)speed+=MAXSPEED*(boosting?0.42:GEAR_ACCEL[gear-1])*dt;
+     else if(speed>gearCap)speed-=MAXSPEED*0.34*dt;
      else speed-=MAXSPEED*0.16*dt;
      if(brake)speed-=MAXSPEED*0.85*dt;
      if(boosting)nitro=Math.max(0,nitro-dt*0.32);else nitro=Math.min(1,nitro+dt*0.045);
@@ -478,7 +506,7 @@ function frame(now){
    const offroad=false; // clamped on road
    if(offroad&&speed>OFFROAD_LIMIT)speed+=OFFROAD_DECEL*dt;
    playerX=clamp(playerX,-ROAD_LIMIT,ROAD_LIMIT);
-   speed=clamp(speed,0,MAXSPEED*(boosting?1.32:1));
+   speed=clamp(speed,0,MAXSPEED*GEAR_CAPS[gear-1]*(boosting?1.18:1));
    position=(position+speed*dt)%trackLen;
    skyOff+=playerSeg.curve*speedPct*dt*1.4;hillOff+=playerSeg.curve*speedPct*dt*0.7;
    if(state==='race'){
@@ -493,9 +521,8 @@ function frame(now){
          else if(nearCd<=0&&Math.abs(playerX-car.off)<1.05&&speedPct>0.45){
            score+=50;nearCd=1.2;toast('🔥 Near Miss +50');nitro=Math.min(1,nitro+0.12);}
        }
-       // respawn far ahead after passed far behind
-       let behind=((position+PLAYERZ)-car.z+trackLen)%trackLen;
-       if(behind>SEG*DRAW&&behind<trackLen*0.5){car.z=(position+rand(0.55,0.95)*trackLen)%trackLen;car.off=[-0.55,0,0.55][Math.random()*3|0]+rand(-0.08,0.08)}
+       // recycle continuously ahead: passed cars reappear ahead, road never empties
+       if(needsRecycle(relZ(car.z,position+PLAYERZ)))spawnAhead(car);
      }
      // coins
      const seg=findSeg(position+PLAYERZ);
@@ -505,7 +532,7 @@ function frame(now){
  $('score').textContent=Math.floor(score);
  $('coins').textContent=coins;
  $('kmh').textContent=Math.round(speed/MAXSPEED*215);
- $('nitrofill').style.width=(nitro*100)+'%';
+ $('nitrofill').style.width=(nitro*100)+'%';$('gearNum').textContent=gear;$('gearHud').textContent=gear;
  render();
 }
 buildRoad();resetTraffic();
