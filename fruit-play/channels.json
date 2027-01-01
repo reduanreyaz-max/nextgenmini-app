@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T12:03:41.124709+06:00",
+ "updated": "2027-01-01T12:05:24.121064+06:00",
  "channels": [
   {
    "id": 21,
@@ -1374,6 +1374,14 @@
    10
   ],
   "38d37cd64de03e6ea926887903be6960686738379d4a81b49351412ab24a749b": [
+   0,
+   0,
+   0,
+   0,
+   3,
+   10
+  ],
+  "1f6977696fcf504b88d46f8ba18d69bbe875ac17196295714adeac77dee547a8": [
    0,
    0,
    0,
@@ -3340,6 +3348,14 @@
    10,
    19,
    50
+  ],
+  "f1526481efe5a2b956073cb005b8b58349bbd4bf7344cc78a6c66e708d9a6729": [
+   0,
+   0,
+   0,
+   0,
+   3,
+   10
   ],
   "9a3e955d952fb720d6fa25df123cc62b39ccc4add7a5bfeeb2882b20b591291c": [
    2093,
@@ -5439,7 +5455,8 @@
   "1be7e6ad40405118efa85864272f3cfe13a8167de078f983e96c894ebf4b08a6",
   "86cb8a97247be2de6ef99530cede67d2ac25622ea57b9855ea3c54a08f4ac25e",
   "38d37cd64de03e6ea926887903be6960686738379d4a81b49351412ab24a749b",
-  "386c1d24d23c22a55bba154e70f4200fef8e97abe6acadb771a2af9af62eaa52"
+  "386c1d24d23c22a55bba154e70f4200fef8e97abe6acadb771a2af9af62eaa52",
+  "1f6977696fcf504b88d46f8ba18d69bbe875ac17196295714adeac77dee547a8"
  ],
  "payout_group": {
   "title": "NextGen Payout",
