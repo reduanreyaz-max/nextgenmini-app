@@ -53,14 +53,14 @@ header{display:flex;align-items:center;gap:11px}
 .m-peek{animation:peek 7s ease-in-out infinite;transform-origin:50% 90%}
 @keyframes peek{0%,58%,100%{transform:translateX(0) rotate(0)}66%{transform:translateX(-7px) rotate(-6deg)}78%{transform:translateX(3px) rotate(3deg)}88%{transform:translateX(0) rotate(0)}}
 .m-shades{animation:shades 6s cubic-bezier(.45,0,.35,1) infinite}
-@keyframes shades{0%,34%,100%{transform:translateY(0) rotate(0)}44%,68%{transform:translateY(-19px) rotate(-5deg)}78%{transform:translateY(1.5px) rotate(1.5deg)}86%{transform:translateY(0) rotate(0)}}
+@keyframes shades{0%,34%,100%{transform:translateY(0) rotate(0)}44%,68%{transform:translateY(-25px) rotate(-4deg)}78%{transform:translateY(1.5px) rotate(1.5deg)}86%{transform:translateY(0) rotate(0)}}
 .m-eye{transform-origin:center;transform-box:fill-box;animation:blink 3.6s infinite}
 .m-eye.wink{animation:wink 6s infinite}
 @keyframes blink{0%,91%,100%{transform:scaleY(1)}94.5%{transform:scaleY(.07)}}
 @keyframes wink{0%,52%,60%,100%{transform:scaleY(1)}55%,57.5%{transform:scaleY(.07)}}
 .m-pupil{animation:look 6s ease-in-out infinite}
 @keyframes look{0%,40%,100%{transform:translate(0,0)}48%,62%{transform:translate(-2.6px,1px)}70%,82%{transform:translate(2.6px,-.5px)}90%{transform:translate(0,0)}}
-.m-leaf{transform-origin:60px 26px;animation:leaf 2.8s ease-in-out infinite}
+.m-leaf{transform-origin:78px 30px;animation:leaf 2.8s ease-in-out infinite}
 @keyframes leaf{0%,100%{transform:rotate(0)}50%{transform:rotate(7deg)}}
 .m-blush{animation:blush 6s ease-in-out infinite}
 @keyframes blush{0%,44%,100%{opacity:.55}54%,68%{opacity:.95}}
@@ -220,48 +220,59 @@ nav{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;width:min(404
 <script>
 let uid=0;
 function mascot(kind){
- uid++;const g='g'+uid,s='s'+uid,l='l'+uid;
+ uid++;const g='g'+uid,s='s'+uid,l='l'+uid,c='c'+uid;
  const shades=(kind==='hero'||kind==='nav');
- return `<svg viewBox="0 0 120 120" aria-hidden="true">
+ return `<svg viewBox="0 0 140 122" aria-hidden="true">
  <defs>
-  <radialGradient id="${g}" cx="34%" cy="24%" r="85%">
-   <stop offset="0%" stop-color="#7a4a68"/><stop offset="30%" stop-color="#3d1e36"/>
-   <stop offset="68%" stop-color="#1d0f1c"/><stop offset="100%" stop-color="#0b050c"/>
+  <radialGradient id="${g}" cx="36%" cy="22%" r="88%">
+   <stop offset="0%" stop-color="#8a5578"/><stop offset="28%" stop-color="#47253f"/>
+   <stop offset="66%" stop-color="#21101f"/><stop offset="100%" stop-color="#0a040b"/>
   </radialGradient>
-  <linearGradient id="${s}" x1="0" y1="0" x2="0" y2="1">
-   <stop offset="0%" stop-color="#4b4b58"/><stop offset="45%" stop-color="#101016"/><stop offset="100%" stop-color="#000"/>
+  <linearGradient id="${s}" x1="0" y1="0" x2="1" y2="1">
+   <stop offset="0%" stop-color="#55555f"/><stop offset="42%" stop-color="#17171e"/><stop offset="100%" stop-color="#000"/>
   </linearGradient>
   <linearGradient id="${l}" x1="0" y1="0" x2="1" y2="1">
-   <stop offset="0%" stop-color="#5eead4"/><stop offset="100%" stop-color="#0d9488"/>
+   <stop offset="0%" stop-color="#7ff3e2"/><stop offset="55%" stop-color="#14c8b8"/><stop offset="100%" stop-color="#078578"/>
   </linearGradient>
+  <clipPath id="${c}"><path d="M70 30 C102 30 124 48 124 72 C124 98 100 116 70 116 C40 116 16 98 16 72 C16 48 38 30 70 30Z"/></clipPath>
  </defs>
  <g class="m-peek"><g class="m-bob">
+  <!-- teal horn/leaf: single curved horn, base centre-right, tip hooks left (frame-matched) -->
   <g class="m-leaf">
-   <path d="M61 27 Q66 8 84 3 Q88 20 70 29 Q64 31 61 27Z" fill="url(#${l})"/>
-   <path d="M64 26 Q74 14 83 6" stroke="rgba(255,255,255,.55)" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+   <path d="M72 34 C74 20 70 10 62 3 C74 4 84 14 86 30 C82 36 75 37 72 34Z" fill="url(#${l})" stroke="rgba(0,60,55,.45)" stroke-width="1.4"/>
+   <path d="M76 30 C76 19 72 11 66 6" stroke="rgba(255,255,255,.65)" stroke-width="2.6" fill="none" stroke-linecap="round"/>
   </g>
-  <path d="M60 30 Q63 18 72 11" stroke="#3f6212" stroke-width="5.5" fill="none" stroke-linecap="round"/>
-  <ellipse cx="60" cy="74" rx="45" ry="42" fill="url(#${g})"/>
-  <path d="M22 52 Q16 82 34 103" stroke="rgba(255,140,190,.55)" stroke-width="4" fill="none" stroke-linecap="round"/>
-  <path d="M98 50 Q105 80 88 102" stroke="rgba(94,234,212,.35)" stroke-width="3.4" fill="none" stroke-linecap="round"/>
-  <ellipse cx="41" cy="47" rx="16" ry="9.5" fill="rgba(255,255,255,.42)" transform="rotate(-24 41 47)"/>
-  <ellipse cx="36" cy="43" rx="6" ry="3.4" fill="rgba(255,255,255,.75)" transform="rotate(-24 36 43)"/>
-  <g class="m-eye"><ellipse cx="44" cy="68" rx="8.6" ry="10" fill="#fff"/>
-   <g class="m-pupil"><circle cx="45" cy="69" r="4.9" fill="#5b2d16"/><circle cx="45" cy="69" r="2.6" fill="#140a10"/><circle cx="43.4" cy="66.8" r="1.7" fill="#fff"/></g></g>
-  <g class="m-eye wink"><ellipse cx="77" cy="68" rx="8.6" ry="10" fill="#fff"/>
-   <g class="m-pupil"><circle cx="78" cy="69" r="4.9" fill="#5b2d16"/><circle cx="78" cy="69" r="2.6" fill="#140a10"/><circle cx="76.4" cy="66.8" r="1.7" fill="#fff"/></g></g>
-  <ellipse class="m-blush" cx="32" cy="87" rx="7.5" ry="4.8" fill="#ff7aa8"/>
-  <ellipse class="m-blush" cx="89" cy="87" rx="7.5" ry="4.8" fill="#ff7aa8"/>
-  <path d="M45 85 Q60 101 76 85 Q74 99 60 99.5 Q47 99 45 85Z" fill="#fff"/>
-  <path d="M45 85 Q60 101 76 85" stroke="#2a1224" stroke-width="2.6" fill="none" stroke-linecap="round"/>
-  <path d="M53 92.5v5M61 94.5v5M68 92.5v4.4" stroke="rgba(0,0,0,.16)" stroke-width="1.8" stroke-linecap="round"/>
+  <!-- body: wide flattened oval, wider than tall -->
+  <path d="M70 30 C102 30 124 48 124 72 C124 98 100 116 70 116 C40 116 16 98 16 72 C16 48 38 30 70 30Z" fill="url(#${g})" stroke="rgba(255,120,175,.35)" stroke-width="1.6"/>
+  <g clip-path="url(#${c})">
+   <ellipse cx="46" cy="42" rx="24" ry="11" fill="rgba(255,255,255,.34)" transform="rotate(-18 46 42)"/>
+   <ellipse cx="38" cy="39" rx="9" ry="4" fill="rgba(255,255,255,.72)" transform="rotate(-18 38 39)"/>
+   <path d="M18 58 C14 84 30 108 52 116" stroke="rgba(255,140,190,.6)" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+   <path d="M122 56 C126 84 112 107 92 115" stroke="rgba(94,234,212,.38)" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+  </g>
+  <!-- small dark brow ovals above outer eyes, angled -->
+  <ellipse cx="36" cy="43" rx="6.5" ry="3.6" fill="#2a0f1e" transform="rotate(18 36 43)"/>
+  <ellipse cx="104" cy="43" rx="6.5" ry="3.6" fill="#2a0f1e" transform="rotate(-18 104 43)"/>
+  <!-- huge eyes: white sclera, big brown iris low, white highlight -->
+  <g class="m-eye"><ellipse cx="46" cy="60" rx="17" ry="15.5" fill="#fff"/>
+   <g class="m-pupil"><circle cx="46" cy="62" r="12" fill="#6b2a12"/><circle cx="46" cy="62" r="7" fill="#2a0d08"/><circle cx="52" cy="55" r="3" fill="#fff"/><circle cx="41" cy="67" r="1.6" fill="rgba(255,255,255,.8)"/></g></g>
+  <g class="m-eye wink"><ellipse cx="94" cy="60" rx="17" ry="15.5" fill="#fff"/>
+   <g class="m-pupil"><circle cx="94" cy="62" r="12" fill="#6b2a12"/><circle cx="94" cy="62" r="7" fill="#2a0d08"/><circle cx="100" cy="55" r="3" fill="#fff"/><circle cx="89" cy="67" r="1.6" fill="rgba(255,255,255,.8)"/></g></g>
+  <ellipse class="m-blush" cx="30" cy="88" rx="8" ry="5" fill="#ff7aa8"/>
+  <ellipse class="m-blush" cx="110" cy="88" rx="8" ry="5" fill="#ff7aa8"/>
+  <!-- wide toothy grin under glasses -->
+  <path d="M46 82 Q70 108 94 82 Q92 102 70 103 Q48 102 46 82Z" fill="#fff" stroke="#2a1224" stroke-width="2.4"/>
+  <path d="M57 91 L55 99M70 94 L70 102M83 91 L85 99" stroke="rgba(0,0,0,.18)" stroke-width="2" stroke-linecap="round"/>
   ${shades?`<g class="m-shades">
-   <path d="M13 58 L25 61M107 58 L95 61" stroke="#111" stroke-width="4.5" stroke-linecap="round"/>
-   <rect x="22" y="54" width="35" height="23" rx="10" fill="url(#${s})" stroke="rgba(255,255,255,.28)" stroke-width="1.6"/>
-   <rect x="63" y="54" width="35" height="23" rx="10" fill="url(#${s})" stroke="rgba(255,255,255,.28)" stroke-width="1.6"/>
-   <path d="M57 60 Q60 57 63 60" stroke="#111" stroke-width="4" fill="none" stroke-linecap="round"/>
-   <path d="M28 58.5 L43 72M69 58.5 L84 72" stroke="rgba(255,255,255,.55)" stroke-width="3.4" stroke-linecap="round"/>
-   <path d="M34 57.5 L45 67M75 57.5 L86 67" stroke="rgba(255,255,255,.22)" stroke-width="2" stroke-linecap="round"/>
+   <!-- wayfarer: pointed outer corners beyond body, low on face, small bridge, temples -->
+   <path d="M6 62 L22 64M134 62 L118 64" stroke="#0a0a0e" stroke-width="5" stroke-linecap="round"/>
+   <path d="M8 60 L64 60 L60 82 Q58 89 48 89 L30 89 Q20 89 15 78 Z" fill="url(#${s})" stroke="#050507" stroke-width="3" stroke-linejoin="round"/>
+   <path d="M132 60 L76 60 L80 82 Q82 89 92 89 L110 89 Q120 89 125 78 Z" fill="url(#${s})" stroke="#050507" stroke-width="3" stroke-linejoin="round"/>
+   <path d="M64 63 Q70 59 76 63" stroke="#050507" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+   <path d="M24 62 L40 87 L50 87 L36 62Z" fill="rgba(255,255,255,.42)"/>
+   <path d="M88 62 L104 87 L114 87 L100 62Z" fill="rgba(255,255,255,.42)"/>
+   <path d="M44 62 L54 80 L58 80 L50 62Z" fill="rgba(255,255,255,.2)"/>
+   <path d="M108 62 L118 80 L122 80 L114 62Z" fill="rgba(255,255,255,.2)"/>
   </g>`:''}
  </g></g></svg>`;
 }
