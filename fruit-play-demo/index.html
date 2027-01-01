@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Black Cherry — ডেমো v2</title>
+<title>Black Cherry — ডেমো v5</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -143,11 +143,29 @@ nav{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;width:min(404
 .ncenter .inner{width:100%;height:100%;border-radius:50%;overflow:hidden;display:grid;place-items:center;
  background:radial-gradient(circle at 36% 28%,#4a1e3c,#1c0f18 75%);box-shadow:inset 0 2px 6px rgba(255,255,255,.25),inset 0 -8px 14px rgba(0,0,0,.5)}
 .ncenter .inner svg{width:62px;height:62px;overflow:visible}
+
+/* ===== 3D mascot (demo5) ===== */
+.mascot-slot{right:0;top:-8px;width:124px;height:148px;z-index:1;filter:none}
+.mascot-slot:before{content:"";position:absolute;left:50%;bottom:2px;width:86px;height:18px;transform:translateX(-50%);
+ background:radial-gradient(ellipse at center,rgba(70,0,35,.55),transparent 68%);border-radius:50%}
+.mascot-slot:after{content:"";position:absolute;inset:6% -8% 12%;background:radial-gradient(circle at 50% 42%,rgba(255,255,255,.34),transparent 62%);border-radius:50%}
+.mascot-slot img{position:relative;z-index:1;width:100%;height:100%;object-fit:contain;
+ filter:drop-shadow(0 10px 14px rgba(80,0,40,.38));transform-origin:50% 96%;
+ animation:idle 4.6s ease-in-out infinite}
+@keyframes idle{0%,100%{transform:rotate(-1.1deg) translateY(0) scale(1,1)}
+ 38%{transform:rotate(.8deg) translateY(-3px) scale(.995,1.014)}
+ 62%{transform:rotate(1.2deg) translateY(-1px) scale(1.008,.992)}}
+.bal-label,.bal-num,.today{position:relative;z-index:2}
+.bal-btns{position:relative;z-index:2}
+.st-mascot img{width:100%;height:100%;object-fit:contain;animation:idle 5.2s ease-in-out infinite;transform-origin:50% 96%}
+.ncenter .inner img{width:100%;height:100%;object-fit:cover;object-position:50% 38%;transform:scale(1.12)}
+.avatar img{width:100%;height:100%;object-fit:cover;object-position:50% 35%;border-radius:inherit}
+.gi img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35))}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style></head><body><div class="wrap">
-<div class="demo-tag">🎨 ডেমো v2 — আসল অ্যাপ না, শুধু ডিজাইন দেখার জন্য</div>
+<div class="demo-tag">🎨 ডেমো v5 — আসল অ্যাপ না, শুধু ডিজাইন দেখার জন্য</div>
 <header>
- <div class="avatar"><span data-mascot="mini"></span><span class="lvl">7</span></div>
+ <div class="avatar"><img src="mascot-face.webp?v=20270101demo5" alt=""><span class="lvl">7</span></div>
  <div><div class="greet">শুভ সন্ধ্যা</div><div class="name">ARIF KHAN</div></div>
  <div class="pill"><span class="flame">🔥 0</span><span class="balpill"><span class="coin">C</span>30,690</span></div>
 </header>
@@ -155,7 +173,7 @@ nav{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;width:min(404
 <section class="bal">
  <span class="spark" style="right:118px;top:16px">✦</span>
  <span class="spark" style="right:22px;top:96px;animation-delay:1.2s;font-size:10px">✦</span>
- <div class="mascot-slot" data-mascot="hero"></div>
+ <div class="mascot-slot"><img src="mascot.webp?v=20270101demo5" alt="Black Cherry"></div>
  <div class="bal-label"><span class="coin">C</span> আপনার চেরি</div>
  <div class="bal-num">30,690</div>
  <span class="today">↗ আজ +0 · ≈ ৳30.69</span>
@@ -185,7 +203,7 @@ nav{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;width:min(404
 
 <section class="streak">
  <div class="st-head">
-  <div class="st-mascot" data-mascot="streak"></div>
+  <div class="st-mascot"><img src="mascot.webp?v=20270101demo5" alt=""></div>
   <div><div class="st-kicker">🔥 দৈনিক স্ট্রিক</div><h3>0-day streak</h3><p>প্রতিদিন ক্লেম করুন। ৭ম দিনে রহস্য বাক্স খোলে।</p></div>
   <span class="st-badge"><b>7</b><small>সেরা</small></span>
  </div>
@@ -203,17 +221,17 @@ nav{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;width:min(404
 
 <h2 class="sec">🎮 জনপ্রিয় গেম</h2>
 <section class="games">
- <div class="gcard" style="background:linear-gradient(145deg,#fbbf24,#f97316 60%,#c2410c)"><span class="gtag">🔥 হট</span><div class="gi" data-mascot="game"></div><h4>চেরি রান</h4><span>সর্বোচ্চ +২৫০ 🍒</span></div>
+ <div class="gcard" style="background:linear-gradient(145deg,#fbbf24,#f97316 60%,#c2410c)"><span class="gtag">🔥 হট</span><div class="gi"><img src="mascot.webp?v=20270101demo5" alt=""></div><h4>চেরি রান</h4><span>সর্বোচ্চ +২৫০ 🍒</span></div>
  <div class="gcard" style="background:linear-gradient(145deg,#a78bfa,#7c3aed 60%,#4c1d95)"><span class="gtag">✨ নতুন</span><svg class="gi" viewBox="0 0 48 48"><path d="M24 4c7 5 10 12 10 20l-10 8-10-8c0-8 3-15 10-20z" fill="#e0e7ff"/><circle cx="24" cy="19" r="5.5" fill="#312e81"/><circle cx="22.5" cy="17.5" r="1.8" fill="#fff"/><path d="M14 26 7 36l8-2M34 26l7 10-8-2" fill="#f472b6"/><path d="M20 34c0 5 2 8 4 10 2-2 4-5 4-10z" fill="#fbbf24"/></svg><h4>স্পেস ব্লাস্টার</h4><span>সর্বোচ্চ +২৫০ 🍒</span></div>
  <div class="gcard" style="background:linear-gradient(145deg,#f472b6,#db2777 60%,#9d174d)"><span class="gtag">✨ নতুন</span><svg class="gi" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="16" stroke="#fff" stroke-width="3.5"/><circle cx="24" cy="24" r="9" stroke="#ffe9a8" stroke-width="3.5"/><circle cx="24" cy="24" r="3.4" fill="#fff"/><path d="M24 3v8M24 37v8M3 24h8M37 24h8" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg><h4>চেরি শুটার</h4><span>সর্বোচ্চ +২৫০ 🍒</span></div>
- <div class="gcard" style="background:linear-gradient(145deg,#fb7185,#e11d48 60%,#881337)"><div class="gi" data-mascot="game2"></div><h4>চেরি ট্যাপ</h4><span>সর্বোচ্চ +২৫০ 🍒</span></div>
+ <div class="gcard" style="background:linear-gradient(145deg,#fb7185,#e11d48 60%,#881337)"><div class="gi"><img src="mascot-face.webp?v=20270101demo5" alt=""></div><h4>চেরি ট্যাপ</h4><span>সর্বোচ্চ +২৫০ 🍒</span></div>
 </section>
 </div>
 
 <nav>
  <div class="nitem on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7v9h-5.5v-6h-5v6H4z"/></svg>হোম</div>
  <div class="nitem"><span class="nbadge">6</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><rect x="6" y="4" width="12" height="17" rx="2.5"/><path d="M9.5 4.5a2.5 2.5 0 0 1 5 0M9.5 12l2 2 3.5-4"/></svg>টাস্ক</div>
- <div class="ncenter"><div class="inner" data-mascot="nav"></div></div>
+ <div class="ncenter"><div class="inner"><img src="mascot-face.webp?v=20270101demo5" alt=""></div></div>
  <div class="nitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="9" cy="8.5" r="3.4"/><path d="M3 20c.7-3.2 3-4.8 6-4.8s5.3 1.6 6 4.8M16 5.4a3.4 3.4 0 0 1 0 6.2M18.4 15.5c1.5.7 2.4 2.1 2.8 4.5"/></svg>বন্ধু</div>
  <div class="nitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="8.5" r="3.8"/><path d="M5 20.5c.9-3.8 3.7-5.7 7-5.7s6.1 1.9 7 5.7"/></svg>প্রোফাইল</div>
 </nav>
