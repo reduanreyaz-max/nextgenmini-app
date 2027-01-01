@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- v20270101premium6 midnight-cherry --><html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<!-- v20270101premium7 midnight-cherry --><html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Black Cherry 🖤🍒</title><script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script src="https://app.miniempire.app/mads/sdk.js"></script>
 <script>/* Adsgram raw-error guard (2026-12-14): the SDK pops its own
@@ -1172,6 +1172,40 @@ body[data-theme] #pg-home .wheelbanner{background:radial-gradient(420px 240px at
 body[data-theme] #pg-home .wheelbanner h3{color:#fde68a!important}
 body[data-theme] #pg-home .wheelbanner h2{color:#fff!important;text-shadow:0 2px 14px rgba(0,0,0,.55)!important}
 body[data-theme] #pg-home .promorow{background:linear-gradient(150deg,rgba(251,191,36,.30),rgba(76,5,25,.92))!important;color:#fff!important}
+
+/* ===== Premium7: VIP profile + luxurious visible buttons + language switch ===== */
+/* Every button clearly a button: gold/light edge, inner highlight, deep shadow */
+button,.btn,.tile,.play,.payBtn,.fjbtn{border:1.5px solid rgba(251,191,36,.55)!important;
+ box-shadow:0 10px 24px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -10px 18px rgba(0,0,0,.28)!important}
+.btn{background:linear-gradient(145deg,#fb7185,#e11d48 52%,#881337)!important;color:#fff!important}
+.btn.ghost{background:linear-gradient(145deg,rgba(251,191,36,.30),rgba(76,5,25,.85))!important;color:#fde68a!important}
+.tile{background:linear-gradient(150deg,rgba(251,191,36,.20),rgba(30,6,18,.92))!important;color:#fff!important}
+#pg-home .gcard .play,.gcard .play{border:1.5px solid #f59e0b!important}
+nav button{border-color:transparent!important;box-shadow:none!important;position:relative}
+nav button.on{border:1.5px solid rgba(251,191,36,.65)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 8px 20px rgba(225,29,72,.35)!important}
+nav .center{border:3px solid #f59e0b!important}
+button:active,.btn:active{transform:scale(.96)}
+/* Language pill always visible in header corner */
+#langBtn{background:linear-gradient(145deg,#fde68a,#f59e0b)!important;color:#451a03!important;
+ border:2px solid #fff7ed!important;border-radius:999px!important;padding:8px 14px!important;
+ font-weight:900!important;font-size:13px!important;box-shadow:0 8px 20px rgba(245,158,11,.55),inset 0 1px 0 #fff!important;cursor:pointer}
+/* VIP profile */
+.vipCrown{position:absolute;top:-7px;right:2px;font-size:15px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.6))}
+.vipcard{position:relative;border:2px solid #f59e0b!important;border-radius:26px;padding:18px;margin-top:12px;
+ background:radial-gradient(320px 180px at 85% 0%,rgba(245,158,11,.45),transparent 60%),linear-gradient(150deg,#3b0764,#4c0519 58%,#170710)!important;
+ box-shadow:0 20px 44px rgba(0,0,0,.65),0 0 34px rgba(245,158,11,.35),inset 0 1px 0 rgba(255,255,255,.5)!important;color:#fff}
+.vipcard .vipMascot{width:86px;height:86px;border-radius:50%;border:3px solid #f59e0b;background:radial-gradient(circle at 35% 30%,#fda4af,#e11d48 62%,#881337);
+ display:flex;align-items:center;justify-content:center;box-shadow:0 14px 30px rgba(225,29,72,.5),inset 0 2px 0 rgba(255,255,255,.6);overflow:hidden}
+.vipcard .vipMascot .mascot-slot{width:72px;height:72px;display:block}
+.vipcard .vipMascot svg{width:72px;height:72px}
+.vipBadge{display:inline-block;background:linear-gradient(90deg,#fde68a,#f59e0b);color:#451a03;font-weight:900;
+ padding:5px 14px;border-radius:999px;border:1.5px solid #fff7ed;box-shadow:0 8px 18px rgba(245,158,11,.5)}
+.langSwitch{display:flex;gap:10px;margin-top:14px}
+.langSwitch button{flex:1;padding:13px;border-radius:16px;font-size:16px;font-weight:900;cursor:pointer;
+ background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(0,0,0,.35))!important;color:#fff!important}
+.langSwitch button.on{background:linear-gradient(145deg,#fde68a,#f59e0b)!important;color:#451a03!important;border-color:#fff7ed!important}
+#langModal .sheet{text-align:center}
+#langModal .langBig{display:block;width:100%;padding:18px;margin-top:12px;border-radius:20px;font-size:20px;font-weight:900;cursor:pointer;color:#fff}
 </style></head><body><script>/* Midnight migration v2: force once for everyone */try{if(!localStorage.getItem('fp_theme_midnight20270101b')){localStorage.setItem('fp_theme_midnight20270101b','1');localStorage.setItem('fp_theme','midnight');}var _t=localStorage.getItem('fp_theme');document.body.dataset.theme=['midnight','bw','pink'].indexOf(_t)>=0?_t:'midnight';}catch(e){document.body.dataset.theme='midnight';}</script>
 <div class="orb a"></div><div class="orb b"></div><div class="orb c"></div>
 <div id="forceJoin" role="dialog" aria-label="চ্যানেল জয়েন">
@@ -1246,7 +1280,14 @@ body[data-theme] #pg-home .promorow{background:linear-gradient(150deg,rgba(251,1
  <p style="color:var(--mut);font-size:13.5px;margin-top:6px">বন্ধু ক্যাপচা শেষ করে ৩টা চ্যানেল টাস্ক পূরণ করলেই রেফারেল গণনা হবে আর বোনাস আসবে ইনশাআল্লাহ।<span id="refPromoNote"></span></p>
  <input id="refLink" readonly><button class="btn" style="width:100%" onclick="copyRef()">🔗 লিংক কপি করুন</button>
  <button class="btn ghost" style="width:100%;margin-top:10px" onclick="shareRef()">📤 Telegram-এ শেয়ার করুন</button></div></div>
-<div class="page" id="pg-profile"><h2 class="sec">👤 প্রোফাইল</h2>
+<div class="page" id="pg-profile"><h2 class="sec">👑 প্রোফাইল</h2>
+ <div class="vipcard"><div style="display:flex;align-items:center;gap:14px">
+  <div class="vipMascot"><span class="mascot-slot"></span></div>
+  <div><span class="vipBadge">👑 VIP</span>
+  <div style="font-size:20px;font-weight:900;margin-top:8px">VIP প্রোফাইল</div>
+  <div style="opacity:.85;font-size:13.5px">ভাষা বেছে নিন · Choose Language</div></div></div>
+  <div class="langSwitch"><button id="langBn" onclick="setLang('bn')">🇧🇩 বাংলা</button>
+  <button id="langEn" onclick="setLang('en')">🌐 English</button></div></div>
  <div class="balcard glass"><div class="lbl">💰 ব্যালান্স</div>
   <div class="amt" style="font-size:40px"><span id="bal2">0</span> 🍒</div>
   <div class="today">≈ ৳<span id="balUsd2">0.00</span> · সর্বনিম্ন উইথড্র: USDT (BEP20) 13,200 🍒 (ফিসহ)</div>
@@ -1302,9 +1343,16 @@ body[data-theme] #pg-home .promorow{background:linear-gradient(150deg,rgba(251,1
  <button data-pg="tasks" onclick="go('tasks',this)"><span class="ic">📋</span>টাস্ক<span class="nbadge">6</span></button>
  <button class="center" onclick="go('games',this)"><span class="mascot-slot"></span><small>গেম</small></button>
  <button data-pg="friends" onclick="go('friends',this)"><span class="ic">👥</span>বন্ধু</button>
- <button data-pg="profile" onclick="go('profile',this)"><span class="ic">👤</span>প্রোফাইল</button>
+ <button data-pg="profile" onclick="go('profile',this)"><span class="vipCrown">👑</span><span class="ic">👤</span>প্রোফাইল</button>
 </nav>
 
+<div class="modal" id="langModal"><div class="sheet">
+ <div style="font-size:46px">🌐🖤🍒</div>
+ <h2 style="font-family:Outfit">ভাষা বেছে নিন</h2>
+ <p class="sub">Choose your language · পরে প্রোফাইল থেকে বদলাতে পারবেন</p>
+ <button class="langBig" style="background:linear-gradient(145deg,#059669,#065f46)" onclick="setLang('bn')">🇧🇩 বাংলা</button>
+ <button class="langBig" style="background:linear-gradient(145deg,#7c3aed,#db2777)" onclick="setLang('en')">🌐 English</button>
+</div></div>
 <div class="modal" id="bioModal"><div class="sheet"><button class="x" type="button" aria-label="বন্ধ করুন" onclick="closeM('bioModal')">✕</button>
  <h2 style="font-family:Outfit">🔥 স্ট্রিকের আগে একটি ধাপ</h2>
  <p class="sub">দৈনিক স্ট্রিক বোনাস পেতে আপনার Telegram বায়োতে নিজের Black Cherry রেফারেল লিংক যোগ করুন। এতে বন্ধুরা আপনার লিংকে জয়েন করবে, আপনিও রেফারেল বোনাস পাবেন ইনশাআল্লাহ।</p>
@@ -4350,7 +4398,7 @@ const LANG_MAP={'হোম':'Home','টাস্ক':'Tasks','গেম':'Games'
 'জয়েন করে ✅ চাপ দিলে অটো-যাচাই হবে':'Join, then tap ✅ for auto-verify',
 'Mini Ads বিজ্ঞাপন':'Mini Ads','Mini Ads বিজ্ঞাপন পুরো দেখুন, চেরি পান':'Watch a full Mini Ads ad, earn cherries',
 'Mini Ads বিজ্ঞাপন পুরো দেখুন, চেরি পান':'Watch a full Mini Ads ad, earn cherries',
-'Mini Ads দেখলে ৫০🍒 · খুললে +৫০🍒 বোনাস (দিনে সর্বোচ্চ ১০টা)':'Mini Ads: 50🍒 view · +50🍒 open bonus (max 10/day)'};
+'Mini Ads দেখলে ৫০🍒 · খুললে +৫০🍒 বোনাস (দিনে সর্বোচ্চ ১০টা)':'Mini Ads: 50🍒 view · +50🍒 open bonus (max 10/day)','VIP প্রোফাইল':'VIP Profile','ভাষা বেছে নিন':'Choose Language','গেম খেলুন':'Play Games','এখন ঘোরান':'Spin Now','লাকি হুইল':'Lucky Wheel','ঘুরিয়ে জিতুন':'Spin & Win','প্রোমো কোড':'Promo Code','রিডিম':'Redeem','খেলুন':'Play','বন্ধু':'Friends','সেরা স্ট্রিক':'Best Streak','যোগ করুন':'Add','বন্ধ':'Closed','ওয়ালেট যোগ করা হয়নি':'No wallet added yet','প্রথম গেম':'First Game','স্ট্রিক':'Streak','হুইল':'Wheel','আমন্ত্রণ':'Invite','বিজ্ঞাপন':'Ads','প্রিমিয়াম':'Premium'};
 let curLang=localStorage.getItem('bc_lang')||'bn';
 function applyLang(){
  const rev={};Object.entries(LANG_MAP).forEach(([k,v])=>rev[v]=k);
@@ -4362,7 +4410,7 @@ function applyLang(){
   const key=t.replace(/^[^\p{L}]+/u,'').trim();
   if(map[key])n.nodeValue=n.nodeValue.replace(key,map[key]);
   else if(map[t])n.nodeValue=n.nodeValue.replace(t,map[t]);});
- const b=document.getElementById('langBtn');if(b)b.textContent=curLang==='en'?'বাংলা':'EN';
+ const b=document.getElementById('langBtn');if(b)b.textContent=curLang==='en'?'🌐 বাংলা':'🌐 EN';const lb=document.getElementById('langBn'),le=document.getElementById('langEn');if(lb)lb.classList.toggle('on',curLang!=='en');if(le)le.classList.toggle('on',curLang==='en');
  document.documentElement.lang=curLang;}
 function toggleLang(){curLang=curLang==='en'?'bn':'en';
  localStorage.setItem('bc_lang',curLang);applyLang();hap();
@@ -4371,7 +4419,14 @@ let langObsT=null;
 new MutationObserver(()=>{if(curLang!=='en')return;
  clearTimeout(langObsT);langObsT=setTimeout(applyLang,250);})
  .observe(document.getElementById('taskList'),{childList:true});
+function setLang(l){curLang=(l==='en')?'en':'bn';localStorage.setItem('bc_lang',curLang);
+ localStorage.setItem('bc_lang_seen','1');const m=document.getElementById('langModal');
+ if(m)m.classList.remove('on');applyLang();hap();
+ toast(curLang==='en'?'🌐 Language: English':'🌐 ভাষা: বাংলা');}
 setTimeout(applyLang,400);
+setTimeout(()=>{try{if(localStorage.getItem('bc_lang')){localStorage.setItem('bc_lang_seen','1');return;}
+ if(!localStorage.getItem('bc_lang_seen')){const m=document.getElementById('langModal');
+ if(m)m.classList.add('on');}}catch(e){}},700);
 
 setInterval(loadChannels,60000);
 document.addEventListener('visibilitychange',()=>{
