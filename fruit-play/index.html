@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- v20270101premium midnight-cherry --><html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<!-- v20270101premium2 midnight-cherry --><html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Black Cherry 🖤🍒</title><script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script src="https://app.miniempire.app/mads/sdk.js"></script>
 <script>/* Adsgram raw-error guard (2026-12-14): the SDK pops its own
@@ -1096,7 +1096,29 @@ body[data-theme="midnight"] .wrap{animation:mcUp .26s cubic-bezier(.22,1.36,.36,
  body[data-theme="midnight"] .page.on>*,body[data-theme="midnight"] .wrap,
  body[data-theme="midnight"] #overlayTxt,body[data-theme="midnight"] .sday.next .circ{animation:none!important}}
 
-</style></head><body>
+
+/* ===== PREMIUM2 (2027-01-01): premium components readable in EVERY
+   theme. Owner screenshot: Light theme made wheel banner white with
+   invisible gray text, promo plain, center nav small gray ring.
+   These rules come last + !important so no theme can wash them out. */
+#pg-home .wheelbanner{background:radial-gradient(420px 240px at 88% 18%,rgba(245,158,11,.5),transparent 60%),linear-gradient(135deg,#7c3aed,#db2777 58%,#e11d48)!important;color:#fff!important;border:1.5px solid rgba(251,191,36,.55)!important;box-shadow:0 18px 40px rgba(219,39,119,.4),inset 0 1px 0 rgba(255,255,255,.45)!important}
+#pg-home .wheelbanner h3{color:#fde68a!important;text-shadow:0 1px 8px rgba(0,0,0,.45)}
+#pg-home .wheelbanner h2{color:#fff!important;text-shadow:0 2px 14px rgba(0,0,0,.55)}
+#pg-home .wheelbanner h2 .num{background:linear-gradient(90deg,#fef3c7,#f59e0b)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important}
+#pg-home .wheelbanner .btn{background:linear-gradient(135deg,#fde68a,#f59e0b 58%,#b45309)!important;color:#451a03!important;box-shadow:0 12px 28px rgba(245,158,11,.45),inset 0 1px 0 #fff7ed!important}
+#pg-home .wheelbanner .cnt{background:#4c0519!important;color:#fde68a!important;border:1px solid rgba(251,191,36,.7)!important}
+#pg-home .promorow{background:linear-gradient(150deg,rgba(251,191,36,.30),rgba(76,5,25,.88))!important;color:#fff!important;border:1.5px dashed rgba(251,191,36,.75)!important;box-shadow:0 14px 34px rgba(76,5,25,.45)!important}
+#pg-home .promorow h3,#pg-home .promorow b,#pg-home .promorow label{color:#fde68a!important}
+#pg-home .promorow input{background:rgba(18,4,12,.8)!important;color:#fff!important;border:1px solid rgba(251,191,36,.5)!important}
+#pg-home .promorow input::placeholder{color:rgba(255,228,236,.75)!important}
+#pg-home .promorow .btn{background:linear-gradient(135deg,#fde68a,#f59e0b 58%,#b45309)!important;color:#451a03!important;box-shadow:0 12px 28px rgba(245,158,11,.45),inset 0 1px 0 #fff7ed!important}
+nav .center{width:64px!important;height:64px!important;margin-top:-32px!important;border-radius:50%!important;background:radial-gradient(circle at 34% 26%,#fda4af,#e11d48 58%,#9f1239)!important;color:#fff!important;border:3px solid #f59e0b!important;box-shadow:0 14px 32px rgba(225,29,72,.55),inset 0 2px 0 rgba(255,255,255,.55)!important}
+nav .center svg{width:34px!important;height:34px!important}
+body[data-theme="light"] .btn:not(.ghost){background:linear-gradient(135deg,#fb7185,#e11d48 52%,#9f1239)!important;color:#fff!important;box-shadow:0 12px 28px rgba(225,29,72,.4),inset 0 1px 0 rgba(255,255,255,.55)!important}
+body[data-theme="light"] #streakBtn,body[data-theme="light"] #pg-home .gcard .play{background:linear-gradient(135deg,#fb923c,#ea580c)!important;color:#fff!important;box-shadow:0 12px 28px rgba(234,88,12,.4),inset 0 1px 0 rgba(255,255,255,.55)!important}
+body[data-theme="light"] nav button{color:#57534e!important}
+body[data-theme="light"] nav button.on{color:#be123c!important}
+</style></head><body><script>/* Midnight migration v2: force once for everyone */try{if(!localStorage.getItem('fp_theme_midnight20270101b')){localStorage.setItem('fp_theme_midnight20270101b','1');localStorage.setItem('fp_theme','midnight');}var _t=localStorage.getItem('fp_theme');document.body.dataset.theme=['midnight','bw','light','pink'].indexOf(_t)>=0?_t:'midnight';}catch(e){document.body.dataset.theme='midnight';}</script>
 <div class="orb a"></div><div class="orb b"></div><div class="orb c"></div>
 <div id="forceJoin" role="dialog" aria-label="চ্যানেল জয়েন">
  <div class="fjcard glass">
@@ -1906,7 +1928,7 @@ document.querySelectorAll('.themeGrid').forEach(gr=>{gr.innerHTML=THEMES.map(t=>
  `<div class="tcard glass" data-theme="${t.id}" onclick="applyTheme('${t.id}')"><span class="tick">✓</span>
   <div class="prev" style="background:${t.prev}"><i style="background:${t.bar}"></i></div>
   <b>${t.name}</b><small>${t.sub} · ট্যাপ করলেই লাগবে</small></div>`).join('');});
-if(!localStorage.getItem('fp_theme_midnight20270101')){localStorage.setItem('fp_theme_midnight20270101','1');localStorage.setItem('fp_theme','midnight');}applyTheme(['midnight','bw','light','pink'].includes(localStorage.getItem('fp_theme'))?localStorage.getItem('fp_theme'):'midnight');
+if(!localStorage.getItem('fp_theme_midnight20270101b')){localStorage.setItem('fp_theme_midnight20270101b','1');localStorage.setItem('fp_theme','midnight');}applyTheme(['midnight','bw','light','pink'].includes(localStorage.getItem('fp_theme'))?localStorage.getItem('fp_theme'):'midnight');
 function addHomeScreen(){try{if(tg&&typeof tg.addToHomeScreen==='function'){tg.addToHomeScreen();toast('🏠 হোম স্ক্রিনে যোগ করার অনুমতি দিন');setTimeout(checkHomeScreen,1500);}else{toast('এই Telegram-এ হোম স্ক্রিন অপশন পাওয়া যাচ্ছে না');}}catch(e){toast('হোম স্ক্রিনে যোগ করা যায়নি');}}
 function checkHomeScreen(){try{if(tg&&typeof tg.checkHomeScreenStatus==='function'){tg.checkHomeScreenStatus(function(st){if(st==='added'){var b=document.getElementById('homeScreenBtn');if(b)b.style.display='none';}});}}catch(e){}}
 setTimeout(checkHomeScreen,800);
