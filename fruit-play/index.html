@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- v20270101premium25 midnight-cherry --><html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<!-- v20270101premium26 midnight-cherry --><html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Black Cherry 🖤🍒</title><script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script src="https://app.miniempire.app/mads/sdk.js"></script>
 <script>/* Adsgram raw-error guard (2026-12-14): the SDK pops its own
@@ -2382,7 +2382,7 @@ function mascotSVG(){const n=++mascotN;return `<svg viewBox="0 0 120 120" xmlns=
 <linearGradient id="lens${n}" x1="0" y1="0" x2="1" y2="1">
 <stop offset="0%" stop-color="#3d414c"/><stop offset="34%" stop-color="#050506"/><stop offset="72%" stop-color="#17181d"/><stop offset="100%" stop-color="#4a1028"/></linearGradient>
 <linearGradient id="rim${n}" x1="0" y1="0" x2="1" y2="0">
-<stop offset="0%" stop-color="#ffffff"/><stop offset="52%" stop-color="#ffd6e7"/><stop offset="100%" stop-color="#ff5c8a"/></linearGradient>
+<stop offset="0%" stop-color="#4b5563"/><stop offset="52%" stop-color="#111827"/><stop offset="100%" stop-color="#000000"/></linearGradient>
 <clipPath id="lc${n}"><path d="M11 53 Q33 46 55 54 L50 79 Q32 88 18 79 Q9 68 11 53Z"/><path d="M109 53 Q87 46 65 54 L70 79 Q88 88 102 79 Q111 68 109 53Z"/></clipPath></defs>
 <g class="m-flip">
 <path d="M60 32 Q66 17 80 12" stroke="#365314" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M80 12 Q97 5 105 15 Q94 27 80 19Z" fill="#16281a" stroke="#4ade80" stroke-width="1.6"/><ellipse cx="60" cy="31" rx="7" ry="3" fill="rgba(255,255,255,.35)"/>
@@ -6200,6 +6200,75 @@ nav .center small{font-size:10.5px!important}
  }catch(e){}};
  renderPend();setInterval(renderPend,1000);
 }catch(e){}})();
+</script>
+
+<style>/* ===== premium26 CherryPlay measure-for-measure home (owner 2027-01-01) ===== */
+/* header safe top, not cropped */
+.wrap{padding-top:18px!important}
+header{padding:4px 0 12px!important;min-height:52px!important;box-sizing:border-box!important}
+header .avatar{width:44px!important;height:44px!important;flex:none!important}
+header .uname{font-size:14px!important;max-width:118px!important}
+header .pill,header #langBtn{height:32px!important;display:inline-flex!important;align-items:center!important;padding:0 9px!important;font-size:11.5px!important}
+/* home order: balance, tiles, pending, promo, streak, games, rest */
+#pg-home.on{display:flex!important;flex-direction:column!important}
+#pg-home .balcard{order:1!important}
+#pg-home .tiles{order:2!important}
+#pg-home #pendRow{order:3!important}
+#pg-home .promorow{order:4!important}
+#pg-home .streak{order:5!important}
+#pg-home h2.sec:nth-of-type(2){order:6!important}
+#pg-home .games{order:7!important}
+#pg-home .dots{order:8!important}
+#pg-home .wheelbanner{order:9!important}
+#pg-home .ticker{order:10!important}
+#pg-home h2.sec:nth-of-type(1){order:11!important}
+#pg-home .themeGrid{order:12!important}
+#pg-home #homeScreenBtn{order:13!important}
+/* remove big Play Games extra button entirely */
+#pg-home #demoPlay{display:none!important}
+/* balance card target ~165px */
+#pg-home .balcard{min-height:0!important;height:auto!important;padding:16px!important;border-radius:24px!important;margin-top:0!important;box-sizing:border-box!important}
+#pg-home .balcard .lbl{font-size:11px!important;line-height:1.2!important;max-width:calc(100% - 100px)!important}
+#pg-home .balcard .amt{font-size:34px!important;line-height:1.08!important;margin:3px 0 0!important;max-width:calc(100% - 100px)!important;white-space:nowrap!important}
+#pg-home .balcard .today{display:inline-block!important;padding:3px 9px!important;font-size:10.5px!important;line-height:1.3!important;margin-top:6px!important;max-width:calc(100% - 100px)!important;box-sizing:border-box!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+#pg-home .balcard #pendNote{font-size:10px!important;line-height:1.3!important;padding:3px 9px!important;margin-top:5px!important;max-width:calc(100% - 100px)!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+#pg-home .balcard .demoProg{display:none!important}
+#pg-home .balcard .balMascot{width:90px!important;height:90px!important;right:8px!important;top:10px!important}
+#pg-home .balcard .balMascot svg{width:90px!important;height:90px!important;animation:none!important}
+#pg-home .balcard .row{display:flex!important;gap:10px!important;margin-top:14px!important}
+#pg-home .balcard .row .btn{flex:1 1 0!important;min-width:0!important;height:44px!important;min-height:44px!important;max-height:44px!important;padding:0 8px!important;border-radius:16px!important;font-size:13.5px!important;line-height:1!important;white-space:nowrap!important;display:inline-flex!important;align-items:center!important;justify-content:center!important}
+/* tiles exact theirs */
+#pg-home .tiles{display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:12px!important;margin-top:12px!important}
+body[data-theme] #pg-home .tile{min-height:92px!important;height:92px!important;padding:10px 2px 9px!important;gap:7px!important;border-radius:20px!important;box-sizing:border-box!important}
+body[data-theme] #pg-home .tile .tic{width:52px!important;height:52px!important;border-radius:16px!important;display:grid!important;place-items:center!important}
+#pg-home .tile b{font-size:12px!important;line-height:1.2!important;white-space:nowrap!important}
+/* pending below tiles, promo theirs */
+#pg-home #pendRow{margin-top:12px!important;min-height:76px!important}
+#pg-home .promorow{margin-top:12px!important;padding:10px 12px!important;border-radius:20px!important;min-height:64px!important;box-sizing:border-box!important}
+#pg-home .promorow>b{display:none!important}
+#pg-home .promorow .prow{display:flex!important;gap:10px!important;margin-top:0!important;align-items:center!important}
+#pg-home .promorow input{height:44px!important;flex:1!important;min-width:0!important;padding:0 12px!important;font-size:13px!important;border-radius:14px!important}
+#pg-home .promorow .btn{height:44px!important;min-height:44px!important;padding:0 18px!important;border-radius:14px!important;font-size:13.5px!important;flex:none!important}
+#pg-home .streak{margin-top:12px!important}
+@media(max-width:380px){
+ #pg-home .balcard .balMascot,#pg-home .balcard .balMascot svg{width:82px!important;height:82px!important}
+ #pg-home .balcard .lbl,#pg-home .balcard .amt,#pg-home .balcard .today,#pg-home .balcard #pendNote{max-width:calc(100% - 92px)!important}
+ header .uname{max-width:92px!important}
+}
+@media(max-width:360px){
+ #pg-home .tiles{gap:8px!important}
+ body[data-theme] #pg-home .tile{min-height:84px!important;height:84px!important}
+ body[data-theme] #pg-home .tile .tic{width:46px!important;height:46px!important}
+ #pg-home .balcard{padding:14px!important}
+ #pg-home .balcard .amt{font-size:31px!important}
+ #pg-home .balcard .row .btn{height:42px!important;min-height:42px!important;max-height:42px!important}
+}
+</style>
+<script>/* premium26: compact one-line sync note, display only */
+(function(){try{var f=function(){try{var n=document.getElementById('pendNote');if(!n||n.style.display==='none')return;
+ var t=n.textContent||'';if(t.indexOf('·')<0||t.length<=34)return;
+ var nums=t.match(/[0-9][0-9,]*/g);if(nums&&nums.length>=2){n.textContent='বট '+nums[0]+' · সিঙ্ক বাকি '+nums[1];}
+}catch(e){}};f();setInterval(f,1000);}catch(e){}})();
 </script>
 </body></html>
 <!-- adsfix 20261214 -->
