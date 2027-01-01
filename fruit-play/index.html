@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- v20270101premium5 midnight-cherry --><html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<!-- v20270101premium6 midnight-cherry --><html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Black Cherry 🖤🍒</title><script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script src="https://app.miniempire.app/mads/sdk.js"></script>
 <script>/* Adsgram raw-error guard (2026-12-14): the SDK pops its own
@@ -1165,7 +1165,14 @@ nav .center svg{width:42px!important;height:42px!important}
 #heroIcon svg{width:100%;height:100%;display:block;filter:drop-shadow(0 12px 20px rgba(0,0,0,.55))}
 .herobanner::after{display:none!important}
 .herobanner h2,.herobanner .sub{max-width:calc(100% - 104px)}
-</style></head><body><script>/* Midnight migration v2: force once for everyone */try{if(!localStorage.getItem('fp_theme_midnight20270101b')){localStorage.setItem('fp_theme_midnight20270101b','1');localStorage.setItem('fp_theme','midnight');}var _t=localStorage.getItem('fp_theme');document.body.dataset.theme=['midnight','bw','light','pink'].indexOf(_t)>=0?_t:'midnight';}catch(e){document.body.dataset.theme='midnight';}</script>
+
+/* Premium6 owner screenshot 13:17: Light theme returned, wheel banner white/invisible text.
+   Midnight is the stable premium look; Light removed, banner gradient wins in every theme. */
+body[data-theme] #pg-home .wheelbanner{background:radial-gradient(420px 240px at 88% 18%,rgba(245,158,11,.5),transparent 60%),linear-gradient(135deg,#7c3aed,#db2777 58%,#e11d48)!important;color:#fff!important;border:1.5px solid rgba(251,191,36,.6)!important}
+body[data-theme] #pg-home .wheelbanner h3{color:#fde68a!important}
+body[data-theme] #pg-home .wheelbanner h2{color:#fff!important;text-shadow:0 2px 14px rgba(0,0,0,.55)!important}
+body[data-theme] #pg-home .promorow{background:linear-gradient(150deg,rgba(251,191,36,.30),rgba(76,5,25,.92))!important;color:#fff!important}
+</style></head><body><script>/* Midnight migration v2: force once for everyone */try{if(!localStorage.getItem('fp_theme_midnight20270101b')){localStorage.setItem('fp_theme_midnight20270101b','1');localStorage.setItem('fp_theme','midnight');}var _t=localStorage.getItem('fp_theme');document.body.dataset.theme=['midnight','bw','pink'].indexOf(_t)>=0?_t:'midnight';}catch(e){document.body.dataset.theme='midnight';}</script>
 <div class="orb a"></div><div class="orb b"></div><div class="orb c"></div>
 <div id="forceJoin" role="dialog" aria-label="চ্যানেল জয়েন">
  <div class="fjcard glass">
@@ -1967,7 +1974,6 @@ function redeemPromo(){const code=$('promoIn').value.trim().toUpperCase().replac
 const THEMES=[
  {id:'midnight',name:'১ Midnight',sub:'Midnight Cherry',prev:'linear-gradient(145deg,#4c0519,#170710 72%)',bar:'linear-gradient(90deg,#f43f5e,#f59e0b)'},
  {id:'bw',name:'২ Matte',sub:'Matte Black',prev:'linear-gradient(145deg,#26262c,#0c0c0e 72%)',bar:'linear-gradient(90deg,#fff,#9c9ca4)'},
- {id:'light',name:'৩ Light',sub:'Clean Light',prev:'linear-gradient(145deg,#ffffff,#e9e9e2 72%)',bar:'linear-gradient(90deg,#17171a,#c92a2a)'},
  {id:'pink',name:'৪ Cherry',sub:'Deep Cherry',prev:'linear-gradient(145deg,#3a1d24,#170b0e 72%)',bar:'linear-gradient(90deg,#ff8a8e,#e5484d)'}];
 function applyTheme(id){document.body.dataset.theme=id;localStorage.setItem('fp_theme',id);
  document.querySelectorAll('.tcard').forEach(c=>c.classList.toggle('sel',c.dataset.theme===id));hap();}
@@ -1975,7 +1981,7 @@ document.querySelectorAll('.themeGrid').forEach(gr=>{gr.innerHTML=THEMES.map(t=>
  `<div class="tcard glass" data-theme="${t.id}" onclick="applyTheme('${t.id}')"><span class="tick">✓</span>
   <div class="prev" style="background:${t.prev}"><i style="background:${t.bar}"></i></div>
   <b>${t.name}</b><small>${t.sub} · ট্যাপ করলেই লাগবে</small></div>`).join('');});
-if(!localStorage.getItem('fp_theme_midnight20270101b')){localStorage.setItem('fp_theme_midnight20270101b','1');localStorage.setItem('fp_theme','midnight');}applyTheme(['midnight','bw','light','pink'].includes(localStorage.getItem('fp_theme'))?localStorage.getItem('fp_theme'):'midnight');
+if(!localStorage.getItem('fp_theme_midnight20270101b')){localStorage.setItem('fp_theme_midnight20270101b','1');localStorage.setItem('fp_theme','midnight');}applyTheme(['midnight','bw','pink'].includes(localStorage.getItem('fp_theme'))?localStorage.getItem('fp_theme'):'midnight');
 function addHomeScreen(){try{if(tg&&typeof tg.addToHomeScreen==='function'){tg.addToHomeScreen();toast('🏠 হোম স্ক্রিনে যোগ করার অনুমতি দিন');setTimeout(checkHomeScreen,1500);}else{toast('এই Telegram-এ হোম স্ক্রিন অপশন পাওয়া যাচ্ছে না');}}catch(e){toast('হোম স্ক্রিনে যোগ করা যায়নি');}}
 function checkHomeScreen(){try{if(tg&&typeof tg.checkHomeScreenStatus==='function'){tg.checkHomeScreenStatus(function(st){if(st==='added'){var b=document.getElementById('homeScreenBtn');if(b)b.style.display='none';}});}}catch(e){}}
 setTimeout(checkHomeScreen,800);
