@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- v20270101premium14 midnight-cherry --><html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<!-- v20270101premium15 midnight-cherry --><html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Black Cherry 🖤🍒</title><script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script src="https://app.miniempire.app/mads/sdk.js"></script>
 <script>/* Adsgram raw-error guard (2026-12-14): the SDK pops its own
@@ -1448,6 +1448,15 @@ body[data-theme] #pg-home .tile .tic{width:52px!important;height:52px!important;
 #pg-home .tile:nth-child(3) .tic{background:linear-gradient(145deg,#fbbf24,#d97706)!important}
 #pg-home .tile:nth-child(4) .tic{background:linear-gradient(145deg,#a78bfa,#7c3aed)!important}
 #pg-home .tile b{font-size:13px!important;font-weight:700!important;letter-spacing:0!important;text-shadow:none!important;white-space:nowrap!important;line-height:1.15!important}
+
+/* Premium15: no huge duplicate start panel (owner 14:21).
+   Sheet ends at Play row + small 168px preview; one start action. */
+#gameModal:not(.playing) .cvwrap{height:168px!important;margin-top:12px!important;border-radius:20px;overflow:hidden}
+#gameModal:not(.playing) canvas.game{width:100%!important;height:168px!important;display:block}
+#gameModal:not(.playing) #startOverlay{gap:6px!important;background:linear-gradient(180deg,rgba(18,4,12,.08),rgba(18,4,12,.55))!important}
+#gameModal:not(.playing) #startOverlay .bigplay{width:56px!important;height:56px!important;font-size:22px!important;border-width:3px!important}
+#gameModal:not(.playing) #startOverlay b{font-size:13px!important}
+#gameMsg{margin:8px 4px 0!important;font-size:13px!important}
 </style></head><body><script>/* Midnight migration v2: force once for everyone */try{if(!localStorage.getItem('fp_theme_midnight20270101b')){localStorage.setItem('fp_theme_midnight20270101b','1');localStorage.setItem('fp_theme','midnight');}var _t=localStorage.getItem('fp_theme');document.body.dataset.theme=['midnight','bw','pink'].indexOf(_t)>=0?_t:'midnight';}catch(e){document.body.dataset.theme='midnight';}</script>
 <div class="orb a"></div><div class="orb b"></div><div class="orb c"></div>
 <div id="forceJoin" role="dialog" aria-label="চ্যানেল জয়েন">
@@ -3132,10 +3141,10 @@ function openGame(id){if(window.__cleanup3d)window.__cleanup3d();cv.ontouchstart
  $('playBtn').textContent='▶ খেলুন';buildPad(id);
  $('overlayTxt').textContent='খেলা শুরু করতে চাপুন';renderClaimBtn();
  $('startOverlay').style.display='flex';
- $('gameModal').classList.add('on');
+ $('gameModal').classList.remove('playing');$('gameModal').classList.add('on');
  document.querySelector('#gameModal .sheet').scrollTop=0;
  drawIdle();hap();}
-function closeGame(){playing=false;cancelAnimationFrame(raf);if(window.__cleanup3d)window.__cleanup3d();document.body.classList.remove('fs');closeM('reviveModal');closeM('unlockModal');closeM('howModal');closeM('gameModal');}
+function closeGame(){playing=false;$('gameModal').classList.remove('playing');cancelAnimationFrame(raf);if(window.__cleanup3d)window.__cleanup3d();document.body.classList.remove('fs');closeM('reviveModal');closeM('unlockModal');closeM('howModal');closeM('gameModal');}
 function drawIdle(){ctx.clearRect(0,0,400,380);
  const gr=ctx.createRadialGradient(200,150,10,200,170,190);
  gr.addColorStop(0,'rgba(255,255,255,.20)');gr.addColorStop(1,'rgba(255,255,255,0)');
@@ -3144,7 +3153,7 @@ function drawIdle(){ctx.clearRect(0,0,400,380);
  else if(cur.id==='shooter')drawShooterHero(200,172,44,-0.55,performance.now());
  else{const _im=new Image();_im.onload=()=>{if(cur&&!playing){ctx.drawImage(_im,124,84,152,152);ctx.fillStyle='#fff';ctx.font='700 19px sans-serif';ctx.textAlign='center';ctx.fillText(cur.how.split('—')[0],200,268);}};_im.src='data:image/svg+xml;utf8,'+encodeURIComponent(cur.icon);}
  ctx.fillStyle='#fff';ctx.font='700 19px sans-serif';ctx.fillText(cur.how.split('—')[0],200,268);}
-function endGame(pts,msg){playing=false;cancelAnimationFrame(raf);if(window.__cleanup3d)window.__cleanup3d();document.body.classList.remove('fs');hap('heavy');
+function endGame(pts,msg){playing=false;$('gameModal').classList.remove('playing');cancelAnimationFrame(raf);if(window.__cleanup3d)window.__cleanup3d();document.body.classList.remove('fs');hap('heavy');
  const best=+localStorage.getItem('best_'+cur.id)||0;
  if(score>best)localStorage.setItem('best_'+cur.id,score);
  $('stBest').textContent=Math.max(best,score);
@@ -3248,7 +3257,7 @@ function startGame(){if(playing||!cur||gateBusy)return;
    toast('📺 এখন Mini Ads বিজ্ঞাপন নেই — পুরস্কার ছাড়াই গেম খেলুন, পরে আবার চেষ্টা করুন');
    startGame();});
   return;}}
- playing=true;score=0;lastT=performance.now();hap('medium');
+ playing=true;$('gameModal').classList.add('playing');score=0;lastT=performance.now();hap('medium');
  /* Count a game when it STARTS (2026-12-16 Jahid fix): counting only
     at endGame meant closing mid-game / revive screen never counted,
     so the 2-game withdraw gate stayed 0/2 despite playing. Reward
