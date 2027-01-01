@@ -1,0 +1,188 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Black Cherry — ডেমো</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:system-ui,'Noto Sans Bengali',sans-serif;background:#160a12;color:#fff;min-height:100vh;
+background-image:radial-gradient(rgba(255,255,255,.14) 1px,transparent 1.4px),radial-gradient(600px 300px at 85% -5%,rgba(255,45,120,.28),transparent 60%),radial-gradient(500px 300px at 0% 40%,rgba(124,58,237,.20),transparent 60%);
+background-size:22px 22px,100% 100%,100% 100%}
+.wrap{max-width:430px;margin:0 auto;padding:16px 14px 110px}
+.demo-tag{text-align:center;font-size:11px;color:#ffb3cd;background:rgba(255,45,120,.15);border:1px dashed rgba(255,45,120,.5);border-radius:999px;padding:5px 10px;margin-bottom:12px}
+/* header */
+header{display:flex;align-items:center;gap:10px}
+.avatar{position:relative;width:46px;height:46px;border-radius:15px;background:linear-gradient(145deg,#3b1530,#24101f);border:2px solid #f5c542;display:grid;place-items:center;font-size:22px;flex:none}
+.lvl{position:absolute;right:-5px;bottom:-5px;background:#1c0f18;border:1.5px solid #f5c542;color:#f5c542;font-size:10px;font-weight:800;width:17px;height:17px;border-radius:50%;display:grid;place-items:center}
+.greet{font-size:10.5px;color:#c9a7bb}.name{font-size:14.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:130px}
+.pill{margin-left:auto;display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:4px}
+.flame{font-size:13px;font-weight:800;padding:0 4px 0 8px}
+.balpill{background:linear-gradient(90deg,#ff2d78,#ff5e8a);border-radius:999px;padding:5px 11px;font-weight:900;font-size:13.5px;display:flex;gap:5px;align-items:center}
+.coin{width:15px;height:15px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a8,#f5a623 70%);display:inline-grid;place-items:center;font-size:8px;color:#7a4b00;font-weight:900;flex:none}
+/* balance card */
+.bal{position:relative;margin-top:16px;border-radius:26px;padding:18px;overflow:hidden;
+background:linear-gradient(135deg,#ff2d78,#e91e63 45%,#c2185b);
+box-shadow:0 14px 34px rgba(255,45,120,.35)}
+.bal:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.07) 0 2px,transparent 2px 14px)}
+.bal>*{position:relative}
+.bal-label{font-size:12px;font-weight:700;color:#ffd3e2;display:flex;gap:6px;align-items:center}
+.bal-num{font-size:38px;font-weight:900;letter-spacing:-.5px;margin:2px 0 8px}
+.today{display:inline-flex;gap:6px;background:rgba(255,255,255,.22);border-radius:999px;padding:5px 11px;font-size:12px;font-weight:700}
+.bal-btns{display:flex;gap:10px;margin-top:16px}
+.bal-btns button{flex:1;height:46px;border:0;border-radius:16px;font-size:15px;font-weight:800;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;transition:transform .15s}
+.bal-btns button:active{transform:scale(.96)}
+.btn-w{background:#fff;color:#d81b60}.btn-e{background:rgba(255,255,255,.20);color:#fff;border:1px solid rgba(255,255,255,.35)!important}
+/* animated mascot */
+.mascot{position:absolute;right:10px;top:12px;width:96px;height:96px;animation:squash 2.6s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes squash{0%,100%{transform:scale(1,1)}50%{transform:scale(1.04,.94)}}
+.mascot .shades{animation:shades 5s ease-in-out infinite}
+@keyframes shades{0%,38%,100%{transform:translateY(0)}48%,72%{transform:translateY(-17px)}82%{transform:translateY(0)}}
+.mascot .eye{transform-origin:center;animation:blink 3.4s infinite}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+/* tiles */
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-top:16px}
+.tile{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.09);border-radius:20px;height:94px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:12.5px;font-weight:700;cursor:pointer;transition:transform .15s}
+.tile:active{transform:scale(.95)}
+.ticon{width:50px;height:50px;border-radius:16px;display:grid;place-items:center;color:#fff;box-shadow:0 8px 18px rgba(0,0,0,.35)}
+.ticon svg{width:25px;height:25px}
+/* rows */
+.row{margin-top:14px;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.09);border-radius:20px;padding:13px 14px;display:flex;align-items:center;gap:12px;cursor:pointer}
+.lockwrap{position:relative;flex:none}
+.lock{width:50px;height:50px;border-radius:16px;background:linear-gradient(145deg,#8b5cf6,#6d28d9);display:grid;place-items:center}
+.badge{position:absolute;top:-6px;right:-6px;background:#ff2d55;color:#fff;font-size:10px;font-weight:900;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;border:2px solid #160a12}
+.row h3{font-size:15px}.row p{font-size:11.5px;color:#c9a7bb;margin-top:2px;line-height:1.45}
+.amt{margin-left:auto;display:flex;align-items:center;gap:5px;color:#f5c542;font-weight:900;font-size:16px;flex:none}
+.chev{color:#8a6b7d;font-size:18px}
+.promo{gap:10px;cursor:default}
+.gift{width:46px;height:46px;border-radius:14px;background:linear-gradient(145deg,#ffb020,#f59e0b);display:grid;place-items:center;flex:none}
+.promo input{flex:1;min-width:0;height:46px;border-radius:14px;border:1px solid rgba(255,255,255,.12);background:rgba(0,0,0,.28);color:#fff;padding:0 13px;font-size:13.5px;font-family:inherit;outline:none}
+.promo button{height:46px;padding:0 18px;border:0;border-radius:14px;background:linear-gradient(180deg,#ffd34d,#ffb020);color:#5b3a00;font-weight:900;font-size:14.5px;font-family:inherit;cursor:pointer;flex:none}
+/* streak */
+.streak{margin-top:14px;border-radius:22px;padding:16px;background:linear-gradient(135deg,#0d3b3e,#082a30 60%,#0a1f2e);border:1px solid rgba(45,212,191,.25);position:relative;overflow:hidden}
+.streak:before{content:"";position:absolute;inset:0;background:radial-gradient(300px 140px at 15% 0%,rgba(45,212,191,.25),transparent 60%)}
+.streak>*{position:relative}
+.st-head{display:flex;align-items:center;gap:11px}
+.st-mascot{width:46px;height:46px;flex:none;animation:squash 2.6s ease-in-out infinite;transform-origin:50% 90%}
+.st-head h3{font-size:17px}.st-head p{font-size:11.5px;color:#9fd8d2;margin-top:2px}
+.st-badge{margin-left:auto;background:rgba(45,212,191,.18);border:1px solid rgba(45,212,191,.5);color:#5eead4;font-weight:900;border-radius:999px;padding:4px 11px;font-size:13px}
+.days{display:flex;justify-content:space-between;margin-top:16px;position:relative}
+.days:before{content:"";position:absolute;left:24px;right:24px;top:21px;height:3px;background:rgba(255,255,255,.14);border-radius:3px}
+.day{position:relative;text-align:center;width:46px}
+.day .c{width:42px;height:42px;margin:0 auto;border-radius:50%;background:#123a40;border:2px solid rgba(255,255,255,.16);display:grid;place-items:center;font-size:15px;font-weight:800}
+.day.today .c{border-color:#2dd4bf;box-shadow:0 0 0 4px rgba(45,212,191,.22);background:#0f4c4c}
+.day small{display:block;margin-top:6px;font-size:10px;color:#9fd8d2;line-height:1.35}
+.day b{font-size:10.5px;color:#fff}
+.st-bar{height:5px;border-radius:5px;background:rgba(255,255,255,.12);margin-top:14px;overflow:hidden}
+.st-bar i{display:block;height:100%;width:14%;background:linear-gradient(90deg,#2dd4bf,#5eead4);border-radius:5px}
+.st-btn{width:100%;height:44px;margin-top:14px;border:0;border-radius:14px;background:linear-gradient(90deg,#14b8a6,#2dd4bf);color:#04201d;font-weight:900;font-size:14.5px;font-family:inherit;cursor:pointer}
+/* games */
+h2.sec{font-size:19px;margin:20px 0 12px}
+.games{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.gcard{border-radius:20px;padding:13px;cursor:pointer;transition:transform .15s}
+.gcard:active{transform:scale(.97)}
+.gcard .gi{font-size:30px}.gcard h4{font-size:15px;margin:7px 0 6px}
+.gcard span{background:rgba(0,0,0,.28);border-radius:999px;padding:3px 9px;font-size:11px;font-weight:700}
+/* nav */
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;width:min(402px,calc(100% - 24px));
+background:rgba(28,13,24,.88);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.12);border-radius:26px;
+display:flex;justify-content:space-around;align-items:flex-end;padding:10px 6px 9px;z-index:9}
+.nitem{text-align:center;font-size:10.5px;color:#b99bab;width:58px;cursor:pointer}
+.nitem svg{width:23px;height:23px;display:block;margin:0 auto 3px}
+.nitem.on{color:#ff5e8a}
+.ncenter{width:66px;height:66px;margin-top:-34px;border-radius:50%;padding:3px;flex:none;cursor:pointer;
+background:conic-gradient(#ff2d78,#ffb020,#2dd4bf,#8b5cf6,#ff2d78);animation:ring 7s linear infinite}
+@keyframes ring{to{filter:hue-rotate(360deg)}}
+.ncenter .inner{width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#3a1530,#1c0f18);display:grid;place-items:center;overflow:hidden}
+.ncenter svg{width:52px;height:52px;animation:face 5s ease-in-out infinite}
+@keyframes face{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg) scale(1.05)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body><div class="wrap">
+<div class="demo-tag">🎨 ডেমো — এটা আসল অ্যাপ না, শুধু ডিজাইন দেখার জন্য</div>
+<header>
+ <div class="avatar">🕶️<span class="lvl">7</span></div>
+ <div><div class="greet">শুভ সন্ধ্যা</div><div class="name">ARIF KHAN</div></div>
+ <div class="pill"><span class="flame">🔥 0</span><span class="balpill"><span class="coin">C</span>30,690</span></div>
+</header>
+
+<section class="bal">
+ <svg class="mascot" viewBox="0 0 120 120">
+  <path d="M62 18 Q78 4 96 8 Q88 24 66 26Z" fill="#2dd4bf"/>
+  <path d="M60 24 Q64 12 74 8" stroke="#14532d" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <circle cx="60" cy="70" r="44" fill="#171017"/>
+  <circle cx="60" cy="70" r="44" fill="url(#g)"/>
+  <defs><radialGradient id="g" cx="35%" cy="28%"><stop offset="0%" stop-color="#5b3a52"/><stop offset="45%" stop-color="#241423"/><stop offset="100%" stop-color="#0d070d"/></radialGradient></defs>
+  <ellipse cx="42" cy="46" rx="15" ry="9" fill="rgba(255,255,255,.35)" transform="rotate(-24 42 46)"/>
+  <g class="eye"><circle cx="45" cy="66" r="6.5" fill="#fff"/><circle cx="46" cy="67" r="3.2" fill="#1c0f18"/></g>
+  <g class="eye"><circle cx="76" cy="66" r="6.5" fill="#fff"/><circle cx="77" cy="67" r="3.2" fill="#1c0f18"/></g>
+  <circle cx="36" cy="84" r="6" fill="#ff7aa8" opacity=".75"/><circle cx="85" cy="84" r="6" fill="#ff7aa8" opacity=".75"/>
+  <path d="M47 84 Q60 97 74 84 Q71 96 60 96 Q50 96 47 84Z" fill="#fff"/>
+  <g class="shades">
+   <rect x="24" y="54" width="33" height="21" rx="9" fill="#0a0a0a" stroke="#333" stroke-width="2"/>
+   <rect x="64" y="54" width="33" height="21" rx="9" fill="#0a0a0a" stroke="#333" stroke-width="2"/>
+   <path d="M57 60 Q60 57 64 60" stroke="#333" stroke-width="3" fill="none"/>
+   <path d="M29 59 L45 71 M69 59 L85 71" stroke="rgba(255,255,255,.45)" stroke-width="3" stroke-linecap="round"/>
+  </g>
+ </svg>
+ <div class="bal-label"><span class="coin">C</span> আপনার চেরি</div>
+ <div class="bal-num">30,690</div>
+ <span class="today">↗ আজ +0 · ≈ ৳30.69</span>
+ <div class="bal-btns">
+  <button class="btn-w"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/></svg>তুলুন</button>
+  <button class="btn-e"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg>আরও আয় করুন</button>
+ </div>
+</section>
+
+<section class="tiles">
+ <div class="tile"><span class="ticon" style="background:linear-gradient(145deg,#ff5e8a,#e91e63)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="8" r="3.6"/><path d="M3.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5M18.5 5v6M15.5 8h6"/></svg></span>আমন্ত্রণ</div>
+ <div class="tile"><span class="ticon" style="background:linear-gradient(145deg,#a78bfa,#7c3aed)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="2.5" y="7" width="19" height="11" rx="5.5"/><path d="M8 10.5v4M6 12.5h4"/><circle cx="16" cy="11" r="1" fill="#fff"/><circle cx="18.4" cy="13.6" r="1" fill="#fff"/></svg></span>গেম</div>
+ <div class="tile"><span class="ticon" style="background:linear-gradient(145deg,#38bdf8,#0284c7)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M4 12a8 8 0 1 1 2.3 5.6M4 12V6m0 6h6M12 8v4.4l3 1.8"/></svg></span>ইতিহাস</div>
+ <div class="tile"><span class="ticon" style="background:linear-gradient(145deg,#fbbf24,#f59e0b)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="14.5" r="5.5"/><path d="M8.6 9.6 6 3h4.2l1.8 3.6L13.8 3H18l-2.6 6.6M12 12l.9 1.8 2 .3-1.45 1.4.35 2L12 16.6l-1.8.9.35-2L9.1 14.1l2-.3z" fill="#fff" stroke="none"/></svg></span>ব্যাজ</div>
+</section>
+
+<section class="row">
+ <span class="lockwrap"><span class="lock"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><circle cx="12" cy="15.2" r="1.6" fill="#fff"/></svg></span><span class="badge">1</span></span>
+ <div><h3>অপেক্ষমান পুরস্কার</h3><p>আনলক করতে ছোট একটি বিজ্ঞাপন দেখুন</p></div>
+ <span class="amt"><span class="coin">C</span>250</span><span class="chev">›</span>
+</section>
+
+<section class="row promo">
+ <span class="gift"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5b3a00" stroke-width="2" stroke-linecap="round"><rect x="4" y="10" width="16" height="10" rx="1.5"/><path d="M12 10v10M3 6.5h18V10H3zM12 6.5C9 6.5 7.5 5 7.8 3.6 8.1 2.2 10 2 11 3c.9.9 1 3.5 1 3.5zm0 0c3 0 4.5-1.5 4.2-2.9C15.9 2.2 14 2 13 3c-.9.9-1 3.5-1 3.5z"/></svg></span>
+ <input placeholder="প্রোমো কোড আছে?"><button>রিডিম</button>
+</section>
+
+<section class="streak">
+ <div class="st-head">
+  <svg class="st-mascot" viewBox="0 0 120 120"><path d="M62 18 Q78 4 96 8 Q88 24 66 26Z" fill="#2dd4bf"/><circle cx="60" cy="70" r="44" fill="#171017"/><ellipse cx="42" cy="46" rx="15" ry="9" fill="rgba(255,255,255,.35)" transform="rotate(-24 42 46)"/><circle cx="45" cy="66" r="6" fill="#fff"/><circle cx="76" cy="66" r="6" fill="#fff"/><circle cx="36" cy="84" r="6" fill="#ff7aa8" opacity=".8"/><circle cx="85" cy="84" r="6" fill="#ff7aa8" opacity=".8"/><path d="M48 84 Q60 95 73 84" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
+  <div><h3>০ দিনের স্ট্রিক</h3><p>প্রতিদিন এসে বোনাস নিন, স্ট্রিক ভাঙবেন না</p></div>
+  <span class="st-badge">৭ দিন</span>
+ </div>
+ <div class="days">
+  <div class="day today"><div class="c">🔥</div><small>আজ<br><b>+৮০</b></small></div>
+  <div class="day"><div class="c">2</div><small>২য় দিন<br><b>+১০০</b></small></div>
+  <div class="day"><div class="c">3</div><small>৩য় দিন<br><b>+১২০</b></small></div>
+  <div class="day"><div class="c">4</div><small>৪র্থ দিন<br><b>+১৫০</b></small></div>
+  <div class="day"><div class="c">5</div><small>৫ম দিন<br><b>+২০০</b></small></div>
+  <div class="day"><div class="c">6</div><small>৬ষ্ঠ দিন<br><b>+৩০০</b></small></div>
+  <div class="day"><div class="c">🎁</div><small>৭ম দিন<br><b>+৫০০</b></small></div>
+ </div>
+ <div class="st-bar"><i></i></div>
+ <button class="st-btn">আজকের বোনাস নিন</button>
+</section>
+
+<h2 class="sec">🎮 জনপ্রিয় গেম</h2>
+<section class="games">
+ <div class="gcard" style="background:linear-gradient(145deg,#f59e0b,#ea580c)"><div class="gi">🍒</div><h4>চেরি রান</h4><span>সর্বোচ্চ +২৫০</span></div>
+ <div class="gcard" style="background:linear-gradient(145deg,#8b5cf6,#6d28d9)"><div class="gi">🚀</div><h4>স্পেস ব্লাস্টার</h4><span>সর্বোচ্চ +২৫০</span></div>
+ <div class="gcard" style="background:linear-gradient(145deg,#ec4899,#be185d)"><div class="gi">🎯</div><h4>চেরি শুটার</h4><span>সর্বোচ্চ +২৫০</span></div>
+ <div class="gcard" style="background:linear-gradient(145deg,#f43f5e,#e11d48)"><div class="gi">👆</div><h4>চেরি ট্যাপ</h4><span>সর্বোচ্চ +২৫০</span></div>
+</section>
+</div>
+
+<nav>
+ <div class="nitem on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 11 12 4l8 7v9h-5.5v-6h-5v6H4z"/></svg>হোম</div>
+ <div class="nitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="4" width="12" height="17" rx="2.5"/><path d="M9.5 4.5a2.5 2.5 0 0 1 5 0M9.5 12l2 2 3.5-4"/></svg>টাস্ক</div>
+ <div class="ncenter"><div class="inner">
+  <svg viewBox="0 0 120 120"><path d="M62 18 Q78 4 96 8 Q88 24 66 26Z" fill="#2dd4bf"/><circle cx="60" cy="70" r="44" fill="#171017"/><ellipse cx="42" cy="46" rx="15" ry="9" fill="rgba(255,255,255,.35)" transform="rotate(-24 42 46)"/><circle cx="45" cy="66" r="6.5" fill="#fff"/><circle cx="76" cy="66" r="6.5" fill="#fff"/><circle cx="36" cy="84" r="6" fill="#ff7aa8"/><circle cx="85" cy="84" r="6" fill="#ff7aa8"/><path d="M47 84 Q60 97 74 84 Q71 96 60 96 Q50 96 47 84Z" fill="#fff"/></svg>
+ </div></div>
+ <div class="nitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8.5" r="3.4"/><path d="M3 20c.7-3.2 3-4.8 6-4.8s5.3 1.6 6 4.8M16 5.4a3.4 3.4 0 0 1 0 6.2M18.4 15.5c1.5.7 2.4 2.1 2.8 4.5"/></svg>বন্ধু</div>
+ <div class="nitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8.5" r="3.8"/><path d="M5 20.5c.9-3.8 3.7-5.7 7-5.7s6.1 1.9 7 5.7"/></svg>প্রোফাইল</div>
+</nav>
+<script>document.querySelectorAll('.nitem').forEach(n=>n.onclick=()=>{document.querySelectorAll('.nitem').forEach(x=>x.classList.remove('on'));n.classList.add('on')});</script>
+</body></html>
