@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- v20270101premium22 midnight-cherry --><html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<!-- v20270101premium23 midnight-cherry --><html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Black Cherry 🖤🍒</title><script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script src="https://app.miniempire.app/mads/sdk.js"></script>
 <script>/* Adsgram raw-error guard (2026-12-14): the SDK pops its own
@@ -3316,7 +3316,7 @@ const GAMES=[
   how:'৫টা প্রশ্নের সঠিক উত্তর দিন — যত সঠিক, তত বেশি পুরস্কার'}];
 function card(g){return `<div class="gcard glass" style="background:${g.grad}" onclick="openGame('${g.id}')">
  ${g.badge?`<span class="badge">${g.badge}</span>`:''}<div class="emo">${g.icon}</div>
- <h3>${g.name}</h3><p>জিতুন সর্বোচ্চ +${g.max} 🍒</p><span class="play">▶ খেলুন</span></div>`;}
+ <h3>${g.name}</h3><p>জিতুন সর্বোচ্চ +${g.max} 🍒</p></div>`;}
 $('gameCards').innerHTML=GAMES.map(card).join('');$('gameCards2').innerHTML=GAMES.map(card).join('');
 let cur=null,diff=1,raf=null,score=0,playing=false,lastT=0;
 const diffReward=[100,150,250];
@@ -6018,6 +6018,26 @@ body[data-theme] #pg-home .gcard .play,.gcard .play{
 @media(max-width:360px){
  body[data-theme] #pg-home .gcard,.gcard{padding:9px 11px 9px!important}
  .gcard .emo,.gcard .emo svg{width:38px!important;height:38px!important}
+}
+</style>
+
+<style>/* ===== premium23 no Play button, compact game cards (owner 2027-01-01) ===== */
+.gcard .play{display:none!important}
+body[data-theme] #pg-home .gcard,.gcard{
+ padding:10px 12px!important;gap:0!important;cursor:pointer!important}
+.gcard .emo{width:36px!important;height:36px!important;margin:0!important;flex:none!important}
+.gcard .emo svg{width:36px!important;height:36px!important}
+.gcard .badge{top:8px!important;right:8px!important}
+body[data-theme] #pg-home .gcard h3,.gcard h3{
+ margin:4px 0 0!important;font-size:14px!important;line-height:1.15!important;
+ white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+body[data-theme] #pg-home .gcard p,.gcard p{
+ margin:4px 0 0!important;padding:2px 8px!important;font-size:11px!important;line-height:1.3!important;
+ align-self:flex-start!important;white-space:nowrap!important}
+@media(max-width:360px){
+ body[data-theme] #pg-home .gcard,.gcard{padding:9px 11px!important}
+ .gcard .emo,.gcard .emo svg{width:34px!important;height:34px!important}
+ body[data-theme] #pg-home .gcard p,.gcard p{font-size:10.5px!important;padding:2px 7px!important}
 }
 </style>
 </body></html>
