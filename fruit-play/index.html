@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- v20270101premium16 midnight-cherry --><html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<!-- v20270101premium17 midnight-cherry --><html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Black Cherry 🖤🍒</title><script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script src="https://app.miniempire.app/mads/sdk.js"></script>
 <script>/* Adsgram raw-error guard (2026-12-14): the SDK pops its own
@@ -1463,6 +1463,59 @@ body[data-theme] #pg-home .tile .tic{width:52px!important;height:52px!important;
 #gameModal:not(.playing) .cvwrap{display:none!important}
 #gameModal:not(.playing) #pad{display:none!important}
 #gameModal .playrow{margin-bottom:2px!important}
+
+/* ===== Premium17: visual fidelity vs reference (owner 14:28) =====
+   Deep plum-black, no maroon/orange blobs, gold ONLY on selected. */
+body{background:radial-gradient(520px 340px at 88% -80px,rgba(190,24,93,.16),transparent 62%),radial-gradient(480px 380px at -90px 36%,rgba(88,28,135,.14),transparent 62%),#12060e!important}
+/* --- game sheet: deep plum layered glass bottom sheet --- */
+#gameModal{background:rgba(5,2,6,.72)!important;align-items:flex-end!important}
+body:not(.fs) #gameModal .sheet{background:linear-gradient(180deg,#1d0b16,#160a12 34%,#120710)!important;border:1px solid rgba(255,255,255,.09)!important;border-bottom:none!important;border-radius:28px 28px 0 0!important;box-shadow:0 -24px 64px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.10)!important;padding:14px 16px 22px!important;max-height:94dvh!important}
+#gameModal .sheet::before{content:''!important;display:block!important;width:44px;height:5px;border-radius:99px;background:rgba(255,255,255,.28);margin:0 auto 12px}
+/* --- hero: tall orange, diagonal texture, title bottom-left --- */
+#gameModal .herobanner{min-height:196px!important;padding:16px!important;border-radius:24px!important;border:1px solid rgba(255,255,255,.14)!important;background:repeating-linear-gradient(115deg,rgba(255,255,255,.055) 0 2px,transparent 2px 14px),radial-gradient(320px 200px at 94% 0%,rgba(253,224,71,.5),transparent 58%),linear-gradient(140deg,#f59e0b,#ea580c 52%,#9a3412)!important;box-shadow:0 18px 40px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.45)!important;display:flex!important;flex-direction:column!important}
+#gameModal .herotop{padding-right:52px!important}
+#gameModal .howbtn{background:rgba(69,26,3,.42)!important;border:1px solid rgba(255,255,255,.35)!important;padding:7px 14px!important;font-size:12px!important;font-weight:700!important;color:#fff!important}
+#gameModal .tagchip{background:rgba(69,26,3,.32)!important;border:1px solid rgba(255,255,255,.28)!important;color:#fff!important;font-weight:700!important;padding:6px 12px!important;border-radius:999px!important}
+#gameModal .herobanner h2{margin:auto 0 2px!important;padding-top:44px!important;max-width:66%!important;font-size:30px!important;font-weight:800!important;letter-spacing:-.01em;line-height:1.08!important;color:#fff!important;text-shadow:0 2px 12px rgba(124,45,18,.45)!important}
+#gameModal .herobanner .sub{max-width:66%!important;font-size:13px!important;font-weight:600!important;color:rgba(255,255,255,.92)!important;line-height:1.4!important}
+#gameModal #heroIcon{width:104px!important;height:104px!important;right:16px!important;bottom:18px!important}
+#gameModal .herobanner::before{opacity:.5!important;left:58%!important;bottom:-10px!important}
+#gameModal .sheet .x{top:26px!important;right:28px!important;width:38px!important;height:38px!important;background:rgba(255,255,255,.20)!important;border:1px solid rgba(255,255,255,.35)!important;color:#fff!important;border-radius:12px!important;box-shadow:none!important}
+/* --- stats: dark translucent divided card --- */
+#gameModal .stats{margin:16px 0 0!important;border-radius:20px!important;border:1px solid rgba(255,255,255,.09)!important;background:rgba(255,255,255,.045)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.07)!important}
+#gameModal .stat{padding:14px 4px 12px!important}
+#gameModal .stat+.stat{border-left:1px solid rgba(255,255,255,.08)!important}
+#gameModal .stat small{font-size:11px!important;font-weight:600!important;letter-spacing:.05em!important;color:rgba(255,255,255,.55)!important;text-transform:none!important}
+#gameModal .stat b{font-size:20px!important;font-weight:800!important;color:#fff!important}
+#gameModal .stat b.gold{color:#fbbf24!important}
+/* --- pending claim: yellow, calm shadow --- */
+#claimBtn{margin-top:16px!important;border-radius:18px!important;border:none!important;box-shadow:0 12px 28px rgba(245,158,11,.32),inset 0 1px 0 rgba(255,255,255,.8)!important;font-weight:800!important}
+/* --- difficulty: tall dark cards, thin border, gold only selected --- */
+#gameModal .difflbl{margin:18px 2px 10px!important;font-size:14px!important;font-weight:700!important;color:rgba(255,255,255,.78)!important}
+#gameModal .diff{gap:10px!important}
+#gameModal .diff button{min-height:190px!important;padding:18px 4px 14px!important;border-radius:22px!important;background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.02))!important;border:1px solid rgba(255,255,255,.10)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.07)!important;color:#fff!important}
+#gameModal .diff .dic{width:56px!important;height:56px!important;border-radius:18px!important;font-size:26px!important;margin:0 auto 12px!important;box-shadow:0 10px 22px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.5)!important}
+#gameModal .diff .dname{font-size:17px!important;font-weight:800!important;color:#fff!important}
+#gameModal .diff small{font-size:12px!important;font-weight:600!important;color:rgba(255,255,255,.52)!important;margin-top:4px!important}
+#gameModal .diff .rpill{margin-top:auto!important;background:rgba(251,191,36,.14)!important;border:1px solid rgba(251,191,36,.22)!important;color:#fcd34d!important;font-size:14px!important;font-weight:800!important;padding:5px 12px!important;border-radius:999px!important}
+#gameModal .diff .adline{font-size:11px!important;font-weight:600!important;color:rgba(255,255,255,.55)!important;margin-top:8px!important}
+#gameModal .diff button.sel{border:1.5px solid rgba(251,191,36,.9)!important;background:linear-gradient(180deg,rgba(251,191,36,.13),rgba(251,191,36,.04))!important;box-shadow:0 0 0 1px rgba(251,191,36,.35),0 14px 34px rgba(245,158,11,.28),inset 0 1px 0 rgba(255,255,255,.18)!important}
+#gameModal .diff button.sel::after{background:linear-gradient(145deg,#fde68a,#f59e0b)!important;color:#451a03!important;border:none!important;box-shadow:0 6px 16px rgba(245,158,11,.5)!important}
+/* --- CTA row: pink gradient + dark This week --- */
+#gameModal .playrow{margin-top:16px!important;gap:10px!important}
+#playBtn{background:linear-gradient(135deg,#fb7185,#e11d48 58%,#be123c)!important;border:none!important;border-radius:18px!important;min-height:56px!important;font-size:17px!important;font-weight:800!important;color:#fff!important;box-shadow:0 14px 32px rgba(225,29,72,.42),inset 0 1px 0 rgba(255,255,255,.5)!important}
+#playBtn.gated{background:rgba(255,255,255,.06)!important;color:#fbbf24!important;border:1.5px dashed rgba(251,191,36,.65)!important;box-shadow:none!important}
+#gameModal .playrow .btn.ghost{background:rgba(255,255,255,.07)!important;border:1px solid rgba(255,255,255,.12)!important;border-radius:18px!important;min-height:56px!important;font-size:15px!important;font-weight:700!important;color:#fff!important;box-shadow:none!important;flex:0 0 38%!important}
+/* --- home palette discipline: dark tiles/cards, thin borders --- */
+#pg-home .tile{background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.02))!important;border:1px solid rgba(255,255,255,.09)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.07)!important}
+#pg-home .tile b{color:rgba(255,255,255,.92)!important;font-weight:700!important}
+.glass,.card,.tcard,.adcard{border:1px solid rgba(255,255,255,.09)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 14px 32px rgba(0,0,0,.45)!important}
+nav{border:1px solid rgba(255,255,255,.12)!important;box-shadow:0 18px 40px rgba(0,0,0,.6)!important;background:rgba(22,10,18,.92)!important}
+#unlockModal .sheet{background:linear-gradient(180deg,#1d0b16,#140912)!important;border:1px solid rgba(255,255,255,.09)!important;border-bottom:none!important;box-shadow:0 -24px 64px rgba(0,0,0,.75)!important}
+#gameModal .diff .dic{display:flex!important;align-items:center!important;justify-content:center!important}
+#gameModal .diff .dic svg{display:block}
+#gameModal .playrow.onlyweek .btn.ghost{flex:1 1 100%!important}
+#unlockModal .unlockcard{border:1px solid rgba(255,255,255,.16)!important;box-shadow:0 18px 40px rgba(88,28,135,.45),inset 0 1px 0 rgba(255,255,255,.35)!important}
 </style></head><body><script>/* Midnight migration v2: force once for everyone */try{if(!localStorage.getItem('fp_theme_midnight20270101b')){localStorage.setItem('fp_theme_midnight20270101b','1');localStorage.setItem('fp_theme','midnight');}var _t=localStorage.getItem('fp_theme');document.body.dataset.theme=['midnight','bw','pink'].indexOf(_t)>=0?_t:'midnight';}catch(e){document.body.dataset.theme='midnight';}</script>
 <div class="orb a"></div><div class="orb b"></div><div class="orb c"></div>
 <div id="forceJoin" role="dialog" aria-label="চ্যানেল জয়েন">
@@ -1585,7 +1638,7 @@ body[data-theme] #pg-home .tile .tic{width:52px!important;height:52px!important;
  <div class="statgrid">
   <div class="statcard glass"><span class="sic">💰</span><b id="stEarn">0 🍒</b><small>মোট আয়</small></div>
   <div class="statcard glass"><span class="sic">🎮</span><b id="stGames">0</b><small>গেম খেলেছেন</small></div>
-  <div class="statcard glass"><span class="sic">🔥</span><b id="stStreak">0 দিন</b><small>সেরা স্ট্রিক</small></div>
+  <div class="statcard glass"><span class="sic"><svg viewBox="0 0 24 24" width="28" height="28" fill="#fff" aria-hidden="true"><path d="M12 2s1 3.2-1.2 5.6C9 9.6 7.5 11 7.5 13.5a4.6 4.6 0 0 0 9.2 0c0-1.6-.7-2.8-1.5-4-.3 1-.9 1.7-1.7 2.2.4-3-.3-6.8-1.5-9.7zM12 22a7 7 0 0 1-7-7c0-2.8 1.6-5 3.2-7C9.7 6.2 11 4.4 11.4 2c2.9 2 4.3 4.7 4.1 7.6.7-.6 1.2-1.4 1.5-2.4 1.8 1.9 3 4.2 3 6.8a7 7 0 0 1-8 7.6z" transform="scale(.94) translate(.7,0)"/></svg></span><b id="stStreak">0 দিন</b><small>সেরা স্ট্রিক</small></div>
   <div class="statcard glass"><span class="sic">👥</span><b id="stFriends">0</b><small>বন্ধু</small></div></div>
  <div class="card glass"><h3>🏅 অর্জন</h3><div class="achrow">
   <div class="ach glass">🎮<small>প্রথম গেম</small></div><div class="ach glass">🔥<small>স্ট্রিক</small></div>
@@ -1690,8 +1743,8 @@ body[data-theme] #pg-home .tile .tic{width:52px!important;height:52px!important;
  <div class="stat glass"><b id="stMax" class="gold">+250</b><small>সর্বোচ্চ পুরস্কার</small></div></div>
  <button class="btn" id="claimBtn" style="width:100%" onclick="claimReward()">🎁 পুরস্কার ক্লেইম করুন 🍒 +150 · 1 বিজ্ঞাপন</button>
  <div class="difflbl">কঠিনতা বাছুন</div>
- <div class="diff"><button onclick="setDiff(0,this)"><span class="dic" style="background:linear-gradient(145deg,#34d399,#059669)">💚</span><span class="dname">সহজ</span><small>ধীর · বেশি জীবন</small><span class="rpill">🍒 +100</span><span class="adline">▶ ১ বিজ্ঞাপন</span></button>
- <button class="sel" onclick="setDiff(1,this)"><span class="dic" style="background:linear-gradient(145deg,#fbbf24,#f59e0b)">⚡</span><span class="dname">মাঝারি</span><small>ক্লাসিক</small><span class="rpill">🍒 +150</span><span class="adline">▶ ১ বিজ্ঞাপন</span></button>
+ <div class="diff"><button onclick="setDiff(0,this)"><span class="dic" style="background:linear-gradient(145deg,#34d399,#059669)"><svg viewBox="0 0 24 24" width="28" height="28" fill="#fff" aria-hidden="true"><path d="M12 21s-7.5-4.7-10-9.3C.4 8.6 2.3 5 5.7 5c2 0 3.4 1.1 4.3 2.4h4c.9-1.3 2.3-2.4 4.3-2.4 3.4 0 5.3 3.6 3.7 6.7C19.5 16.3 12 21 12 21z" transform="scale(.92) translate(1,0)"/></svg></span><span class="dname">সহজ</span><small>ধীর · বেশি জীবন</small><span class="rpill">🍒 +100</span><span class="adline">▶ ১ বিজ্ঞাপন</span></button>
+ <button class="sel" onclick="setDiff(1,this)"><span class="dic" style="background:linear-gradient(145deg,#fbbf24,#f59e0b)"><svg viewBox="0 0 24 24" width="28" height="28" fill="#fff" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg></span><span class="dname">মাঝারি</span><small>ক্লাসিক</small><span class="rpill">🍒 +150</span><span class="adline">▶ ১ বিজ্ঞাপন</span></button>
  <button onclick="setDiff(2,this)"><span class="dic" style="background:linear-gradient(145deg,#f472b6,#db2777)">🔥</span><span class="dname">কঠিন</span><small>দ্রুত · কম জীবন</small><span class="rpill">🍒 +250</span><span class="adline">▶ ২ বিজ্ঞাপন</span></button></div>
  <div class="playrow"><button class="btn" id="playBtn" onclick="startGame()">▶ খেলুন</button>
  <button class="btn ghost" onclick="toast('🏆 This week লিডারবোর্ড প্রোফাইলে দেখুন')">🏆 This week</button></div>
@@ -3127,6 +3180,8 @@ function renderClaimBtn(){const b=$('claimBtn');if(!b)return;
     pending claim exists (openGame used to reset Play to ▶ খেলুন). */
  const _pb=$('playBtn'),_ov=$('startOverlay'),_ot=$('overlayTxt');
  if(_pb){_pb.classList.toggle('gated',amt>0);
+  _pb.style.display=amt>0?'none':'';
+  const _pr=_pb.closest('.playrow');if(_pr)_pr.classList.toggle('onlyweek',amt>0);
   if(amt>0)_pb.textContent='🎁 আগে ক্লেইম করুন';
   else if(_pb.textContent.indexOf('আগে ক্লেইম')>=0)_pb.textContent='▶ খেলুন';}
  if(_ov)_ov.classList.toggle('gated',amt>0);
