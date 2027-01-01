@@ -1602,11 +1602,13 @@ function render(){recomputeBal();
  document.querySelectorAll('#pg-profile .ach').forEach((el,i)=>
   el.classList.toggle('lock',!ach[i]));
 }
-function redeemPromo(){const code=$('promoIn').value.trim().toUpperCase();if(!code)return toast('কোড লিখুন 🎟️');
- if(localStorage.getItem('fp_promo_'+code))return toast('এই কোড আগেই ব্যবহার হয়েছে');
- if(code==='BLACKCHERRY'||code==='WELCOME'){localStorage.setItem('fp_promo_'+code,'1');
-  $('promoIn').value='';toast('🎉 ওয়েলকাম বোনাস '+ECON.welcome_bonus.toLocaleString()+' 🍒 আগেই ব্যালান্সে দেওয়া হয়েছে');}
- else toast('❌ ভুল কোড');}
+function redeemPromo(){const code=$('promoIn').value.trim().toUpperCase().replace(/[^A-Z0-9]/g,'');if(!code)return toast('কোড লিখুন 🎟️');
+ if(code==='BLACKCHERRY'||code==='WELCOME'){toast('🎉 ওয়েলকাম বোনাস '+ECON.welcome_bonus.toLocaleString()+' 🍒 আগেই ব্যালান্সে দেওয়া হয়েছে');return;}
+ /* Real redeem codes are claimed in the BOT (server ledger is the
+    truth, one claim per user) — deep-link there with the code. */
+ const link='https://t.me/BlackCherryPlayBot?start=redeem_'+code;
+ toast('🎟️ বটে যাচ্ছি, ওখানেই বোনাস যোগ হবে ইনশাআল্লাহ');
+ if(tg?.openTelegramLink)tg.openTelegramLink(link);else window.open(link,'_blank');}
 /* ===== THEME SAMPLES: tap a card to apply ===== */
 const THEMES=[
  {id:'bw',name:'১ Matte',sub:'Matte Black',prev:'linear-gradient(145deg,#26262c,#0c0c0e 72%)',bar:'linear-gradient(90deg,#fff,#9c9ca4)'},
