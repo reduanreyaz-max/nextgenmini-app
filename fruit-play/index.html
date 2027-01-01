@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- v20270101premium13 midnight-cherry --><html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<!-- v20270101premium14 midnight-cherry --><html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Black Cherry 🖤🍒</title><script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script src="https://app.miniempire.app/mads/sdk.js"></script>
 <script>/* Adsgram raw-error guard (2026-12-14): the SDK pops its own
@@ -1396,6 +1396,58 @@ body{padding-bottom:132px!important}
 #unlockModal .unlockcard{background:radial-gradient(300px 190px at 88% 0%,rgba(245,158,11,.4),transparent 58%),linear-gradient(145deg,#7c3aed,#581c87 58%,#2e1065)!important;border:1.5px solid rgba(251,191,36,.6)!important}
 #unlockModal .adchoices .btn{background:linear-gradient(135deg,#ec4899,#db2777 58%,#9d174d)!important;color:#fff!important;white-space:nowrap}
 #gameMsg{font-size:var(--fs-md)!important;line-height:1.5!important}
+
+/* ===== Premium14: owner screenshot 14:19 fixes =====
+   Root causes: hero title nowrap+60% ellipsis; .btn nowrap clipped
+   pending label; diff buttons flex:1 but min-width:auto + nowrap
+   adline forced row wider than sheet; openGame reset Play label
+   ignoring pending claim. */
+html,body{overflow-x:hidden!important;max-width:100%}
+#gameModal .sheet{padding:14px 14px 20px!important}
+#gameModal .herobanner{min-height:118px!important;padding:12px!important}
+#gameModal .herobanner h2{margin:10px 0 2px!important;max-width:64%!important;font-size:22px!important;line-height:1.15!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;text-align:left!important}
+#gameModal .herobanner .sub{max-width:64%!important;text-align:left!important}
+#gameModal #heroIcon{width:76px!important;height:76px!important;right:10px!important;bottom:8px!important}
+#gameModal .stats{margin-top:12px!important}
+#gameModal .stat{padding:8px 2px!important;min-width:0}
+#claimBtn{margin-top:12px!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;text-align:center!important;line-height:1.25!important;padding:10px 12px!important;min-height:48px}
+#gameModal .difflbl{margin:12px 2px 8px!important}
+#gameModal .diff{display:flex!important;gap:8px!important;width:100%}
+#gameModal .diff button{flex:1 1 0!important;min-width:0!important;min-height:132px!important;padding:10px 2px!important;overflow:hidden}
+#gameModal .diff .dic{width:44px!important;height:44px!important;border-radius:14px!important;font-size:20px!important;margin-bottom:6px!important}
+#gameModal .diff .dname{font-size:15px!important;max-width:100%}
+#gameModal .diff small{font-size:11px!important;max-width:100%}
+#gameModal .diff .rpill{font-size:13px!important;padding:3px 8px!important}
+#gameModal .diff .adline{font-size:11px!important;max-width:100%}
+.playrow{margin-top:12px!important;gap:8px!important}
+.playrow .btn{min-width:0;flex:1 1 0}
+#playBtn.gated{background:linear-gradient(145deg,#3f3f46,#18181b)!important;color:#fbbf24!important;border:1.5px dashed rgba(251,191,36,.75)!important;box-shadow:none!important;opacity:.92}
+#startOverlay.gated .bigplay{background:radial-gradient(circle at 35% 28%,#52525b,#27272a 60%,#09090b)!important;border-color:#fbbf24!important;box-shadow:0 16px 36px rgba(0,0,0,.6)!important}
+/* unlock sheet: reference proportions (~62% height, compact) */
+#unlockModal{align-items:flex-end!important}
+#unlockModal .sheet{width:100%!important;max-width:480px!important;max-height:68dvh!important;padding:16px 16px 20px!important;border-radius:26px 26px 0 0!important;overflow-y:auto!important}
+#unlockModal .sheet h2{font-size:20px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.2!important;margin:0 36px 4px!important}
+#unlockModal .sheet .sub{font-size:12px!important;line-height:1.4!important}
+#unlockModal .unlockcard{padding:16px 14px!important;margin:12px 0 10px!important;border-radius:22px!important}
+#unlockModal .unlockcard .heroMascot{display:none!important}
+#unlockMeta{font-size:11px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+#unlockModal #unlockAmt{font-size:44px!important;line-height:1.05!important;margin:4px 0 2px!important;white-space:nowrap}
+#unlockScore{font-size:13px;font-weight:700;opacity:.95}
+#unlockModal .lockpill{display:inline-block;margin-top:8px;padding:5px 14px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);font-size:12px;font-weight:800}
+#unlockProg{margin:6px 0!important;font-weight:800}
+#unlockModal .adchoices{display:flex;gap:8px;margin-top:8px}
+#unlockModal .adchoices .btn{flex:1 1 0;min-width:0;padding:12px 4px!important;font-size:14px!important}
+#unlockModal #unlockAdBtn,#unlockModal .sheet>.btn.ghost{width:100%;margin-top:8px!important}
+
+/* Premium14 tiles: reference proportion, clean SVG, small label */
+#pg-home .tiles{gap:8px!important;margin-top:12px!important}
+body[data-theme] #pg-home .tile{min-height:88px!important;height:88px;padding:10px 2px 8px!important;border-radius:20px!important;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-width:0}
+body[data-theme] #pg-home .tile .tic{width:52px!important;height:52px!important;border-radius:16px!important;margin:0!important;display:flex!important;align-items:center;justify-content:center;border:none!important;box-shadow:0 10px 20px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.55)!important}
+#pg-home .tile:nth-child(1) .tic{background:linear-gradient(145deg,#34d399,#059669)!important}
+#pg-home .tile:nth-child(2) .tic{background:linear-gradient(145deg,#2dd4bf,#0d9488)!important}
+#pg-home .tile:nth-child(3) .tic{background:linear-gradient(145deg,#fbbf24,#d97706)!important}
+#pg-home .tile:nth-child(4) .tic{background:linear-gradient(145deg,#a78bfa,#7c3aed)!important}
+#pg-home .tile b{font-size:13px!important;font-weight:700!important;letter-spacing:0!important;text-shadow:none!important;white-space:nowrap!important;line-height:1.15!important}
 </style></head><body><script>/* Midnight migration v2: force once for everyone */try{if(!localStorage.getItem('fp_theme_midnight20270101b')){localStorage.setItem('fp_theme_midnight20270101b','1');localStorage.setItem('fp_theme','midnight');}var _t=localStorage.getItem('fp_theme');document.body.dataset.theme=['midnight','bw','pink'].indexOf(_t)>=0?_t:'midnight';}catch(e){document.body.dataset.theme='midnight';}</script>
 <div class="orb a"></div><div class="orb b"></div><div class="orb c"></div>
 <div id="forceJoin" role="dialog" aria-label="চ্যানেল জয়েন">
@@ -1436,10 +1488,10 @@ body{padding-bottom:132px!important}
  <button class="btn" id="demoPlay" onclick="go('games',document.querySelector('nav .center'))">গেম খেলুন</button>
  <button class="btn" id="homeScreenBtn" style="width:100%;margin:12px 0;font-size:17px;padding:16px" onclick="addHomeScreen()">🏠 হোম স্ক্রিনে যোগ করুন</button>
  <div class="tiles">
-  <div class="tile glass" onclick="go('tasks',document.querySelector('[data-pg=tasks]'))"><div class="tic">📋</div><b>টাস্ক</b></div>
-  <div class="tile glass" onclick="go('friends',document.querySelector('[data-pg=friends]'))"><div class="tic">👥</div><b>রেফার</b></div>
-  <div class="tile glass" onclick="go('profile',document.querySelector('[data-pg=profile]'))"><div class="tic">💸</div><b>উইথড্র</b></div>
-  <div class="tile glass" onclick="openHistory()"><div class="tic">🧾</div><b>ইতিহাস</b></div></div>
+  <div class="tile glass" onclick="go('tasks',document.querySelector('[data-pg=tasks]'))"><div class="tic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4a3 3 0 0 1 6 0"/><path d="m9 14 2 2 4-4"/></svg></div><b>টাস্ক</b></div>
+  <div class="tile glass" onclick="go('friends',document.querySelector('[data-pg=friends]'))"><div class="tic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5S13.9 16 14.5 19"/><path d="M16 5.4a3.2 3.2 0 0 1 0 5.9M17.8 14.7c1.5.7 2.4 2.1 2.7 4.3"/></svg></div><b>রেফার</b></div>
+  <div class="tile glass" onclick="go('profile',document.querySelector('[data-pg=profile]'))"><div class="tic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v10"/><path d="m7 9 5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></div><b>উইথড্র</b></div>
+  <div class="tile glass" onclick="openHistory()"><div class="tic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 1 1 2.5 6"/><path d="M3.5 12H8M3.5 7v5"/><path d="M12 8v4l3 2"/></svg></div><b>ইতিহাস</b></div></div>
  <div class="promorow glass"><b>🎟️ প্রোমো কোড</b>
   <div class="prow" style="margin-top:11px"><input id="promoIn" placeholder="কোড লিখুন (যেমন BLACKCHERRY)">
   <button class="btn" onclick="redeemPromo()">রিডিম</button></div></div>
@@ -1639,8 +1691,11 @@ body{padding-bottom:132px!important}
  <h2 style="font-family:Outfit">আপনার পুরস্কার আনলক করুন</h2>
  <p class="sub">ছোট্ট বিজ্ঞাপন দেখলেই পুরস্কার ব্যালেন্সে যাবে ইনশাআল্লাহ</p>
  <div class="unlockcard"><div class="heroMascot mascot-slot"></div>
+ <div id="unlockMeta">🎮 Cherry Run</div>
  <h2 id="unlockAmt" style="font-family:Outfit;margin-top:6px">+2,500 🍒</h2>
- <p class="sub" id="unlockSub">🔓 আপনার অপেক্ষায়</p></div>
+ <div id="unlockScore"></div>
+ <p class="sub" id="unlockSub">📺 বিজ্ঞাপন শেষ করলেই ব্যালেন্সে যাবে</p>
+ <span class="lockpill">🔒 আপনার অপেক্ষায়</span></div>
  <p class="sub" id="unlockProg">2-এর মধ্যে 0 বিজ্ঞাপন দেখা হয়েছে</p>
  <p class="sub" style="font-weight:700">📺 ৩টা বিজ্ঞাপন থেকে যেকোনো ১টায় চাপ দিয়ে পুরোটা দেখুন — পুরো দেখলেই যাচাই হবে ✅ মাঝপথে বন্ধ করলে যাচাই হবে না ❌</p>
  <div class="adchoices">
@@ -1648,7 +1703,7 @@ body{padding-bottom:132px!important}
   <button class="btn" onclick="unlockAd('miniads')">▶ বিজ্ঞাপন ২</button>
   <button class="btn" onclick="unlockAd('miniads')">▶ বিজ্ঞাপন ৩</button></div>
  <button class="btn ghost" id="unlockAdBtn" style="width:100%;margin-top:10px" disabled>👆 উপরের ৩টা থেকে ১টা বাছুন</button>
- <button class="btn ghost" style="width:100%;margin-top:10px" onclick="closeM('unlockModal')">পরে জন্য রাখুন</button></div></div>
+ <button class="btn ghost" style="width:100%;margin-top:10px" onclick="closeM('unlockModal');renderClaimBtn()">পরে জন্য রাখুন</button></div></div>
 
 <div class="modal" id="howModal"><div class="sheet"><button class="x" type="button" aria-label="বন্ধ করুন" onclick="closeM('howModal')">✕</button>
  <div class="herobanner" style="min-height:92px"><span class="tagchip">🎮 আর্কেড</span>
@@ -3051,8 +3106,17 @@ function renderClaimBtn(){const b=$('claimBtn');if(!b)return;
  b.classList.toggle('claimready',amt>0);
  b.classList.toggle('pendingclaim',amt>0);
  b.textContent=amt>0
-  ?'🎁 অপেক্ষমাণ ক্লেইম 🍒 +'+amt+' · ক্লেইমে '+need+' বিজ্ঞাপন'
-  :'🎁 পুরস্কার ক্লেইম করুন 🍒 +'+diffReward[diff]+' · ক্লেইমে '+diffAds[diff]+' বিজ্ঞাপন';}
+  ?'🎁 অপেক্ষমাণ +'+amt+' 🍒 · '+need+' বিজ্ঞাপন'
+  :'🎁 পুরস্কার ক্লেইম করুন 🍒 +'+diffReward[diff]+' · ক্লেইমে '+diffAds[diff]+' বিজ্ঞাপন';
+ /* Premium14 gate: Play/overlay unmistakably claim-first while a
+    pending claim exists (openGame used to reset Play to ▶ খেলুন). */
+ const _pb=$('playBtn'),_ov=$('startOverlay'),_ot=$('overlayTxt');
+ if(_pb){_pb.classList.toggle('gated',amt>0);
+  if(amt>0)_pb.textContent='🎁 আগে ক্লেইম করুন';
+  else if(_pb.textContent.indexOf('আগে ক্লেইম')>=0)_pb.textContent='▶ খেলুন';}
+ if(_ov)_ov.classList.toggle('gated',amt>0);
+ if(_ot){if(amt>0)_ot.textContent='🎁 আগে ক্লেইম করুন';
+  else if(_ot.textContent.indexOf('আগে ক্লেইম')>=0)_ot.textContent='খেলা শুরু করতে চাপুন';}}
 function setDiff(d,btn){if(pendingClaim()&&paidLeft()>0){
   toast('🎁 আগে আগের পুরস্কার ক্লেইম করুন — তারপর পরের গেম');renderClaimBtn();return;}
  diff=d;document.querySelectorAll('.diff button').forEach(b=>b.classList.remove('sel'));
@@ -3066,7 +3130,7 @@ function openGame(id){if(window.__cleanup3d)window.__cleanup3d();cv.ontouchstart
  $('stBest').textContent=localStorage.getItem('best_'+id)||0;
  $('gameMsg').textContent='▶️ খেলা শুরু করতে বড় বাটনে বা স্ক্রিনে চাপুন';
  $('playBtn').textContent='▶ খেলুন';buildPad(id);
- $('overlayTxt').textContent='খেলা শুরু করতে চাপুন';
+ $('overlayTxt').textContent='খেলা শুরু করতে চাপুন';renderClaimBtn();
  $('startOverlay').style.display='flex';
  $('gameModal').classList.add('on');
  document.querySelector('#gameModal .sheet').scrollTop=0;
@@ -3118,9 +3182,11 @@ function openHow(){$('howTitle').textContent=(cur?cur.name:'Cherry Run')+' ক�
 function claimReward(){if(gameBase<=0)return toast('আগে গেম খেলুন — পুরস্কার বিজ্ঞাপন দেখলেই মিলবে 🎮');
  if(paidLeft()<=0)return toast('আজকের গেম সীমা শেষ ('+gameLimit()+'টা) · Daily game limit reached — রেফারেল বাড়ালে সীমা বাড়বে, কাল আবার 🌙');
  unlockAds=0;unlockNeed=(pendingClaim()&&+pendingClaim().need)||diffAds[diff];unlockAmt=gameBase;hap('medium');
- $('unlockAmt').textContent='+'+unlockAmt+' 🍒';
+ $('unlockAmt').textContent='🍒 +'+unlockAmt;
+ $('unlockMeta').textContent='🎮 '+(cur?cur.name:'')+' · '+['সহজ','মাঝারি','কঠিন'][diff];
+ $('unlockScore').textContent=score>0?('স্কোর '+score+'। দারুণ!'):'';
  $('unlockSub').textContent='📺 '+unlockNeed+' বিজ্ঞাপন শেষ করলেই +'+unlockAmt+' 🍒 ব্যালেন্সে যাবে';
- $('unlockProg').textContent=unlockNeed+'-এর মধ্যে 0 বিজ্ঞাপন যাচাই হয়েছে';
+ $('unlockProg').textContent='0/'+unlockNeed+' বিজ্ঞাপন দেখা হয়েছে';
  $('unlockAdBtn').textContent='👆 ৩টা থেকে ১টা বাছুন (১/'+unlockNeed+')';
  $('unlockModal').classList.add('on');}
 function unlockAd(net){if(adBusyCheck())return toast('⏳ বিজ্ঞাপন চলছে — শেষ হলে আবার চাপুন');
@@ -3134,13 +3200,13 @@ function unlockAd(net){if(adBusyCheck())return toast('⏳ বিজ্ঞাপ�
    return adFailToast();}
   countCompletedAd();unlockAds++;setGameGate(false);
   recordHist('ad',(NET_NAME[lastAdNet]||'বিজ্ঞাপন')+' পুরো দেখা — গেম পুরস্কার আনলক ('+unlockAds+'/'+unlockNeed+')',0);
-  $('unlockProg').textContent=unlockNeed+'-এর মধ্যে '+unlockAds+' বিজ্ঞাপন যাচাই হয়েছে ✅';
+  $('unlockProg').textContent=unlockAds+'/'+unlockNeed+' বিজ্ঞাপন দেখা হয়েছে ✅';
   if(unlockAds>=unlockNeed){
    add(unlockAmt,'game','গেম পুরস্কার'+(cur?' — '+cur.name:''));usePaidTurn();gameBase=0;clearPendingClaim();renderClaimBtn();confetti();hap('heavy');
    toast('✅ +'+unlockAmt.toLocaleString()+' 🍒 যোগ হয়েছে · ব্যালেন্স '+bal.toLocaleString()+' 🍒');
    $('unlockSub').textContent='✅ ব্যালেন্সে যোগ হয়েছে! মোট +'+unlockAmt+' 🍒';
    $('unlockAdBtn').textContent='✅ নেওয়া হয়েছে';
-   renderClaimBtn();
+   $('playBtn').textContent='🔁 আবার খেলুন';renderClaimBtn();
    setTimeout(()=>closeM('unlockModal'),900);}
   else{$('unlockSub').textContent='✅ '+unlockAds+'/'+unlockNeed+' বিজ্ঞাপন শেষ — আরেকটা দেখলেই +'+unlockAmt+' 🍒';
    $('unlockAdBtn').textContent='👆 আবার ৩টা থেকে ১টা বাছুন ('+(unlockAds+1)+'/'+unlockNeed+')';}});}
@@ -5554,7 +5620,7 @@ try{if(typeof LANG_PHRASES!=='undefined'){Object.assign(LANG_PHRASES,{
 "শুভ সকাল":"Good Morning","শুভ দুপুর":"Good Afternoon","শুভ সন্ধ্যা":"Good Evening",
 "বট ব্যালেন্স":"Bot Balance","সিঙ্ক বাকি":"Sync pending","যাচাই শেষে যোগ হবে":"will be added after verification",
 "চলছে":"Running","সিঙ্ক":"Sync","জিতুন সর্বোচ্চ":"Win up to","বট":"Bot",
-"অপেক্ষমাণ ক্লেইম":"Pending claim","আগে ক্লেইম করুন":"Claim first",
+"অপেক্ষমাণ ক্লেইম":"Pending claim","আগে ক্লেইম করুন":"Claim first","অপেক্ষমাণ":"Pending","দারুণ":"Great",
 "বিজ্ঞাপন দেখলেই +":"ads to get +","বিজ্ঞাপন দেখলেই":"watch ads to get","দেখলেই":"to get"});
 _langSorted = Object.entries(LANG_PHRASES).sort((a,b)=>b[0].length-a[0].length);
 if(typeof curLang!=='undefined'&&curLang==='en'&&typeof applyLang==='function')applyLang();}}catch(e){}
