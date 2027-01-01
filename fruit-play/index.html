@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- v20270101premium4 midnight-cherry --><html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<!-- v20270101premium5 midnight-cherry --><html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Black Cherry 🖤🍒</title><script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script src="https://app.miniempire.app/mads/sdk.js"></script>
 <script>/* Adsgram raw-error guard (2026-12-14): the SDK pops its own
@@ -1144,6 +1144,27 @@ body{padding-bottom:118px!important}
 nav .center{border-radius:50%!important;flex:0 0 64px!important}
 body[data-theme="midnight"] nav button.on{border-radius:16px}
 body[data-theme="midnight"] nav .center.on{border-radius:50%!important}
+
+/* Owner 2027-01-01 13:12 premium5: BLACK fat STATIC cherry + unique game icons */
+.mascot,.balMascot svg,.heroMascot,.gcard .emo{animation:none!important}
+.mascot-slot *{animation:none!important}
+.mascot-slot .m-flip,.mascot-slot .shades,.mascot-slot .winkeye,.mascot-slot .eyeL{transform:none!important}
+.mascot-slot .tongue,.mascot-slot .mouthO,.mascot-slot .brows,.mascot-slot .shadeSpark{opacity:0!important}
+.mascotWrap{width:148px!important;height:148px!important;right:2px!important;top:4px!important}
+.mascot{width:148px!important;height:148px!important}
+.mascot svg,.balMascot svg,.heroMascot svg{width:100%!important;height:100%!important;display:block}
+.balMascot{width:150px!important;height:150px!important;right:0!important;top:2px!important}
+.heroMascot{width:132px!important;height:132px!important}
+.avatar{width:64px!important;height:64px!important}
+.avatar svg{width:54px!important;height:54px!important}
+nav .center svg{width:42px!important;height:42px!important}
+.hub svg{width:100%!important;height:100%!important}
+#pg-home .gcard .emo,.gcard .emo{filter:drop-shadow(0 10px 16px rgba(0,0,0,.45))!important}
+.gcard .emo svg{width:64px;height:64px;display:block}
+#heroIcon{position:absolute;right:14px;bottom:6px;width:88px;height:88px;z-index:1;pointer-events:none}
+#heroIcon svg{width:100%;height:100%;display:block;filter:drop-shadow(0 12px 20px rgba(0,0,0,.55))}
+.herobanner::after{display:none!important}
+.herobanner h2,.herobanner .sub{max-width:calc(100% - 104px)}
 </style></head><body><script>/* Midnight migration v2: force once for everyone */try{if(!localStorage.getItem('fp_theme_midnight20270101b')){localStorage.setItem('fp_theme_midnight20270101b','1');localStorage.setItem('fp_theme','midnight');}var _t=localStorage.getItem('fp_theme');document.body.dataset.theme=['midnight','bw','light','pink'].indexOf(_t)>=0?_t:'midnight';}catch(e){document.body.dataset.theme='midnight';}</script>
 <div class="orb a"></div><div class="orb b"></div><div class="orb c"></div>
 <div id="forceJoin" role="dialog" aria-label="চ্যানেল জয়েন">
@@ -1349,7 +1370,7 @@ body[data-theme="midnight"] nav .center.on{border-radius:50%!important}
 
 <div class="modal" id="gameModal"><div class="sheet"><button class="x" type="button" aria-label="বন্ধ করুন" onclick="closeGame()">✕</button>
  <div class="herobanner hero-run" id="heroBanner"><button class="howbtn" id="howBtn" onclick="openHow()">✦ কীভাবে খেলবেন</button>
- <span class="tagchip">🎮 আর্কেড</span><span id="gameHero" style="display:none"></span>
+ <span class="tagchip">🎮 আর্কেড</span><span id="gameHero" style="display:none"></span><span id="heroIcon"></span>
  <h2 id="gameTitle" style="font-family:Outfit"></h2>
  <p class="sub" id="gameHow" style="margin-bottom:4px"></p></div>
  <div class="stats"><div class="stat glass"><b id="stBest">0</b><small>সেরা স্কোর</small></div>
@@ -1800,22 +1821,22 @@ function showDemoAd(rewarded){
 }
 </script>
 <script>
-/* Black Cherry mascot — black cherry wearing MOVING sunglasses (original SVG) */
+/* Black Cherry mascot — fat glossy BLACK cherry, sunglasses, STATIC (owner 2027-01-01) */
 let mascotN=0;
 function mascotSVG(){const n=++mascotN;return `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
 <defs><radialGradient id="cg${n}" cx="35%" cy="28%" r="82%">
-<stop offset="0%" stop-color="#fda4af"/><stop offset="34%" stop-color="#e11d48"/><stop offset="72%" stop-color="#9f1239"/><stop offset="100%" stop-color="#4c0519"/></radialGradient>
+<stop offset="0%" stop-color="#5b6472"/><stop offset="30%" stop-color="#23262e"/><stop offset="68%" stop-color="#111318"/><stop offset="100%" stop-color="#050507"/></radialGradient>
 <linearGradient id="lens${n}" x1="0" y1="0" x2="1" y2="1">
 <stop offset="0%" stop-color="#3d414c"/><stop offset="34%" stop-color="#050506"/><stop offset="72%" stop-color="#17181d"/><stop offset="100%" stop-color="#4a1028"/></linearGradient>
 <linearGradient id="rim${n}" x1="0" y1="0" x2="1" y2="0">
 <stop offset="0%" stop-color="#ffffff"/><stop offset="52%" stop-color="#ffd6e7"/><stop offset="100%" stop-color="#ff5c8a"/></linearGradient>
 <clipPath id="lc${n}"><path d="M11 53 Q33 46 55 54 L50 79 Q32 88 18 79 Q9 68 11 53Z"/><path d="M109 53 Q87 46 65 54 L70 79 Q88 88 102 79 Q111 68 109 53Z"/></clipPath></defs>
 <g class="m-flip">
-<path d="M60 33 Q66 18 80 13" stroke="#65a30d" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M80 13 Q96 6 104 16 Q94 27 80 20Z" fill="#22c55e"/><ellipse cx="60" cy="31" rx="7" ry="3" fill="rgba(255,255,255,.35)"/>
-<circle cx="60" cy="72" r="42" fill="url(#cg${n})" stroke="rgba(255,255,255,.45)" stroke-width="1.5"/>
-<ellipse cx="41" cy="49" rx="14" ry="8" fill="rgba(255,255,255,.55)" transform="rotate(-28 41 49)"/>
+<path d="M60 32 Q66 17 80 12" stroke="#365314" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M80 12 Q97 5 105 15 Q94 27 80 19Z" fill="#16281a" stroke="#4ade80" stroke-width="1.6"/><ellipse cx="60" cy="31" rx="7" ry="3" fill="rgba(255,255,255,.35)"/>
+<ellipse cx="60" cy="74" rx="47" ry="44" fill="url(#cg${n})" stroke="rgba(192,132,252,.8)" stroke-width="2"/>
+<ellipse cx="40" cy="50" rx="16" ry="9" fill="rgba(255,255,255,.75)" transform="rotate(-28 40 50)"/><ellipse cx="60" cy="112" rx="30" ry="5" fill="rgba(192,132,252,.25)"/>
 <ellipse cx="82" cy="102" rx="16" ry="6" fill="rgba(255,255,255,.14)" transform="rotate(-18 82 102)"/>
-<circle cx="34" cy="91" r="6" fill="rgba(255,107,157,.42)"/><circle cx="86" cy="91" r="6" fill="rgba(255,107,157,.42)"/>
+<circle cx="32" cy="93" r="7.5" fill="rgba(255,107,157,.65)"/><circle cx="88" cy="93" r="7.5" fill="rgba(255,107,157,.65)"/>
 <g class="brows" stroke="#fff" stroke-width="3.4" stroke-linecap="round" fill="none">
 <path d="M25 48 L43 43"/><path d="M95 48 L77 43"/></g>
 <g class="eyeL"><ellipse cx="34" cy="66" rx="8" ry="10" fill="#fff"/><ellipse cx="34" cy="67" rx="4" ry="5.4" fill="#060607"/><circle cx="35.6" cy="64.4" r="1.5" fill="#fff"/></g>
@@ -2731,21 +2752,22 @@ function forfeitWheel(){if(wheelClaiming)return;
  wheelPending={prize:0,ads:0};saveWheelPending();renderWheelClaim();
  toast('পুরস্কার বাদ দেওয়া হয়েছে');hap();}
 /* ===== Games ===== */
+const GAME_ICONS={run:`<svg viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'><path d='M2 26h14M0 36h12M4 46h10' stroke='#ffffff' stroke-width='4' stroke-linecap='round'/><ellipse cx='32' cy='40' rx='19' ry='17' fill='#14161c' stroke='rgba(192,132,252,.9)' stroke-width='2'/><ellipse cx='25' cy='31' rx='6' ry='3.4' fill='rgba(255,255,255,.8)' transform='rotate(-28 25 31)'/><circle cx='21' cy='47' r='3' fill='rgba(255,107,157,.7)'/><circle cx='43' cy='47' r='3' fill='rgba(255,107,157,.7)'/><path d='M32 24 Q35 15 43 12' stroke='#365314' stroke-width='3' fill='none' stroke-linecap='round'/><path d='M43 12 Q52 8 56 13 Q50 19 43 16Z' fill='#16281a' stroke='#4ade80' stroke-width='1.2'/><path d='M18 58h34' stroke='#fff' stroke-width='3' stroke-linecap='round' stroke-dasharray='6 5'/><path d='M40 52l10-3 6 4-2 4H42z' fill='#fff'/><path d='M40 57h14' stroke='#e11d48' stroke-width='3' stroke-linecap='round'/></svg>`,space:`<svg viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'><path d='M32 3c8 7 11 16 11 27l-11 8-11-8c0-11 3-20 11-27z' fill='#e5e7eb' stroke='#8b5cf6' stroke-width='2.5'/><path d='M21 30L9 46l13-3zM43 30l12 16-13-3z' fill='#ec4899'/><circle cx='32' cy='22' r='8' fill='#14161c' stroke='#22d3ee' stroke-width='2.5'/><ellipse cx='29' cy='19' rx='3' ry='1.8' fill='rgba(255,255,255,.85)' transform='rotate(-28 29 19)'/><circle cx='27' cy='26' r='1.8' fill='rgba(255,107,157,.8)'/><circle cx='37' cy='26' r='1.8' fill='rgba(255,107,157,.8)'/><path d='M26 40h12l-6 15z' fill='#f59e0b'/><path d='M29 40h6l-3 9z' fill='#fde68a'/><path d='M8 12l1.5 3.5L13 17l-3.5 1.5L8 22l-1.5-3.5L3 17l3.5-1.5zM54 6l1.2 2.8L58 10l-2.8 1.2L54 14l-1.2-2.8L50 10l2.8-1.2z' fill='#fde68a'/></svg>`,shooter:`<svg viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'><circle cx='48' cy='16' r='12' fill='none' stroke='#fff' stroke-width='3'/><circle cx='48' cy='16' r='7' fill='none' stroke='#fbbf24' stroke-width='3'/><circle cx='48' cy='16' r='2.6' fill='#e11d48'/><path d='M6 34h30l4-6h10v9H38l-3 6H24l3 13H16l-4-13H6z' fill='#ec4899' stroke='#fbbf24' stroke-width='2.5' stroke-linejoin='round'/><ellipse cx='20' cy='38' rx='7' ry='6' fill='#14161c' stroke='rgba(192,132,252,.9)' stroke-width='1.8'/><ellipse cx='17.5' cy='35.5' rx='2.4' ry='1.3' fill='rgba(255,255,255,.85)' transform='rotate(-28 17.5 35.5)'/><path d='M52 33h8M54 40h6' stroke='#fde68a' stroke-width='3.4' stroke-linecap='round'/></svg>`,tap:`<svg viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'><circle cx='32' cy='38' r='27' fill='none' stroke='rgba(255,255,255,.55)' stroke-width='3'/><circle cx='32' cy='38' r='21' fill='none' stroke='rgba(251,191,36,.8)' stroke-width='3'/><ellipse cx='32' cy='40' rx='19' ry='17' fill='#14161c' stroke='rgba(192,132,252,.9)' stroke-width='2'/><ellipse cx='25' cy='31' rx='6' ry='3.4' fill='rgba(255,255,255,.8)' transform='rotate(-28 25 31)'/><circle cx='21' cy='47' r='3' fill='rgba(255,107,157,.7)'/><circle cx='43' cy='47' r='3' fill='rgba(255,107,157,.7)'/><path d='M32 24 Q35 15 43 12' stroke='#365314' stroke-width='3' fill='none' stroke-linecap='round'/><path d='M43 12 Q52 8 56 13 Q50 19 43 16Z' fill='#16281a' stroke='#4ade80' stroke-width='1.2'/><path d='M50 6l2.2 4.8 5.3.6-3.9 3.6 1 5.2L50 17.6l-4.6 2.6 1-5.2-3.9-3.6 5.3-.6z' fill='#fbbf24' stroke='#fff7ed' stroke-width='1.2'/><path d='M46 44l9 12-5 1-2 5-4-2 1-6-5-3z' fill='#fff' stroke='#9f1239' stroke-width='1.6' stroke-linejoin='round'/></svg>`,memory:`<svg viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'><rect x='6' y='12' width='26' height='38' rx='6' fill='#0f766e' stroke='#5eead4' stroke-width='2.5' transform='rotate(-7 19 31)'/><rect x='32' y='12' width='26' height='38' rx='6' fill='#fff' stroke='#fbbf24' stroke-width='2.5' transform='rotate(7 45 31)'/><ellipse cx='19' cy='33' rx='8' ry='7' fill='#14161c' stroke='rgba(192,132,252,.9)' stroke-width='1.8'/><ellipse cx='16.5' cy='29.5' rx='2.6' ry='1.4' fill='rgba(255,255,255,.85)' transform='rotate(-28 16.5 29.5)'/><path d='M45 22l3 6.4 7 .8-5.2 4.8 1.4 6.9L45 37.4l-6.2 3.5 1.4-6.9L35 29.2l7-.8z' fill='#f59e0b'/><circle cx='14' cy='47' r='1.8' fill='rgba(255,107,157,.8)'/><circle cx='24' cy='47' r='1.8' fill='rgba(255,107,157,.8)'/></svg>`,quiz:`<svg viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'><path d='M10 8h38a6 6 0 016 6v26a6 6 0 01-6 6H26l-12 10v-10h-4a6 6 0 01-6-6V14a6 6 0 016-6z' fill='#fff' stroke='#d97706' stroke-width='2.5' stroke-linejoin='round'/><text x='29' y='40' font-family='sans-serif' font-size='30' font-weight='900' fill='#92400e' text-anchor='middle'>অ</text><circle cx='52' cy='46' r='11' fill='#14161c' stroke='#fbbf24' stroke-width='2.5'/><text x='52' y='53' font-family='sans-serif' font-size='16' font-weight='900' fill='#fde68a' text-anchor='middle'>?</text></svg>`};
 const GAMES=[
- {id:'run',name:'Cherry Run',emo:'🏃',max:250,grad:'linear-gradient(150deg,#f59e0b,#ea580c 55%,#9a3412)',badge:'🔥 হট',
+ {id:'run',icon:GAME_ICONS.run,name:'Cherry Run',emo:'🍒',max:250,grad:'linear-gradient(150deg,#f59e0b,#ea580c 55%,#9a3412)',badge:'🔥 হট',
   how:'👆 সোয়াইপ — লেন · লাফ · স্লাইড — 🍒 আর 🧲⚡🛡️⭐ পাওয়ার-আপ নিন!'},
- {id:'space',name:'Space Blaster',emo:'🚀',max:250,grad:'linear-gradient(150deg,#8b5cf6,#4c1d95 60%,#1e1b4b)',badge:'✨ নতুন',
+ {id:'space',icon:GAME_ICONS.space,name:'Space Blaster',emo:'🍒',max:250,grad:'linear-gradient(150deg,#8b5cf6,#4c1d95 60%,#1e1b4b)',badge:'✨ নতুন',
   how:'👆 আঙুল টেনে জাহাজ নাড়ান — বস জাহাজ মারলে ✖️2/✖️3 পাওয়ার!'},
- {id:'shooter',name:'Cherry Shooter',emo:'🔫',max:250,grad:'linear-gradient(150deg,#ec4899,#9d174d 60%,#500724)',badge:'✨ নতুন',
+ {id:'shooter',icon:GAME_ICONS.shooter,name:'Cherry Shooter',emo:'🔫',max:250,grad:'linear-gradient(150deg,#ec4899,#9d174d 60%,#500724)',badge:'✨ নতুন',
   how:'👆 বাম আঙুল হাঁটা · ডান আঙুল গুলি টা টা টা — বস ওয়েভে বড় ভিলেন!'},
- {id:'tap',name:'চেরি ট্যাপ',emo:'🍒',max:250,grad:'linear-gradient(150deg,#fb7185,#e11d48 60%,#881337)',badge:'',
+ {id:'tap',icon:GAME_ICONS.tap,name:'চেরি ট্যাপ',emo:'🍒',max:250,grad:'linear-gradient(150deg,#fb7185,#e11d48 60%,#881337)',badge:'',
   how:'১৫ সেকেন্ডে যত পারো চেরিতে ট্যাপ করুন!'},
- {id:'memory',name:'মেমোরি ম্যাচ',emo:'🧠',max:250,grad:'linear-gradient(150deg,#2dd4bf,#0f766e 60%,#042f2e)',badge:'',
+ {id:'memory',icon:GAME_ICONS.memory,name:'মেমোরি ম্যাচ',emo:'🧠',max:250,grad:'linear-gradient(150deg,#2dd4bf,#0f766e 60%,#042f2e)',badge:'',
   how:'কার্ড উল্টে একই জোড়া মেলান — কম চালে শেষ করলে বেশি পুরস্কার!'},
- {id:'quiz',name:'বাংলা কুইজ',emo:'❓',max:250,grad:'linear-gradient(150deg,#fbbf24,#d97706 60%,#78350f)',badge:'',
+ {id:'quiz',icon:GAME_ICONS.quiz,name:'বাংলা কুইজ',emo:'❓',max:250,grad:'linear-gradient(150deg,#fbbf24,#d97706 60%,#78350f)',badge:'',
   how:'৫টা প্রশ্নের সঠিক উত্তর দিন — যত সঠিক, তত বেশি পুরস্কার'}];
 function card(g){return `<div class="gcard glass" style="background:${g.grad}" onclick="openGame('${g.id}')">
- ${g.badge?`<span class="badge">${g.badge}</span>`:''}<div class="emo">${g.emo}</div>
+ ${g.badge?`<span class="badge">${g.badge}</span>`:''}<div class="emo">${g.icon}</div>
  <h3>${g.name}</h3><p>+${g.max} পর্যন্ত জিতুন 🍒</p><span class="play">▶</span></div>`;}
 $('gameCards').innerHTML=GAMES.map(card).join('');$('gameCards2').innerHTML=GAMES.map(card).join('');
 let cur=null,diff=1,raf=null,score=0,playing=false,lastT=0;
@@ -2789,7 +2811,7 @@ function setDiff(d,btn){if(pendingClaim()&&paidLeft()>0){
  btn.classList.add('sel');gameBase=0;$('stMax').textContent='+'+diffReward[d];
  $('claimBtn').textContent='🎁 পুরস্কার ক্লেইম করুন 🍒 +'+diffReward[d]+' · '+diffAds[d]+' বিজ্ঞাপন';hap();
  if(cur&&!playing)drawIdle();}
-function openGame(id){if(window.__cleanup3d)window.__cleanup3d();cv.ontouchstart=cv.ontouchmove=cv.ontouchend=cv.onmousemove=cv.onclick=null;cur=GAMES.find(g=>g.id===id);cv.width=400;cv.height=380;ctx.setTransform(1,0,0,1,0,0);$('gameHero').textContent=cur.emo;
+function openGame(id){if(window.__cleanup3d)window.__cleanup3d();cv.ontouchstart=cv.ontouchmove=cv.ontouchend=cv.onmousemove=cv.onclick=null;cur=GAMES.find(g=>g.id===id);cv.width=400;cv.height=380;ctx.setTransform(1,0,0,1,0,0);$('gameHero').innerHTML=cur.icon;$('heroIcon').innerHTML=cur.icon;
  $('heroBanner').className='herobanner hero-'+id;$('heroBanner').dataset.emo=cur.emo;$('gameTitle').textContent=cur.name;$('gameHow').textContent=cur.how;$('stMax').textContent='+'+diffReward[diff];renderPaid();gameBase=0;
  const _pq=pendingClaim();if(_pq){gameBase=+_pq.amt;diff=+_pq.diff||diff;}
  renderClaimBtn();
@@ -2808,7 +2830,7 @@ function drawIdle(){ctx.clearRect(0,0,400,380);
  ctx.fillStyle=gr;ctx.fillRect(0,0,400,380);
  if(cur.id==='run')drawCherry(200,168,1.5,false,performance.now()/160,false);
  else if(cur.id==='shooter')drawShooterHero(200,172,44,-0.55,performance.now());
- else{ctx.font='92px serif';ctx.textAlign='center';ctx.fillText(cur.emo,200,205);}
+ else{const _im=new Image();_im.onload=()=>{if(cur&&!playing){ctx.drawImage(_im,124,84,152,152);ctx.fillStyle='#fff';ctx.font='700 19px sans-serif';ctx.textAlign='center';ctx.fillText(cur.how.split('—')[0],200,268);}};_im.src='data:image/svg+xml;utf8,'+encodeURIComponent(cur.icon);}
  ctx.fillStyle='#fff';ctx.font='700 19px sans-serif';ctx.fillText(cur.how.split('—')[0],200,268);}
 function endGame(pts,msg){playing=false;cancelAnimationFrame(raf);if(window.__cleanup3d)window.__cleanup3d();document.body.classList.remove('fs');hap('heavy');
  const best=+localStorage.getItem('best_'+cur.id)||0;
@@ -2927,14 +2949,11 @@ function buildPad(id){const pad=$('pad');pad.innerHTML='';pad.className='pad';} 
 let runIn={};
 function viewH(){return Math.round(Math.max(620,Math.min(920,400*innerHeight/Math.max(1,innerWidth))));}
 function drawCherry(x,y,s,duck,phase,jumping){
- const r=34*s,h=duck?0.66:1,sw=Math.sin(phase);
- const nowMs=performance.now(),flipCyc=(nowMs/1000)%14;
- let flipA=0,flipHop=0;
- if(!duck&&flipCyc>9&&flipCyc<10){const fp=(flipCyc-9)/1;
-  flipA=-fp*Math.PI*2;flipHop=Math.sin(fp*Math.PI)*46*s;}
+ const r=39*s,h=duck?0.66:1,sw=Math.sin(phase);
+ const nowMs=performance.now();const flipA=0,flipHop=0; /* owner: no spin/flip */
  ctx.save();ctx.translate(x,y-flipHop);ctx.rotate(flipA);ctx.scale(1,h);
  /* tiny arms only — reference cherry glides, no running legs */
- ctx.strokeStyle='#fda4af';ctx.lineWidth=6*s;ctx.lineCap='round';
+ ctx.strokeStyle='#f9a8d4';ctx.lineWidth=6*s;ctx.lineCap='round';
  const aSway=Math.sin(phase*0.7)*4*s;
  ctx.beginPath();
  ctx.moveTo(-r*0.84,2*s);ctx.quadraticCurveTo(-r*1.08,12*s,-r*0.98,20*s+aSway);
@@ -2943,15 +2962,15 @@ function drawCherry(x,y,s,duck,phase,jumping){
  ctx.beginPath();ctx.arc(-r*0.98,21*s+aSway,5*s,0,7);ctx.arc(r*0.98,21*s-aSway,5*s,0,7);ctx.fill();
  /* glossy black-cherry body */
  const g=ctx.createRadialGradient(-13*s,-16*s,4,0,0,r*1.3);
- g.addColorStop(0,'#fda4af');g.addColorStop(.32,'#f43f5e');g.addColorStop(.72,'#be123c');g.addColorStop(1,'#4c0519');
+ g.addColorStop(0,'#5b6472');g.addColorStop(.3,'#23262e');g.addColorStop(.68,'#111318');g.addColorStop(1,'#050507');
  ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,r,0,7);ctx.fill();
- ctx.strokeStyle='rgba(255,255,255,.9)';ctx.lineWidth=2.6*s;ctx.stroke();
+ ctx.strokeStyle='rgba(192,132,252,.9)';ctx.lineWidth=2.6*s;ctx.stroke();
  ctx.fillStyle='rgba(255,255,255,.20)';
  ctx.beginPath();ctx.ellipse(0,r*0.52,r*0.62,r*0.34,0,0,Math.PI);ctx.fill();
  /* stem + green leaf (premium color, 2027-01-01) */
- ctx.strokeStyle='#65a30d';ctx.lineWidth=5*s;ctx.lineCap='round';
+ ctx.strokeStyle='#365314';ctx.lineWidth=5*s;ctx.lineCap='round';
  ctx.beginPath();ctx.moveTo(0,-r+2*s);ctx.quadraticCurveTo(8*s,-r-16*s,20*s,-r-20*s);ctx.stroke();
- ctx.fillStyle='#22c55e';ctx.beginPath();
+ ctx.fillStyle='#16281a';ctx.beginPath();
  ctx.ellipse(27*s,-r-19*s,13*s,6*s,-0.45,0,7);ctx.fill();
  ctx.fillStyle='rgba(255,255,255,.35)';ctx.beginPath();
  ctx.ellipse(0,-r+3*s,6*s,2.6*s,0,0,7);ctx.fill();
@@ -2961,8 +2980,8 @@ function drawCherry(x,y,s,duck,phase,jumping){
  ctx.fillStyle='rgba(255,150,180,.75)';
  ctx.beginPath();ctx.arc(-22*s,11*s,6.5*s,0,7);ctx.arc(22*s,11*s,6.5*s,0,7);ctx.fill();
  /* cute eyes under shades + playful slide-up/wink (same 7s cycle as 3D) */
- const cyc2=(performance.now()/1000)%7,sm2=t=>t<=0?0:t>=1?1:t*t*(3-2*t);
- let up2=0;
+ const cyc2=-99,sm2=t=>0;
+ let up2=0; /* shades static */
  if(cyc2>3.6&&cyc2<=4.15)up2=sm2((cyc2-3.6)/0.55);
  else if(cyc2>4.15&&cyc2<=5.7)up2=1;
  else if(cyc2>5.7&&cyc2<=6.25)up2=1-sm2((cyc2-5.7)/0.55);
@@ -2973,9 +2992,8 @@ function drawCherry(x,y,s,duck,phase,jumping){
    ctx.ellipse(ex+Math.sin(performance.now()/620)*1.8*s,-5*s,3.6*s,4.6*s,0,0,7);ctx.fill();
    ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(ex+1.4*s,-7.4*s,1.3*s,0,7);ctx.fill();}}
  /* cooler wraparound sunglasses, slides up to reveal eyes */
- const tossSpin=(cyc2>3.6&&cyc2<5.2)?((cyc2-3.6)/1.6)*Math.PI*2:0;
- const tilt=Math.sin(phase*0.55)*0.08+tossSpin,
-  bobY=Math.sin(phase*0.9)*2*s-up2*40*s;
+ const tossSpin=0;
+ const tilt=0,bobY=0;
  ctx.save();ctx.translate(0,-6*s+bobY);ctx.rotate(tilt);
  ctx.strokeStyle='#fff';ctx.lineWidth=4*s;
  ctx.beginPath();ctx.moveTo(-31*s,-6*s);ctx.lineTo(-25*s,-4*s);
@@ -2997,7 +3015,7 @@ function drawCherry(x,y,s,duck,phase,jumping){
  ctx.moveTo(10*s+sh,6*s);ctx.lineTo(19*s+sh,-13*s);ctx.stroke();ctx.restore();
  ctx.restore();
  /* teasing faces (ভেংচি): tongue side/center + O mouth, rotating types */
- const teaseCyc=(nowMs/1000)%12;
+ const teaseCyc=-99; /* no teasing faces */
  const tongueSide=(teaseCyc>2.5&&teaseCyc<3.6)||(teaseCyc>7.7&&teaseCyc<8.6);
  const tongueMid=teaseCyc>9.8&&teaseCyc<10.7;
  if(tongueSide||tongueMid){
@@ -3018,17 +3036,17 @@ function drawCherry(x,y,s,duck,phase,jumping){
   ctx.fillStyle='#111';ctx.beginPath();ctx.arc(0,13.5*s,7*s,0.2,Math.PI-0.2);ctx.closePath();ctx.fill();}
  ctx.restore();}
 function drawPickupCherry(x,y,s,now,z){
- const bob=Math.sin(now/220+z*1.7)*2.2*s,r=11.5*s+3.2; /* smaller collectible */
+ const bob=Math.sin(now/220+z*1.7)*2.2*s,r=13.5*s+4; /* smaller collectible */
  ctx.save();ctx.translate(x,y+bob);
  const halo=ctx.createRadialGradient(0,0,2,0,0,r*2.1);
  halo.addColorStop(0,'rgba(251,191,36,.65)');halo.addColorStop(1,'rgba(251,191,36,0)');
  ctx.fillStyle=halo;ctx.beginPath();ctx.arc(0,0,r*2.1,0,7);ctx.fill();
- ctx.strokeStyle='#65a30d';ctx.lineWidth=Math.max(2,3.4*s);ctx.lineCap='round';
+ ctx.strokeStyle='#365314';ctx.lineWidth=Math.max(2,3.4*s);ctx.lineCap='round';
  ctx.beginPath();ctx.moveTo(0,-r*0.85);ctx.quadraticCurveTo(r*0.35,-r*1.45,r*0.8,-r*1.5);ctx.stroke();
- ctx.fillStyle='#22c55e';ctx.beginPath();
+ ctx.fillStyle='#16281a';ctx.beginPath();
  ctx.ellipse(r*0.92,-r*1.42,r*0.5,r*0.24,-0.45,0,7);ctx.fill();
  const g=ctx.createRadialGradient(-r*0.35,-r*0.4,2,0,0,r*1.25);
- g.addColorStop(0,'#fda4af');g.addColorStop(.4,'#e11d48');g.addColorStop(1,'#881337');
+ g.addColorStop(0,'#5b6472');g.addColorStop(.35,'#1a1c22');g.addColorStop(1,'#050507');
  ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,r,0,7);ctx.fill();
  ctx.strokeStyle='#fff';ctx.lineWidth=Math.max(1.6,2.6*s);ctx.stroke();
  ctx.fillStyle='rgba(255,255,255,.85)';ctx.beginPath();
@@ -3756,8 +3774,7 @@ function gameTap(){let n=0,end=Date.now()+15000,pulse=1,floats=[];
   ctx.fillStyle='rgba(255,255,255,.16)';ctx.beginPath();ctx.roundRect(30,26,340,15,8);ctx.fill();
   ctx.fillStyle='#fff';ctx.beginPath();ctx.roundRect(30,26,340*left/15,15,8);ctx.fill();
   ctx.save();ctx.translate(200,215);ctx.scale(pulse,pulse);
-  ctx.font='128px serif';ctx.textAlign='center';
-  ctx.save();ctx.filter='grayscale(1) brightness(1.35)';ctx.fillText('🍒',0,48);ctx.restore();
+  drawCherry(0,0,2.1,false,0,false);
   ctx.restore();
   ctx.fillStyle='#fff';ctx.font='900 34px Outfit,sans-serif';ctx.textAlign='center';
   ctx.fillText(n+' ট্যাপ · '+left.toFixed(0)+'s',200,86);
@@ -4776,7 +4793,7 @@ function run3d(THREE){
  const shades=new THREE.Group();shades.position.set(0,1.34,0.8);body.add(shades);
  for(const sx of[-0.36,0.36]){
   const lens=new THREE.Mesh(new THREE.SphereGeometry(0.34,28,20),
-   new THREE.MeshPhysicalMaterial({color:0x881337,roughness:0.02,metalness:0.25,clearcoat:1,clearcoatRoughness:0.03}));
+   new THREE.MeshPhysicalMaterial({color:0x111318,roughness:0.02,metalness:0.25,clearcoat:1,clearcoatRoughness:0.03}));
   lens.scale.set(1.02,0.72,0.42);lens.position.set(sx,0,0.03);lens.rotation.y=sx*0.35;shades.add(lens);
   const rimT=new THREE.Mesh(new THREE.TorusGeometry(0.335,0.034,10,36),
    new THREE.MeshStandardMaterial({color:0xff5c8a,roughness:0.22,metalness:0.65}));
@@ -4836,8 +4853,8 @@ function run3d(THREE){
  function limb(x,y,len,r,mat){const grp=new THREE.Group();grp.position.set(x,y,0);
   const m=new THREE.Mesh(new THREE.CapsuleGeometry(r,len,4,10),mat);
   m.position.y=-len/2;grp.add(m);body.add(grp);return grp;}
- const armL=limb(-0.84,1.22,0.34,0.09,M(0xf43f5e,0.6));
- const armR=limb(0.84,1.22,0.34,0.09,M(0xf43f5e,0.6));
+ const armL=limb(-0.84,1.22,0.34,0.09,M(0x2a2a33,0.6));
+ const armR=limb(0.84,1.22,0.34,0.09,M(0x2a2a33,0.6));
  armL.rotation.z=0.5;armR.rotation.z=-0.5;
  for(const a of[armL,armR]){const hand=new THREE.Mesh(new THREE.SphereGeometry(0.11,14,12),M(0xffffff,0.5));
   hand.position.y=-0.44;a.add(hand);}
@@ -4976,13 +4993,11 @@ function run3d(THREE){
   body.scale.set(2-squash>1.03?1.03:2-squash,g.duck>0?0.62:squash,1);
   body.rotation.z=(g.lane-g.x)*-0.22+Math.sin(g.runPhase*0.45)*0.03;
   /* occasional somersault flip (ডিগবাজি) every ~14s, map/camera unaffected */
-  const flipCyc=(now/1000)%14;let flipA=0,flipHop=0;
-  if(!counting&&!paused&&g.duck<=0&&flipCyc>9&&flipCyc<10){
-   const fp=flipCyc-9;flipA=-fp*Math.PI*2;flipHop=Math.sin(fp*Math.PI)*0.85;}
+  const flipA=0,flipHop=0; /* owner: no somersault */
   hero.position.y+=flipHop;
   body.rotation.x=(g.duck>0?0.35:(g.y>0?-0.10:0.05+Math.sin(g.runPhase*0.9)*0.02))+flipA;
   /* teasing faces cycle: tongue left / right / center + brows */
-  const teaseCyc=(now/1000)%12;
+  const teaseCyc=-99; /* no teasing faces */
   const tongueSide=(teaseCyc>2.5&&teaseCyc<3.6)||(teaseCyc>7.7&&teaseCyc<8.6);
   const tongueMid=teaseCyc>9.8&&teaseCyc<10.7;
   tongue.visible=tongueSide||tongueMid;
@@ -4999,13 +5014,10 @@ function run3d(THREE){
   body.visible=g.invuln>0?(Math.floor(now/110)%2===0):true;
   /* playful shades: every ~7s they slide UP, eyes wink, then drop back with a bounce */
   {const cyc=(now/1000)%7;const sm=t=>t<=0?0:t>=1?1:t*t*(3-2*t);
-   let up=0;
-   if(cyc>3.6&&cyc<=4.15)up=sm((cyc-3.6)/0.55);
-   else if(cyc>4.15&&cyc<=5.7)up=1;
-   else if(cyc>5.7&&cyc<=6.25)up=1-sm((cyc-5.7)/0.55);
+   let up=0; /* shades static (owner) */
    const bounce=cyc>6.25&&cyc<6.7?Math.sin((cyc-6.25)/0.45*Math.PI)*0.05:0;
    /* hero toss: shades fly up spinning, then catch with bounce */
-   const tossSpin=(cyc>3.6&&cyc<5.7)?((cyc-3.6)/2.1)*Math.PI*2:0;
+   const tossSpin=0;
    shades.position.y=1.34+Math.sin(g.runPhase*0.9)*0.025+up*1.05-bounce;
    shades.position.z=0.8+up*0.34;
    shades.rotation.x=-up*0.35+tossSpin;
@@ -5013,7 +5025,7 @@ function run3d(THREE){
    /* eyes: look around, right eye WINKS while shades are up */
    const look=Math.sin(now/620)*0.045;
    eyes[0].position.x=-0.34+look;eyes[1].position.x=0.34+look;
-   const wink=(cyc>4.55&&cyc<5.15)?0.12:1;
+   const wink=1;
    eyes[1].scale.y=wink;eyes[0].scale.y=cyc>4.55&&cyc<5.15?1.12:1;
    if(up>0.6)smile.scale.x*=1.25;}
   /* face expressions: grin pulses, cheeks glow, sweat when danger near */
