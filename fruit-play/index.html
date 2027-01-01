@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- v20270101premium19 midnight-cherry --><html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<!-- v20270101premium20 midnight-cherry --><html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Black Cherry 🖤🍒</title><script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script src="https://app.miniempire.app/mads/sdk.js"></script>
 <script>/* Adsgram raw-error guard (2026-12-14): the SDK pops its own
@@ -5874,5 +5874,109 @@ try{if(typeof LANG_PHRASES!=='undefined'){Object.assign(LANG_PHRASES,{
 "বিজ্ঞাপন দেখলেই +":"ads to get +","বিজ্ঞাপন দেখলেই":"watch ads to get","দেখলেই":"to get"});
 _langSorted = Object.entries(LANG_PHRASES).sort((a,b)=>b[0].length-a[0].length);
 if(typeof curLang!=='undefined'&&curLang==='en'&&typeof applyLang==='function')applyLang();}}catch(e){}
-</script></body></html>
+</script>
+<style>/* ===== premium20 micro-transitions (owner ordered 2027-01-01) ===== */
+/* 1. skeleton handoff: shimmer over balance until real value lands (no fake number) */
+body.p20-skel .balcard .amt{position:relative;overflow:hidden;border-radius:12px}
+body.p20-skel #balBig{opacity:0}
+body.p20-skel .balcard .today{opacity:.35}
+body.p20-skel .balcard .amt::after{content:'';position:absolute;inset:6px 30% 6px 0;border-radius:10px;
+ background:linear-gradient(100deg,rgba(255,255,255,.10) 30%,rgba(255,255,255,.30) 50%,rgba(255,255,255,.10) 70%);
+ transform:translateX(-110%);animation:p20shim .9s ease-in-out infinite;pointer-events:none}
+@keyframes p20shim{to{transform:translateX(260%)}}
+.balcard.p20-in{animation:p20in .28s cubic-bezier(.2,1.4,.4,1)}
+@keyframes p20in{from{opacity:.4;transform:translateY(8px) scale(.985)}to{opacity:1;transform:none}}
+/* 2. tab pill glide in floating nav */
+nav .p20-pill{position:absolute;left:0;bottom:5px;width:64px;height:44px;border-radius:16px;
+ background:rgba(236,72,153,.16);border:1px solid rgba(236,72,153,.35);pointer-events:none;
+ transform-origin:left center;transition:transform .26s cubic-bezier(.3,1.3,.4,1);opacity:0;z-index:0}
+nav button{z-index:1}
+nav button .ic{transition:transform .22s cubic-bezier(.3,1.6,.4,1)}
+nav button.on .ic{transform:translateY(-2px) scale(1.12)}
+/* 3. button-to-progress (visual only; submit logic untouched) */
+#claimBtn,.p20-prog-host{position:relative;overflow:hidden}
+#claimBtn::after,.p20-prog-host::after{content:'';position:absolute;left:0;bottom:0;height:3px;width:100%;
+ background:rgba(255,255,255,.85);transform:scaleX(0);transform-origin:left center;pointer-events:none}
+#claimBtn.p20-prog::after,.p20-prog-host.p20-prog::after{animation:p20bar .3s ease-out forwards}
+@keyframes p20bar{to{transform:scaleX(1)}}
+.p20-prog{animation:p20squash .26s cubic-bezier(.3,1.6,.4,1)}
+/* 4. toggle squash: language switch */
+@keyframes p20squash{0%{transform:scale(1,1)}35%{transform:scale(1.14,.8)}65%{transform:scale(.94,1.08)}100%{transform:scale(1,1)}}
+.p20-squash{animation:p20squash .28s cubic-bezier(.3,1.6,.4,1)}
+/* 5. liquid heart: revive-modal heartbadge fill (no giveaway element exists in app) */
+.heartbadge{position:relative;overflow:hidden;isolation:isolate}
+.heartbadge::before{content:'';position:absolute;inset:0;z-index:-1;border-radius:inherit;
+ background:linear-gradient(180deg,#f472b6,#be123c);transform:scaleY(0);transform-origin:bottom center}
+.heartbadge.p20-liquid::before{animation:p20fill .3s cubic-bezier(.3,1.2,.4,1) forwards}
+.heartbadge.p20-liquid{animation:p20squash .3s cubic-bezier(.3,1.6,.4,1)}
+@keyframes p20fill{to{transform:scaleY(1)}}
+@media (prefers-reduced-motion: reduce){
+ body.p20-skel .balcard .amt::after,.balcard.p20-in,#claimBtn.p20-prog::after,
+ .p20-prog-host.p20-prog::after,.p20-prog,.p20-squash,.heartbadge.p20-liquid,
+ .heartbadge.p20-liquid::before{animation:none!important}
+ nav .p20-pill,nav button .ic{transition:none!important}
+ body.p20-skel #balBig{opacity:1}
+}
+</style>
+<script>/* premium20 micro-transitions wiring (visual only) */
+(function(){try{
+ var reduced=false;
+ try{reduced=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){}
+ /* 1. skeleton handoff */
+ if(!reduced){
+  document.body.classList.add('p20-skel');
+  var done=false,balBig=document.getElementById('balBig');
+  var finish=function(){if(done)return;done=true;
+   document.body.classList.remove('p20-skel');
+   var card=document.querySelector('.balcard');if(card)card.classList.add('p20-in');};
+  if(balBig&&window.MutationObserver){
+   var mo=new MutationObserver(function(){
+    if(balBig.textContent.replace(/[^0-9]/g,'')!=='0'&&balBig.textContent.trim()!==''){mo.disconnect();finish();}});
+   mo.observe(balBig,{childList:true,characterData:true,subtree:true});}
+  setTimeout(finish,900);
+ }
+ /* 2. nav pill glide */
+ var nav=document.querySelector('nav');
+ if(nav){
+  var pill=document.createElement('span');pill.className='p20-pill';pill.setAttribute('aria-hidden','true');
+  nav.appendChild(pill);
+  var move=function(){
+   var on=nav.querySelector('button.on');if(!on)return;
+   var nr=nav.getBoundingClientRect(),br=on.getBoundingClientRect();
+   var x=br.left-nr.left,w=Math.max(40,br.width-6);
+   pill.style.transform='translateX('+(x+3)+'px) scaleX('+(w/64)+')';
+   pill.style.opacity='1';};
+  requestAnimationFrame(move);setTimeout(move,350);
+  window.addEventListener('resize',move);
+  if(window.MutationObserver){
+   new MutationObserver(move).observe(nav,{attributes:true,subtree:true,attributeFilter:['class']});}
+  nav.addEventListener('click',function(){requestAnimationFrame(move);});
+ }
+ /* 3. button-to-progress on Claim / Withdraw submit */
+ var prog=function(el){if(!el||reduced)return;
+  el.classList.remove('p20-prog');void el.offsetWidth;el.classList.add('p20-prog');
+  setTimeout(function(){el.classList.remove('p20-prog');},650);};
+ ['claimBtn','wdCheckGo','wdCheckYes'].forEach(function(id){
+  var el=document.getElementById(id);if(!el)return;el.classList.add('p20-prog-host');
+  el.addEventListener('click',function(){prog(el);});});
+ document.querySelectorAll('button[onclick^="withdrawAsk"]').forEach(function(el){
+  el.classList.add('p20-prog-host');
+  el.addEventListener('click',function(){prog(el);});});
+ /* 4. toggle squash on language switch */
+ document.querySelectorAll('#langBtn,.langSwitch button,.langBig').forEach(function(el){
+  el.addEventListener('click',function(){if(reduced)return;
+   el.classList.remove('p20-squash');void el.offsetWidth;el.classList.add('p20-squash');
+   setTimeout(function(){el.classList.remove('p20-squash');},320);});});
+ /* 5. liquid heart when revive modal opens */
+ var rm=document.getElementById('reviveModal');
+ if(rm&&window.MutationObserver){
+  new MutationObserver(function(){
+   var hb=rm.querySelector('.heartbadge');if(!hb||reduced)return;
+   if(rm.classList.contains('on')){hb.classList.remove('p20-liquid');void hb.offsetWidth;
+    hb.classList.add('p20-liquid');}
+   else hb.classList.remove('p20-liquid');
+  }).observe(rm,{attributes:true,attributeFilter:['class']});}
+}catch(e){}})();
+</script>
+</body></html>
 <!-- adsfix 20261214 -->
