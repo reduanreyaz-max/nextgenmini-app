@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Cherry Run — ডেমো v7 (3D)</title>
+<title>Cherry Run — ডেমো v8 (3D)</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{width:100%;height:100%;overflow:hidden;background:#05070d;font-family:'Hind Siliguri',system-ui,sans-serif;color:#fff;touch-action:none;user-select:none}
@@ -52,7 +52,7 @@ canvas{display:block}
     <h1>🍒 Cherry Run</h1>
     <p>সোয়াইপ ◀ ▶ লেন বদল<br>⬆ লাফ &nbsp;·&nbsp; ⬇ ডাক &nbsp;·&nbsp; ট্যাপ করলেও লাফ<br>ট্রেন এড়িয়ে চেরি সংগ্রহ করুন!</p>
     <button class="btn" id="startBtn">▶ খেলা শুরু</button>
-    <div class="note">ডেমো v7 (real 3D, সোজা ম্যাপ) — লাইভ অ্যাপে এখনো বসানো হয়নি</div>
+    <div class="note">ডেমো v8 (real 3D, নতুন সুন্দর চেরি) — লাইভ অ্যাপে এখনো বসানো হয়নি</div>
   </div>
 
   <div class="overlay hidden" id="overScreen">
@@ -176,42 +176,87 @@ const trainSideTex=makeTex(512,160,(g,w,h)=>{
 });
 trainSideTex.wrapS=THREE.RepeatWrapping;
 
-const faceTex=makeTex(384,384,(g)=>{
-  g.clearRect(0,0,384,384);
-  // glossy highlight
-  const hg=g.createRadialGradient(120,90,8,120,90,130);
-  hg.addColorStop(0,'rgba(255,255,255,.55)');hg.addColorStop(1,'rgba(255,255,255,0)');
-  g.fillStyle=hg;g.beginPath();g.arc(120,90,130,0,7);g.fill();
-  // big cute eyes with lashes
-  for(const x of [128,256]){
-    g.fillStyle='#fff'; g.beginPath(); g.ellipse(x,178,46,56,0,0,7); g.fill();
-    const ig=g.createRadialGradient(x,190,4,x,190,30);
-    ig.addColorStop(0,'#8a5a2b');ig.addColorStop(.6,'#4a2a10');ig.addColorStop(1,'#160b04');
-    g.fillStyle=ig; g.beginPath(); g.arc(x,190,27,0,7); g.fill();
-    g.fillStyle='#fff'; g.beginPath(); g.arc(x+10,178,9,0,7); g.fill();
-    g.beginPath(); g.arc(x-9,202,4.5,0,7); g.fill();
-    g.strokeStyle='#0a0a10'; g.lineWidth=7; g.lineCap='round';
-    for(const a of[-0.7,-0.25,0.2]){g.beginPath();g.moveTo(x+Math.sin(a)*44,132+Math.abs(a)*8);g.lineTo(x+Math.sin(a)*58,116+Math.abs(a)*6);g.stroke();}
-    g.strokeStyle='rgba(255,255,255,.85)'; g.lineWidth=6;
-    g.beginPath(); g.arc(x,172,50,Math.PI*1.12,Math.PI*1.55); g.stroke();
+/* v8 cherry face variants — A sparkle (default), B wink, C happy.
+   Faults fixed: no flat sticker plane, no googly white eyes, no rectangular
+   teeth block, no vertical blush ovals, no grey highlight blob. */
+function drawEye(g,x,y,wink){ g.save(); g.translate(x,y); g.scale(1.28,1.28); g.translate(-x,-y);
+  if(wink){ // sweet closed wink arc with lashes
+    g.strokeStyle='#140a12'; g.lineWidth=11; g.lineCap='round';
+    g.beginPath(); g.arc(x,y-6,34,Math.PI*0.12,Math.PI*0.88); g.stroke();
+    for(const dx of[-30,0,30]){g.beginPath();g.moveTo(x+dx,y+16);g.lineTo(x+dx*1.15,y+30);g.stroke();}
+    return;
   }
-  // brows
-  g.strokeStyle='rgba(255,255,255,.9)'; g.lineWidth=8; g.lineCap='round';
-  g.beginPath(); g.arc(128,128,40,Math.PI*1.15,Math.PI*1.6); g.stroke();
-  g.beginPath(); g.arc(256,128,40,Math.PI*1.4,Math.PI*1.85); g.stroke();
-  // blush
-  for(const x of [66,318]){
-    const bg=g.createRadialGradient(x,248,2,x,248,34);
-    bg.addColorStop(0,'rgba(255,110,160,.95)');bg.addColorStop(1,'rgba(255,110,160,0)');
-    g.fillStyle=bg;g.beginPath();g.arc(x,248,34,0,7);g.fill();
+  // almond white (small, not googly)
+  g.fillStyle='#fff7fb'; g.beginPath(); g.ellipse(x,y,35,45,0,0,7); g.fill();
+  // iris: deep plum-brown gradient
+  const ig=g.createRadialGradient(x,y+4,3,x,y+6,30);
+  ig.addColorStop(0,'#7a3b5e'); ig.addColorStop(.45,'#3d1630'); ig.addColorStop(1,'#12060f');
+  g.fillStyle=ig; g.beginPath(); g.ellipse(x,y+6,26,34,0,0,7); g.fill();
+  g.fillStyle='#050308'; g.beginPath(); g.ellipse(x,y+8,14,20,0,0,7); g.fill();
+  // sparkles
+  g.fillStyle='#ffffff'; g.beginPath(); g.arc(x+10,y-8,9,0,7); g.fill();
+  g.globalAlpha=.9; g.beginPath(); g.arc(x-10,y+16,5,0,7); g.fill(); g.globalAlpha=1;
+  g.fillStyle='#ffd9ec'; g.beginPath(); g.arc(x+16,y+14,3.4,0,7); g.fill();
+  // thick upper lash line + 3 lashes
+  g.strokeStyle='#0d0510'; g.lineWidth=10; g.lineCap='round';
+  g.beginPath(); g.arc(x,y+2,38,Math.PI*1.08,Math.PI*1.92); g.stroke();
+  for(const a of[-0.62,-0.28,0.08]){
+    const sx=x+Math.sin(a)*37, sy=y-34+Math.abs(a)*10;
+    g.lineWidth=7; g.beginPath(); g.moveTo(sx,sy); g.lineTo(sx+Math.sin(a)*16,sy-15); g.stroke();
   }
-  // open toothy smile
-  g.fillStyle='#5e0f24'; g.beginPath(); g.arc(192,238,52,0.08*Math.PI,0.92*Math.PI); g.closePath(); g.fill();
-  g.fillStyle='#fff'; g.fillRect(152,240,80,20);
-  g.strokeStyle='rgba(0,0,0,.25)'; g.lineWidth=3;
-  for(const x of [172,192,212]){g.beginPath();g.moveTo(x,240);g.lineTo(x,260);g.stroke();}
-  g.fillStyle='#ff6b9d'; g.beginPath(); g.ellipse(192,282,30,13,0,0,7); g.fill();
-});
+  g.restore();
+}
+function makeFaceTex(variant){
+  return makeTex(512,512,(g)=>{
+    g.clearRect(0,0,512,512);
+    // soft brows
+    g.strokeStyle='rgba(255,183,213,.85)'; g.lineWidth=9; g.lineCap='round';
+    g.beginPath(); g.arc(168,150,44,Math.PI*1.18,Math.PI*1.62); g.stroke();
+    g.beginPath(); g.arc(344,150,44,Math.PI*1.38,Math.PI*1.82); g.stroke();
+    // eyes
+    if(variant==='C'){
+      for(const x of[168,344]){ g.strokeStyle='#140a12'; g.lineWidth=13; g.lineCap='round';
+        g.beginPath(); g.arc(x,238,38,Math.PI*1.12,Math.PI*1.88); g.stroke(); }
+    }else{
+      drawEye(g,168,226,false);
+      drawEye(g,344,226,variant==='B');
+    }
+    // soft horizontal rosy cheeks
+    for(const x of[92,420]){
+      g.save(); g.translate(x,318); g.scale(1.35,0.62);
+      const bg=g.createRadialGradient(0,0,2,0,0,42);
+      bg.addColorStop(0,'rgba(255,105,160,.75)'); bg.addColorStop(.6,'rgba(255,105,160,.32)'); bg.addColorStop(1,'rgba(255,105,160,0)');
+      g.fillStyle=bg; g.beginPath(); g.arc(0,0,42,0,7); g.fill(); g.restore();
+      g.fillStyle='rgba(255,220,238,.9)';
+      for(const dx of[-16,0,16]){g.beginPath();g.arc(x+dx,312,3,0,7);g.fill();}
+    }
+    if(variant==='B'){ // tiny heart on left cheek
+      g.fillStyle='#ff4d8d'; g.beginPath();
+      g.moveTo(92,344); g.bezierCurveTo(58,318,72,292,92,306);
+      g.bezierCurveTo(112,292,126,318,92,344); g.fill();
+    }
+    // tiny nose dot
+    g.fillStyle='rgba(255,170,200,.8)'; g.beginPath(); g.ellipse(256,292,7,5,0,0,7); g.fill();
+    // mouth
+    if(variant==='B'){ // cat smile
+      g.strokeStyle='#2a0a18'; g.lineWidth=10; g.lineCap='round';
+      g.beginPath(); g.arc(228,318,28,Math.PI*0.08,Math.PI*0.92); g.stroke();
+      g.beginPath(); g.arc(284,318,28,Math.PI*0.08,Math.PI*0.92); g.stroke();
+    }else{ // small open sweet smile, tongue, one tiny rounded tooth
+      const mw=variant==='C'?74:60, mh=variant==='C'?54:42;
+      g.fillStyle='#6e1230'; g.beginPath();
+      g.moveTo(256-mw/2,322); g.quadraticCurveTo(256,322+mh*1.7,256+mw/2,322);
+      g.quadraticCurveTo(256,336,256-mw/2,322); g.closePath(); g.fill();
+      g.fillStyle='#ff7aa8'; g.beginPath(); g.ellipse(256,322+mh*0.72,mw*0.28,mh*0.24,0,0,7); g.fill();
+      g.fillStyle='#ffffff'; g.beginPath();
+      if(g.roundRect)g.roundRect(242,320,28,15,6); else g.rect(242,320,28,15);
+      g.fill();
+      g.strokeStyle='rgba(20,5,16,.55)'; g.lineWidth=5; g.lineCap='round';
+      g.beginPath(); g.moveTo(256-mw/2,322); g.quadraticCurveTo(256,322+mh*1.7,256+mw/2,322); g.stroke();
+    }
+  });
+}
+const faceTexes={A:makeFaceTex('A'),B:makeFaceTex('B'),C:makeFaceTex('C')};
 
 /* ============ world: track, ground, buildings, lamps ============ */
 const world=new THREE.Group(); scene.add(world);
@@ -311,21 +356,41 @@ for(let z=2;z>-140;z-=13)for(const side of[-1,1])addLamp(side,z);
 
 /* ============ player: legless black cherry ============ */
 const player=new THREE.Group(); scene.add(player);
-const ball=new THREE.Mesh(new THREE.SphereGeometry(.74,48,36),
-  new THREE.MeshPhysicalMaterial({color:0x111118,roughness:.12,metalness:.1,clearcoat:1,clearcoatRoughness:.18}));
+// glossy deep-plum black body (not flat pure black)
+const ball=new THREE.Mesh(new THREE.SphereGeometry(.74,56,40),
+  new THREE.MeshPhysicalMaterial({color:0x1b1024,roughness:.07,metalness:.05,clearcoat:1,clearcoatRoughness:.08,sheen:.6,sheenColor:new THREE.Color(0xff8fab)}));
 ball.castShadow=true; player.add(ball);
-const face=new THREE.Mesh(new THREE.PlaneGeometry(1.42,1.42),
-  new THREE.MeshBasicMaterial({map:faceTex,transparent:true}));
-face.position.set(0,0.0,0.7); player.add(face);
-// 3D leaf + stem
-const stem=new THREE.Mesh(new THREE.CylinderGeometry(.035,.05,.42,10),
-  new THREE.MeshStandardMaterial({color:0x6b4423,roughness:.7}));
-stem.position.set(.08,.82,0); stem.rotation.z=-.35; player.add(stem);
-const leaf=new THREE.Mesh(new THREE.SphereGeometry(.34,20,14),
-  new THREE.MeshStandardMaterial({color:0x22c55e,roughness:.35,emissive:0x0a3d1e}));
-leaf.scale.set(1.25,.32,.62); leaf.position.set(.34,.94,0); leaf.rotation.z=.45; leaf.castShadow=true; player.add(leaf);
-const shine=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,transparent:true,opacity:.75,depthWrite:false}));
-shine.scale.set(.8,.8,1); shine.position.set(-.3,.38,.62); player.add(shine);
+// soft pink rim shell
+const rim=new THREE.Mesh(new THREE.SphereGeometry(.765,48,32),
+  new THREE.MeshBasicMaterial({color:0xff5c96,transparent:true,opacity:.14,side:THREE.BackSide,depthWrite:false}));
+player.add(rim);
+// face on a curved spherical cap hugging the ball (no flat sticker)
+const face=new THREE.Mesh(
+  new THREE.SphereGeometry(.752,48,32,Math.PI/2-0.66,1.32,Math.PI/2-0.66,1.32),
+  new THREE.MeshBasicMaterial({map:faceTexes.A,transparent:true}));
+player.add(face);
+let cherryVariant='A';
+function setCherryVariant(v){ if(faceTexes[v]){cherryVariant=v; face.material.map=faceTexes[v]; face.material.needsUpdate=true;} }
+// curved stem (tube) + pointed leaf shape with vein
+const stemCurve=new THREE.CatmullRomCurve3([
+  new THREE.Vector3(0,.68,0),new THREE.Vector3(.06,.86,0),
+  new THREE.Vector3(.2,1.0,0),new THREE.Vector3(.36,1.06,0)]);
+const stem=new THREE.Mesh(new THREE.TubeGeometry(stemCurve,16,.038,10),
+  new THREE.MeshStandardMaterial({color:0x7a4a21,roughness:.55}));
+stem.castShadow=true; player.add(stem);
+const leafShape=new THREE.Shape();
+leafShape.moveTo(0,0);
+leafShape.bezierCurveTo(.22,.30,.58,.34,.86,.10);
+leafShape.bezierCurveTo(.60,-.14,.24,-.16,0,0);
+const leaf=new THREE.Mesh(new THREE.ShapeGeometry(leafShape,20),
+  new THREE.MeshStandardMaterial({color:0x2fbf5a,roughness:.35,emissive:0x0b3d1c,side:THREE.DoubleSide}));
+leaf.position.set(.30,1.02,0); leaf.rotation.set(-.25,-.15,.28); leaf.castShadow=true; player.add(leaf);
+const vein=new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,.8,6),
+  new THREE.MeshBasicMaterial({color:0xbff0c8}));
+vein.position.set(.68,1.10,.012); vein.rotation.z=Math.PI/2-.18; player.add(vein);
+// small soft specular sparkle (not a grey blob)
+const shine=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,transparent:true,opacity:.32,depthWrite:false}));
+shine.scale.set(.38,.38,1); shine.position.set(-.36,.46,.64); player.add(shine);
 const blob=new THREE.Mesh(new THREE.CircleGeometry(.72,24),
   new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.45}));
 blob.rotation.x=-Math.PI/2; blob.position.y=0.02; scene.add(blob);
@@ -334,42 +399,76 @@ player.position.set(0,0.76,0);
 /* ============ obstacles & cherries ============ */
 const obstacles=[],cherriesArr=[];
 const trainPalettes=[
-  {body:'#e91e63',dark:'#8e1040',name:'ঢাকা ✦ এক্সপ্রেস'},
-  {body:'#0fb5a8',dark:'#06665f',name:'চট্টগ্রাম ✦ মেইল'},
-  {body:'#f5b301',dark:'#8a6500',name:'খুলনা ✦ এক্সপ্রেস'},
-  {body:'#7c4dff',dark:'#3d1e8a',name:'রাজশাহী ✦ মেইল'}];
+  {body:'#b03050',dark:'#5e1626',name:'ঢাকা ✦ এক্সপ্রেস'},
+  {body:'#1f7a72',dark:'#0d3f3a',name:'চট্টগ্রাম ✦ মেইল'},
+  {body:'#c08a1e',dark:'#66470a',name:'খুলনা ✦ এক্সপ্রেস'},
+  {body:'#5b4a8a',dark:'#2c2148',name:'রাজশাহী ✦ মেইল'}];
 const trainTexCache={};
 function trainTextures(pal){
   if(trainTexCache[pal.body])return trainTexCache[pal.body];
   const front=makeTex(256,320,(g,w,h)=>{
-    g.fillStyle=pal.body; g.fillRect(0,0,w,h);
-    g.fillStyle=pal.dark; g.fillRect(0,0,w,44);
-    g.fillStyle='#ffd54a'; g.font='bold 25px sans-serif'; g.textAlign='center';
-    g.fillText(pal.name,w/2,32);
-    g.fillStyle='#cfe8ff'; g.fillRect(22,58,92,74); g.fillRect(142,58,92,74);
-    g.strokeStyle='rgba(0,0,0,.55)'; g.lineWidth=5;
-    g.strokeRect(22,58,92,74); g.strokeRect(142,58,92,74);
-    g.beginPath(); g.moveTo(40,128); g.lineTo(96,66); g.moveTo(216,128); g.lineTo(160,66); g.stroke();
-    g.fillStyle='#ffffff'; g.fillRect(0,168,w,16);
-    g.fillStyle=pal.dark; g.fillRect(88,196,80,44);
-    g.fillStyle='#fff'; g.font='bold 30px sans-serif'; g.fillText('৭০১',w/2,228);
-    for(const x of [48,208]){
-      const gr=g.createRadialGradient(x,272,4,x,272,34);
-      gr.addColorStop(0,'rgba(255,255,240,1)'); gr.addColorStop(.35,'rgba(255,240,190,.95)'); gr.addColorStop(1,'rgba(255,240,190,0)');
-      g.fillStyle=gr; g.beginPath(); g.arc(x,272,34,0,7); g.fill();
-      g.fillStyle='#fffbe8'; g.beginPath(); g.arc(x,272,15,0,7); g.fill();
+    const bg=g.createLinearGradient(0,0,0,h); bg.addColorStop(0,pal.body); bg.addColorStop(1,pal.dark);
+    g.fillStyle=bg; g.fillRect(0,0,w,h);
+    g.fillStyle='rgba(255,255,255,.20)'; g.fillRect(0,0,18,h); g.fillRect(w-18,0,18,h);
+    // destination board pill
+    g.fillStyle='#10131c'; g.beginPath();
+    if(g.roundRect)g.roundRect(28,10,w-56,38,12); else g.rect(28,10,w-56,38); g.fill();
+    g.strokeStyle='#ffd54a'; g.lineWidth=2.5; g.stroke();
+    g.fillStyle='#ffd54a'; g.font='bold 24px sans-serif'; g.textAlign='center';
+    g.fillText(pal.name,w/2,37);
+    // rounded windshield with shine
+    for(const x of[20,140]){
+      const wg=g.createLinearGradient(x,58,x+96,140);
+      wg.addColorStop(0,'#dff2ff'); wg.addColorStop(.5,'#8fc3e8'); wg.addColorStop(1,'#4a7bab');
+      g.fillStyle=wg; g.beginPath();
+      if(g.roundRect)g.roundRect(x,58,96,80,16); else g.rect(x,58,96,80); g.fill();
+      g.strokeStyle='rgba(8,10,18,.75)'; g.lineWidth=6; g.stroke();
+      g.fillStyle='rgba(255,255,255,.55)';
+      g.beginPath(); g.moveTo(x+14,132); g.lineTo(x+52,64); g.lineTo(x+72,64); g.lineTo(x+34,132); g.closePath(); g.fill();
+      g.strokeStyle='rgba(8,10,18,.8)'; g.lineWidth=5;
+      g.beginPath(); g.moveTo(x+18,134); g.lineTo(x+70,72); g.stroke();
     }
-    g.fillStyle='#ff2d2d'; g.beginPath(); g.arc(24,196,7,0,7); g.arc(232,196,7,0,7); g.fill();
+    g.fillStyle='#ffffff'; g.fillRect(0,162,w,15);
+    g.fillStyle='rgba(255,255,255,.85)'; g.fillRect(0,182,w,5);
+    // number plate + grille
+    g.fillStyle=pal.dark; g.beginPath();
+    if(g.roundRect)g.roundRect(88,196,80,42,8); else g.rect(88,196,80,42); g.fill();
+    g.fillStyle='#fff'; g.font='bold 30px sans-serif'; g.fillText('৭০১',w/2,227);
+    g.strokeStyle='rgba(0,0,0,.4)'; g.lineWidth=3;
+    for(let i=0;i<4;i++){g.beginPath();g.moveTo(58,248+i*9);g.lineTo(198,248+i*9);g.stroke();}
+    // big round headlights with rings
+    for(const x of [44,212]){
+      const gr=g.createRadialGradient(x,272,4,x,272,40);
+      gr.addColorStop(0,'rgba(255,255,240,1)'); gr.addColorStop(.4,'rgba(255,240,190,.95)'); gr.addColorStop(1,'rgba(255,240,190,0)');
+      g.fillStyle=gr; g.beginPath(); g.arc(x,272,40,0,7); g.fill();
+      g.fillStyle='#2a2f3a'; g.beginPath(); g.arc(x,272,21,0,7); g.fill();
+      g.fillStyle='#fffbe8'; g.beginPath(); g.arc(x,272,16,0,7); g.fill();
+      g.fillStyle='#ffffff'; g.beginPath(); g.arc(x-5,266,5,0,7); g.fill();
+    }
+    g.fillStyle='#ff2d2d'; g.beginPath(); g.arc(22,196,8,0,7); g.arc(234,196,8,0,7); g.fill();
+    g.fillStyle='rgba(0,0,0,.35)'; g.fillRect(0,h-18,w,18);
   });
   const sideTex=makeTex(512,160,(g,w,h)=>{
-    g.fillStyle=pal.body; g.fillRect(0,0,w,h);
-    g.fillStyle='#ffffff'; g.fillRect(0,96,w,10);
+    const sg=g.createLinearGradient(0,0,0,h);
+    sg.addColorStop(0,pal.body); sg.addColorStop(.55,pal.body); sg.addColorStop(1,pal.dark);
+    g.fillStyle=sg; g.fillRect(0,0,w,h);
+    g.fillStyle='rgba(255,255,255,.16)'; g.fillRect(0,0,w,10);
+    g.strokeStyle='rgba(0,0,0,.28)'; g.lineWidth=2;
+    for(let x=0;x<=w;x+=64){g.beginPath();g.moveTo(x,0);g.lineTo(x,h);g.stroke();}
+    for(let i=0;i<7;i++){g.fillStyle='rgba(0,0,0,.35)';g.fillRect(430,18+i*7,64,3);} // vent grille
+    g.fillStyle='#e8e4da'; g.fillRect(0,96,w,10);
     for(let x=18;x<w-50;x+=64){
-      g.fillStyle=Math.random()>.3?'rgba(255,244,214,.95)':'rgba(190,220,255,.9)';
-      g.fillRect(x,26,44,52);
-      g.strokeStyle='rgba(0,0,0,.5)'; g.lineWidth=4; g.strokeRect(x,26,44,52);
+      const wg2=g.createLinearGradient(x,26,x+44,78);
+      wg2.addColorStop(0,'#eaf6ff'); wg2.addColorStop(.5,'#9db8cc'); wg2.addColorStop(1,'#54687c');
+      g.fillStyle=wg2; g.fillRect(x,26,44,52);
+      g.strokeStyle='#14181f'; g.lineWidth=5; g.strokeRect(x,26,44,52);
+      g.fillStyle='rgba(255,255,255,.5)';
+      g.beginPath();g.moveTo(x+6,76);g.lineTo(x+24,28);g.lineTo(x+34,28);g.lineTo(x+16,76);g.closePath();g.fill();
     }
     g.fillStyle=pal.dark; g.fillRect(0,126,w,34);
+    for(const x of[118,374]){ g.strokeStyle='rgba(0,0,0,.55)'; g.lineWidth=4;
+      g.strokeRect(x,18,58,108); g.beginPath(); g.moveTo(x+29,18); g.lineTo(x+29,126); g.stroke();
+      g.fillStyle='rgba(255,244,214,.9)'; g.fillRect(x+7,26,17,44); g.fillRect(x+35,26,17,44); }
   });
   sideTex.wrapS=THREE.RepeatWrapping; sideTex.repeat.set(3,1);
   return trainTexCache[pal.body]={front,sideTex};
@@ -377,22 +476,50 @@ function trainTextures(pal){
 function makeTrain(lane,z){
   const grp=new THREE.Group();
   const tex=trainTextures(pick(trainPalettes));
-  const side=new THREE.MeshLambertMaterial({map:tex.sideTex});
-  const front=new THREE.MeshBasicMaterial({map:tex.front});
+  const side=new THREE.MeshStandardMaterial({map:tex.sideTex,roughness:.38,metalness:.35});
+  const front=new THREE.MeshStandardMaterial({map:tex.front,roughness:.35,metalness:.3,emissive:0xffffff,emissiveMap:tex.front,emissiveIntensity:.28});
   const body=new THREE.Mesh(new THREE.BoxGeometry(2.3,3.1,16),
-    [side,side,roofMat,roofMat,front,front]);
+    [side,side,new THREE.MeshLambertMaterial({color:0x4a3a5e}),roofMat,front,front]);
   body.position.y=1.82; body.castShadow=true; grp.add(body);
   for(const off of[-0.74,0.74]){
-    const hl=new THREE.Mesh(new THREE.SphereGeometry(.13,12,12),bulbMat);
-    hl.position.set(off,0.68,8.05); grp.add(hl);
+    const hl=new THREE.Mesh(new THREE.SphereGeometry(.17,14,14),bulbMat);
+    hl.position.set(off,0.72,8.06); grp.add(hl);
     const glow=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,transparent:true,depthWrite:false}));
-    glow.scale.set(2.2,2.2,1); glow.position.copy(hl.position); grp.add(glow);
+    glow.scale.set(2.9,2.9,1); glow.position.copy(hl.position); grp.add(glow);
   }
-  const skirt=new THREE.Mesh(new THREE.BoxGeometry(2.1,0.55,15.6),new THREE.MeshLambertMaterial({color:0x0d1016}));
+  const skirt=new THREE.Mesh(new THREE.BoxGeometry(2.1,0.55,15.6),new THREE.MeshStandardMaterial({color:0x14181f,roughness:.6,metalness:.4}));
   skirt.position.y=0.28; grp.add(skirt);
+  // bogies + wheels (realistic running gear)
+  const bogieMat=new THREE.MeshStandardMaterial({color:0x0c0e12,roughness:.55,metalness:.5});
+  const wheelGeo=new THREE.CylinderGeometry(.30,.30,.12,20);
+  for(const bz of[-5.6,5.6]){
+    const bogie=new THREE.Mesh(new THREE.BoxGeometry(1.9,.42,2.6),bogieMat);
+    bogie.position.set(0,.34,bz); grp.add(bogie);
+    for(const wx of[-0.85,0.85])for(const wz of[-0.8,0.8]){
+      const wheel=new THREE.Mesh(wheelGeo,bogieMat);
+      wheel.rotation.z=Math.PI/2; wheel.position.set(wx,.30,bz+wz); grp.add(wheel);
+    }
+  }
+  // roof AC units + exhaust
+  for(const rz of[-4.5,0,4.5]){
+    const ac=new THREE.Mesh(new THREE.BoxGeometry(1.3,.28,2.4),
+      new THREE.MeshStandardMaterial({color:0x6a7280,roughness:.5,metalness:.5}));
+    ac.position.set(0,3.5,rz); grp.add(ac);
+  }
+  // front coupler + buffer beam + handrails
+  const beam=new THREE.Mesh(new THREE.BoxGeometry(2.3,.34,.22),
+    new THREE.MeshStandardMaterial({color:0x8a1f1f,roughness:.5,metalness:.4}));
+  beam.position.set(0,.42,8.08); grp.add(beam);
+  const coupler=new THREE.Mesh(new THREE.BoxGeometry(.34,.3,.6),bogieMat);
+  coupler.position.set(0,.42,8.4); grp.add(coupler);
+  for(const hx of[-1.02,1.02]){
+    const rail2=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,2.2,8),
+      new THREE.MeshStandardMaterial({color:0xc8ccd4,roughness:.3,metalness:.8}));
+    rail2.position.set(hx,1.9,8.1); grp.add(rail2);
+  }
   grp.position.set(LANES[lane],0,z);
   scene.add(grp);
-  return {grp,type:'train',lane,passed:false,vz:Math.random()<0.45?rand(2.5,5.5):0};
+  return {grp,type:'train',lane,passed:false,vz:0};
 }
 function makeBarrier(lane,z){
   const grp=new THREE.Group();
@@ -471,8 +598,8 @@ function makeMagnet(lane,z){
     tip.position.set(off,-0.05,0); grp.add(tip);
   }
   const glow=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,transparent:true,opacity:.8,depthWrite:false,color:0x7ee8fa}));
-  glow.scale.set(2,2,1); grp.add(glow);
-  grp.position.set(LANES[lane],1.0,z); scene.add(grp);
+  glow.scale.set(2.4,2.4,1); grp.add(glow);
+  grp.scale.setScalar(1.18); grp.position.set(LANES[lane],0.8,z); scene.add(grp);
   return {grp,lane,taken:false};
 }
 
@@ -530,7 +657,7 @@ const sfx={
 function haptic(kind){try{window.Telegram?.WebApp?.HapticFeedback?.impactOccurred(kind);}catch(e){}}
 
 /* ============ game state ============ */
-const G={state:'ready',lane:1,x:0,y:0.76,vy:0,jumping:false,ducking:0,speed:16,dist:0,score:0,cherries:0,combo:0,hearts:2,inv:0,spawnT:0.7,shake:0,time:0,magnet:0,magnetT:14};
+const G={state:'ready',lane:1,x:0,y:0.76,vy:0,jumping:false,ducking:0,speed:16,dist:0,score:0,cherries:0,combo:0,hearts:2,inv:0,spawnT:0.7,shake:0,time:0,magnet:0,magnetT:14,freeLane:1,nextSpawnAt:14};
 const $=id=>document.getElementById(id);
 function hud(){
   $('score').textContent=Math.floor(G.score);
@@ -541,7 +668,7 @@ function reset(){
   for(const o of obstacles)scene.remove(o.grp); obstacles.length=0;
   for(const c of cherriesArr)scene.remove(c.grp); cherriesArr.length=0;
   for(const m of magnetsArr)scene.remove(m.grp); magnetsArr.length=0;
-  Object.assign(G,{lane:1,x:0,y:0.76,vy:0,jumping:false,ducking:0,speed:16,dist:0,score:0,cherries:0,combo:0,hearts:2,inv:0,spawnT:0.7,shake:0,magnet:0,magnetT:14});
+  Object.assign(G,{lane:1,x:0,y:0.76,vy:0,jumping:false,ducking:0,speed:16,dist:0,score:0,cherries:0,combo:0,hearts:2,inv:0,spawnT:0.7,shake:0,magnet:0,magnetT:14,freeLane:1,nextSpawnAt:14});
   player.position.set(0,0.76,0); player.visible=true; hud();
 }
 function startGame(){
@@ -571,24 +698,31 @@ function nearMiss(){
   const el=$('near'); el.classList.add('show');
   setTimeout(()=>el.classList.remove('show'),650);
 }
+/* Spawn director — Subway Surfers standard: ALWAYS a solvable path.
+   v7 bug: each pattern left a free lane, but patterns spawned every
+   ~0.7-0.9s with random free lanes + oncoming trains, so overlapping
+   patterns blocked all 3 lanes at once. Fix: distance-based spacing
+   (>=30m between pattern centres, train is 16m), free-lane corridor
+   moves at most 1 lane per pattern, no oncoming trains, collectible
+   line guides the safe lane. */
 function spawnPattern(){
   const z=-80, r=Math.random();
-  if(r<0.5){ // train on 1-2 lanes (always leave a free lane)
-    const free=Math.floor(rand(0,3));
-    for(let l=0;l<3;l++) if(l!==free && Math.random()<0.75) obstacles.push(makeTrain(l,z-rand(0,6)));
-    if(Math.random()<0.55) obstacles.push(makeRamp(free,z+2));
-    if(Math.random()<0.7) for(let i=0;i<5;i++) cherriesArr.push(makeCherry(free,z+8+i*2.2));
-  }else if(r<0.68){ // barriers
-    const free=Math.floor(rand(0,3));
+  const step=pick([-1,0,0,1]);
+  const free=Math.max(0,Math.min(2,G.freeLane+step));
+  G.freeLane=free;
+  const guide=(lane,zz,n=5,y=0.75)=>{for(let i=0;i<n;i++)cherriesArr.push(makeCherry(lane,zz+i*2.2,y));};
+  if(r<0.5){ // trains on non-free lanes only
+    for(let l=0;l<3;l++) if(l!==free && Math.random()<0.8) obstacles.push(makeTrain(l,z));
+    if(Math.random()<0.6) obstacles.push(makeRamp(free,z+10));
+    guide(free,z+4);
+  }else if(r<0.68){ // barriers: jump or take free lane
     for(let l=0;l<3;l++) if(l!==free) obstacles.push(makeBarrier(l,z));
-    for(let i=0;i<4;i++) cherriesArr.push(makeCherry(free,z-3+i*2.2,1.15));
-  }else if(r<0.86){ // overhead
-    const free=Math.floor(rand(0,3));
+    guide(free,z-4,4,1.0);
+  }else if(r<0.86){ // overhead: duck or take free lane
     for(let l=0;l<3;l++) if(l!==free) obstacles.push(makeOverhead(l,z));
-    for(let i=0;i<4;i++) cherriesArr.push(makeCherry(free,z-3+i*2.2,0.6));
-  }else{ // cherry line / arc
-    const l=Math.floor(rand(0,3));
-    for(let i=0;i<7;i++) cherriesArr.push(makeCherry(l,z+i*2.0,0.75+Math.sin(i/6*Math.PI)*0.9));
+    guide(free,z-4,4,0.6);
+  }else{ // collectible arc on the safe corridor
+    for(let i=0;i<7;i++) cherriesArr.push(makeCherry(free,z+i*2.0,0.75+Math.sin(i/6*Math.PI)*0.9));
   }
 }
 
@@ -642,8 +776,7 @@ function animate(){
   if(playing){
     G.speed=Math.min(16+G.dist*0.024,38);
     G.dist+=G.speed*dt; G.score+=G.speed*dt*3.1;
-    G.spawnT-=dt;
-    if(G.spawnT<=0){spawnPattern();G.spawnT=rand(0.8,1.15)*(18/G.speed)+0.34;}
+    if(G.dist>=G.nextSpawnAt){spawnPattern();G.nextSpawnAt=G.dist+rand(30,38);}
     if(G.inv>0)G.inv-=dt;
     if(G.magnet>0){G.magnet-=dt; if(Math.random()<0.7)burst(G.x+rand(-1,1),rand(.4,1.6),rand(-1,1),2,1,1.4);}
     G.magnetT-=dt;
@@ -670,6 +803,7 @@ function animate(){
   player.scale.y+=(targetSy-player.scale.y)*Math.min(1,dt*14);
   player.scale.x=player.scale.z=2-player.scale.y>1.25?1.25:1+(1-player.scale.y)*0.55;
   player.visible=!(G.inv>0&&Math.floor(G.time*14)%2===0);
+  const blinkT=G.time%3.4; face.scale.y=(blinkT>3.26)?0.14:1; // sweet blink
   blob.position.x=G.x;
   const hgt=THREE.MathUtils.clamp(1-(G.y-0.76)/2.4,0.35,1);
   blob.scale.set(hgt,hgt,1); blob.material.opacity=0.45*hgt;
@@ -692,10 +826,10 @@ function animate(){
       if(o.type==='train'&&Math.abs(o.lane-G.lane)===1&&Math.abs(G.x-LANES[o.lane])<3.4)nearMiss();
     }
     if(playing&&G.inv<=0&&o.lane===G.lane&&Math.abs(G.x-LANES[o.lane])<0.85){
-      if(o.type==='train'&&front>-0.5&&z-8<0.5)hit();
+      if(o.type==='train'&&front>-0.5&&z-8<0.5&&G.y<2.55)hit(); // on roof / launched over = safe
       else if(o.type==='barrier'&&Math.abs(z)<0.55&&G.y<1.25)hit();
       else if(o.type==='ramp'&&Math.abs(z)<0.8&&!G.jumping){
-        G.jumping=true; G.vy=11.5; G.score+=30; sfx.jump(); haptic('medium');
+        G.jumping=true; G.vy=13.2; G.score+=30; sfx.jump(); haptic('medium');
         burst(G.x,0.4,0,18,2,3);
       }
       else if(o.type==='overhead'&&Math.abs(z)<0.55&&G.ducking<=0&&!G.jumping)hit();
@@ -705,8 +839,8 @@ function animate(){
   }
   // magnets
   for(let i=magnetsArr.length-1;i>=0;i--){
-    const m=magnetsArr[i]; m.grp.position.z+=dz; m.grp.rotation.y+=dt*4;
-    m.grp.position.y=1.0+Math.sin(G.time*5)*0.12;
+    const m=magnetsArr[i]; m.grp.position.z+=dz; m.grp.rotation.y=Math.sin(G.time*3.2)*0.38; m.grp.rotation.z=Math.sin(G.time*2.4)*0.08;
+    m.grp.position.y=0.8+Math.sin(G.time*5)*0.06; // cherry collect height, not floating high
     if(playing&&!m.taken&&Math.abs(m.grp.position.z)<0.9&&Math.abs(G.x-LANES[m.lane])<1.05){
       m.taken=true; G.magnet=8; G.score+=50; sfx.magnet(); haptic('medium');
       burst(m.grp.position.x,1,0,30,2.6,3);
@@ -764,7 +898,7 @@ window.__game={G,input,startGame,skipCount:()=>{document.getElementById('count')
   clearObstacles:()=>{for(const o of obstacles)scene.remove(o.grp);obstacles.length=0;},
   forceCherry:(lane=1,z=-6)=>{const c=makeCherry(lane,z);cherriesArr.push(c);return c;},
   forceRamp:(lane=1,z=-8)=>{const o=makeRamp(lane,z);obstacles.push(o);return o;},
-  forceMagnet:(lane=1,z=-6)=>{const m=makeMagnet(lane,z);magnetsArr.push(m);return m;},magnetsArr,player};
+  setCherryVariant,forceMagnet:(lane=1,z=-6)=>{const m=makeMagnet(lane,z);magnetsArr.push(m);return m;},magnetsArr,player};
 </script>
 </body>
 </html>
