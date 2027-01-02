@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Cherry Run — ডেমো v11 (3D)</title>
+<title>Cherry Run — ডেমো v12 (3D)</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{width:100%;height:100%;overflow:hidden;background:#05070d;font-family:'Hind Siliguri',system-ui,sans-serif;color:#fff;touch-action:none;user-select:none}
@@ -44,7 +44,7 @@ canvas{display:block}
     <button id="muteBtn" aria-label="শব্দ">🔊</button>
     <button id="pauseBtn" aria-label="বিরতি">⏸</button>
   </div>
-  <div id="near">কাছাকাছি! 🔥</div>
+  <div id="near"></div>
   <div id="count" style="position:absolute;top:34%;left:50%;transform:translate(-50%,-50%);font-size:110px;font-weight:900;text-shadow:0 6px 30px #000;z-index:6;pointer-events:none"></div>
   <div id="hint" style="position:absolute;bottom:96px;left:0;right:0;text-align:center;font-size:13px;opacity:.85;z-index:5;pointer-events:none;text-shadow:0 2px 8px #000">Swipe left/right · up to jump · down to slide<br><span style="color:#ffd54a">Run up ramps onto the trains!</span></div>
 
@@ -52,7 +52,7 @@ canvas{display:block}
     <h1>🍒 Cherry Run</h1>
     <p>সোয়াইপ ◀ ▶ লেন বদল<br>⬆ লাফ &nbsp;·&nbsp; ⬇ ডাক &nbsp;·&nbsp; ট্যাপ করলেও লাফ<br>ট্রেন এড়িয়ে চেরি সংগ্রহ করুন!</p>
     <button class="btn" id="startBtn">▶ খেলা শুরু</button>
-    <div class="note">ডেমো v11 (real 3D, মেইন চেরি, Subway-স্টাইল নিয়ম) — লাইভ অ্যাপে এখনো বসানো হয়নি</div>
+    <div class="note">ডেমো v12 (real 3D, মেইন চেরি, Subway-স্টাইল নিয়ম) — লাইভ অ্যাপে এখনো বসানো হয়নি</div>
   </div>
 
   <div class="overlay hidden" id="overScreen">
@@ -754,7 +754,7 @@ function stumble(kind){
   G.hearts--; G.combo=0; G.inv=1.2; G.stumbleT=3; G.slowT=1.2; G.shake=0.55;
   sfx.crash(); haptic('heavy'); burst(player.position.x,1,0,22,3,3.2); hud();
   const el=$('near'); el.textContent='💥 হোঁচট! সাবধান!'; el.classList.add('show');
-  setTimeout(()=>{el.classList.remove('show');el.textContent='কাছাকাছি! 🔥';},900);
+  setTimeout(()=>{el.classList.remove('show');el.textContent='';},900);
   if(G.hearts<=0)gameOver('💥 হোঁচট খেয়ে শেষ!');
 }
 function crashOut(){
@@ -770,9 +770,10 @@ function crashOut(){
 }
 function hit(kind='barrier'){ if(kind==='train')crashOut(); else stumble(kind); }
 function nearMiss(){
+  // v12 owner order 2027-01-02 11:36: no floating near-miss text at all.
+  // Bonus score/sound/haptic stay, plus a small non-text sparkle only.
   G.score+=25*(G.doubleT>0?2:1); sfx.near(); haptic('light');
-  const el=$('near'); el.classList.add('show');
-  setTimeout(()=>el.classList.remove('show'),650);
+  burst(player.position.x,1,0,10,1.8,2.2);
 }
 /* Spawn director v10 — Subway Surfers pattern variety (mechanics only).
    v9 fault (owner 2027-01-02 11:22): collectibles were ALWAYS guided
@@ -980,7 +981,7 @@ function animate(){
       else if(m.kind==='sneakers'){G.sneakT=12;el.textContent='👟 সুপার লাফ!';}
       else{G.magnet=8;el.textContent='🧲 ম্যাগনেট!';}
       el.classList.add('show');
-      setTimeout(()=>{el.classList.remove('show');el.textContent='কাছাকাছি! 🔥';},900);
+      setTimeout(()=>{el.classList.remove('show');el.textContent='';},900);
       scene.remove(m.grp); magnetsArr.splice(i,1); continue;
     }
     if(m.grp.position.z>14){scene.remove(m.grp);magnetsArr.splice(i,1);}
