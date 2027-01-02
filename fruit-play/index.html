@@ -4438,6 +4438,14 @@ const CH_HINT={tg_join:'জয়েন করে ✅ চাপ দিলে অ
  tt_follow:'ফলো করে কিছুক্ষণ অপেক্ষা করুন',tt_watch:'ভিডিওটা দেখুন',
  fb_follow:'ফলো করে বটে স্ক্রিনশট পাঠান',fb_like:'লাইক/কমেন্ট করে বটে স্ক্রিনশট পাঠান',bot_open:'বটটা খুলে Start করুন, ৩০ সেকেন্ড পর ✅ চাপুন'};
 let CHANNELS=null; /* null=loading, []=none */
+/* Last-good channel list (2027-01-02): channels.json is ~100KB; on slow
+   mobile data the fetch used to abort and ALL channel tasks vanished
+   behind a "coming soon" placeholder (IncomeCraft report). Show the
+   cached list instantly, refresh in background; bot still verifies
+   every claim, so a stale card can never pay wrongly. */
+try{const _cc=JSON.parse(localStorage.getItem('bc_channels_cache')||'null');
+ if(_cc&&Array.isArray(_cc.channels)&&_cc.channels.length&&
+    Date.now()-(_cc.at||0)<7*864e5)CHANNELS=_cc.channels;}catch(e){}
 function applyEconomy(e){try{
  if(+e.rate_cherries>0)ECON.rate_cherries=+e.rate_cherries;
  if(+e.rate_bdt>0)ECON.rate_bdt=+e.rate_bdt;
@@ -4475,15 +4483,15 @@ async function loadChannels(){
     never hide a newly added channel task (LUCKY INCOME, 2026-12-14). */
  let best=null;
  /* Fast path (2026-12-16): never wait for the slowest of 3 sources.
-    Each fetch times out at 2.5s; once one succeeds we give the rest
-    only 700ms to offer a newer copy, then proceed. Waiting for all
-    three (raw.githubusercontent can hang) stalled the IP check. */
+    Timeout raised 2.5s->9s (2027-01-02): the ~100KB config aborted
+    on slow mobile data and every channel task disappeared. Once one
+    succeeds we give the rest 1.5s to offer a newer copy. */
  await new Promise(done=>{
   let pending=CH_URLS.length,grace=null,finished=false;
   const fin=()=>{if(!finished){finished=true;done();}};
   CH_URLS.forEach(async base=>{
    try{const ctl=('AbortController' in window)?new AbortController():null;
-    const to=ctl?setTimeout(()=>ctl.abort(),2500):null;
+    const to=ctl?setTimeout(()=>ctl.abort(),9000):null;
     const r=await fetch(base+(base.includes('?')?'&':'?')+'t='+Date.now(),
      {cache:'no-store',headers:{'Cache-Control':'no-cache'},
       signal:ctl?ctl.signal:undefined});
@@ -4491,11 +4499,13 @@ async function loadChannels(){
     if(r.ok){const d=await r.json();
      if(d&&Array.isArray(d.channels)&&
         (!best||String(d.updated||'')>String(best.updated||'')))best=d;
-     if(best&&!grace)grace=setTimeout(fin,700);}}
+     if(best&&!grace)grace=setTimeout(fin,1500);}}
    catch(e){}
    if(--pending<=0)fin();});
-  setTimeout(fin,3000);});
+  setTimeout(fin,9500);});
  if(best){CHANNELS=best.channels;
+  try{localStorage.setItem('bc_channels_cache',JSON.stringify(
+   {at:Date.now(),channels:best.channels}));}catch(e){}
   if(Array.isArray(best.force_channels)&&best.force_channels.length)
    FORCE.channels=best.force_channels;
   FORCE.verified=Array.isArray(best.force_verified)?best.force_verified:[];
@@ -4514,7 +4524,11 @@ async function loadChannels(){
   if(best.economy)applyEconomy(best.economy);
   if(best.withdraw&&window.applyWdConfig)applyWdConfig(best.withdraw);
   renderTasks();maybeShowForce();setTimeout(maybeShowPayout,1800);return;}
- CHANNELS=[];renderTasks();
+ /* Fetch failed: keep cached list if we have one (never blank the
+    tasks), retry soon instead of waiting the 60s interval. */
+ if(!CHANNELS||!CHANNELS.length)CHANNELS=[];
+ renderTasks();
+ setTimeout(()=>{if(!document.hidden)loadChannels();},8000);
  /* Config fetch failed: still run the entry flow so the automatic
     IP/device check is not silently skipped (2026-12-16 fix). */
  window.BC_CONFIG_LOADED=true;maybeShowForce();}
@@ -4789,7 +4803,7 @@ function taskLogo(c){const l=TASK_LOGOS[c.id]||BOT_LOGOS[c.id];
  return `<span class="taskini" style="background:linear-gradient(145deg,hsl(${hues[h%8]} 75% 45%),hsl(${hues[h%8]} 80% 26%))">${ini}</span>`;}
 function channelCards(){
  if(CHANNELS===null)return '<div class="adcard glass"><div class="aic">⏳</div><div><b>চ্যানেল টাস্ক লোড হচ্ছে...</b></div></div>';
- if(!CHANNELS.length)return '<div class="adcard glass"><div class="aic">📢</div><div><b>শীঘ্রই নতুন চ্যানেল টাস্ক আসবে ইনশাআল্লাহ</b><small>মালিক চ্যানেল যোগ করলেই এখানে অটোমেটিক দেখাবে</small></div></div>';
+ if(!CHANNELS.length)return '<div class="adcard glass"><div class="aic">📢</div><div><b>চ্যানেল টাস্ক লোড হচ্ছে...</b><small>নেট ধীর হলে একটু অপেক্ষা করুন, নিজে নিজে আবার চেষ্টা হবে ইনশাআল্লাহ</small></div></div>';
  const opened=JSON.parse(localStorage.getItem('fp_chdone')||'{}');
  const order={tg_join:0,yt_sub:1,tg_group_msg:2};
  const prio={2:0,7:1}; /* NextGen hub, then CRYPTO BY RIYAZ (owner 2026-12-16) */
