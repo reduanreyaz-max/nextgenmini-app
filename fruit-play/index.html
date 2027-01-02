@@ -2375,7 +2375,7 @@ function showDemoAd(rewarded){
 </script>
 <script>
 /* Black Cherry mascot — OWNER'S MAIN no-glasses black cherry (premium31) */
-function mascotSVG(){return '<img class="mainCherryImg" src="main-cherry.png?v=20270102premium31" alt="Black Cherry">';}
+function mascotSVG(){return '<img class="mainCherryImg" src="main-cherry.png?v=20270102premium32" alt="Black Cherry">';}
 document.querySelectorAll('.mascot-slot').forEach(el=>el.innerHTML=mascotSVG());
 const tg=window.Telegram?.WebApp; tg?.ready(); tg?.expand();
 /* anti-multi-account: persistent device id + fingerprint hash */
@@ -6959,6 +6959,68 @@ nav .center small{font-size:12px!important;font-weight:700}
  body[data-theme] #pg-home .tile .tic{width:44px!important;height:44px!important}
  .wdReq .pend{margin-left:0!important}
 }
+</style>
+
+<style>/* ===== premium32 owner fault repair 2027-01-02 =====
+   1. Daily claim button slightly thicker/taller (42px -> 54px).
+   2. Bottom-center Games cherry: full no-glasses face seated inside circle.
+      Root cause: button.center itself was a 64px red circle AND the inner
+      mascot-slot was another 60px circle pulled up -28px with overflow
+      hidden, so the cherry face was cropped at the top, mouth only. */
+#streakBtn{height:54px!important;min-height:54px!important;padding:14px 16px!important;
+ border-radius:16px!important;font-size:14px!important;font-weight:800!important;margin-top:10px!important}
+body[data-theme] nav .center,nav .center{background:none!important;background-image:none!important;border:none!important;box-shadow:none!important;
+ width:auto!important;height:auto!important;flex:1 1 0!important;margin-top:0!important;
+ border-radius:0!important;overflow:visible!important;color:#fff!important;
+ display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-end!important}
+nav .center .mascot-slot{width:64px!important;height:64px!important;flex:none!important;
+ margin:-32px auto 2px!important;padding:3px!important;box-sizing:border-box!important;
+ border-radius:50%!important;overflow:hidden!important;
+ background:radial-gradient(circle at 34% 26%,#fda4af,#e11d48 58%,#9f1239)!important;
+ border:3px solid #f59e0b!important;box-shadow:0 14px 32px rgba(225,29,72,.55),inset 0 2px 0 rgba(255,255,255,.55)!important;
+ display:grid!important;place-items:center!important}
+nav .center .mascot-slot img.mainCherryImg{width:52px!important;height:52px!important;
+ max-width:100%!important;max-height:100%!important;object-fit:contain!important;
+ margin:auto!important;display:block!important;transform:none!important}
+nav .center small{font-size:12px!important;font-weight:700!important;line-height:1.2!important;margin-top:0!important}
+@media(max-width:360px){
+ nav .center .mascot-slot{width:58px!important;height:58px!important;margin:-28px auto 2px!important;padding:5px!important}
+ nav .center .mascot-slot img.mainCherryImg{width:44px!important;height:44px!important}
+}
+</style>
+
+<style>/* premium32b: bottom nav VIP like top tiles (owner 2027-01-02) */
+nav{gap:6px!important;padding:8px!important;align-items:flex-end!important}
+nav button:not(.center){flex:1 1 0!important;min-width:0!important;min-height:64px!important;
+ display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;
+ padding:6px 2px!important;border-radius:16px!important;color:#fff!important;
+ font-size:12px!important;font-weight:800!important;line-height:1.15!important;
+ border:1.5px solid rgba(251,191,36,.55)!important;
+ background:linear-gradient(160deg,rgba(255,93,162,.38),rgba(76,5,25,.72) 62%,rgba(42,16,48,.92))!important;
+ box-shadow:0 8px 20px rgba(0,0,0,.45),0 0 14px rgba(225,29,72,.28),inset 0 1px 0 rgba(255,255,255,.5),inset 0 -8px 14px rgba(0,0,0,.28)!important;
+ transition:transform .18s ease,box-shadow .18s ease!important}
+nav button:not(.center) .ic{display:grid!important;place-items:center!important;
+ width:42px!important;height:32px!important;font-size:20px!important;line-height:1!important;filter:none!important;
+ border-radius:12px!important;border:1px solid rgba(255,255,255,.45)!important;
+ background:linear-gradient(160deg,rgba(255,255,255,.42),rgba(255,255,255,.08) 55%,rgba(0,0,0,.18))!important;
+ box-shadow:0 6px 14px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.75)!important}
+nav button[data-pg="tasks"]:not(.center){background:linear-gradient(160deg,rgba(45,212,191,.42),rgba(6,60,52,.78) 62%,rgba(42,16,48,.92))!important}
+nav button[data-pg="friends"]:not(.center){background:linear-gradient(160deg,rgba(52,211,153,.40),rgba(6,60,40,.78) 62%,rgba(42,16,48,.92))!important}
+nav button[data-pg="profile"]:not(.center){background:linear-gradient(160deg,rgba(251,191,36,.46),rgba(120,53,15,.72) 58%,rgba(42,16,48,.94))!important}
+nav button:not(.center).on{transform:translateY(-3px)!important;color:#fde68a!important;
+ border:2px solid #f59e0b!important;
+ box-shadow:0 12px 26px rgba(0,0,0,.5),0 0 24px rgba(245,158,11,.55),inset 0 1px 0 rgba(255,255,255,.7),inset 0 -8px 14px rgba(0,0,0,.25)!important}
+nav button:not(.center).on .ic{background:linear-gradient(160deg,rgba(253,230,138,.85),rgba(245,158,11,.35))!important;
+ box-shadow:0 8px 18px rgba(245,158,11,.45),inset 0 1px 0 #fff!important}
+nav button:not(.center):active{transform:scale(.96)!important}
+nav .nbadge{position:absolute!important;top:2px!important;right:4px!important;z-index:2!important}
+nav .vipCrown{position:absolute!important;top:-4px!important;right:2px!important;font-size:15px!important;z-index:2!important;filter:drop-shadow(0 2px 4px rgba(0,0,0,.6))}
+@media(max-width:360px){
+ nav{gap:4px!important;padding:6px!important}
+ nav button:not(.center){min-height:60px!important;font-size:11px!important;padding:5px 1px!important}
+ nav button:not(.center) .ic{width:36px!important;height:29px!important;font-size:18px!important}
+}
+@media (prefers-reduced-motion: reduce){nav button:not(.center){transition:none!important}}
 </style>
 </body></html>
 <!-- adsfix 20261214 -->
