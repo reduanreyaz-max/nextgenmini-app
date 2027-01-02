@@ -6270,5 +6270,104 @@ body[data-theme] #pg-home .tile .tic{width:52px!important;height:52px!important;
  var nums=t.match(/[0-9][0-9,]*/g);if(nums&&nums.length>=2){n.textContent='বট '+nums[0]+' · সিঙ্ক বাকি '+nums[1];}
 }catch(e){}};f();setInterval(f,1000);}catch(e){}})();
 </script>
+
+<style>/* ===== premium27 scroll animation + life layer (owner 2027-01-02) ===== */
+/* Scroll reveal: hidden state (.p27-pre) is added by JS only, never in markup,
+   so content is fully visible if JS/observer fails. Snappy 0.26-0.28s easeOut,
+   stagger via --p27d (45ms steps set from JS). Transform/opacity only. */
+.p27-pre{opacity:0;transform:translateY(14px)}
+.p27-in{opacity:1;transform:none;
+ transition:opacity .26s ease-out,transform .28s cubic-bezier(.2,1.25,.35,1);
+ transition-delay:var(--p27d,0ms)}
+/* Ambient life: gentle mascot float + soft glow breathing on balance card */
+@keyframes p27float{from{transform:translateY(0)}to{transform:translateY(-4px)}}
+.balcard .balMascot{animation:p27float 3.2s ease-in-out infinite alternate}
+.balcard::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+ background:radial-gradient(ellipse 55% 70% at 86% 18%,rgba(255,93,162,.20),rgba(255,93,162,0) 62%);
+ opacity:.45;animation:p27glow 3.6s ease-in-out infinite alternate}
+@keyframes p27glow{from{opacity:.35}to{opacity:.85}}
+@media (prefers-reduced-motion: reduce){
+ .p27-pre{opacity:1!important;transform:none!important}
+ .p27-in{transition:none!important}
+ .balcard .balMascot,.balcard::after{animation:none!important}
+}
+</style>
+<script>/* premium27 scroll-reveal wiring (visual only, no logic touched) */
+(function(){try{
+ var reduced=false;
+ try{reduced=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){}
+ if(reduced)return;
+ var SEL='.page>.balcard,.page>.pendrow,.page>.promorow,.page>.streak,.page>.wheelbanner,'+
+  '.page>.ticker,.page>h2.sec,.page>.card,.page>.vipcard,.page>#homeScreenBtn,'+
+  '.tiles .tile,.themeGrid>*,.games .gcard,#taskList .adcard,#taskList .tcard,'+
+  '#taskList .taskhead,.statgrid .statcard,.achrow .ach,.page .wrow';
+ var armed=[];
+ function cleanup(el){setTimeout(function(){
+   el.classList.remove('p27-pre');el.classList.remove('p27-in');
+   el.style.removeProperty('--p27d');},750);}
+ function reveal(el){if(!el.classList.contains('p27-pre'))return;
+   el.classList.add('p27-in');el.dataset.p27done='1';
+   if(io)io.unobserve(el);cleanup(el);}
+ var io=null;
+ if(window.IntersectionObserver){
+   io=new IntersectionObserver(function(entries){
+     entries.forEach(function(en){if(en.isIntersecting)reveal(en.target);});
+   },{threshold:.1,rootMargin:'0px 0px -5% 0px'});
+ }
+ function inView(el){var r=el.getBoundingClientRect();
+   return r.height>0&&r.top<window.innerHeight&&r.bottom>0;}
+ function arm(els,immediate){
+   var list=[];
+   els.forEach(function(el){
+     if(el.dataset.p27done&&!immediate)return;
+     if(el.classList.contains('p27-pre'))return;
+     list.push(el);});
+   list.forEach(function(el,i){
+     el.style.setProperty('--p27d',(Math.min(i,8)*45)+'ms');
+     el.classList.add('p27-pre');armed.push(el);
+     if(!io){reveal(el);return;}
+     if(immediate&&inView(el)){
+       requestAnimationFrame(function(){requestAnimationFrame(function(){reveal(el);});});
+     }else{io.observe(el);}
+   });
+   /* safety: anything in view must show within 1.2s no matter what */
+   setTimeout(function(){list.forEach(function(el){if(inView(el))reveal(el);});},1200);
+ }
+ function collect(root){
+   return Array.prototype.slice.call((root||document).querySelectorAll(SEL));}
+ /* initial page load entrance + scroll reveal for below-fold */
+ arm(collect(document),true);
+ /* scroll/resize fallback in case observer misses anything */
+ var ticking=false;
+ function fallback(){if(ticking)return;ticking=true;
+   requestAnimationFrame(function(){ticking=false;
+     armed=armed.filter(function(el){
+       if(!el.classList.contains('p27-pre'))return false;
+       if(inView(el)){reveal(el);return false;}
+       return true;});});}
+ window.addEventListener('scroll',fallback,{passive:true});
+ window.addEventListener('resize',fallback);
+ /* tab switch: re-run snappy entrance for the newly shown page */
+ if(window.MutationObserver){
+   var mo=new MutationObserver(function(muts){
+     muts.forEach(function(m){
+       var p=m.target;
+       if(p.classList&&p.classList.contains('page')&&p.classList.contains('on')){
+         var els=collect(p);
+         els.forEach(function(el){if(inView(el))delete el.dataset.p27done;});
+         arm(els,true);
+       }});});
+   document.querySelectorAll('.page').forEach(function(p){
+     mo.observe(p,{attributes:true,attributeFilter:['class']});});
+   /* dynamically rendered rows/cards (tasks, games) get the same reveal */
+   var deb=null;
+   var mo2=new MutationObserver(function(){
+     clearTimeout(deb);deb=setTimeout(function(){arm(collect(document),true);},60);});
+   ['taskList','gameCards','gameCards2'].forEach(function(id){
+     var n=document.getElementById(id);
+     if(n)mo2.observe(n,{childList:true});});
+ }
+}catch(e){}})();
+</script>
 </body></html>
 <!-- adsfix 20261214 -->
