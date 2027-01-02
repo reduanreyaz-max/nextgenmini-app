@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Cherry Run — ডেমো v10 (3D)</title>
+<title>Cherry Run — ডেমো v11 (3D)</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{width:100%;height:100%;overflow:hidden;background:#05070d;font-family:'Hind Siliguri',system-ui,sans-serif;color:#fff;touch-action:none;user-select:none}
@@ -52,7 +52,7 @@ canvas{display:block}
     <h1>🍒 Cherry Run</h1>
     <p>সোয়াইপ ◀ ▶ লেন বদল<br>⬆ লাফ &nbsp;·&nbsp; ⬇ ডাক &nbsp;·&nbsp; ট্যাপ করলেও লাফ<br>ট্রেন এড়িয়ে চেরি সংগ্রহ করুন!</p>
     <button class="btn" id="startBtn">▶ খেলা শুরু</button>
-    <div class="note">ডেমো v10 (real 3D, মেইন চেরি, Subway-স্টাইল নিয়ম) — লাইভ অ্যাপে এখনো বসানো হয়নি</div>
+    <div class="note">ডেমো v11 (real 3D, মেইন চেরি, Subway-স্টাইল নিয়ম) — লাইভ অ্যাপে এখনো বসানো হয়নি</div>
   </div>
 
   <div class="overlay hidden" id="overScreen">
@@ -371,25 +371,6 @@ const blob=new THREE.Mesh(new THREE.CircleGeometry(.72,24),
   new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.45}));
 blob.rotation.x=-Math.PI/2; blob.position.y=0.02; scene.add(blob);
 player.position.set(0,0.76,0);
-/* Guard chaser (own character/theme, Subway inspector-equivalent mechanic):
-   chases first seconds and rushes close after a stumble; second stumble
-   while he is close = caught/out. */
-const guardTex=makeTex(256,320,(g,w,h)=>{
-  g.clearRect(0,0,w,h);
-  g.fillStyle='#1d3a6e'; g.beginPath(); g.ellipse(128,238,74,82,0,0,7); g.fill(); // uniform body
-  g.fillStyle='#ffd54a'; g.fillRect(118,190,20,90); // stripe
-  g.fillStyle='#f2c094'; g.beginPath(); g.arc(128,118,58,0,7); g.fill(); // face
-  g.fillStyle='#14294f'; g.beginPath(); g.arc(128,86,62,Math.PI,0); g.fill(); // cap
-  g.fillRect(58,82,140,16);
-  g.fillStyle='#ffd54a'; g.beginPath(); g.arc(128,66,13,0,7); g.fill(); // badge
-  g.fillStyle='#14171f'; g.beginPath(); g.arc(104,118,8,0,7); g.arc(152,118,8,0,7); g.fill();
-  g.strokeStyle='#8a4b2a'; g.lineWidth=7; g.beginPath(); g.arc(128,146,24,0.15*Math.PI,0.85*Math.PI); g.stroke();
-  g.fillStyle='#e8b400'; g.beginPath(); g.arc(196,196,17,0,7); g.fill(); // whistle
-});
-const guard=new THREE.Mesh(new THREE.PlaneGeometry(1.9,2.35),
-  new THREE.MeshBasicMaterial({map:guardTex,transparent:true,alphaTest:0.02,depthWrite:false}));
-guard.position.set(0,1.05,3.4); guard.renderOrder=4; guard.visible=false; scene.add(guard);
-
 /* ============ obstacles & cherries ============ */
 const obstacles=[],cherriesArr=[];
 const trainPalettes=[
@@ -459,6 +440,8 @@ function trainTextures(pal){
       g.fillStyle='rgba(255,255,255,.5)';
       g.beginPath();g.moveTo(x+6,76);g.lineTo(x+24,28);g.lineTo(x+34,28);g.lineTo(x+16,76);g.closePath();g.fill();
     }
+    g.fillStyle='rgba(255,255,255,.92)'; g.font='bold 21px sans-serif'; g.textAlign='left';
+    g.fillText('🍒 Black Cherry Express',18,122);
     g.fillStyle=pal.dark; g.fillRect(0,126,w,34);
     for(const x of[118,374]){ g.strokeStyle='rgba(0,0,0,.55)'; g.lineWidth=4;
       g.strokeRect(x,18,58,108); g.beginPath(); g.moveTo(x+29,18); g.lineTo(x+29,126); g.stroke();
@@ -499,6 +482,18 @@ function makeTrain(lane,z){
     const ac=new THREE.Mesh(new THREE.BoxGeometry(1.3,.28,2.4),
       new THREE.MeshStandardMaterial({color:0x6a7280,roughness:.5,metalness:.5}));
     ac.position.set(0,3.5,rz); grp.add(ac);
+  }
+  // v11 polish: roof edge strip + front marker light bar + side glow strip
+  const roofEdge=new THREE.Mesh(new THREE.BoxGeometry(2.34,.1,16.04),
+    new THREE.MeshStandardMaterial({color:0xd8dce6,roughness:.35,metalness:.6}));
+  roofEdge.position.y=3.4; grp.add(roofEdge);
+  const lightBar=new THREE.Mesh(new THREE.BoxGeometry(1.7,.13,.08),
+    new THREE.MeshBasicMaterial({color:0xfff2c4}));
+  lightBar.position.set(0,3.22,8.04); grp.add(lightBar);
+  for(const sx of[-1.16,1.16]){
+    const strip=new THREE.Mesh(new THREE.BoxGeometry(.03,.09,15.6),
+      new THREE.MeshBasicMaterial({color:0xffd54a}));
+    strip.position.set(sx,1.28,0); grp.add(strip);
   }
   // front coupler + buffer beam + handrails
   const beam=new THREE.Mesh(new THREE.BoxGeometry(2.3,.34,.22),
@@ -606,8 +601,8 @@ function makeCherry(lane,z,y=0.75){
 }
 
 const magnetsArr=[];
-function makePower(kind,lane,z){
-  if(kind==='magnet'){const m=makeMagnet(lane,z);m.kind='magnet';return m;}
+function makePower(kind,lane,z,y=0.85){
+  if(kind==='magnet'){const m=makeMagnet(lane,z,y);m.kind='magnet';return m;}
   const grp=new THREE.Group();
   if(kind==='double'){
     const star=new THREE.Mesh(new THREE.TorusGeometry(.42,.17,14,28),
@@ -631,10 +626,10 @@ function makePower(kind,lane,z){
   }
   const glow=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,transparent:true,opacity:.75,depthWrite:false,color:kind==='double'?0xffd54a:0xff8fab}));
   glow.scale.set(2.2,2.2,1); grp.add(glow);
-  grp.position.set(LANES[lane],0.85,z); scene.add(grp);
-  return {grp,lane,taken:false,kind};
+  grp.position.set(LANES[lane],y,z); scene.add(grp);
+  return {grp,lane,taken:false,kind,baseY:y};
 }
-function makeMagnet(lane,z){
+function makeMagnet(lane,z,y=0.85){
   const grp=new THREE.Group();
   const arc=new THREE.Mesh(new THREE.TorusGeometry(.42,.16,14,28,Math.PI),
     new THREE.MeshStandardMaterial({color:0xe11d48,roughness:.25,emissive:0x5e0f24}));
@@ -644,10 +639,13 @@ function makeMagnet(lane,z){
       new THREE.MeshStandardMaterial({color:0xf8fafc,roughness:.3,metalness:.6}));
     tip.position.set(off,-0.05,0); grp.add(tip);
   }
-  const glow=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,transparent:true,opacity:.8,depthWrite:false,color:0x7ee8fa}));
-  glow.scale.set(2.4,2.4,1); grp.add(glow);
-  grp.scale.setScalar(1.18); grp.position.set(LANES[lane],0.8,z); scene.add(grp);
-  return {grp,lane,taken:false};
+  const glow=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,transparent:true,opacity:.9,depthWrite:false,color:0x7ee8fa}));
+  glow.scale.set(3.0,3.0,1); grp.add(glow);
+  const halo=new THREE.Mesh(new THREE.TorusGeometry(.68,.045,10,36),
+    new THREE.MeshBasicMaterial({color:0xffffff}));
+  halo.position.z=-0.05; grp.add(halo); // straight-on readable outline
+  grp.scale.setScalar(1.35); grp.position.set(LANES[lane],y,z); scene.add(grp);
+  return {grp,lane,taken:false,baseY:y};
 }
 
 /* ============ particles & speed lines ============ */
@@ -704,9 +702,11 @@ const sfx={
 function haptic(kind){try{window.Telegram?.WebApp?.HapticFeedback?.impactOccurred(kind);}catch(e){}}
 
 /* ============ game state ============ */
-const G={state:'ready',lane:1,x:0,y:0.76,vy:0,jumping:false,ducking:0,speed:16,dist:0,score:0,cherries:0,combo:0,hearts:2,inv:0,spawnT:0.7,shake:0,time:0,magnet:0,powerT:14,freeLane:1,nextSpawnAt:14,stumbleT:0,slowT:0,guardT:0,doubleT:0,sneakT:0};
+const G={state:'ready',lane:1,x:0,y:0.76,vy:0,jumping:false,ducking:0,speed:16,dist:0,score:0,cherries:0,combo:0,hearts:2,inv:0,spawnT:0.7,shake:0,time:0,magnet:0,powerT:20,freeLane:1,nextSpawnAt:14,stumbleT:0,slowT:0,doubleT:0,sneakT:0,comboT:0};
 const $=id=>document.getElementById(id);
 function hud(){
+  $('magnetHud').textContent=G.magnet>0?'🧲 '+Math.ceil(G.magnet)+'s':'';
+  $('powerHud').textContent=(G.doubleT>0?'⭐2x '+Math.ceil(G.doubleT)+'s ':'')+(G.sneakT>0?'👟 '+Math.ceil(G.sneakT)+'s':'');
   $('score').textContent=Math.floor(G.score);
   $('cherryCount').textContent='🍒 '+G.cherries;
   $('hearts').textContent='❤️'.repeat(G.hearts)+'🤍'.repeat(Math.max(0,2-G.hearts));
@@ -715,7 +715,7 @@ function reset(){
   for(const o of obstacles)scene.remove(o.grp); obstacles.length=0;
   for(const c of cherriesArr)scene.remove(c.grp); cherriesArr.length=0;
   for(const m of magnetsArr)scene.remove(m.grp); magnetsArr.length=0;
-  Object.assign(G,{lane:1,x:0,y:0.76,vy:0,jumping:false,ducking:0,speed:16,dist:0,score:0,cherries:0,combo:0,hearts:2,inv:0,spawnT:0.7,shake:0,magnet:0,powerT:14,freeLane:1,nextSpawnAt:58,onRoof:false,stumbleT:0,slowT:0,guardT:5,doubleT:0,sneakT:0});
+  Object.assign(G,{lane:1,x:0,y:0.76,vy:0,jumping:false,ducking:0,speed:16,dist:0,score:0,cherries:0,combo:0,hearts:2,inv:0,spawnT:0.7,shake:0,magnet:0,powerT:20,freeLane:1,nextSpawnAt:58,onRoof:false,stumbleT:0,slowT:0,doubleT:0,sneakT:0,comboT:0});
   player.position.set(0,0.76,0); player.visible=true; hud();
   /* v9 fault fix: trains from the START (Subway Surfers immediate action).
      v8 first pattern spawned at dist 14, z=-80, maybe not even a train —
@@ -745,15 +745,15 @@ function gameOver(reason=''){
   $('overScreen').classList.remove('hidden'); hud();
 }
 /* Subway out-rules: small barrier / overhead hit = STUMBLE (lose a heart,
-   brief slow, guard rushes close); a second stumble while guard is close
-   (within 3s) = caught/out. Train front head-on = crash/out, with a
+   brief slow); a second stumble within 3s = out. (v11: no guard/police
+   character at all, owner order 2027-01-02 11:28.) Train front head-on = crash/out, with a
    Continue option while hearts remain. */
 function stumble(kind){
   if(G.inv>0||G.state!=='playing')return;
-  if(G.stumbleT>0){G.hearts=0;hud();gameOver('👮 গার্ড ধরে ফেলেছে!');return;}
-  G.hearts--; G.combo=0; G.inv=1.2; G.stumbleT=3; G.slowT=1.2; G.guardT=3; G.shake=0.55;
+  if(G.stumbleT>0){G.hearts=0;hud();gameOver('💥 পরপর দুইবার হোঁচট!');return;}
+  G.hearts--; G.combo=0; G.inv=1.2; G.stumbleT=3; G.slowT=1.2; G.shake=0.55;
   sfx.crash(); haptic('heavy'); burst(player.position.x,1,0,22,3,3.2); hud();
-  const el=$('near'); el.textContent='💥 হোঁচট! গার্ড আসছে!'; el.classList.add('show');
+  const el=$('near'); el.textContent='💥 হোঁচট! সাবধান!'; el.classList.add('show');
   setTimeout(()=>{el.classList.remove('show');el.textContent='কাছাকাছি! 🔥';},900);
   if(G.hearts<=0)gameOver('💥 হোঁচট খেয়ে শেষ!');
 }
@@ -861,7 +861,7 @@ $('againBtn').onclick=startGame;
 $('continueBtn').onclick=()=>{ // spend a heart, clear near obstacles, resume
   G.hearts--; $('overScreen').classList.add('hidden'); $('continueBtn').classList.add('hidden');
   for(let i=obstacles.length-1;i>=0;i--) if(obstacles[i].grp.position.z>-34){scene.remove(obstacles[i].grp);obstacles.splice(i,1);}
-  Object.assign(G,{state:'playing',inv:2.5,stumbleT:0,slowT:0,guardT:3,y:Math.max(G.y,GROUND_Y),jumping:false,vy:0});
+  Object.assign(G,{state:'playing',inv:2.5,stumbleT:0,slowT:0,y:Math.max(G.y,GROUND_Y),jumping:false,vy:0});
   hud(); tone(660,990,.2,'triangle',.18);
 };
 $('muteBtn').onclick=()=>{muted=!muted;$('muteBtn').textContent=muted?'🔇':'🔊';};
@@ -881,7 +881,7 @@ document.addEventListener('visibilitychange',()=>{
 const clock=new THREE.Clock();
 function animate(){
   requestAnimationFrame(animate);
-  const dt=Math.min(clock.getDelta(),0.05);
+  const dt=Math.min(clock.getDelta(),0.033);
   G.time+=dt;
   const playing=G.state==='playing';
   const spd=playing?G.speed:((G.state==='ready'||G.state==='count')?4:0);
@@ -889,14 +889,19 @@ function animate(){
   if(playing){
     if(G.stumbleT>0)G.stumbleT-=dt; if(G.slowT>0)G.slowT-=dt;
     if(G.doubleT>0)G.doubleT-=dt; if(G.sneakT>0)G.sneakT-=dt;
+    if(G.comboT>0){G.comboT-=dt; if(G.comboT<=0)G.combo=0;}
     G.speed=Math.min(16+G.dist*0.024,38)*(G.slowT>0?0.55:1); // stumble slow
     G.dist+=G.speed*dt; G.score+=G.speed*dt*3.1*(G.doubleT>0?2:1);
     if(G.dist>=G.nextSpawnAt){spawnPattern();G.nextSpawnAt=G.dist+rand(36,44);}
     if(G.inv>0)G.inv-=dt;
     if(G.magnet>0){G.magnet-=dt; if(Math.random()<0.7)burst(G.x+rand(-1,1),rand(.4,1.6),rand(-1,1),2,1,1.4);}
     G.powerT-=dt;
-    if(G.powerT<=0){const k=pick(['magnet','magnet','double','double','sneakers']);
-      magnetsArr.push(makePower(k,Math.floor(rand(0,3)),-78));G.powerT=rand(16,24);}
+    if(G.powerT<=0){const k=pick(['magnet','double','double','sneakers','sneakers']);
+      const pl=Math.floor(rand(0,3));
+      const blocked=obstacles.some(o=>o.type==='train'&&o.lane===pl&&o.grp.position.z>-96&&o.grp.position.z<-60);
+      if(blocked){G.powerT=2;} // retry shortly, never spawn inside a train
+      else{const py=(k==='magnet'&&Math.random()<0.55)?1.9:0.85; // magnet often in jump arc
+        magnetsArr.push(makePower(k,pl,-78,py));G.powerT=rand(24,34);}}
     $('magnetHud').textContent=G.magnet>0?'🧲 '+Math.ceil(G.magnet)+'s':'';
     $('powerHud').textContent=(G.doubleT>0?'⭐2x '+Math.ceil(G.doubleT)+'s ':'')+(G.sneakT>0?'👟 '+Math.ceil(G.sneakT)+'s':'');
     if(G.ducking>0)G.ducking-=dt;
@@ -937,17 +942,6 @@ function animate(){
   const hgt=THREE.MathUtils.clamp(1-(G.y-0.76)/2.4,0.35,1);
   blob.scale.set(hgt,hgt,1); blob.material.opacity=0.45*hgt;
 
-  // guard chaser: visible at start + after stumble, rushes close
-  if(playing&&G.guardT>0)G.guardT-=dt;
-  guard.visible=(playing||G.state==='count')&&G.guardT>0;
-  if(guard.visible){
-    const close=G.stumbleT>0;
-    guard.position.x+=(G.x*0.85-guard.position.x)*Math.min(1,dt*5);
-    guard.position.y=1.05+Math.abs(Math.sin(G.time*10))*0.14;
-    guard.position.z+=((close?2.35:3.4)-guard.position.z)*Math.min(1,dt*3);
-    const gs=close?1.18:1; guard.scale.set(gs,gs,1);
-    guard.rotation.z=Math.sin(G.time*10)*0.06;
-  }
   // world motion (real 3D objects, grounded, straight)
   const dz=spd*dt;
   for(const s of sleepers){s.position.z+=dz; if(s.position.z>10)s.position.z-=70*1.7;}
@@ -965,18 +959,20 @@ function animate(){
       o.passed=true;
       if(o.type==='train'&&Math.abs(o.lane-G.lane)===1&&Math.abs(G.x-LANES[o.lane])<3.4)nearMiss();
     }
-    if(playing&&G.inv<=0&&o.lane===G.lane&&Math.abs(G.x-LANES[o.lane])<0.85){
+    if(playing&&G.inv<=0&&Math.abs(G.x-LANES[o.lane])<1.02){
       if(o.type==='train'&&front>-0.5&&z-8<0.5&&G.y<ROOF_Y-0.55)hit('train'); // roof running = safe
-      else if(o.type==='barrier'&&Math.abs(z)<0.55&&G.y<1.25)hit('barrier');
-      else if(o.type==='overhead'&&Math.abs(z)<0.55&&G.y<2.6&&(G.ducking<=0||G.jumping))hit('overhead');
+      else if(o.type==='barrier'&&Math.abs(z)<0.55+dz*0.6&&G.y<1.25)hit('barrier');
+      else if(o.type==='overhead'&&Math.abs(z)<0.55+dz*0.6&&G.y<2.6&&(G.ducking<=0||G.jumping))hit('overhead');
     }
     if(z>22){scene.remove(o.grp);obstacles.splice(i,1);}
   }
   // magnets
   for(let i=magnetsArr.length-1;i>=0;i--){
-    const m=magnetsArr[i]; m.grp.position.z+=dz; m.grp.rotation.y=Math.sin(G.time*3.2)*0.38; m.grp.rotation.z=Math.sin(G.time*2.4)*0.08;
-    m.grp.position.y=0.85+Math.sin(G.time*5)*0.06; // cherry collect height, not floating high
-    if(playing&&!m.taken&&Math.abs(m.grp.position.z)<0.9&&Math.abs(G.x-LANES[m.lane])<1.05){
+    const m=magnetsArr[i]; m.grp.position.z+=dz;
+    m.grp.rotation.y=0; m.grp.rotation.z=Math.sin(G.time*2.4)*0.05; // straight-on, clearly readable
+    m.grp.position.y=(m.baseY??0.85)+Math.sin(G.time*5)*0.06;
+    if(playing&&!m.taken&&Math.abs(m.grp.position.z)<0.9+dz*0.6&&Math.abs(G.x-LANES[m.lane])<1.05
+       &&Math.abs((G.y+0.1)-m.grp.position.y)<0.95){
       m.taken=true; G.score+=50*(G.doubleT>0?2:1); sfx.magnet(); haptic('medium');
       burst(m.grp.position.x,1,0,30,2.6,3);
       const el=$('near');
@@ -998,9 +994,9 @@ function animate(){
       c.grp.position.z+=(0-c.grp.position.z)*Math.min(1,dt*4.5);
     }
     c.grp.rotation.y+=dt*3.2;
-    if(playing&&!c.taken&&Math.abs(c.grp.position.z)<0.85&&Math.abs(G.x-c.grp.position.x)<0.95
+    if(playing&&!c.taken&&Math.abs(c.grp.position.z)<0.85+dz*0.6&&Math.abs(G.x-c.grp.position.x)<0.95
        &&Math.abs((G.y+0.1)-c.grp.position.y)<1.15){
-      c.taken=true; G.cherries++; G.combo++; G.score+=10*(G.doubleT>0?2:1);
+      c.taken=true; G.cherries++; G.combo++; G.comboT=2.5; G.score+=10*(G.doubleT>0?2:1);
       sfx.cherry(G.combo); haptic('light');
       burst(c.grp.position.x,c.grp.position.y,0,14,1.8,2.2);
       scene.remove(c.grp); cherriesArr.splice(i,1); hud(); continue;
@@ -1037,7 +1033,7 @@ window.__game={G,input,startGame,skipCount:()=>{document.getElementById('count')
   clearObstacles:()=>{for(const o of obstacles)scene.remove(o.grp);obstacles.length=0;},
   forceCherry:(lane=1,z=-6)=>{const c=makeCherry(lane,z);cherriesArr.push(c);return c;},
   forceRamp:(lane=1,z=-8)=>{const o=makeRamp(lane,z);obstacles.push(o);return o;},forceRampTrain:(lane=1,z=-20)=>makeRampTrain(lane,z),mainCherry,
-  setCherryVariant,forceMagnet:(lane=1,z=-6)=>{const m=makePower('magnet',lane,z);magnetsArr.push(m);return m;},forcePower:(kind='double',lane=1,z=-6)=>{const m=makePower(kind,lane,z);magnetsArr.push(m);return m;},magnetsArr,player,guard,hit,stumble,crashOut,gameOver};
+  forceMagnet:(lane=1,z=-6)=>{const m=makePower('magnet',lane,z);magnetsArr.push(m);return m;},forcePower:(kind='double',lane=1,z=-6)=>{const m=makePower(kind,lane,z);magnetsArr.push(m);return m;},magnetsArr,player,hit,stumble,crashOut,gameOver};
 </script>
 </body>
 </html>
