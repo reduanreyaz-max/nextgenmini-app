@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Cherry Run — ডেমো v8 (3D)</title>
+<title>Cherry Run — ডেমো v10 (3D)</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{width:100%;height:100%;overflow:hidden;background:#05070d;font-family:'Hind Siliguri',system-ui,sans-serif;color:#fff;touch-action:none;user-select:none}
@@ -36,7 +36,7 @@ canvas{display:block}
   <div class="hud">
     <div>
       <div class="left">Cherry Run</div>
-      <div class="sub"><span id="hearts">❤️❤️</span> <span id="cherryCount">🍒 0</span> <span id="magnetHud" style="color:#7ee8fa;font-weight:800"></span></div>
+      <div class="sub"><span id="hearts">❤️❤️</span> <span id="cherryCount">🍒 0</span> <span id="magnetHud" style="color:#7ee8fa;font-weight:800"></span> <span id="powerHud" style="color:#ffd54a;font-weight:800"></span></div>
     </div>
     <div class="scoreBox"><small>স্কোর</small><b id="score">0</b></div>
   </div>
@@ -52,12 +52,13 @@ canvas{display:block}
     <h1>🍒 Cherry Run</h1>
     <p>সোয়াইপ ◀ ▶ লেন বদল<br>⬆ লাফ &nbsp;·&nbsp; ⬇ ডাক &nbsp;·&nbsp; ট্যাপ করলেও লাফ<br>ট্রেন এড়িয়ে চেরি সংগ্রহ করুন!</p>
     <button class="btn" id="startBtn">▶ খেলা শুরু</button>
-    <div class="note">ডেমো v8 (real 3D, নতুন সুন্দর চেরি) — লাইভ অ্যাপে এখনো বসানো হয়নি</div>
+    <div class="note">ডেমো v10 (real 3D, মেইন চেরি, Subway-স্টাইল নিয়ম) — লাইভ অ্যাপে এখনো বসানো হয়নি</div>
   </div>
 
   <div class="overlay hidden" id="overScreen">
     <h1>খেলা শেষ!</h1>
     <p id="finalScore"></p>
+    <button class="btn hidden" id="continueBtn">❤️ কন্টিনিউ</button>
     <button class="btn" id="againBtn">↻ আবার খেলুন</button>
     <div class="note">ডেমো — কোনো রিওয়ার্ড/ব্যালেন্স নেই</div>
   </div>
@@ -370,6 +371,24 @@ const blob=new THREE.Mesh(new THREE.CircleGeometry(.72,24),
   new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.45}));
 blob.rotation.x=-Math.PI/2; blob.position.y=0.02; scene.add(blob);
 player.position.set(0,0.76,0);
+/* Guard chaser (own character/theme, Subway inspector-equivalent mechanic):
+   chases first seconds and rushes close after a stumble; second stumble
+   while he is close = caught/out. */
+const guardTex=makeTex(256,320,(g,w,h)=>{
+  g.clearRect(0,0,w,h);
+  g.fillStyle='#1d3a6e'; g.beginPath(); g.ellipse(128,238,74,82,0,0,7); g.fill(); // uniform body
+  g.fillStyle='#ffd54a'; g.fillRect(118,190,20,90); // stripe
+  g.fillStyle='#f2c094'; g.beginPath(); g.arc(128,118,58,0,7); g.fill(); // face
+  g.fillStyle='#14294f'; g.beginPath(); g.arc(128,86,62,Math.PI,0); g.fill(); // cap
+  g.fillRect(58,82,140,16);
+  g.fillStyle='#ffd54a'; g.beginPath(); g.arc(128,66,13,0,7); g.fill(); // badge
+  g.fillStyle='#14171f'; g.beginPath(); g.arc(104,118,8,0,7); g.arc(152,118,8,0,7); g.fill();
+  g.strokeStyle='#8a4b2a'; g.lineWidth=7; g.beginPath(); g.arc(128,146,24,0.15*Math.PI,0.85*Math.PI); g.stroke();
+  g.fillStyle='#e8b400'; g.beginPath(); g.arc(196,196,17,0,7); g.fill(); // whistle
+});
+const guard=new THREE.Mesh(new THREE.PlaneGeometry(1.9,2.35),
+  new THREE.MeshBasicMaterial({map:guardTex,transparent:true,alphaTest:0.02,depthWrite:false}));
+guard.position.set(0,1.05,3.4); guard.renderOrder=4; guard.visible=false; scene.add(guard);
 
 /* ============ obstacles & cherries ============ */
 const obstacles=[],cherriesArr=[];
@@ -565,6 +584,7 @@ function makeRampTrain(lane,rampZ){
   for(let i=0;i<4;i++){const t=i/3;
     cherriesArr.push(makeCherry(lane,rampZ+RAMP_LEN/2-1-t*(RAMP_LEN-1.5),0.95+t*(ROOF_Y-0.95)));}
   for(let i=0;i<5;i++) cherriesArr.push(makeCherry(lane,rampZ-RAMP_LEN/2-2.5-i*2.6,ROOF_Y+0.15));
+  if(typeof PAT!=='undefined')PAT.coins+=9; // roof/slope coins counted in pattern stats
   return {ramp,train};
 }
 const cherryMat=new THREE.MeshStandardMaterial({color:0xd90429,roughness:.25});
@@ -586,6 +606,34 @@ function makeCherry(lane,z,y=0.75){
 }
 
 const magnetsArr=[];
+function makePower(kind,lane,z){
+  if(kind==='magnet'){const m=makeMagnet(lane,z);m.kind='magnet';return m;}
+  const grp=new THREE.Group();
+  if(kind==='double'){
+    const star=new THREE.Mesh(new THREE.TorusGeometry(.42,.17,14,28),
+      new THREE.MeshStandardMaterial({color:0xffc400,roughness:.25,emissive:0x7a5200}));
+    grp.add(star);
+    const txt=new THREE.Mesh(new THREE.PlaneGeometry(.95,.6),
+      new THREE.MeshBasicMaterial({map:makeTex(160,100,(g,w,h)=>{g.clearRect(0,0,w,h);
+        g.fillStyle='#fff3c4';g.font='900 64px sans-serif';g.textAlign='center';
+        g.strokeStyle='#7a5200';g.lineWidth=8;g.strokeText('2x',w/2,70);g.fillText('2x',w/2,70);}),
+        transparent:true}));
+    txt.position.z=0.2; grp.add(txt);
+  }else{ // sneakers: pair of red shoes = higher jump
+    for(const off of[-0.3,0.3]){
+      const shoe=new THREE.Mesh(new THREE.BoxGeometry(.42,.24,.85),
+        new THREE.MeshStandardMaterial({color:0xe11d48,roughness:.35}));
+      shoe.position.set(off,0,0); shoe.rotation.x=-0.25; grp.add(shoe);
+      const sole=new THREE.Mesh(new THREE.BoxGeometry(.46,.1,.92),
+        new THREE.MeshStandardMaterial({color:0xffffff,roughness:.4}));
+      sole.position.set(off,-0.16,0.02); sole.rotation.x=-0.25; grp.add(sole);
+    }
+  }
+  const glow=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,transparent:true,opacity:.75,depthWrite:false,color:kind==='double'?0xffd54a:0xff8fab}));
+  glow.scale.set(2.2,2.2,1); grp.add(glow);
+  grp.position.set(LANES[lane],0.85,z); scene.add(grp);
+  return {grp,lane,taken:false,kind};
+}
 function makeMagnet(lane,z){
   const grp=new THREE.Group();
   const arc=new THREE.Mesh(new THREE.TorusGeometry(.42,.16,14,28,Math.PI),
@@ -656,7 +704,7 @@ const sfx={
 function haptic(kind){try{window.Telegram?.WebApp?.HapticFeedback?.impactOccurred(kind);}catch(e){}}
 
 /* ============ game state ============ */
-const G={state:'ready',lane:1,x:0,y:0.76,vy:0,jumping:false,ducking:0,speed:16,dist:0,score:0,cherries:0,combo:0,hearts:2,inv:0,spawnT:0.7,shake:0,time:0,magnet:0,magnetT:14,freeLane:1,nextSpawnAt:14};
+const G={state:'ready',lane:1,x:0,y:0.76,vy:0,jumping:false,ducking:0,speed:16,dist:0,score:0,cherries:0,combo:0,hearts:2,inv:0,spawnT:0.7,shake:0,time:0,magnet:0,powerT:14,freeLane:1,nextSpawnAt:14,stumbleT:0,slowT:0,guardT:0,doubleT:0,sneakT:0};
 const $=id=>document.getElementById(id);
 function hud(){
   $('score').textContent=Math.floor(G.score);
@@ -667,7 +715,7 @@ function reset(){
   for(const o of obstacles)scene.remove(o.grp); obstacles.length=0;
   for(const c of cherriesArr)scene.remove(c.grp); cherriesArr.length=0;
   for(const m of magnetsArr)scene.remove(m.grp); magnetsArr.length=0;
-  Object.assign(G,{lane:1,x:0,y:0.76,vy:0,jumping:false,ducking:0,speed:16,dist:0,score:0,cherries:0,combo:0,hearts:2,inv:0,spawnT:0.7,shake:0,magnet:0,magnetT:14,freeLane:1,nextSpawnAt:58,onRoof:false});
+  Object.assign(G,{lane:1,x:0,y:0.76,vy:0,jumping:false,ducking:0,speed:16,dist:0,score:0,cherries:0,combo:0,hearts:2,inv:0,spawnT:0.7,shake:0,magnet:0,powerT:14,freeLane:1,nextSpawnAt:58,onRoof:false,stumbleT:0,slowT:0,guardT:5,doubleT:0,sneakT:0});
   player.position.set(0,0.76,0); player.visible=true; hud();
   /* v9 fault fix: trains from the START (Subway Surfers immediate action).
      v8 first pattern spawned at dist 14, z=-80, maybe not even a train —
@@ -690,47 +738,98 @@ function startGame(){
     else{clearInterval(iv); el.textContent=''; G.state='playing'; tone(880,880,.25,'sine',.18);}
   },650);
 }
-function gameOver(){
+function gameOver(reason=''){
   G.state='over'; sfx.over(); haptic('heavy');
-  $('finalScore').innerHTML=`স্কোর: <b>${Math.floor(G.score)}</b> &nbsp;·&nbsp; 🍒 ${G.cherries}`;
-  $('overScreen').classList.remove('hidden');
+  $('continueBtn').classList.add('hidden');
+  $('finalScore').innerHTML=(reason?reason+'<br>':'')+`স্কোর: <b>${Math.floor(G.score)}</b> &nbsp;·&nbsp; 🍒 ${G.cherries}`;
+  $('overScreen').classList.remove('hidden'); hud();
 }
-function hit(){
-  if(G.inv>0)return;
-  G.hearts--; G.combo=0; G.inv=1.6; G.shake=0.55; sfx.crash(); haptic('heavy');
-  burst(player.position.x,1,0,26,3.2,3.4); hud();
-  if(G.hearts<=0)gameOver();
+/* Subway out-rules: small barrier / overhead hit = STUMBLE (lose a heart,
+   brief slow, guard rushes close); a second stumble while guard is close
+   (within 3s) = caught/out. Train front head-on = crash/out, with a
+   Continue option while hearts remain. */
+function stumble(kind){
+  if(G.inv>0||G.state!=='playing')return;
+  if(G.stumbleT>0){G.hearts=0;hud();gameOver('👮 গার্ড ধরে ফেলেছে!');return;}
+  G.hearts--; G.combo=0; G.inv=1.2; G.stumbleT=3; G.slowT=1.2; G.guardT=3; G.shake=0.55;
+  sfx.crash(); haptic('heavy'); burst(player.position.x,1,0,22,3,3.2); hud();
+  const el=$('near'); el.textContent='💥 হোঁচট! গার্ড আসছে!'; el.classList.add('show');
+  setTimeout(()=>{el.classList.remove('show');el.textContent='কাছাকাছি! 🔥';},900);
+  if(G.hearts<=0)gameOver('💥 হোঁচট খেয়ে শেষ!');
 }
+function crashOut(){
+  if(G.inv>0||G.state!=='playing')return;
+  sfx.crash(); haptic('heavy'); burst(player.position.x,1,0,30,3.4,3.6);
+  if(G.hearts>1){ // continue option, Subway style
+    G.state='over';
+    $('finalScore').innerHTML=`🚆 ট্রেনে ধাক্কা!<br>স্কোর: <b>${Math.floor(G.score)}</b> &nbsp;·&nbsp; 🍒 ${G.cherries}<br>❤️ ${G.hearts}টা হার্ট বাকি`;
+    $('continueBtn').textContent=`❤️ কন্টিনিউ (হার্ট ${G.hearts}→${G.hearts-1})`;
+    $('continueBtn').classList.remove('hidden');
+    $('overScreen').classList.remove('hidden');
+  }else{G.hearts=0;hud();gameOver('🚆 ট্রেনে ধাক্কা!');}
+}
+function hit(kind='barrier'){ if(kind==='train')crashOut(); else stumble(kind); }
 function nearMiss(){
-  G.score+=25; sfx.near(); haptic('light');
+  G.score+=25*(G.doubleT>0?2:1); sfx.near(); haptic('light');
   const el=$('near'); el.classList.add('show');
   setTimeout(()=>el.classList.remove('show'),650);
 }
-/* Spawn director — Subway Surfers standard: ALWAYS a solvable path.
-   v7 bug: each pattern left a free lane, but patterns spawned every
-   ~0.7-0.9s with random free lanes + oncoming trains, so overlapping
-   patterns blocked all 3 lanes at once. Fix: distance-based spacing
-   (>=30m between pattern centres, train is 16m), free-lane corridor
-   moves at most 1 lane per pattern, no oncoming trains, collectible
-   line guides the safe lane. */
+/* Spawn director v10 — Subway Surfers pattern variety (mechanics only).
+   v9 fault (owner 2027-01-02 11:22): collectibles were ALWAYS guided
+   down the empty/free lane; barriers never had coins over them, so the
+   coin side was always empty road. Subway pattern: often a train in the
+   middle, small jumpable barriers on both sides with coin ARCS over
+   them; sometimes empty is fine, often barrier+coins.
+   Patterns: A middle train + side barriers/coin arcs (30%),
+   B side train + middle barrier/arc + free side coin line (25%),
+   C overhead + barrier + free (15%), D two trains + barrier/arc lane
+   (20%), E free-lane coin line breather (10%).
+   Solvable guarantee: barrier=jumpable, overhead=duckable, ramp=roof,
+   free=open; never all lanes hard-blocked; solvable lane moves <=1
+   per pattern; spacing 36-44m (train 16m) stays fair. */
+const PAT={total:0,A:0,B:0,C:0,D:0,E:0,coins:0,coinsOverBarrier:0,unsolvable:0};
 function spawnPattern(){
   const z=-80, r=Math.random();
   const step=pick([-1,0,0,1]);
-  const free=Math.max(0,Math.min(2,G.freeLane+step));
-  G.freeLane=free;
-  const guide=(lane,zz,n=5,y=0.75)=>{for(let i=0;i<n;i++)cherriesArr.push(makeCherry(lane,zz+i*2.2,y));};
-  if(r<0.55){ // trains on non-free lanes; corridor = ramp onto roof or open lane
-    for(let l=0;l<3;l++) if(l!==free && Math.random()<0.85) obstacles.push(makeTrain(l,z));
-    if(Math.random()<0.7) makeRampTrain(free,z+11.5); // ramp near, train centre z
-    else guide(free,z+4);
-  }else if(r<0.68){ // barriers: jump or take free lane
-    for(let l=0;l<3;l++) if(l!==free) obstacles.push(makeBarrier(l,z));
-    guide(free,z-4,4,1.0);
-  }else if(r<0.86){ // overhead: duck or take free lane
-    for(let l=0;l<3;l++) if(l!==free) obstacles.push(makeOverhead(l,z));
-    guide(free,z-4,4,0.6);
-  }else{ // collectible arc on the safe corridor
-    for(let i=0;i<7;i++) cherriesArr.push(makeCherry(free,z+i*2.0,0.75+Math.sin(i/6*Math.PI)*0.9));
+  const s=Math.max(0,Math.min(2,G.freeLane+step)); // solvable corridor lane
+  const others=[0,1,2].filter(l=>l!==s);
+  const line=(lane,zz,n=5,y=0.75)=>{for(let i=0;i<n;i++){cherriesArr.push(makeCherry(lane,zz+i*2.2,y));PAT.coins++;}};
+  const arcOverBarrier=(lane,zz)=>{ // coin arc peaking over the barrier
+    const ys=[1.05,1.55,1.85,1.55,1.05];
+    for(let i=0;i<5;i++){cherriesArr.push(makeCherry(lane,zz-4.4+i*2.2,ys[i]));PAT.coins++;PAT.coinsOverBarrier++;}
+  };
+  const barrierWithCoins=(lane,zz=z)=>{obstacles.push(makeBarrier(lane,zz));arcOverBarrier(lane,zz);};
+  PAT.total++;
+  if(r<0.30){ // A: middle train, both sides small barriers + coin arcs
+    PAT.A++;
+    if(Math.random()<0.4) makeRampTrain(1,z+11.5); else obstacles.push(makeTrain(1,z));
+    barrierWithCoins(0); barrierWithCoins(2);
+    G.freeLane=(G.freeLane===2?2:0); // solvable side nearest previous corridor (shift <=1)
+  }else if(r<0.55){ // B: side train, middle barrier+arc, other side free+coins
+    PAT.B++;
+    const trainSide=s===2?0:2, freeSide=2-trainSide;
+    obstacles.push(makeTrain(trainSide,z));
+    barrierWithCoins(1);
+    line(freeSide,z-4,5,0.75);
+    G.freeLane=1;
+  }else if(r<0.70){ // C: overhead one lane, barrier another, free corridor
+    PAT.C++;
+    obstacles.push(makeOverhead(others[0],z));
+    barrierWithCoins(others[1]);
+    line(s,z-4,4,0.75);
+    G.freeLane=s;
+  }else if(r<0.90){ // D: two trains, remaining lane barrier+coin arc
+    PAT.D++;
+    others.forEach((l,i)=>{ // adjacent trains staggered like Subway
+      const zz=z+(i===0?-5:5);
+      if(Math.random()<0.3) makeRampTrain(l,zz+11.5); else obstacles.push(makeTrain(l,zz));
+    });
+    barrierWithCoins(s);
+    G.freeLane=s;
+  }else{ // E: free-lane coin line breather (sometimes, not always)
+    PAT.E++;
+    for(let i=0;i<7;i++){cherriesArr.push(makeCherry(s,z+i*2.0,0.75+Math.sin(i/6*Math.PI)*0.9));PAT.coins++;}
+    G.freeLane=s;
   }
 }
 
@@ -739,7 +838,7 @@ function input(dir){
   if(G.state!=='playing')return;
   if(dir==='left'&&G.lane>0){G.lane--;sfx.lane();haptic('light');}
   else if(dir==='right'&&G.lane<2){G.lane++;sfx.lane();haptic('light');}
-  else if(dir==='jump'&&!G.jumping){G.jumping=true;G.vy=8.6;G.ducking=0;sfx.jump();haptic('medium');}
+  else if(dir==='jump'&&!G.jumping){G.jumping=true;G.vy=G.sneakT>0?11.4:8.6;G.ducking=0;sfx.jump();haptic('medium');}
   else if(dir==='duck'){G.ducking=0.55;if(G.jumping)G.vy=Math.min(G.vy,-14);sfx.duck();} // air-duck slam (Subway standard)
 }
 let tx=0,ty=0;
@@ -759,6 +858,12 @@ $('btnJump').onclick=()=>input('jump');
 $('btnDuck').onclick=()=>input('duck');
 $('startBtn').onclick=startGame;
 $('againBtn').onclick=startGame;
+$('continueBtn').onclick=()=>{ // spend a heart, clear near obstacles, resume
+  G.hearts--; $('overScreen').classList.add('hidden'); $('continueBtn').classList.add('hidden');
+  for(let i=obstacles.length-1;i>=0;i--) if(obstacles[i].grp.position.z>-34){scene.remove(obstacles[i].grp);obstacles.splice(i,1);}
+  Object.assign(G,{state:'playing',inv:2.5,stumbleT:0,slowT:0,guardT:3,y:Math.max(G.y,GROUND_Y),jumping:false,vy:0});
+  hud(); tone(660,990,.2,'triangle',.18);
+};
 $('muteBtn').onclick=()=>{muted=!muted;$('muteBtn').textContent=muted?'🔇':'🔊';};
 $('pauseBtn').onclick=()=>{
   if(G.state==='playing'){G.state='paused';$('pauseBtn').textContent='▶';}
@@ -782,14 +887,18 @@ function animate(){
   const spd=playing?G.speed:((G.state==='ready'||G.state==='count')?4:0);
 
   if(playing){
-    G.speed=Math.min(16+G.dist*0.024,38);
-    G.dist+=G.speed*dt; G.score+=G.speed*dt*3.1;
+    if(G.stumbleT>0)G.stumbleT-=dt; if(G.slowT>0)G.slowT-=dt;
+    if(G.doubleT>0)G.doubleT-=dt; if(G.sneakT>0)G.sneakT-=dt;
+    G.speed=Math.min(16+G.dist*0.024,38)*(G.slowT>0?0.55:1); // stumble slow
+    G.dist+=G.speed*dt; G.score+=G.speed*dt*3.1*(G.doubleT>0?2:1);
     if(G.dist>=G.nextSpawnAt){spawnPattern();G.nextSpawnAt=G.dist+rand(36,44);}
     if(G.inv>0)G.inv-=dt;
     if(G.magnet>0){G.magnet-=dt; if(Math.random()<0.7)burst(G.x+rand(-1,1),rand(.4,1.6),rand(-1,1),2,1,1.4);}
-    G.magnetT-=dt;
-    if(G.magnetT<=0){magnetsArr.push(makeMagnet(Math.floor(rand(0,3)),-78));G.magnetT=rand(16,24);}
+    G.powerT-=dt;
+    if(G.powerT<=0){const k=pick(['magnet','magnet','double','double','sneakers']);
+      magnetsArr.push(makePower(k,Math.floor(rand(0,3)),-78));G.powerT=rand(16,24);}
     $('magnetHud').textContent=G.magnet>0?'🧲 '+Math.ceil(G.magnet)+'s':'';
+    $('powerHud').textContent=(G.doubleT>0?'⭐2x '+Math.ceil(G.doubleT)+'s ':'')+(G.sneakT>0?'👟 '+Math.ceil(G.sneakT)+'s':'');
     if(G.ducking>0)G.ducking-=dt;
     // player physics with support height: ground / ramp slope / train roof
     const targetX=LANES[G.lane];
@@ -828,6 +937,17 @@ function animate(){
   const hgt=THREE.MathUtils.clamp(1-(G.y-0.76)/2.4,0.35,1);
   blob.scale.set(hgt,hgt,1); blob.material.opacity=0.45*hgt;
 
+  // guard chaser: visible at start + after stumble, rushes close
+  if(playing&&G.guardT>0)G.guardT-=dt;
+  guard.visible=(playing||G.state==='count')&&G.guardT>0;
+  if(guard.visible){
+    const close=G.stumbleT>0;
+    guard.position.x+=(G.x*0.85-guard.position.x)*Math.min(1,dt*5);
+    guard.position.y=1.05+Math.abs(Math.sin(G.time*10))*0.14;
+    guard.position.z+=((close?2.35:3.4)-guard.position.z)*Math.min(1,dt*3);
+    const gs=close?1.18:1; guard.scale.set(gs,gs,1);
+    guard.rotation.z=Math.sin(G.time*10)*0.06;
+  }
   // world motion (real 3D objects, grounded, straight)
   const dz=spd*dt;
   for(const s of sleepers){s.position.z+=dz; if(s.position.z>10)s.position.z-=70*1.7;}
@@ -846,20 +966,24 @@ function animate(){
       if(o.type==='train'&&Math.abs(o.lane-G.lane)===1&&Math.abs(G.x-LANES[o.lane])<3.4)nearMiss();
     }
     if(playing&&G.inv<=0&&o.lane===G.lane&&Math.abs(G.x-LANES[o.lane])<0.85){
-      if(o.type==='train'&&front>-0.5&&z-8<0.5&&G.y<ROOF_Y-0.55)hit(); // roof running = safe
-      else if(o.type==='barrier'&&Math.abs(z)<0.55&&G.y<1.25)hit();
-      else if(o.type==='overhead'&&Math.abs(z)<0.55&&G.y<2.6&&(G.ducking<=0||G.jumping))hit();
+      if(o.type==='train'&&front>-0.5&&z-8<0.5&&G.y<ROOF_Y-0.55)hit('train'); // roof running = safe
+      else if(o.type==='barrier'&&Math.abs(z)<0.55&&G.y<1.25)hit('barrier');
+      else if(o.type==='overhead'&&Math.abs(z)<0.55&&G.y<2.6&&(G.ducking<=0||G.jumping))hit('overhead');
     }
     if(z>22){scene.remove(o.grp);obstacles.splice(i,1);}
   }
   // magnets
   for(let i=magnetsArr.length-1;i>=0;i--){
     const m=magnetsArr[i]; m.grp.position.z+=dz; m.grp.rotation.y=Math.sin(G.time*3.2)*0.38; m.grp.rotation.z=Math.sin(G.time*2.4)*0.08;
-    m.grp.position.y=0.8+Math.sin(G.time*5)*0.06; // cherry collect height, not floating high
+    m.grp.position.y=0.85+Math.sin(G.time*5)*0.06; // cherry collect height, not floating high
     if(playing&&!m.taken&&Math.abs(m.grp.position.z)<0.9&&Math.abs(G.x-LANES[m.lane])<1.05){
-      m.taken=true; G.magnet=8; G.score+=50; sfx.magnet(); haptic('medium');
+      m.taken=true; G.score+=50*(G.doubleT>0?2:1); sfx.magnet(); haptic('medium');
       burst(m.grp.position.x,1,0,30,2.6,3);
-      const el=$('near'); el.textContent='🧲 ম্যাগনেট!'; el.classList.add('show');
+      const el=$('near');
+      if(m.kind==='double'){G.doubleT=12;el.textContent='⭐ ডাবল স্কোর!';}
+      else if(m.kind==='sneakers'){G.sneakT=12;el.textContent='👟 সুপার লাফ!';}
+      else{G.magnet=8;el.textContent='🧲 ম্যাগনেট!';}
+      el.classList.add('show');
       setTimeout(()=>{el.classList.remove('show');el.textContent='কাছাকাছি! 🔥';},900);
       scene.remove(m.grp); magnetsArr.splice(i,1); continue;
     }
@@ -876,7 +1000,7 @@ function animate(){
     c.grp.rotation.y+=dt*3.2;
     if(playing&&!c.taken&&Math.abs(c.grp.position.z)<0.85&&Math.abs(G.x-c.grp.position.x)<0.95
        &&Math.abs((G.y+0.1)-c.grp.position.y)<1.15){
-      c.taken=true; G.cherries++; G.combo++; G.score+=10;
+      c.taken=true; G.cherries++; G.combo++; G.score+=10*(G.doubleT>0?2:1);
       sfx.cherry(G.combo); haptic('light');
       burst(c.grp.position.x,c.grp.position.y,0,14,1.8,2.2);
       scene.remove(c.grp); cherriesArr.splice(i,1); hud(); continue;
@@ -908,12 +1032,12 @@ function animate(){
 hud(); animate();
 
 /* playtest hooks */
-window.__game={G,input,startGame,skipCount:()=>{document.getElementById('count').textContent='';if(G.state==='count')G.state='playing';},spawnPattern,obstacles,cherriesArr,scene,camera,
+window.__game={G,input,startGame,skipCount:()=>{document.getElementById('count').textContent='';if(G.state==='count')G.state='playing';},spawnPattern,PAT,obstacles,cherriesArr,scene,camera,
   forceTrain:(lane=1,z=-16)=>{const o=makeTrain(lane,z);obstacles.push(o);return o;},
   clearObstacles:()=>{for(const o of obstacles)scene.remove(o.grp);obstacles.length=0;},
   forceCherry:(lane=1,z=-6)=>{const c=makeCherry(lane,z);cherriesArr.push(c);return c;},
   forceRamp:(lane=1,z=-8)=>{const o=makeRamp(lane,z);obstacles.push(o);return o;},forceRampTrain:(lane=1,z=-20)=>makeRampTrain(lane,z),mainCherry,
-  setCherryVariant,forceMagnet:(lane=1,z=-6)=>{const m=makeMagnet(lane,z);magnetsArr.push(m);return m;},magnetsArr,player};
+  setCherryVariant,forceMagnet:(lane=1,z=-6)=>{const m=makePower('magnet',lane,z);magnetsArr.push(m);return m;},forcePower:(kind='double',lane=1,z=-6)=>{const m=makePower(kind,lane,z);magnetsArr.push(m);return m;},magnetsArr,player,guard,hit,stumble,crashOut,gameOver};
 </script>
 </body>
 </html>
