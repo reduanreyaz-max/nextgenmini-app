@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T22:30:07.083175+06:00",
+ "updated": "2027-01-02T22:32:00.132266+06:00",
  "channels": [
   {
    "id": 21,
@@ -86,6 +86,15 @@
    "id": 16,
    "title": "𝑺𝒖𝒑𝒑𝒐𝒓𝒕 𝑯𝒆𝒍𝒑",
    "link": "https://t.me/+hA_Ea58u9LszMTQ1",
+   "reward": 420,
+   "type": "tg_join",
+   "watch_secs": 30,
+   "auto_verify": true
+  },
+  {
+   "id": 27,
+   "title": "IncomeCraft 💸📈",
+   "link": "https://t.me/IncomeCrafts",
    "reward": 420,
    "type": "tg_join",
    "watch_secs": 30,
@@ -3229,6 +3238,14 @@
    3,
    10
   ],
+  "6db2278fc9caa7525ab3cca4e6b0077a93699aec11529791dfd7f7db4a2b0526": [
+   0,
+   0,
+   0,
+   0,
+   3,
+   10
+  ],
   "bf242129c01d508142e98aa542e1fda43970a6ca1ffda74c62e375d512e09c75": [
    0,
    0,
@@ -6230,7 +6247,8 @@
   "196b75ed99f827fe5f73f25370132a3c1a6ffdcb4998fd695a4fedbfbcb40515",
   "8cbb163fbbb45740c5ff46a5e43f83d22d80da60182a4144441b3e4ec04eb95a",
   "20bdb71e0e34f592c2f77820e5855e74432142be1943607a7529d16fd8177fd8",
-  "23fd8714d35c9995e7024b7d71445f2f8c04264cf985f643b7e8fadb6ceb8c18"
+  "23fd8714d35c9995e7024b7d71445f2f8c04264cf985f643b7e8fadb6ceb8c18",
+  "6db2278fc9caa7525ab3cca4e6b0077a93699aec11529791dfd7f7db4a2b0526"
  ],
  "payout_group": {
   "title": "NextGen Payout",
